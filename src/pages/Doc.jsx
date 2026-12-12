@@ -13,20 +13,23 @@ import Nav from '../components/Nav.jsx';
  *   nav      label of the nav entry to mark as current
  *   kicker   small label above the title
  *   crumb    { label, href } link back to a parent page, shown before the kicker
- *   group    { title, items: [{ label, href, current }] } sibling pages for the sidebar
+ *   group    { title, items: [{ label, href, current } | { heading }] } sibling pages for the sidebar
  *   pager    { prev, next } each { label, href }, shown under the body
  *   folds    treat "#### " headings as fold-out entries
- *   search   with folds: show a filter box
+ *   open     with folds: show the entries open, as a list
+ *   search   show a filter box over the entries
+ *   page     instead of markdown: { title, intro, toc: [{ level, text, id }], render(query) }
  *   hints    [{ key, label, href }] key hints under the body
  */
-export default function Doc({ source, nav, kicker, crumb, group, pager, folds = false, search = false, hints = [] }) {
+export default function Doc({ source = '', page, nav, kicker, crumb, group, pager, folds = false, open = false, search = false, hints = [] }) {
   const { title, intro, body } = useMemo(() => {
+    if (page) return { title: page.title, intro: page.intro, body: '' };
     const m = source.match(/^#\s+(.+)\r?\n+([\s\S]*?)(?=^##\s)/m);
     return m
       ? { title: m[1].trim(), intro: m[2].trim(), body: source.slice(m.index + m[0].length) }
       : { title: '', intro: '', body: source };
-  }, [source]);
-  const toc = useMemo(() => headings(body), [body]);
+  }, [source, page]);
+  const toc = useMemo(() => (page ? page.toc : headings(body)), [body, page]);
   const [active, setActive] = useState(toc[0]?.id);
   const [query, setQuery] = useState('');
   const bar = useRef(null);
@@ -75,13 +78,19 @@ export default function Doc({ source, nav, kicker, crumb, group, pager, folds = 
                 <Icon name="menu" size={15} /> {group.title}
               </p>
               <ul>
-                {group.items.map((item) => (
-                  <li key={item.href} className={item.current ? 'is-active' : ''}>
-                    <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                {group.items.map((item) =>
+                  item.heading ? (
+                    <li key={item.heading} className="toc__head">
+                      {item.heading}
+                    </li>
+                  ) : (
+                    <li key={item.href} className={item.current ? 'is-active' : ''}>
+                      <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                        {item.label}
+                      </a>
+                    </li>
+                  )
+                )}
               </ul>
             </nav>
           )}
@@ -120,9 +129,13 @@ export default function Doc({ source, nav, kicker, crumb, group, pager, folds = 
             </label>
           )}
 
-          <Md folds={folds} query={query}>
-            {body}
-          </Md>
+          {page ? (
+            page.render(query)
+          ) : (
+            <Md folds={folds} open={open} query={query}>
+              {body}
+            </Md>
+          )}
 
           {pager && (pager.prev || pager.next) && (
             <nav className="pager" aria-label="More pages">

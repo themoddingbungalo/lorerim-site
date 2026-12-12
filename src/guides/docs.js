@@ -1,0 +1,60 @@
+// The guides, grouped as they are listed on the hub and in the sidebar. Plain JS so both the site
+// and scripts/gen-pages.mjs (which writes each page's HTML file) can read it.
+//
+// To add a guide: write content/guides/<id>.md, add it to a group here, then run `npm run gen:pages`.
+//   image: true    the hub card shows public/img/guides/card-<id>.webp (otherwise the icon)
+//   search: true   adds a filter box over the page's entries (#### headings)
+//   open: true     entries are shown open, as a list, instead of as fold-outs
+//   kind: 'cards'  the page is a card browser fed by content/guides/<id>.json instead of markdown
+export const GUIDES = [
+  {
+    id: 'character',
+    title: 'Character',
+    desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
+    items: [
+      { id: 'races', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true },
+      { id: 'blessings', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, search: true },
+      { id: 'birthsigns', title: 'Birthsigns', desc: 'The thirteen birthsigns and the standing stone buffs.', image: true, open: true },
+      { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, search: true, open: true },
+      { id: 'supernatural', title: 'Supernatural', desc: 'Lycanthropy and vampirism: boons, detriments and racial bonuses.', image: true },
+      { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield' },
+    ],
+  },
+  {
+    id: 'world',
+    title: 'World',
+    desc: 'A delevelled world with new locations, expanded cities and far-off lands.',
+    items: [
+      { id: 'player-homes', title: 'Player Homes', desc: 'Every home you can buy, build or earn, and how to get it.', image: true },
+      { id: 'followers', title: 'Followers', desc: 'The custom followers in the list and where to find them.', image: true },
+      { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', icon: 'bowl', kind: 'cards', search: true, noun: 'recipes' },
+      { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', icon: 'doll', kind: 'cards', search: true, noun: 'dolls' },
+    ],
+  },
+  {
+    id: 'quests',
+    title: 'Quests',
+    desc: 'DLC-sized adventures, new factions and vanilla quests with real choices.',
+    items: [
+      { id: 'main-quests', title: 'Main Quests', desc: 'How the main quest, Dawnguard and Dragonborn have changed.', image: true },
+      { id: 'factions', title: 'Factions', desc: 'Earning your place in the College, Companions, guilds and more.', image: true },
+      { id: 'quest-expansions', title: 'Quest Expansions', desc: 'Vanilla quests that now give you a choice.', image: true },
+      { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true },
+      { id: 'new-lands', title: 'New Lands', desc: 'Forgotten cities, far islands and realms beyond Skyrim.', image: true },
+      { id: 'new-quests', title: 'New Quests', desc: 'New questlines, dungeons, factions and activities.', image: true },
+    ],
+  },
+];
+
+export const ALL_GUIDES = GUIDES.flatMap((g) => g.items.map((item) => ({ ...item, group: g.id, groupTitle: g.title })));
+
+// The opening of a new game, shown at the top of the hub.
+export const STARTING = [
+  'You spawn in a room in the Helgen inn, thanks to the mod Alternate Perspective. There you choose your race.',
+  'After choosing your race and naming your character, let the game load the mods that require starting up.',
+  'You are asked to choose a birthsign.',
+  'You choose Major and Minor skills. Major skills are boosted by 10 and give you randomized gear associated with them. Minor skills are boosted by 5.',
+  'You choose your Blessing. This is based on your starting race, and can be changed later by visiting shrines or completing quests.',
+  'You choose 2 traits.',
+  'Finally, you approach the dragon statue to choose your start. Good luck, and enjoy!',
+];

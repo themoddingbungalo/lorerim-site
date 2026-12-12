@@ -5,16 +5,12 @@ const base = import.meta.env.BASE_URL;
 /** Build a URL to a file in /public or to another page of this site. */
 export const url = (path = '') => `${base}${path.replace(/^\//, '')}`;
 
-// Pages of the old site that have not been rebuilt here yet point at the live site.
-// Swap each one for url('<page>/') as it gets rebuilt.
-const LIVE = 'https://www.lorerim.com';
-
 export const LINKS = {
   home: url(''),
   readme: url('readme/'),
   support: url('support/'),
   faq: url('support/faqs/'),
-  guides: `${LIVE}/guides/character`,
+  guides: url('guides/'),
   planner: 'https://watchis.github.io/Lorerim-GigaPlannerPlus/',
   wabbajack: 'https://www.wabbajack.org/',
   discord: 'https://discord.gg/bungalo',
@@ -22,9 +18,8 @@ export const LINKS = {
 
 export const NAV = [
   { label: 'ReadMe', href: LINKS.readme },
-  { label: 'Guides', href: LINKS.guides, external: true },
   { label: 'Support', href: LINKS.support },
-  { label: 'GigaPlanner', href: LINKS.planner, external: true },
+  { label: 'Guides', href: LINKS.guides },
 ];
 
 export const CREATOR_LINKS = [

@@ -5,13 +5,16 @@ import react from '@vitejs/plugin-react';
 
 // Multi-page static site: every page is its own HTML entry.
 // To add a page: create <name>/index.html + src/<name>.jsx and register it below.
-// Every folder under support/ with an index.html is a page (written by `npm run gen:pages`).
-const SUPPORT = resolve(import.meta.dirname, 'support');
-const supportPages = Object.fromEntries(
-  readdirSync(SUPPORT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && existsSync(resolve(SUPPORT, d.name, 'index.html')))
-    .map((d) => [`support-${d.name}`, resolve(SUPPORT, d.name, 'index.html')])
-);
+// support/ and guides/: the hub's index.html plus one folder per page (written by `npm run gen:pages`).
+const section = (name) => {
+  const dir = resolve(import.meta.dirname, name);
+  return Object.fromEntries([
+    [name, resolve(dir, 'index.html')],
+    ...readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(resolve(dir, d.name, 'index.html')))
+      .map((d) => [`${name}-${d.name}`, resolve(dir, d.name, 'index.html')]),
+  ]);
+};
 
 // Vite rewrites each page's <script> tags and drops their blocking="render"; put it back.
 const renderBlocking = {
@@ -33,8 +36,8 @@ export default defineConfig({
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
         readme: resolve(import.meta.dirname, 'readme/index.html'),
-        support: resolve(SUPPORT, 'index.html'),
-        ...supportPages,
+        ...section('support'),
+        ...section('guides'),
       },
     },
   },

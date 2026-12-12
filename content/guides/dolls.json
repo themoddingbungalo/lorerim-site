@@ -1,0 +1,430 @@
+{
+ "intro": "Throughout the world there are dolls which provide passive effects while they are in your inventory.",
+ "legend": [
+  {
+   "k": "h",
+   "t": "**24 dolls** in total"
+  },
+  {
+   "k": "w",
+   "t": "**12** only appear after — or during — a quest"
+  },
+  {
+   "k": "s",
+   "t": "Bonuses are permanent once the doll is placed"
+  }
+ ],
+ "categories": [
+  {
+   "id": "combat",
+   "title": "Combat Skills",
+   "blurb": "Weapon and armour skills.",
+   "items": [
+    {
+     "name": "Blacksmith",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Block"
+      },
+      {
+       "c": "where",
+       "t": "Whiterun — Warmaiden's, upstairs bedroom"
+      }
+     ]
+    },
+    {
+     "name": "Executioner",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Two Handed"
+      },
+      {
+       "c": "where",
+       "t": "Helgen Keep"
+      },
+      {
+       "c": "gate",
+       "t": "After starting the main quest"
+      }
+     ]
+    },
+    {
+     "name": "Redguard",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 One Handed"
+      },
+      {
+       "c": "where",
+       "t": "Swindler's Den — the back room where the Redguards wait"
+      },
+      {
+       "c": "gate",
+       "t": "During *In My Time of Need*"
+      }
+     ]
+    },
+    {
+     "name": "Nightingale",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Archery"
+      },
+      {
+       "c": "where",
+       "t": "Twilight Sepulcher — Nightingale Hall"
+      },
+      {
+       "c": "gate",
+       "t": "After *Trinity Restored*"
+      }
+     ]
+    },
+    {
+     "name": "Companion",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Light Armor"
+      },
+      {
+       "c": "where",
+       "t": "Companions Hall — communal bedroom"
+      }
+     ]
+    },
+    {
+     "name": "Orc",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Heavy Armor"
+      },
+      {
+       "c": "where",
+       "t": "Dushnikh Yal — Burguk's Longhouse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic",
+   "title": "Magic Skills",
+   "blurb": "One doll for each school of magic.",
+   "items": [
+    {
+     "name": "Mage",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Illusion"
+      },
+      {
+       "c": "where",
+       "t": "College of Winterhold — Hall of Countenance, upper floor"
+      }
+     ]
+    },
+    {
+     "name": "Mythic Dawn",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Destruction"
+      },
+      {
+       "c": "where",
+       "t": "Dawnstar — Silus Vesuius's House"
+      },
+      {
+       "c": "gate",
+       "t": "After *Pieces of the Past*"
+      }
+     ]
+    },
+    {
+     "name": "Dragon Priest",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Conjuration"
+      },
+      {
+       "c": "where",
+       "t": "Bonestrewn Crest"
+      }
+     ]
+    },
+    {
+     "name": "Spriggan",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Restoration"
+      },
+      {
+       "c": "where",
+       "t": "Moss Mother Cavern"
+      }
+     ]
+    },
+    {
+     "name": "Psijic",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Alteration"
+      },
+      {
+       "c": "where",
+       "t": "Saarthal"
+      },
+      {
+       "c": "gate",
+       "t": "After *Under Saarthal*"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stealth",
+   "title": "Stealth, Speech & Finesse",
+   "blurb": "The subtler skills — most of these sit behind guild questlines.",
+   "items": [
+    {
+     "name": "Dark Brotherhood",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Sneak"
+      },
+      {
+       "c": "where",
+       "t": "Vittoria Vici's House — ground floor, on a table by the entrance, next to a bowl"
+      }
+     ]
+    },
+    {
+     "name": "Hooded",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Speech"
+      },
+      {
+       "c": "where",
+       "t": "Abandoned Shack"
+      },
+      {
+       "c": "gate",
+       "t": "During *With Friends Like These*"
+      }
+     ]
+    },
+    {
+     "name": "Jester",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Finesse"
+      },
+      {
+       "c": "where",
+       "t": "Dawnstar Sanctuary"
+      },
+      {
+       "c": "gate",
+       "t": "After *The Cure for Madness*"
+      }
+     ]
+    },
+    {
+     "name": "Thief",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5 Wayfarer"
+      },
+      {
+       "c": "where",
+       "t": "Ragged Flagon Cistern — bedroom"
+      },
+      {
+       "c": "gate",
+       "t": "After *Loud and Clear*"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regen",
+   "title": "Regeneration & Carry Weight",
+   "blurb": "Percentage regeneration boosts and the one carry-weight doll.",
+   "items": [
+    {
+     "name": "Archmage",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+25% Magicka Regeneration"
+      },
+      {
+       "c": "where",
+       "t": "College of Winterhold — Archmage's Quarters"
+      },
+      {
+       "c": "gate",
+       "t": "After *Under Saarthal*"
+      }
+     ]
+    },
+    {
+     "name": "Stormcloak",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+20% Stamina Regeneration"
+      },
+      {
+       "c": "where",
+       "t": "Windhelm — Ulfric's bedroom"
+      }
+     ]
+    },
+    {
+     "name": "Imperial",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+20% Health Regeneration"
+      },
+      {
+       "c": "where",
+       "t": "Castle Dour — General's bedroom"
+      }
+     ]
+    },
+    {
+     "name": "Prisoner",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+20 Carry Weight"
+      },
+      {
+       "c": "where",
+       "t": "Windhelm — Barracks prison"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resist",
+   "title": "Resistances & Shouts",
+   "blurb": "Elemental resistance and shout cooldown reduction.",
+   "items": [
+    {
+     "name": "Chef",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5% Fire Resistance"
+      },
+      {
+       "c": "where",
+       "t": "Understone Keep — kitchen"
+      }
+     ]
+    },
+    {
+     "name": "Frost Atronach",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5% Frost Resistance"
+      },
+      {
+       "c": "where",
+       "t": "Fellglow Keep — bedroom to the left of the entrance"
+      }
+     ]
+    },
+    {
+     "name": "Thalmor",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5% Shock Resistance"
+      },
+      {
+       "c": "where",
+       "t": "Thalmor Embassy"
+      },
+      {
+       "c": "gate",
+       "t": "Only during *Diplomatic Immunity*"
+      },
+      {
+       "c": "note",
+       "t": "Miss it during the quest and the embassy becomes hard to re-enter."
+      }
+     ]
+    },
+    {
+     "name": "Greybeard",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+5% Shout Cooldown"
+      },
+      {
+       "c": "where",
+       "t": "High Hrothgar — Greybeards' bedroom"
+      },
+      {
+       "c": "gate",
+       "t": "After *Dragon Rising*"
+      }
+     ]
+    },
+    {
+     "name": "Dragonborn",
+     "badge": "Quest-gated",
+     "rows": [
+      {
+       "c": "bonus",
+       "t": "+2% Shout Cooldown"
+      },
+      {
+       "c": "where",
+       "t": "High Hrothgar"
+      },
+      {
+       "c": "gate",
+       "t": "After *Dragon Rising*"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

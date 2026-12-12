@@ -147,6 +147,19 @@ function segments(md) {
   return out;
 }
 
+/** An entry shown open: the same content as a fold-out, laid out as a list item. */
+function Entry({ title, text, hit }) {
+  return (
+    <section className="entry" id={slugify(title.replace(/[*_`]/g, ''))} hidden={!hit}>
+      <h4>
+        <i className="fold__mark" />
+        {title}
+      </h4>
+      <Markdown>{text}</Markdown>
+    </section>
+  );
+}
+
 function Fold({ title, text, hit }) {
   const id = slugify(title.replace(/[*_`]/g, ''));
   const ref = useRef(null);
@@ -183,9 +196,10 @@ function Fold({ title, text, hit }) {
 /**
  * Renders markdown.
  *   folds  treat `#### ` headings as fold-out entries (FAQs, known issues)
+ *   open   with folds: show the entries open, as a list (traits, birthsigns)
  *   query  with folds: only show the entries containing this text
  */
-export default function Md({ children, folds = false, query = '' }) {
+export default function Md({ children, folds = false, open = false, query = '' }) {
   const parts = useMemo(() => (folds ? segments(children) : null), [children, folds]);
   if (!parts) {
     return (
@@ -211,10 +225,14 @@ export default function Md({ children, folds = false, query = '' }) {
     <div className="md">
       {groups.map((g, i) =>
         g.type === 'folds' ? (
-          <div className="folds" key={i} hidden={!g.items.some(hit)}>
-            {g.items.map((p) => (
-              <Fold key={p.title} title={p.title} text={p.text} hit={hit(p)} />
-            ))}
+          <div className={open ? 'entries' : 'folds'} key={i} hidden={!g.items.some(hit)}>
+            {g.items.map((p) =>
+              open ? (
+                <Entry key={p.title} title={p.title} text={p.text} hit={hit(p)} />
+              ) : (
+                <Fold key={p.title} title={p.title} text={p.text} hit={hit(p)} />
+              )
+            )}
           </div>
         ) : (
           // While searching, only the matching entries are listed: section headings would sit empty.

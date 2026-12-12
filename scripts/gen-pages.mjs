@@ -1,13 +1,14 @@
-// Writes the HTML entry file for the support hub and for every support page listed in
-// src/support/docs.js. Run it (npm run gen:pages) after adding or renaming a support page.
+// Writes the HTML entry file for the support and guides hubs and for every page listed in
+// src/support/docs.js and src/guides/docs.js. Run it (npm run gen:pages) after adding or renaming one.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { ALL_GUIDES } from '../src/guides/docs.js';
 import { SUPPORT } from '../src/support/docs.js';
 
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const page = ({ title, desc, doc }) => `<!doctype html>
+const page = ({ title, desc, doc, entry = 'support' }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -43,7 +44,7 @@ const page = ({ title, desc, doc }) => `<!doctype html>
     <meta property="og:description" content="${esc(desc)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" blocking="render" src="/src/support.jsx"></script>
+    <script type="module" blocking="render" src="/src/${entry}.jsx"></script>
   </head>
   <body>
     <div id="root"${doc ? ` data-doc="${doc}"` : ''}></div>
@@ -65,3 +66,15 @@ write(
   })
 );
 SUPPORT.forEach((d) => write(`support/${d.id}`, page({ title: `${d.title} — LoreRim Support`, desc: d.desc, doc: d.id })));
+
+write(
+  'guides',
+  page({
+    title: 'Guides — LoreRim',
+    desc: 'Guides to character building, the world and the quests of the LoreRim modlist.',
+    entry: 'guides',
+  })
+);
+ALL_GUIDES.forEach((d) =>
+  write(`guides/${d.id}`, page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, entry: 'guides' }))
+);

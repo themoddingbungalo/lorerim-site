@@ -1,0 +1,161 @@
+import { LINKS, url } from '../config.js';
+import { ALL_GUIDES, GUIDES, STARTING } from '../guides/docs.js';
+import Browser, { browserToc } from '../components/Browser.jsx';
+import Footer from '../components/Footer.jsx';
+import Icon, { Key } from '../components/Icons.jsx';
+import Nav from '../components/Nav.jsx';
+import Reveal, { Rise } from '../components/Reveal.jsx';
+import Doc from './Doc.jsx';
+
+// Every content/guides/<id>.md and <id>.json, keyed by id.
+const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
+const json = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
+const byId = (files) => Object.fromEntries(Object.entries(files).map(([path, v]) => [path.match(/([^/]+)\.\w+$/)[1], v]));
+const SOURCE = byId(md);
+const DATA = byId(json);
+
+const href = (id) => url(`guides/${id}/`);
+
+/** The hub: how a new game starts, then a row of picture cards per group. */
+function Hub() {
+  return (
+    <>
+      <Nav current="Guides" />
+      <header className="doc-head">
+        <div className="wrap">
+          <p className="kicker">Learn the list</p>
+          <h1>Guides</h1>
+          <p className="lead">
+            LoreRim changes nearly everything about Skyrim. These guides cover how your character is built, what has
+            changed in the world, and where the new quests begin.
+          </p>
+        </div>
+      </header>
+
+      <main className="wrap hub">
+        <section className="start">
+          <div>
+            <Reveal kind="fade" className="kicker">
+              New game
+            </Reveal>
+            <Rise text="Starting your game" className="start__title" />
+            <Reveal as="p" delay={100}>
+              Every new character goes through the same steps before leaving Helgen. Each choice has its own guide
+              below.
+            </Reveal>
+            <Reveal delay={180}>
+              <a className="btn btn--small" href={LINKS.planner} target="_blank" rel="noreferrer">
+                <span>Plan a build in GigaPlanner</span>
+                <Icon name="out" size={15} />
+              </a>
+            </Reveal>
+          </div>
+          <ol className="start__steps">
+            {STARTING.map((step, i) => (
+              <Reveal as="li" kind="left" delay={i * 70} key={i}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {step}
+              </Reveal>
+            ))}
+          </ol>
+        </section>
+
+        {GUIDES.map((group) => (
+          <section className="ggroup" key={group.id} id={group.id}>
+            <header>
+              <Reveal kind="fade" className="kicker">
+                {group.items.length} guides
+              </Reveal>
+              <Rise text={group.title} className="ggroup__title" />
+              <Reveal as="p" delay={80}>
+                {group.desc}
+              </Reveal>
+            </header>
+            <ul className="ggroup__grid">
+              {group.items.map((g, i) => (
+                <Reveal as="li" delay={(i % 3) * 80} key={g.id}>
+                  <a className={`gcard ${g.image ? '' : 'gcard--plain'}`} href={href(g.id)}>
+                    <span className="gcard__media">
+                      {g.image ? (
+                        <img src={url(`img/guides/card-${g.id}.webp`)} alt="" loading="lazy" />
+                      ) : (
+                        <span className="gcard__icon">
+                          <Icon name={g.icon} size={30} />
+                        </span>
+                      )}
+                    </span>
+                    <span className="gcard__body">
+                      <b>{g.title}</b>
+                      <span>{g.desc}</span>
+                      <span className="card__go">
+                        Read <Icon name="arrow" size={16} />
+                      </span>
+                    </span>
+                  </a>
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <div className="hints">
+          <a href={LINKS.readme}>
+            <Key>R</Key> ReadMe
+          </a>
+          <a href={LINKS.support}>
+            <Key>S</Key> Support
+          </a>
+          <a href={LINKS.home}>
+            <Key>Esc</Key> Back to home
+          </a>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/** `doc` is the guide id from the HTML file's data-doc attribute; without one this is the hub. */
+export default function Guides({ doc }) {
+  const i = ALL_GUIDES.findIndex((g) => g.id === doc);
+  if (i < 0) return <Hub />;
+  const meta = ALL_GUIDES[i];
+  const link = (g) => g && { label: g.title, href: href(g.id) };
+
+  const shared = {
+    nav: 'Guides',
+    kicker: meta.groupTitle,
+    crumb: { label: 'Guides', href: LINKS.guides },
+    group: {
+      title: 'Guides',
+      // The guide's own group in full; the other groups as one link each, to their part of the hub.
+      items: GUIDES.flatMap((g) =>
+        g.id === meta.group
+          ? [
+              { heading: g.title },
+              ...g.items.map((item) => ({ label: item.title, href: href(item.id), current: item.id === doc })),
+            ]
+          : [{ label: `${g.title} guides`, href: `${LINKS.guides}#${g.id}` }]
+      ),
+    },
+    pager: { prev: link(ALL_GUIDES[i - 1]), next: link(ALL_GUIDES[i + 1]) },
+    search: meta.search,
+    hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
+  };
+
+  if (meta.kind === 'cards') {
+    const data = DATA[doc];
+    return (
+      <Doc
+        {...shared}
+        page={{
+          title: meta.title,
+          intro: data.intro || meta.desc,
+          toc: browserToc(data),
+          render: (query) => <Browser data={data} query={query} noun={meta.noun} />,
+        }}
+      />
+    );
+  }
+  return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
+}

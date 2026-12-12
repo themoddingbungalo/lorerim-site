@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Guides: the hub (starting steps, picture cards), open entries, the grouped
+   sidebar and the card browser used by Food and Dolls.
+   ========================================================================== */
+
+/* ---- Hub: starting your game ---- */
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.start > div {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+}
+
+.start__title,
+.ggroup__title {
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  margin-bottom: 0.5em;
+}
+
+.start__steps {
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.start__steps li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  padding: 0.85rem 1rem 0.85rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition:
+    opacity 0.9s var(--ease) var(--d, 0ms),
+    transform 1.1s var(--ease) var(--d, 0ms),
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.start__steps li:hover {
+  background: var(--lift);
+  border-color: var(--line-strong);
+}
+
+.start__steps li > span {
+  color: var(--accent);
+  filter: brightness(1.25);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Hub: groups of picture cards ---- */
+.ggroup {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--nav-h);
+}
+
+.ggroup > header {
+  max-width: 44em;
+  margin-bottom: 2rem;
+}
+
+.ggroup__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ggroup__grid > li {
+  display: flex;
+}
+
+.gcard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--dim);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s, transform 0.5s var(--ease);
+}
+
+.gcard:hover {
+  border-color: var(--line-strong);
+  background: var(--lift);
+  color: var(--dim);
+  transform: translateY(-4px);
+}
+
+.gcard__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101012;
+  border-bottom: 1px solid var(--line);
+}
+
+.gcard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.85);
+  transition: transform 1s var(--ease), filter 0.5s;
+}
+
+.gcard:hover .gcard__media img {
+  transform: scale(1.06);
+  filter: none;
+}
+
+/* Guides without a picture: the icon in a diamond on a faint diamond pattern */
+.gcard--plain .gcard__media {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(45deg, transparent 49.5%, var(--line) 49.5%, var(--line) 50.5%, transparent 50.5%) 0 0 / 44px 44px,
+    linear-gradient(-45deg, transparent 49.5%, var(--line) 49.5%, var(--line) 50.5%, transparent 50.5%) 0 0 / 44px 44px,
+    #101012;
+}
+
+.gcard__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+  transform: rotate(45deg);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.gcard__icon .icon {
+  transform: rotate(-45deg);
+}
+
+.gcard:hover .gcard__icon {
+  background: var(--select);
+  border-color: var(--text);
+}
+
+.gcard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 1.4rem 1.3rem;
+}
+
+.gcard__body b {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gcard__body > span:nth-child(2) {
+  flex: 1;
+  font-size: 0.9675rem;
+  line-height: 1.5;
+}
+
+.gcard .card__go {
+  margin-top: 0.4rem;
+}
+
+.gcard:hover .card__go {
+  color: var(--text);
+}
+
+.gcard:hover .card__go .icon {
+  transform: translateX(6px);
+}
+
+@media (max-width: 980px) {
+  .ggroup__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .start {
+    grid-template-columns: 1fr;
+  }
+
+  .start > div {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .ggroup__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Sidebar group headings ---- */
+.toc__head {
+  padding: 0.8rem 0.7rem 0.3rem;
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.toc__head:first-child {
+  padding-top: 0.4rem;
+}
+
+/* ---- Pictures in a guide ---- */
+.md img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+}
+
+/* ---- Open entries (traits, birthsigns) ---- */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 0.75rem;
+  margin: 1.2em 0 2em;
+}
+
+.entry {
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  scroll-margin-top: calc(var(--nav-h) + 5rem);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.entry:hover {
+  background: var(--lift);
+  border-color: var(--line-strong);
+}
+
+.entry h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  filter: none;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.entry:hover .fold__mark {
+  background: var(--text);
+}
+
+.entry > :last-child {
+  margin-bottom: 0;
+}
+
+.entry p,
+.entry li {
+  font-size: 0.9675rem;
+  line-height: 1.55;
+}
+
+/* ---- Card browser (Food, Dolls) ---- */
+.browser {
+  /* the few colours the stats need, kept muted */
+  --hunger: #ffcc99;
+  --stamina: #a9c9a4;
+  --cold: #9fc3d6;
+  --warm: #e9a077;
+}
+
+.doc__body:has(.browser) {
+  max-width: none;
+}
+
+.browser__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.8rem;
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  font-size: 0.9375rem;
+}
+
+.browser__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.browser__legend b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.stat-key {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--accent);
+}
+
+.stat-key--h {
+  background: var(--hunger);
+}
+
+.stat-key--s {
+  background: var(--stamina);
+}
+
+.stat-key--c {
+  background: var(--cold);
+}
+
+.stat-key--w {
+  background: var(--warm);
+}
+
+.browser__cat {
+  margin-bottom: 3.5rem;
+}
+
+.browser__cat > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.browser__cat h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.browser__count {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.browser__blurb {
+  max-width: 52em;
+  margin: 1rem 0 0;
+}
+
+.browser__blurb b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.browser__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.bcard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bcard:hover {
+  background: var(--lift);
+  border-color: var(--line-strong);
+}
+
+.bcard p,
+.bcard ul {
+  margin: 0;
+}
+
+.bcard > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.bcard h3 {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+
+.bcard__badge {
+  flex: none;
+  padding: 0.15em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bcard__ing,
+.bcard__alts {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bcard__alts li + li {
+  margin-top: 0.3rem;
+}
+
+.bcard__alts small {
+  margin-right: 0.4em;
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bcard__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stat {
+  padding: 0.15em 0.6em;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--dim);
+  font-size: 0.8125rem;
+}
+
+.stat b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.stat--h {
+  border-color: var(--hunger);
+}
+
+.stat--s {
+  border-color: var(--stamina);
+}
+
+.stat--c {
+  border-color: var(--cold);
+}
+
+.bcard__fx li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--text);
+}
+
+.bcard__fx li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.bcard__warmth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.bcard__warmth b {
+  color: var(--warm);
+  font-weight: 400;
+}
+
+.bcard__penalty {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bcard__penalty b {
+  color: var(--red);
+  font-weight: 400;
+}
+
+.bcard__note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+/* Dolls */
+.bcard__bonus {
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.bcard__where {
+  display: flex;
+  gap: 0.6rem;
+  color: var(--dim);
+}
+
+.bcard__where .icon {
+  margin-top: 0.25em;
+  color: var(--accent);
+}
+
+.bcard__gate {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.875rem;
+}

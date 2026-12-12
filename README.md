@@ -10,6 +10,8 @@ You do not need to know React to change what the site says.
 | ----------------------------- | ---------------------- | ---------------- |
 | The ReadMe / install guide    | `content/readme.md`    | Markdown         |
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
+| Guides                        | `content/guides/*.md`  | Markdown         |
+| Food and Dolls guides         | `content/guides/food.json`, `dolls.json` | JSON |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
 | Images                        | `public/img/`          | WebP             |
@@ -19,7 +21,7 @@ You do not need to know React to change what the site says.
 This is ordinary Markdown. Edit it on GitHub or in any editor, commit, and the site rebuilds itself.
 
 - The first `# ` line is the page title, and the paragraph under it is the intro shown in the page header.
-- `## ` and `### ` headings appear in the Contents sidebar automatically. Links to a heading use its text in lowercase with dashes, e.g. `[Updating](#updating-the-modlist)`.
+- `## ` and `### ` headings appear in the Contents sidebar automatically. Keep the headings on one page different from each other (two "Notes" headings would share one link). Links to a heading use its text in lowercase with dashes, e.g. `[Updating](#updating-the-modlist)`.
 - A numbered list (`1.`, `2.`, …) becomes a panel of numbered steps.
 - A quote block (`> text`) becomes a callout. Start it with a bold word on its own line for a warning:
 
@@ -54,6 +56,18 @@ One Markdown file per page, with everything above plus one extra:
 
 To **add a support page**: create `content/support/<id>.md`, add it to the list in `src/support/docs.js` (title, description, icon, and `search: true` if it should have a search box over its fold-outs), then run `npm run gen:pages` and commit the new `support/<id>/index.html` with it.
 
+### Guides (`content/guides/`)
+
+Guides work exactly like support pages: one Markdown file each, with `#### ` headings as entries. They are listed and grouped (Character, World, Quests) in `src/guides/docs.js`, where each guide can also set:
+
+- `search: true` for a search box over its entries (Blessings, Traits),
+- `open: true` to show the entries open as a grid of cards instead of fold-outs (Traits, Birthsigns),
+- `image: true` if it has a hub card picture at `public/img/guides/card-<id>.webp` (otherwise give it an `icon`).
+
+To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and commit the new `guides/<id>/index.html` with it.
+
+**Food and Dolls** are card browsers fed by `content/guides/food.json` and `dolls.json`. Each file has an `intro`, a `legend`, and `categories`, each holding `items` with a `name`, an optional `badge` and `rows`. A row's `c` says what kind of line it is (`ing`, `stats`, `fx`, `warmth`, `alts`, `penalty`, `note` for food; `bonus`, `where`, `gate` for dolls); copy an existing entry to add one. `**bold**` and `*italic*` work inside the text.
+
 ## Running it locally
 
 Needs [Node.js](https://nodejs.org) 22 or newer.
@@ -63,7 +77,7 @@ npm install
 npm run dev      # dev server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the built dist/
-npm run gen:pages  # rewrite the support pages' HTML files from src/support/docs.js
+npm run gen:pages  # rewrite the support and guide pages' HTML files from their docs.js lists
 ```
 
 ## Deploying
@@ -83,13 +97,15 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 | `/support/` | `support/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (the hub) |
 | `/support/<id>/` | `support/<id>/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (one page) |
 
-The ReadMe and every support page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
+| `/guides/` | `guides/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (the hub) |
+| `/guides/<id>/` | `guides/<id>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one guide) |
+
+The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 
 To add a page, create `<name>/index.html` and `src/<name>.jsx`, then register the HTML file in `vite.config.js`.
 
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
-- **Pages not rebuilt yet** (Guides) link to the live site from `src/config.js`. Point them at the new pages as those are built.
-- **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages) and `support.css` the pages.
+- **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages), `support.css` and `guides.css` the pages.
 - **Motion**: `src/components/Reveal.jsx` has the scroll reveals (`Reveal`, `Rise`, `Count`); `src/lib/scroll.js` is the one shared scroll listener behind the parallax and the pinned hero. Between pages the nav stays put and only the content fades: a cross-page view transition set up by the inline `<style>` in each HTML file (which also paints the dark background before the stylesheet arrives), with `src/lib/transition.js` as the fallback for browsers without it. Everything respects the reduced-motion system setting.
 - **The 3D mark** in the hero is built in code (`src/components/heroScene.js`, three.js) from the same stroke list as the flat SVG logo (`src/components/emblemShape.js`), so there is no model file. It loads after first paint; without WebGL the SVG stays.
 

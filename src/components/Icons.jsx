@@ -16,6 +16,10 @@ const PATHS = {
   alert: 'M12 4l9 15H3zM12 10v4M12 16.5v.5',
   sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',
+  shield: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z',
+  bowl: 'M4 11h16a8 8 0 0 1-16 0zM9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3',
+  doll: 'M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 21l1-9h6l1 9M9 13l-3 3M15 13l3 3',
+  pin: 'M12 21s6-5.5 6-10.5a6 6 0 0 0-12 0C6 15.5 12 21 12 21zM12 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
 };
 
 export default function Icon({ name, size = 18, className = '' }) {
