@@ -1,7 +1,8 @@
-// The hero's WebGL layer: the extruded diamond mark, a faceted core inside it, and drifting snow.
+// The hero's WebGL layer: the extruded diamond mark, the wordmark's "LR" inside it, and drifting snow.
 // Lazy-loaded by Hero.jsx so three.js stays out of the first paint.
 import * as THREE from 'three';
 import { STROKES, outline } from './emblemShape.js';
+import { LR_GLYPHS } from './lrShape.js';
 
 const SNOW = 1100;
 const BOX = { x: 14, y: 8, z: 12 }; // half extents of the snow volume
@@ -45,17 +46,31 @@ function buildEmblem() {
     return mesh;
   });
 
-  const coreGeo = new THREE.OctahedronGeometry(0.3, 0);
-  coreGeo.scale(0.72, 1.12, 0.72);
+  // The "LR" monogram, extruded and set slightly in front of the strokes (like the old favicon).
+  const LR_H = 0.98;
+  const toVecs = (pts) => pts.map(([x, y]) => new THREE.Vector2(x * LR_H, y * LR_H));
+  const lrShapes = LR_GLYPHS.map(({ outer, holes }) => {
+    const shape = new THREE.Shape(toVecs(outer));
+    holes.forEach((h) => shape.holes.push(new THREE.Path(toVecs(h))));
+    return shape;
+  });
+  const LR_DEPTH = 0.12;
+  const coreGeo = new THREE.ExtrudeGeometry(lrShapes, {
+    depth: LR_DEPTH,
+    bevelEnabled: true,
+    bevelThickness: 0.025,
+    bevelSize: 0.012,
+    bevelSegments: 2,
+  });
+  coreGeo.translate(0, 0, 0.1);
   const core = new THREE.Mesh(
     coreGeo,
     new THREE.MeshStandardMaterial({
-      color: 0x9fb0b9,
-      emissive: 0x33454e,
-      emissiveIntensity: 0.6,
-      metalness: 0.7,
-      roughness: 0.22,
-      flatShading: true,
+      color: 0xffcc99, // Norden's gold accent
+      emissive: 0x4a2e14,
+      emissiveIntensity: 0.45,
+      metalness: 0.35,
+      roughness: 0.38,
       transparent: true,
       opacity: 0,
     })
@@ -212,8 +227,8 @@ export function createHeroScene(canvas, slot) {
     group.rotation.y = (Math.sin(time * 0.45) * 0.22 + pointer.x * 0.4) * calm;
     group.rotation.x = (Math.sin(time * 0.31) * 0.06 + pointer.y * 0.18) * calm;
 
-    core.rotation.y = time * 0.7;
-    core.position.y = Math.sin(time * 0.9) * 0.03;
+    core.rotation.y = Math.sin(time * 0.6) * 0.18;
+    core.position.y = Math.sin(time * 0.9) * 0.02;
     const coreK = coreIn * (1 - smooth(0.05, 0.45, p));
     core.scale.setScalar(Math.max(0.0001, coreK));
     core.material.opacity = coreK;
