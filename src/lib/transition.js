@@ -1,5 +1,6 @@
-// Page-to-page fade. Each HTML file paints the dark ground and fades #root in from its own
-// inline <style> (so nothing waits on the stylesheet); this fades the page out before leaving.
+// Page-to-page fade for browsers without cross-page view transitions (the inline <style> in each
+// HTML file handles the rest, and marks those browsers with html.no-vt). Only the page content
+// fades; the nav stays.
 const OUT_MS = 260;
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +13,7 @@ document.addEventListener('click', (e) => {
   if (to.origin !== window.location.origin) return;
   // Same page (a #section link): let the browser scroll.
   if (to.pathname === window.location.pathname && to.search === window.location.search) return;
-  if (still()) return;
+  if (still() || !document.documentElement.classList.contains('no-vt')) return;
   e.preventDefault();
   document.documentElement.classList.add('is-leaving');
   setTimeout(() => {

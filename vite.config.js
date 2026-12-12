@@ -13,11 +13,19 @@ const supportPages = Object.fromEntries(
     .map((d) => [`support-${d.name}`, resolve(SUPPORT, d.name, 'index.html')])
 );
 
+// Vite rewrites each page's <script> tags and drops their blocking="render"; put it back.
+const renderBlocking = {
+  name: 'render-blocking-entry',
+  enforce: 'post',
+  transformIndexHtml: (html) =>
+    html.replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin'),
+};
+
 export default defineConfig({
   // GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH.
   // With a custom domain (lorerim.com) the base is simply '/'.
   base: process.env.BASE_PATH || '/',
-  plugins: [react()],
+  plugins: [react(), renderBlocking],
   build: {
     // three.js (the hero's 3D mark) is one large chunk, loaded lazily after first paint
     chunkSizeWarningLimit: 700,
