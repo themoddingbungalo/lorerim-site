@@ -9,8 +9,7 @@ export const HERO = {
 export const INTRO = {
   kicker: 'What is LoreRim?',
   title: 'This is Skyrim, modernized.',
-  lead:
-    'LoreRim is a vision to turn Skyrim into both a modern action game as well as re-introduce roleplaying mechanics.',
+  lead: 'LoreRim rebuilds Skyrim as a modern action game, then brings back the roleplaying the original left out.',
   // [text, href] pairs become links; plain strings are text.
   body: [
     'It integrates many of ',
@@ -21,11 +20,28 @@ export const INTRO = {
     ['Wabbajack', 'https://www.wabbajack.org/'],
     '.',
   ],
-  body2:
-    'Every single aspect of the game has been overhauled and modernized. Cities are bigger. Forests are lush. Enemies and areas from previous games are re-introduced. The list is heavily focused on immersion, role-playing and progression, while staying true to lore.',
+  // Three short points under the paragraph. icon: a name from src/components/Icons.jsx.
+  pillars: [
+    {
+      icon: 'sword',
+      title: 'Modern action',
+      text: 'Combat, animations and enemies are overhauled, and foes from earlier Elder Scrolls games return.',
+    },
+    {
+      icon: 'mountain',
+      title: 'A bigger world',
+      text: 'Cities are larger, forests are lush, and lost areas from previous games are back on the map.',
+    },
+    {
+      icon: 'book',
+      title: 'Roleplay, true to lore',
+      text: 'Immersion, roleplaying and progression come first, without breaking the lore.',
+    },
+  ],
   image: 'img/intro.webp',
+  imageAlt: 'A dragon lowers its head toward the player on a snowy mountain at night',
   stats: [
-    { text: 'Hundreds', label: 'of custom addons and patches' },
+    { value: 3800, suffix: '+', label: 'mods, installed and patched for you' },
     { value: 2, label: 'profiles: Default and Ultra' },
     { value: 4, label: 'ENB presets to choose from' },
     { value: 600, suffix: ' GB', label: 'of Skyrim, downloaded and installed' },

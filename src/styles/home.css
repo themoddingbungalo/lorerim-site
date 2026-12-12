@@ -226,11 +226,50 @@
 .intro__img {
   position: absolute;
   inset: -12% 0;
-  background: center / cover no-repeat;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
   transform: translateY(calc(var(--drift, 0) * -16%));
   will-change: transform;
   /* the night shot is very dark; lift it a little so the dragon reads */
   filter: brightness(1.25) contrast(1.04);
+}
+
+.pillars {
+  display: grid;
+  gap: 1.4rem;
+  margin: 2.2rem 0 0;
+  padding: 1.8rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.pillars li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.pillars .icon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.pillars b {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.pillars span {
+  color: var(--dim);
+  line-height: 1.55;
 }
 
 .stats {

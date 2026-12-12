@@ -1,5 +1,8 @@
 // Small line icons, drawn to match Norden's thin strokes.
 const PATHS = {
+  sword: 'M14.5 4H20v5.5L9 20.5 3.5 15zM6 12.5l5.5 5.5M4 20l2.5-2.5',
+  mountain: 'M2 20l7-12 4 6 3-4 6 10zM7.5 10.6l1.5 1.4 1.6-1.6',
+  book: 'M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM12 5.5c2.5-1.5 5.5-1.5 8 0v14c-2.5-1.5-5.5-1.5-8 0',
   chat: 'M4 5h16v11H9l-5 4z',
   cup: 'M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2',
   play: 'M3 6h18v12H3zM10 9.5v5l4.5-2.5z',

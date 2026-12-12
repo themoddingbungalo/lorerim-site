@@ -78,7 +78,7 @@ export function Count({ to, prefix = '', suffix = '', duration = 1400 }) {
   return (
     <span ref={ref}>
       {prefix}
-      {n}
+      {n.toLocaleString('en-US')}
       {suffix}
     </span>
   );

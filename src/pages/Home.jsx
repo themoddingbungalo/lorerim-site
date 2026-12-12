@@ -52,12 +52,29 @@ function Intro() {
               )
             )}
           </Reveal>
-          <Reveal as="p" delay={240}>
-            {INTRO.body2}
-          </Reveal>
+          <ul className="pillars">
+            {INTRO.pillars.map((p, i) => (
+              <Reveal as="li" delay={240 + i * 90} key={p.title}>
+                <Icon name={p.icon} size={22} />
+                <div>
+                  <b>{p.title}</b>
+                  <span>{p.text}</span>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
         <Reveal kind="wipe" className="intro__media">
-          <div ref={media} className="intro__img" style={{ backgroundImage: `url(${url(INTRO.image)})` }} />
+          <img
+            ref={media}
+            className="intro__img"
+            src={url(INTRO.image)}
+            alt={INTRO.imageAlt}
+            width="1100"
+            height="1218"
+            loading="lazy"
+            decoding="async"
+          />
         </Reveal>
       </div>
 
