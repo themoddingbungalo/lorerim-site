@@ -879,7 +879,7 @@
   position: absolute;
   inset: -15% 0;
   background: center / cover no-repeat;
-  filter: saturate(0.6) brightness(0.55);
+  filter: saturate(0.85) brightness(0.7);
   transform: translateY(calc(var(--drift, 0) * -14%));
   will-change: transform;
 }
@@ -890,7 +890,8 @@
   inset: 0;
   background:
     linear-gradient(to bottom, var(--bg), transparent 30%, transparent 70%, var(--bg)),
-    rgba(19, 19, 21, 0.6);
+    radial-gradient(ellipse 60% 45% at 50% 62%, rgba(19, 19, 21, 0.5), transparent),
+    rgba(19, 19, 21, 0.45);
 }
 
 .community__inner {
