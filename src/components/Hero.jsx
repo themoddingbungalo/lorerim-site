@@ -7,7 +7,7 @@ import Icon, { Key } from './Icons.jsx';
 
 // Desktop: as the page scrolls through its first LOGO_RUN screen-heights, the hero's wordmark flies
 // into the nav and docks there; the nav's own copy stays hidden until then (only one is ever shown).
-export const LOGO_RUN = 0.35;
+export const LOGO_RUN = 0.6;
 export const logoFlies = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 821px)').matches;
 
 export default function Hero() {
