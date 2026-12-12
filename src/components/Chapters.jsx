@@ -7,9 +7,9 @@ import Reveal, { Rise } from './Reveal.jsx';
 const pad = (n) => String(n + 1).padStart(2, '0');
 
 /**
- * The four feature chapters. On wide screens the picture is pinned and wipes to the next one
- * (a diamond opening from the middle) as each chapter's text scrolls past; on narrow screens
- * each chapter simply carries its own picture.
+ * The four feature chapters. The picture is the section's pinned, full-width background and wipes
+ * to the next one (a diamond opening from the middle) as each chapter's text scrolls past. The
+ * text sits in the page's normal column, over a scrim that keeps it readable.
  */
 export default function Chapters() {
   const root = useRef(null);
@@ -55,6 +55,9 @@ export default function Chapters() {
               style={{ backgroundImage: `url(${url(c.image)})` }}
             />
           ))}
+        </div>
+        <div className="chapters__scrim" />
+        <div className="wrap chapters__meta">
           <div className="chapters__count">
             <span key={active}>{pad(active)}</span>
             <i />
@@ -63,7 +66,7 @@ export default function Chapters() {
         </div>
       </div>
 
-      <div className="chapters__text">
+      <div className="wrap chapters__text">
         {CHAPTERS.map((c, i) => (
           <article
             className={`chapter ${i === active ? 'is-active' : ''}`}
@@ -72,9 +75,6 @@ export default function Chapters() {
             data-i={i}
             ref={(el) => (blocks.current[i] = el)}
           >
-            <Reveal kind="wipe" className="chapter__img">
-              <img src={url(c.image)} alt="" loading="lazy" />
-            </Reveal>
             <Reveal kind="fade" className="kicker">
               <span className="kicker__n">{pad(i)}</span>
               {c.kicker}

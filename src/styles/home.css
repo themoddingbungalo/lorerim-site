@@ -287,11 +287,9 @@
   }
 }
 
-/* ---- Feature chapters: pinned picture, scrolling text ---- */
+/* ---- Feature chapters: a pinned full-width picture behind text in the page column ---- */
 .chapters {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   border-top: 1px solid var(--line);
 }
 
@@ -299,15 +297,14 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  padding: calc(var(--nav-h) + 1.5rem) 0 2.5rem var(--gutter);
+  height: 100svh;
+  overflow: hidden;
 }
 
 .chapters__frame {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
 }
 
 .chapters__img {
@@ -326,7 +323,7 @@
 .chapters__img.is-active {
   visibility: visible;
   z-index: 2;
-  animation: diamond-open 1.2s var(--ease) both;
+  animation: diamond-open 1.3s var(--ease) both;
 }
 
 @keyframes diamond-open {
@@ -339,24 +336,29 @@
   }
 }
 
-.chapters__frame::after {
-  content: '';
+/* Dark on the text side, clear on the other, and fading into the page above and below */
+.chapters__scrim {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(to top, rgba(19, 19, 21, 0.75), transparent 35%);
-  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--bg) 3%, transparent 26%, transparent 74%, var(--bg) 97%),
+    linear-gradient(to right, rgba(19, 19, 21, 0.94) 0%, rgba(19, 19, 21, 0.82) 38%, rgba(19, 19, 21, 0.25) 72%, rgba(19, 19, 21, 0.1) 100%);
+}
+
+.chapters__meta {
+  position: absolute;
+  inset: auto 0 2.2rem;
+  z-index: 4;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .chapters__count {
-  position: absolute;
-  z-index: 4;
-  left: 1.6rem;
-  bottom: 1.3rem;
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  color: var(--muted);
+  color: var(--dim);
   font-size: 0.8125rem;
   letter-spacing: 0.2em;
 }
@@ -374,9 +376,18 @@
   background: var(--line-strong);
 }
 
+/* The text scrolls over the pinned picture */
+.chapters__text {
+  position: relative;
+  z-index: 5;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
 .chapter {
   min-height: 100vh;
-  padding: 5rem var(--gutter) 5rem clamp(2rem, 5vw, 5rem);
+  max-width: 36rem;
+  padding-block: 6rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -384,16 +395,16 @@
 }
 
 .chapter:not(.is-active) {
-  opacity: 0.3;
+  opacity: 0.15;
+}
+
+.chapter p {
+  color: var(--text);
 }
 
 .chapter__title {
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   margin-bottom: 0.8em;
-}
-
-.chapter__img {
-  display: none;
 }
 
 .tags {
@@ -405,9 +416,10 @@
 
 .tags li {
   padding: 0.35em 0.9em;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 2px;
-  background: var(--panel);
+  background: rgba(19, 19, 21, 0.6);
+  backdrop-filter: blur(6px);
   color: var(--dim);
   font-size: 0.8125rem;
   letter-spacing: 0.06em;
@@ -428,34 +440,20 @@
   color: var(--text);
 }
 
+/* Narrow screens: the text spans the width, so the whole picture is dimmed evenly */
 @media (max-width: 900px) {
-  .chapters {
-    display: block;
-  }
-
-  .chapters__media {
-    display: none;
+  .chapters__scrim {
+    background:
+      linear-gradient(to bottom, var(--bg) 3%, transparent 26%, transparent 74%, var(--bg) 97%),
+      rgba(19, 19, 21, 0.8);
   }
 
   .chapter {
-    min-height: 0;
-    padding: 3.5rem var(--gutter);
+    max-width: none;
   }
 
-  .chapter:not(.is-active) {
-    opacity: 1;
-  }
-
-  .chapter__img {
-    display: block;
-    margin-bottom: 2rem;
-    border: 1px solid var(--line);
-  }
-
-  .chapter__img img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  .chapters__meta {
+    display: none;
   }
 }
 
