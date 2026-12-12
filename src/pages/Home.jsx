@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { CREATOR_LINKS, LINKS, url } from '../config.js';
 import { COMMUNITY, CREATOR, INTRO, THANKS } from '../content/home.js';
 import { clamp01, onScroll } from '../lib/scroll.js';
+import BungaloLogo from '../components/BungaloLogo.jsx';
 import Chapters from '../components/Chapters.jsx';
 import Emblem from '../components/Emblem.jsx';
 import Footer from '../components/Footer.jsx';
@@ -209,7 +210,7 @@ function Community() {
       <div ref={veil} className="community__veil" />
       <div className="wrap community__inner">
         <Reveal kind="wipe" className="community__logo">
-          <img src={url(COMMUNITY.image)} alt={COMMUNITY.name} width="200" height="192" loading="lazy" />
+          <BungaloLogo src={url(COMMUNITY.image)} alt={COMMUNITY.name} />
         </Reveal>
         <Reveal kind="fade" className="kicker">
           {COMMUNITY.kicker}

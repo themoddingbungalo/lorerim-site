@@ -1020,11 +1020,36 @@
   margin-bottom: 2rem;
 }
 
-.community__logo img {
+.blogo {
+  position: relative;
+}
+
+.blogo img {
   display: block;
   width: 100%;
   height: auto;
   filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.6));
+  transition: opacity 0.4s;
+}
+
+/* the 3D logo: a larger box than the flat one, so it has room to tilt and swing in */
+.blogo canvas {
+  position: absolute;
+  left: -40%;
+  top: -40%;
+  width: 180%;
+  height: 180%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.blogo--live img {
+  opacity: 0;
+}
+
+.blogo--live canvas {
+  opacity: 1;
 }
 
 .community .kicker::after {
