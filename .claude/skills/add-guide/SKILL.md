@@ -7,7 +7,7 @@ description: Add a new guide or support page to the LoreRim site (or rename/remo
 
 A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/docs.js`, in one of the groups: `character`, `world` or `quests`. A **support page** lives in `content/support/<id>.md` and is registered in `src/support/docs.js`.
 
-`<id>` is lowercase with dashes. It becomes the URL, `/guides/<id>/`, and is hard to change later because people link to it. If the user hasn't said which group it belongs in, or whether it's a guide or a support page, pick the obvious one and say so.
+`<id>` is lowercase with dashes and names the content file and the card picture. The page's address is `/guides/<group>/<slug>/` (support: `/support/<id>/`), where `slug` defaults to the id. The scheme matches the old lorerim.com, so links from Discord and elsewhere keep working. Don't change a live page's address; if a file is renamed, set `slug` to the old name instead. If the user hasn't said which group it belongs in, or whether it's a guide or a support page, pick the obvious one and say so.
 
 ## Steps
 
@@ -32,12 +32,13 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
    - pictures inside the page: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/<id>-<n>.webp`.
 
    Only use pictures the user supplied or that are already in the repo. If there is no card picture, use an `icon` instead of `image: true`.
-4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<id>/index.html`, which Vite picks up automatically. Commit it along with the rest.
-5. **Check**: `npm run check:content`, then the check-site skill limited to the new page and its hub at both widths, with `--shots`, for example `-- --pages /guides/,/guides/<id>/ --shots`. Look at the screenshots.
+4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<group>/<slug>/index.html`, which Vite picks up automatically, and removes generated pages that no longer match an entry. Commit the result along with the rest.
+5. **Check**: `npm run check:content`, then the check-site skill limited to the new page and its hub at both widths, with `--shots`, for example `-- --pages /guides/,/guides/<group>/,/guides/<group>/<slug>/ --shots`. Look at the screenshots.
 
    The nav search picks up new pages without any changes. Confirm it by searching for a word from the new page in the dev server, or by checking that `src/lib/searchData.js` still globs that content folder.
 
 ## Renaming or removing
 
-- Change or delete the `docs.js` entry and the content file, then **delete the old `guides/<old-id>/` folder**. `gen:pages` never deletes, and the build would keep publishing the stale page.
+- Renaming: rename the content file (and `card-<id>.webp`) and the `id`, but set `slug` to the old address so links keep working.
+- Removing or moving between groups: change or delete the `docs.js` entry and the content file, then run `npm run gen:pages`. It deletes the stale generated page. Tell the user that the old address will stop working.
 - Search `content/` for links to the old URL, or just run `npm run check:content`, which reports them.

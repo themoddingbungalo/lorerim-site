@@ -45,7 +45,7 @@ function sections(md) {
 
 function build() {
   const pages = [];
-  pages.push({ page: 'ReadMe', href: url('readme/'), sections: sections(readme) });
+  pages.push({ page: 'ReadMe', href: url('read-me/'), sections: sections(readme) });
 
   const sup = byId(supportMd);
   for (const d of SUPPORT) {
@@ -55,7 +55,7 @@ function build() {
   const gmd = byId(guideMd);
   const gjson = byId(guideJson);
   for (const g of ALL_GUIDES) {
-    const href = url(`guides/${g.id}/`);
+    const href = url(g.path);
     if (gmd[g.id]) {
       pages.push({ page: g.title, group: 'Guides', href, desc: g.desc, sections: sections(gmd[g.id]) });
     } else if (gjson[g.id]) {

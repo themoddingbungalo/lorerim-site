@@ -7,7 +7,7 @@ export const url = (path = '') => `${base}${path.replace(/^\//, '')}`;
 
 export const LINKS = {
   home: url(''),
-  readme: url('readme/'),
+  readme: url('read-me/'),
   support: url('support/'),
   faq: url('support/faqs/'),
   guides: url('guides/'),

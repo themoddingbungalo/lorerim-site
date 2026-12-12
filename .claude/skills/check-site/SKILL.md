@@ -16,7 +16,7 @@ Run these from the repo root, in order. Stop at the first step that fails and fi
    - It serves `dist/` with `vite preview` on port 4317, checks every page at both widths, then stops the server itself.
    - It takes about two minutes for the whole site.
    - Options go after `--`:
-     - `-- --pages /,/readme/` checks only those pages, which is much faster while iterating.
+     - `-- --pages /,/read-me/` checks only those pages, which is much faster while iterating.
      - `-- --only mobile` or `-- --only desktop` checks one width.
      - `-- --url http://localhost:5173` checks an already-running dev server instead (no build needed).
      - `-- --url https://themoddingbungalo.github.io/lorerim-site` checks the live site.

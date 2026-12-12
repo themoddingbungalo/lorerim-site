@@ -8,7 +8,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { slugify } from '../src/lib/slug.js';
 import { SUPPORT } from '../src/support/docs.js';
-import { ALL_GUIDES } from '../src/guides/docs.js';
+import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
 
 const root = resolve(import.meta.dirname, '..');
 const at = (...p) => resolve(root, ...p);
@@ -83,10 +83,10 @@ function addJson(route, file) {
 
 // The readme
 const readmeFile = at('content/readme.md');
-addMd('/readme/', readmeFile);
+addMd('/read-me/', readmeFile);
 
-// Support pages and guides, as listed in docs.js
-function checkList(kind, list, contentFor) {
+// Support pages and guides, as listed in docs.js. `pathOf` gives a page's site path, e.g. 'guides/character/race/'.
+function checkList(kind, list, contentFor, pathOf, extra = []) {
   const ids = new Set();
   for (const d of list) {
     const where = `src/${kind}/docs.js (${d.id})`;
@@ -96,28 +96,48 @@ function checkList(kind, list, contentFor) {
     const file = contentFor(d);
     if (!existsSync(file)) err(where, `no content file: ${rel(file)}`);
 
-    const html = at(kind, d.id, 'index.html');
-    if (!existsSync(html)) err(where, `no ${kind}/${d.id}/index.html; run npm run gen:pages`);
+    const html = at(pathOf(d), 'index.html');
+    if (!existsSync(html)) err(where, `no ${pathOf(d)}index.html; run npm run gen:pages`);
     else if (!readFileSync(html, 'utf8').includes(`data-doc="${d.id}"`)) {
       err(rel(html), `is out of date; run npm run gen:pages`);
     }
 
-    const route = `/${kind}/${d.id}/`;
+    const route = `/${pathOf(d)}`;
     if (d.kind === 'cards') addJson(route, file);
     else addMd(route, file);
   }
 
   // Generated pages left behind after an entry was removed or renamed
-  for (const dir of readdirSync(at(kind), { withFileTypes: true })) {
-    if (dir.isDirectory() && !ids.has(dir.name) && existsSync(at(kind, dir.name, 'index.html'))) {
-      err(`${kind}/${dir.name}/`, `is not in src/${kind}/docs.js but would still be built; delete the folder`);
+  const expected = new Set([`${kind}/`, ...extra, ...list.map(pathOf)]);
+  const walk = (dir) => {
+    for (const d of readdirSync(at(dir), { withFileTypes: true })) {
+      if (!d.isDirectory()) continue;
+      const sub = `${dir}${d.name}/`;
+      if (existsSync(at(sub, 'index.html')) && !expected.has(sub)) {
+        err(sub, `is not in src/${kind}/docs.js but would still be built; run npm run gen:pages to remove it`);
+      }
+      walk(sub);
     }
-  }
+  };
+  walk(`${kind}/`);
   return ids;
 }
 
-const supportIds = checkList('support', SUPPORT, (d) => at('content/support', `${d.id}.md`));
-const guideIds = checkList('guides', ALL_GUIDES, (d) => at('content/guides', `${d.id}.${d.kind === 'cards' ? 'json' : 'md'}`));
+const GROUP_PATHS = GUIDES.map((g) => groupPath(g.id));
+const supportIds = checkList('support', SUPPORT, (d) => at('content/support', `${d.id}.md`), (d) => `support/${d.id}/`);
+const guideIds = checkList(
+  'guides',
+  ALL_GUIDES,
+  (d) => at('content/guides', `${d.id}.${d.kind === 'cards' ? 'json' : 'md'}`),
+  (d) => d.path,
+  GROUP_PATHS
+);
+for (const g of GROUP_PATHS) if (!existsSync(at(g, 'index.html'))) err(g, 'group page is missing; run npm run gen:pages');
+const slugs = new Set();
+for (const d of ALL_GUIDES) {
+  if (slugs.has(d.path)) err(`src/guides/docs.js (${d.id})`, `two guides share the address /${d.path}`);
+  slugs.add(d.path);
+}
 
 // Content files that no page shows
 for (const [dir, ids] of [['content/support', supportIds], ['content/guides', guideIds]]) {
@@ -147,7 +167,7 @@ for (const g of ALL_GUIDES) {
 
 // ---- Links and images -------------------------------------------------------------------
 
-const PAGE_ROUTES = new Set(['/', '/support/', '/guides/', ...pages.keys()]);
+const PAGE_ROUTES = new Set(['/', '/home/', '/support/', '/guides/', ...GROUP_PATHS.map((g) => `/${g}`), ...pages.keys()]);
 
 function checkTarget(href, from, where, isImage) {
   if (/^(https?:|mailto:|tel:)/i.test(href)) return;

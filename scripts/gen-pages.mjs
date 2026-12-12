@@ -1,14 +1,14 @@
 // Writes the HTML entry file for the support and guides hubs and for every page listed in
 // src/support/docs.js and src/guides/docs.js. Run it (npm run gen:pages) after adding or renaming one.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ALL_GUIDES } from '../src/guides/docs.js';
+import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
 import { SUPPORT } from '../src/support/docs.js';
 
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const page = ({ title, desc, doc, entry = 'support' }) => `<!doctype html>
+const page = ({ title, desc, doc, group, entry = 'support' }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -47,7 +47,7 @@ const page = ({ title, desc, doc, entry = 'support' }) => `<!doctype html>
     <script type="module" blocking="render" src="/src/${entry}.jsx"></script>
   </head>
   <body>
-    <div id="root"${doc ? ` data-doc="${doc}"` : ''}></div>
+    <div id="root"${doc ? ` data-doc="${doc}"` : ''}${group ? ` data-group="${group}"` : ''}></div>
   </body>
 </html>
 `;
@@ -75,6 +75,33 @@ write(
     entry: 'guides',
   })
 );
-ALL_GUIDES.forEach((d) =>
-  write(`guides/${d.id}`, page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, entry: 'guides' }))
+GUIDES.forEach((g) =>
+  write(groupPath(g.id).slice(0, -1), page({ title: `${g.title} — LoreRim Guides`, desc: g.desc, group: g.id, entry: 'guides' }))
 );
+ALL_GUIDES.forEach((d) =>
+  write(d.path.slice(0, -1), page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, entry: 'guides' }))
+);
+
+// Remove generated pages that no longer match an entry (a guide renamed, moved or deleted), so the
+// build does not keep publishing them. Only folders holding nothing but an index.html are removed.
+const keep = new Set([
+  'support',
+  ...SUPPORT.map((d) => `support/${d.id}`),
+  'guides',
+  ...GUIDES.map((g) => groupPath(g.id).slice(0, -1)),
+  ...ALL_GUIDES.map((d) => d.path.slice(0, -1)),
+]);
+function prune(dir) {
+  for (const d of readdirSync(resolve(root, dir), { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    const sub = `${dir}/${d.name}`;
+    prune(sub);
+    const left = readdirSync(resolve(root, sub));
+    if (!keep.has(sub) && left.every((f) => f === 'index.html')) {
+      rmSync(resolve(root, sub), { recursive: true });
+      console.log(`removed ${sub}/`);
+    }
+  }
+}
+prune('support');
+prune('guides');

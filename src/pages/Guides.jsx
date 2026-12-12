@@ -1,5 +1,5 @@
 import { LINKS, url } from '../config.js';
-import { ALL_GUIDES, GUIDES, STARTING } from '../guides/docs.js';
+import { ALL_GUIDES, GUIDES, STARTING, groupPath } from '../guides/docs.js';
 import Browser, { browserToc } from '../components/Browser.jsx';
 import Footer from '../components/Footer.jsx';
 import Icon, { Key } from '../components/Icons.jsx';
@@ -14,25 +14,40 @@ const byId = (files) => Object.fromEntries(Object.entries(files).map(([path, v])
 const SOURCE = byId(md);
 const DATA = byId(json);
 
-const href = (id) => url(`guides/${id}/`);
+const PATHS = Object.fromEntries(ALL_GUIDES.map((g) => [g.id, g.path]));
+const href = (id) => url(PATHS[id]);
+const groupHref = (group) => url(groupPath(group));
 
-/** The hub: how a new game starts, then a row of picture cards per group. */
-function Hub() {
+/**
+ * The hub: how a new game starts, then a row of picture cards per group.
+ * With `only` (a group id) it is that group's page, /guides/<group>/: just its cards.
+ */
+function Hub({ only }) {
+  const one = GUIDES.find((g) => g.id === only);
+  const groups = one ? [one] : GUIDES;
   return (
     <>
       <Nav current="Guides" />
       <header className="doc-head">
         <div className="wrap">
-          <p className="kicker">Learn the list</p>
-          <h1>Guides</h1>
+          {one ? (
+            <p className="kicker">
+              <a href={LINKS.guides}>Guides</a>
+            </p>
+          ) : (
+            <p className="kicker">Learn the list</p>
+          )}
+          <h1>{one ? one.title : 'Guides'}</h1>
           <p className="lead">
-            LoreRim changes nearly everything about Skyrim. These guides cover how your character is built, what has
-            changed in the world, and where the new quests begin.
+            {one
+              ? one.desc
+              : 'LoreRim changes nearly everything about Skyrim. These guides cover how your character is built, what has changed in the world, and where the new quests begin.'}
           </p>
         </div>
       </header>
 
       <main className="wrap hub">
+        {(!one || one.id === 'character') && (
         <section className="start">
           <div>
             <Reveal kind="fade" className="kicker">
@@ -59,18 +74,21 @@ function Hub() {
             ))}
           </ol>
         </section>
+        )}
 
-        {GUIDES.map((group) => (
+        {groups.map((group) => (
           <section className="ggroup" key={group.id} id={group.id}>
-            <header>
-              <Reveal kind="fade" className="kicker">
-                {group.items.length} guides
-              </Reveal>
-              <Rise text={group.title} className="ggroup__title" />
-              <Reveal as="p" delay={80}>
-                {group.desc}
-              </Reveal>
-            </header>
+            {!one && (
+              <header>
+                <Reveal kind="fade" className="kicker">
+                  <a href={groupHref(group.id)}>{group.items.length} guides</a>
+                </Reveal>
+                <Rise text={group.title} className="ggroup__title" />
+                <Reveal as="p" delay={80}>
+                  {group.desc}
+                </Reveal>
+              </header>
+            )}
             <ul className="ggroup__grid">
               {group.items.map((g, i) => (
                 <Reveal as="li" delay={(i % 3) * 80} key={g.id}>
@@ -105,8 +123,8 @@ function Hub() {
           <a href={LINKS.support}>
             <Key>S</Key> Support
           </a>
-          <a href={LINKS.home}>
-            <Key>Esc</Key> Back to home
+          <a href={one ? LINKS.guides : LINKS.home}>
+            <Key>Esc</Key> {one ? 'All guides' : 'Back to home'}
           </a>
         </div>
       </main>
@@ -115,16 +133,19 @@ function Hub() {
   );
 }
 
-/** `doc` is the guide id from the HTML file's data-doc attribute; without one this is the hub. */
-export default function Guides({ doc }) {
+/**
+ * `doc` is the guide id from the HTML file's data-doc attribute, `group` a group id from data-group;
+ * with neither this is the hub.
+ */
+export default function Guides({ doc, group }) {
   const i = ALL_GUIDES.findIndex((g) => g.id === doc);
-  if (i < 0) return <Hub />;
+  if (i < 0) return <Hub only={group} />;
   const meta = ALL_GUIDES[i];
   const link = (g) => g && { label: g.title, href: href(g.id) };
 
   const shared = {
     nav: 'Guides',
-    kicker: meta.groupTitle,
+    kicker: <a href={groupHref(meta.group)}>{meta.groupTitle}</a>,
     crumb: { label: 'Guides', href: LINKS.guides },
     group: {
       title: 'Guides',
@@ -135,7 +156,7 @@ export default function Guides({ doc }) {
               { heading: g.title },
               ...g.items.map((item) => ({ label: item.title, href: href(item.id), current: item.id === doc })),
             ]
-          : [{ label: `${g.title} guides`, href: `${LINKS.guides}#${g.id}` }]
+          : [{ label: `${g.title} guides`, href: groupHref(g.id) }]
       ),
     },
     pager: { prev: link(ALL_GUIDES[i - 1]), next: link(ALL_GUIDES[i + 1]) },

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "gen:pages": "node scripts/gen-pages.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "gen:favicon": "node scripts/gen-favicon.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.2.0",

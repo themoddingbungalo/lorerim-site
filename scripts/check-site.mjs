@@ -5,7 +5,7 @@
 //
 //   node scripts/check-site.mjs                 build already in dist/: serves it with vite preview
 //   node scripts/check-site.mjs --url http://localhost:5173    use a server that is already running
-//   node scripts/check-site.mjs --pages /,/readme/             only these pages
+//   node scripts/check-site.mjs --pages /,/read-me/            only these pages
 //   node scripts/check-site.mjs --shots                        save a screenshot per screen-height to .check/
 //   node scripts/check-site.mjs --only mobile                  one width (mobile or desktop)
 //
@@ -15,7 +15,7 @@ import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { SUPPORT } from '../src/support/docs.js';
-import { ALL_GUIDES } from '../src/guides/docs.js';
+import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
 
 const root = resolve(import.meta.dirname, '..');
 const arg = (name) => {
@@ -31,11 +31,12 @@ const viewports = arg('only') ? [arg('only')] : Object.keys(VIEWPORTS);
 const shots = Boolean(arg('shots'));
 const allPages = [
   '/',
-  '/readme/',
+  '/read-me/',
   '/support/',
   ...SUPPORT.map((d) => `/support/${d.id}/`),
   '/guides/',
-  ...ALL_GUIDES.map((d) => `/guides/${d.id}/`),
+  ...GUIDES.map((g) => `/${groupPath(g.id)}`),
+  ...ALL_GUIDES.map((d) => `/${d.path}`),
 ];
 const pages = typeof arg('pages') === 'string' ? arg('pages').split(',') : allPages;
 const LOGO_RUN = Number(readFileSync(resolve(root, 'src/components/Hero.jsx'), 'utf8').match(/LOGO_RUN = ([\d.]+)/)?.[1] ?? 0.6);

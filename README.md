@@ -64,7 +64,9 @@ Guides work exactly like support pages: one Markdown file each, with `#### ` hea
 - `open: true` to show the entries open as a grid of cards instead of fold-outs (Traits, Birthsigns),
 - `image: true` if it has a hub card picture at `public/img/guides/card-<id>.webp` (otherwise give it an `icon`).
 
-To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and commit the new `guides/<id>/index.html` with it.
+To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and commit the new `guides/<group>/<id>/index.html` with it.
+
+A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google Sites page, e.g. `/guides/character/race/`. Where the old address used a different name than the file, the entry sets `slug` (Races is `slug: 'race'`, Blessings is `slug: 'divine'`). Avoid changing a slug once it is live: links to the old address would stop working. Each group also has its own page, `/guides/character/` etc.
 
 **Food and Dolls** are card browsers fed by `content/guides/food.json` and `dolls.json`. Each file has an `intro`, a `legend`, and `categories`, each holding `items` with a `name`, an optional `badge` and `rows`. A row's `c` says what kind of line it is (`ing`, `stats`, `fx`, `warmth`, `alts`, `penalty`, `note` for food; `bonus`, `where`, `gate` for dolls); copy an existing entry to add one. `**bold**` and `*italic*` work inside the text.
 
@@ -97,12 +99,13 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 | URL        | HTML                | Entry script     | Page component         |
 | ---------- | ------------------- | ---------------- | ---------------------- |
 | `/`        | `index.html`        | `src/main.jsx`   | `src/pages/Home.jsx`   |
-| `/readme/` | `readme/index.html` | `src/readme.jsx` | `src/pages/Readme.jsx` |
+| `/read-me/` | `read-me/index.html` | `src/readme.jsx` | `src/pages/Readme.jsx` |
 | `/support/` | `support/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (the hub) |
 | `/support/<id>/` | `support/<id>/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (one page) |
 
 | `/guides/` | `guides/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (the hub) |
-| `/guides/<id>/` | `guides/<id>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one guide) |
+| `/guides/<group>/` | `guides/<group>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one group) |
+| `/guides/<group>/<slug>/` | `guides/<group>/<slug>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one guide) |
 
 The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 

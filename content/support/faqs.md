@@ -22,7 +22,7 @@ Not sure, but probably at least:
 - 2070 for 1080p on the Default profile
 - 4080 for 4K on the Ultra profile
 
-See the [ReadMe](/readme/#recommended-system-requirements) for the recommended specs.
+See the [ReadMe](/read-me/#recommended-system-requirements) for the recommended specs.
 
 #### Is there widescreen or controller support?
 

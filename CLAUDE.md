@@ -15,7 +15,7 @@ npm run check:content  # broken links/anchors, duplicate headings, missing image
 npm run check:site     # every page in headless Chrome at 390px + 1440px (needs a build; see options below)
 ```
 
-There is no unit test suite. Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/readme/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill.
+There is no unit test suite. Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/read-me/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill.
 
 Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `themoddingbungalo/lorerim-site`, live at https://themoddingbungalo.github.io/lorerim-site/). It runs `check:content`, then builds with `BASE_PATH` set to the Pages base path.
 
@@ -44,7 +44,7 @@ Heading ids come from `src/lib/slug.js`. Anchors and search links depend on it, 
 - Each HTML file has an inline `<style>` that paints the dark background and sets up the cross-document view transition: the nav keeps `view-transition-name: nav` and only the content fades.
 - `src/lib/transition.js` is the fallback for browsers without that.
 - Entries render with `flushSync` behind `blocking="render"` (a Vite plugin in `vite.config.js` re-adds the attribute), so a page never paints without its nav.
-- If you change the inline head, change it in `index.html`, `readme/index.html` **and** the template in `gen-pages.mjs`, then rerun `gen:pages`.
+- If you change the inline head, change it in `index.html`, `read-me/index.html`, `public/home/index.html` (a redirect for the old `/home` link) **and** the template in `gen-pages.mjs`, then rerun `gen:pages`.
 
 **Motion.**
 - `src/lib/scroll.js` is the single shared scroll listener (`onScroll(fn(y, vh))`, `clamp01`, `reducedMotion`). Use it instead of adding new listeners.

@@ -15,7 +15,7 @@ const root = document.getElementById('root');
 flushSync(() =>
   createRoot(root).render(
     <StrictMode>
-      <Guides doc={root.dataset.doc} />
+      <Guides doc={root.dataset.doc} group={root.dataset.group} />
     </StrictMode>
   )
 );

@@ -26,7 +26,7 @@ Missives sometimes bugs out with gathering quests. I recommend not picking them 
 
 #### Crash on loading or changing cells
 
-This can sometimes happen randomly due to either the DynDOLOD DLLs or Lux. Please only report these if they are repeatable. You can minimize them by setting a pagefile, updating drivers and installing the prerequisites from the [ReadMe](/readme/#pre-installation).
+This can sometimes happen randomly due to either the DynDOLOD DLLs or Lux. Please only report these if they are repeatable. You can minimize them by setting a pagefile, updating drivers and installing the prerequisites from the [ReadMe](/read-me/#pre-installation).
 
 #### Saints & Seducers Thoron bug
 

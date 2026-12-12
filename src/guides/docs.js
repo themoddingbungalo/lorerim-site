@@ -2,6 +2,8 @@
 // and scripts/gen-pages.mjs (which writes each page's HTML file) can read it.
 //
 // To add a guide: write content/guides/<id>.md, add it to a group here, then run `npm run gen:pages`.
+// A guide's address is /guides/<group>/<slug>/, matching the old lorerim.com links; slug defaults to the id.
+//   slug: 'race'   use this in the address instead of the id (keep old links working; avoid changing it)
 //   image: true    the hub card shows public/img/guides/card-<id>.webp (otherwise the icon)
 //   search: true   adds a filter box over the page's entries (#### headings)
 //   open: true     entries are shown open, as a list, instead of as fold-outs
@@ -12,9 +14,9 @@ export const GUIDES = [
     title: 'Character',
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
-      { id: 'races', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true },
-      { id: 'blessings', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, search: true },
-      { id: 'birthsigns', title: 'Birthsigns', desc: 'The thirteen birthsigns and the standing stone buffs.', image: true, open: true },
+      { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true },
+      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, search: true },
+      { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and the standing stone buffs.', image: true, open: true },
       { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, search: true, open: true },
       { id: 'supernatural', title: 'Supernatural', desc: 'Lycanthropy and vampirism: boons, detriments and racial bonuses.', image: true },
       { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield' },
@@ -36,7 +38,7 @@ export const GUIDES = [
     title: 'Quests',
     desc: 'DLC-sized adventures, new factions and vanilla quests with real choices.',
     items: [
-      { id: 'main-quests', title: 'Main Quests', desc: 'How the main quest, Dawnguard and Dragonborn have changed.', image: true },
+      { id: 'main-quests', slug: 'main', title: 'Main Quests', desc: 'How the main quest, Dawnguard and Dragonborn have changed.', image: true },
       { id: 'factions', title: 'Factions', desc: 'Earning your place in the College, Companions, guilds and more.', image: true },
       { id: 'quest-expansions', title: 'Quest Expansions', desc: 'Vanilla quests that now give you a choice.', image: true },
       { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true },
@@ -46,7 +48,12 @@ export const GUIDES = [
   },
 ];
 
-export const ALL_GUIDES = GUIDES.flatMap((g) => g.items.map((item) => ({ ...item, group: g.id, groupTitle: g.title })));
+/** Site path of a group's page, without the base: 'guides/character/'. */
+export const groupPath = (group) => `guides/${group}/`;
+
+export const ALL_GUIDES = GUIDES.flatMap((g) =>
+  g.items.map((item) => ({ ...item, group: g.id, groupTitle: g.title, path: `${groupPath(g.id)}${item.slug ?? item.id}/` }))
+);
 
 // The opening of a new game, shown at the top of the hub.
 export const STARTING = [
