@@ -1,0 +1,177 @@
+import { useEffect, useRef } from 'react';
+import { CREATOR_LINKS, LINKS, url } from '../config.js';
+import { COMMUNITY, CREATOR, INTRO, THANKS } from '../content/home.js';
+import { clamp01, onScroll } from '../lib/scroll.js';
+import Chapters from '../components/Chapters.jsx';
+import Emblem from '../components/Emblem.jsx';
+import Footer from '../components/Footer.jsx';
+import Hero from '../components/Hero.jsx';
+import Icon from '../components/Icons.jsx';
+import Nav from '../components/Nav.jsx';
+import Requirements from '../components/Requirements.jsx';
+import Reveal, { Count, Rise } from '../components/Reveal.jsx';
+
+/** Sets --drift (-0.5 … 0.5) on an element as it crosses the viewport, for parallax. */
+function useDrift() {
+  const ref = useRef(null);
+  useEffect(
+    () =>
+      onScroll((y, vh) => {
+        const el = ref.current;
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + y;
+        const p = clamp01((y + vh - top) / (el.offsetHeight + vh));
+        el.style.setProperty('--drift', (p - 0.5).toFixed(4));
+      }),
+    []
+  );
+  return ref;
+}
+
+function Intro() {
+  const media = useDrift();
+  return (
+    <section className="intro" id="about">
+      <div className="wrap intro__grid">
+        <div className="intro__text">
+          <Reveal kind="fade" className="kicker">
+            {INTRO.kicker}
+          </Reveal>
+          <Rise text={INTRO.title} className="section-title" />
+          <Reveal as="p" className="lead" delay={80}>
+            {INTRO.lead}
+          </Reveal>
+          <Reveal as="p" delay={160}>
+            {INTRO.body.map((part, i) =>
+              Array.isArray(part) ? (
+                <a href={part[1]} target="_blank" rel="noreferrer" key={i}>
+                  {part[0]}
+                </a>
+              ) : (
+                part
+              )
+            )}
+          </Reveal>
+          <Reveal as="p" delay={240}>
+            {INTRO.body2}
+          </Reveal>
+        </div>
+        <Reveal kind="wipe" className="intro__media">
+          <div ref={media} className="intro__img" style={{ backgroundImage: `url(${url(INTRO.image)})` }} />
+        </Reveal>
+      </div>
+
+      <ul className="wrap stats">
+        {INTRO.stats.map((s, i) => (
+          <Reveal as="li" delay={i * 90} key={s.label}>
+            <b>{s.text ?? <Count to={s.value} suffix={s.suffix} />}</b>
+            <span>{s.label}</span>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Creator() {
+  return (
+    <section className="creator" id="creator">
+      <div className="wrap creator__grid">
+        <Reveal kind="wipe" className="creator__portrait">
+          <div className="diamond">
+            <img src={url(CREATOR.image)} alt={CREATOR.name} loading="lazy" />
+          </div>
+          <Emblem core={false} className="creator__ring" />
+        </Reveal>
+        <div>
+          <Reveal kind="fade" className="kicker">
+            {CREATOR.kicker}
+          </Reveal>
+          <Rise text={CREATOR.name} className="section-title" />
+          <Reveal as="blockquote" className="creator__quote" delay={80}>
+            “{CREATOR.quote}”
+          </Reveal>
+          {CREATOR.body.map((text, i) => (
+            <Reveal as="p" delay={140 + i * 80} key={i}>
+              {text}
+            </Reveal>
+          ))}
+          <Reveal kind="fade" delay={320} className="creator__links">
+            {CREATOR_LINKS.map((link) => (
+              <a className="btn btn--small" href={link.href} target="_blank" rel="noreferrer" key={link.label}>
+                <Icon name={link.icon} size={16} />
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Community() {
+  const ref = useDrift();
+  return (
+    <section className="community" id="community" ref={ref}>
+      <div className="community__bg" style={{ backgroundImage: `url(${url(COMMUNITY.background)})` }} />
+      <div className="wrap community__inner">
+        <Reveal kind="wipe" className="community__logo">
+          <img src={url(COMMUNITY.image)} alt="" loading="lazy" />
+        </Reveal>
+        <Reveal kind="fade" className="kicker">
+          {COMMUNITY.kicker}
+        </Reveal>
+        <Rise text={COMMUNITY.name} className="section-title" />
+        {COMMUNITY.body.map((text, i) => (
+          <Reveal as="p" delay={100 + i * 80} key={i}>
+            {text}
+          </Reveal>
+        ))}
+        <Reveal delay={280}>
+          <a className="btn btn--solid" href={LINKS.discord} target="_blank" rel="noreferrer">
+            <span>{COMMUNITY.cta}</span>
+            <Icon name="out" size={16} />
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Thanks() {
+  const row = THANKS.map(([who, why]) => (
+    <li key={who}>
+      <i />
+      <b>{who}</b>
+      <span>{why}</span>
+    </li>
+  ));
+  return (
+    <section className="thanks" aria-label="Credits and thanks">
+      <p className="kicker">Credits and thanks</p>
+      <div className="thanks__track">
+        <ul>{row}</ul>
+        <ul aria-hidden="true">{row}</ul>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Nav />
+      <Hero />
+      <main>
+        <Intro />
+        <Chapters />
+        <Requirements />
+        <Creator />
+        <Community />
+        <Thanks />
+      </main>
+      <Footer />
+    </>
+  );
+}

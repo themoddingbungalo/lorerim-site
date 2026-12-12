@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react';
+import { LINKS, NAV } from '../config.js';
+import { onScroll } from '../lib/scroll.js';
+import Emblem from './Emblem.jsx';
+import Icon from './Icons.jsx';
+
+export default function Nav({ current }) {
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => onScroll((y) => setSolid(y > 40)), []);
+
+  useEffect(() => {
+    document.body.classList.toggle('no-scroll', open);
+    return () => document.body.classList.remove('no-scroll');
+  }, [open]);
+
+  return (
+    <nav className={`nav ${solid || open ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`} aria-label="Main">
+      <a className="nav__brand" href={LINKS.home} aria-label="LoreRim home">
+        <Emblem />
+        <span>LoreRim</span>
+      </a>
+
+      <ul className="nav__links">
+        {NAV.map((item) => (
+          <li key={item.label}>
+            <a
+              href={item.href}
+              className={current === item.label ? 'is-current' : ''}
+              aria-current={current === item.label ? 'page' : undefined}
+              {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li className="nav__cta">
+          <a className="btn btn--small" href={LINKS.discord} target="_blank" rel="noreferrer">
+            Discord
+          </a>
+        </li>
+      </ul>
+
+      <button className="nav__toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+        <Icon name={open ? 'close' : 'menu'} size={22} />
+      </button>
+    </nav>
+  );
+}

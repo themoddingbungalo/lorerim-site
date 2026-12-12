@@ -1,0 +1,161 @@
+// All of the home page's copy lives here, so it can be edited without touching components.
+// Images are files in public/img/.
+
+export const HERO = {
+  kicker: 'A Wabbajack modlist for Skyrim Anniversary Edition',
+  tagline: 'Requiem roleplaying. Modern combat. Every part of Skyrim, overhauled.',
+};
+
+export const INTRO = {
+  kicker: 'What is LoreRim?',
+  title: 'This is Skyrim, modernized.',
+  lead:
+    'LoreRim is a vision to turn Skyrim into both a modern action game as well as re-introduce roleplaying mechanics.',
+  // [text, href] pairs become links; plain strings are text.
+  body: [
+    'It integrates many of ',
+    ["EnaiSiaion's (EnaiRim)", 'https://www.nexusmods.com/skyrimspecialedition/users/3959191'],
+    ' mods and ',
+    ['Requiem - The Roleplaying Overhaul', 'https://www.nexusmods.com/skyrimspecialedition/mods/60888'],
+    ', as well as hundreds of custom addons, patches and more. The modlist installs itself for you through ',
+    ['Wabbajack', 'https://www.wabbajack.org/'],
+    '.',
+  ],
+  body2:
+    'Every single aspect of the game has been overhauled and modernized. Cities are bigger. Forests are lush. Enemies and areas from previous games are re-introduced. The list is heavily focused on immersion, role-playing and progression, while staying true to lore.',
+  image: 'img/tavern.webp',
+  stats: [
+    { text: 'Hundreds', label: 'of custom addons and patches' },
+    { value: 2, label: 'profiles: Default and Ultra' },
+    { value: 4, label: 'ENB presets to choose from' },
+    { value: 600, suffix: ' GB', label: 'of Skyrim, downloaded and installed' },
+  ],
+};
+
+export const CHAPTERS = [
+  {
+    id: 'combat',
+    kicker: 'Combat',
+    title: 'Modern Combat, Animations & Gameplay',
+    image: 'img/combat.webp',
+    body: [
+      'LoreRim features the best combat mechanics currently available. Third person combat has never felt so satisfying, and first person has its own unique stance animations and mechanics. You can dodge and perform bow dodge shots in first person too.',
+      "Many of the flashier mods such as Rapid Bow Combo have been taken down a notch and custom perk-locked, so you don't feel overwhelmingly powerful early on. Every setting has been tweaked so that your attacks have weight. Each hit will feel visceral. Each move you make matters.",
+    ],
+    tags: ['Attack - MCO-DXP', 'Chocolate Poise', 'Stances', 'Precision', 'SCAR 2', 'Combat Pathing Revolution'],
+  },
+  {
+    id: 'world',
+    kicker: 'World',
+    title: 'Visuals, Atmosphere & World',
+    image: 'img/world.webp',
+    body: [
+      "From the rolling tundra of Whiterun to the frigid glaciers of Winterhold and the mysterious depths of Blackreach, everything in LoreRim is modernized. Staying true to Skyrim's regional biomes, each hold should feel unique and diverse.",
+      'Textures and meshes were handpicked between literally hundreds of graphical mods. Each city and town is now much larger, and new world additions dot the landscape. Find hidden treasures, pet a dog or cat, go fishing or camping, become a bard.',
+    ],
+    tags: ['Vanaheimr Landscapes & Caves', 'NAT3 Weather', 'Lux', 'Lux Via', 'Lux Orbis', 'Dawnfire', 'Cabbage', 'Amon', 'Rudy'],
+  },
+  {
+    id: 'arsenal',
+    kicker: 'Arsenal',
+    title: 'New Armors, Weapons & Spells',
+    image: 'img/arcane.webp',
+    body: [
+      "Every playstyle has been given new equipment and mechanics. Stealth fans will love LoreRim's countless new light armors, bow mechanics and throwing daggers. Craft alchemy oils to temporarily enchant your weapons, or use smoke bombs to get out of tough situations.",
+      "Magic users get hundreds of spells across each school. Combat-focused characters will enjoy new weapon types such as spears, javelins, pikes, halberds, katanas, tantos and shortswords. Each race has armor expansions, distributed to NPCs so you don't feel obligated to go a crafting route.",
+    ],
+    tags: ['Apocalypse', 'Triumvirate', "Kittytail's Spells", 'Requiem - Magic Redone'],
+  },
+  {
+    id: 'quests',
+    kicker: 'Roleplay',
+    title: 'Quests, Lands & Roleplaying',
+    image: 'img/quests.webp',
+    body: [
+      'Requiem isn\'t called "The Roleplaying Overhaul" for no reason, and LoreRim expands on that philosophy. You will hear hundreds of new NPC dialogues, and vanilla quests have been overhauled with a particular focus on the Companions, College of Winterhold, Thieves Guild, Dark Brotherhood and Bard\'s College.',
+      'New lands and DLC-sized quest mods work their way in for countless hours of new, lore-friendly content, all rebalanced and patched for the best possible visuals and gameplay.',
+    ],
+    tags: ['The Gray Cowl of Nocturnal', 'Project AHO', 'Sirenroot', 'Siege at Icemoth', 'Unfaltered Virtue', 'Olenveld', 'Saints & Seducers Extended Cut', 'Clockwork'],
+  },
+];
+
+export const REQUIREMENTS = {
+  kicker: 'Before you install',
+  title: 'Performance, Requirements & Stability',
+  body: [
+    'LoreRim has been optimized and bugfixed by hand for the smoothest and most playable ultra-modded experience possible. Meshes are checked so polygon counts never tank FPS for little visual gain. Texture sizes are chosen by how the texture is actually applied in the world. Custom edits reduce draw calls, and hundreds of files are packed into BSAs for VRAM optimization.',
+  ],
+  // The essentials, whatever profile you pick.
+  essentials: [
+    { name: 'Skyrim Anniversary Edition', note: 'Legal Steam copy, English, latest version' },
+    { name: 'Visual C++ and .NET Runtime', note: 'Latest versions, even if you think you have them' },
+    { name: 'Pagefile', note: '40 GB minimum' },
+    { name: 'Memory', note: '16 GB of RAM' },
+    { name: 'Processor', note: '11th gen Intel i7 or AMD equivalent, or better' },
+    { name: 'Graphics memory', note: 'Roughly 16 GB for Ultra, 10 GB for Default' },
+  ],
+  storage: {
+    total: 600,
+    parts: [
+      { label: 'Downloads', size: 250, note: 'any drive' },
+      { label: 'Install', size: 350, note: 'must be on an SSD' },
+    ],
+  },
+  // Recommended specs for 1440p, from the ReadMe.
+  profiles: [
+    {
+      id: 'default',
+      name: 'Default',
+      blurb: '2D tree LODs, no grass LODs, lighter ENB.',
+      specs: [
+        ['CPU', '10th gen i7 (desktop) or better'],
+        ['RAM', '32 GB DDR4 + 40 GB pagefile'],
+        ['Storage', 'SATA SSD or higher'],
+        ['GPU', 'RTX 3070 (desktop) or better'],
+      ],
+    },
+    {
+      id: 'ultra',
+      name: 'Ultra',
+      blurb: 'Full 3D tree LODs, grass LODs, heavier ENB.',
+      specs: [
+        ['CPU', '12th gen i7 (desktop) or better'],
+        ['RAM', '32 GB DDR4 + 40 GB pagefile'],
+        ['Storage', 'M.2 SSD'],
+        ['GPU', 'RTX 4070 (desktop) or better'],
+      ],
+    },
+  ],
+};
+
+export const CREATOR = {
+  kicker: 'About the modlist creator',
+  name: 'Biggie Boss',
+  quote: 'The #1 Modlist Enthusiast. I hate vanilla.',
+  image: 'img/biggie.webp',
+  body: [
+    'Biggie Boss is a modder, YouTuber and streamer primarily focused on Skyrim content, best known for videos and streams trying other modlists (mostly Wabbajack Skyrim lists).',
+    'In early 2024, having tested out multiple lists himself, Biggie released his first list, LoreRim, and has since streamed its development from version 1 to version 4.',
+  ],
+};
+
+export const COMMUNITY = {
+  kicker: 'Join the LoreRim community',
+  name: 'The Modding Bungalo',
+  image: 'img/bungalo.webp',
+  background: 'img/storm.webp',
+  body: [
+    'The Modding Bungalo is a Discord server which has evolved into a community of modders who #keepmoddingfree, and now hosts several lists, content creators, mod authors and more.',
+    "Whether you're a veteran or new to modding, the lists there offer something for everyone, and the community is always ready to help you get started. Join to get support for LoreRim and many more modlists.",
+  ],
+  cta: 'Join the Discord',
+};
+
+export const THANKS = [
+  ['Halgari', 'for creating Wabbajack'],
+  ['Ylikollikas & Althro', 'for answering tons of questions'],
+  ['Abandoned by Arkay & Camboi', 'for inspiring a Requiem modlist'],
+  ['ProbablyManuel, IxionXVII, NoxCrab & GhoulSmasher', 'for Requiem, its addons and countless patches'],
+  ['Hundreds of mod authors', 'who made this modlist possible'],
+  ['You', 'for reading this and trying the list'],
+];
