@@ -12,6 +12,8 @@
 .hero__pin {
   position: sticky;
   top: 0;
+  /* solid underneath the fading-in picture, so the intro waiting behind never shows through */
+  background: var(--bg);
   height: 100vh;
   height: 100svh;
   overflow: hidden;
