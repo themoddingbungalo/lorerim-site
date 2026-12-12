@@ -201,10 +201,35 @@
   padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 7vw, 6rem);
 }
 
-/* Rises into the end of the hero's pinned run, so it arrives as the camera passes through the mark */
+/* The intro sits right behind the last screen of the hero's pinned run. As the camera passes through
+   the mark, a diamond opens in the hero from the middle (--open, 0 to 1 over the second half of the
+   run) and the section is already there behind it. */
 @media (prefers-reduced-motion: no-preference) {
   .intro {
-    margin-top: -50vh;
+    margin-top: -100vh;
+    margin-top: -100svh;
+  }
+
+  .hero {
+    --open: clamp(0, calc((var(--p) - 0.5) * 2.2), 1);
+    --r: calc(var(--open) * var(--open) * 110vmax);
+    z-index: 6;
+  }
+
+  .hero__pin {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 0,
+      50% calc(50% - var(--r)),
+      calc(50% + var(--r)) 50%,
+      50% calc(50% + var(--r)),
+      calc(50% - var(--r)) 50%,
+      50% calc(50% - var(--r))
+    );
   }
 }
 
