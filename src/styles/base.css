@@ -309,6 +309,13 @@ ul {
   transition: opacity 0.3s;
 }
 
+/* Home, desktop: hidden until the hero's wordmark has flown up here (Hero.jsx). */
+@media (min-width: 821px) {
+  html:has(.hero):not(.logo-docked) .nav__wordmark {
+    visibility: hidden;
+  }
+}
+
 .nav__brand:hover .nav__wordmark {
   opacity: 0.85;
 }

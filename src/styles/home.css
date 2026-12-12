@@ -73,7 +73,7 @@
   text-align: center;
 }
 
-.hero__content > :not(.hero__slot) {
+.hero__content > :not(.hero__slot, .hero__title) {
   opacity: calc(1 - var(--p) * 3);
   translate: 0 calc(var(--p) * -80px);
 }
@@ -100,12 +100,29 @@
 
 .hero__title {
   width: min(560px, 80vw);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Small screens: the title fades with the rest of the hero (the nav shows the LR mark there). */
+@media (max-width: 820px) {
+  .hero__title {
+    opacity: calc(1 - var(--p) * 3);
+    translate: 0 calc(var(--p) * -80px);
+  }
+}
+
+/* Desktop: once docked, the nav's wordmark takes over and the hero's is hidden. */
+@media (min-width: 821px) {
+  .logo-docked .hero__title {
+    visibility: hidden;
+  }
 }
 
 .hero__title img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 6px 30px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 6px 30px rgba(0, 0, 0, calc(0.7 * (1 - var(--logo, 0)))));
   animation: rise-in 1.3s var(--ease) 0.9s both;
 }
 

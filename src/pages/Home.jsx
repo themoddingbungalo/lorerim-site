@@ -6,13 +6,16 @@ import BungaloLogo from '../components/BungaloLogo.jsx';
 import Chapters from '../components/Chapters.jsx';
 import Emblem from '../components/Emblem.jsx';
 import Footer from '../components/Footer.jsx';
-import Hero from '../components/Hero.jsx';
+import Hero, { LOGO_RUN, logoFlies } from '../components/Hero.jsx';
 import Icon from '../components/Icons.jsx';
 import Nav from '../components/Nav.jsx';
 import Requirements from '../components/Requirements.jsx';
 import Reveal, { Count, Rise } from '../components/Reveal.jsx';
 
 /** Sets --drift (-0.5 … 0.5) on an element as it crosses the viewport, for parallax. */
+// Desktop: the bar stays clear until the hero's wordmark has flown into it.
+const navSolidAt = (vh) => (logoFlies() ? vh * LOGO_RUN : 40);
+
 function useDrift() {
   const ref = useRef(null);
   useEffect(
@@ -252,7 +255,7 @@ function Thanks() {
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Nav solidAt={navSolidAt} />
       <Hero />
       <main>
         {/* held in place behind the hero until it has opened onto it (home.css) */}

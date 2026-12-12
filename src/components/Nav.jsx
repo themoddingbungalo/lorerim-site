@@ -5,11 +5,12 @@ import Emblem from './Emblem.jsx';
 import Icon from './Icons.jsx';
 import NavSearch from './NavSearch.jsx';
 
-export default function Nav({ current }) {
+/** solidAt(viewportHeight): scroll distance at which the bar turns solid (default 40px). */
+export default function Nav({ current, solidAt }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => onScroll((y) => setSolid(y > 40)), []);
+  useEffect(() => onScroll((y, vh) => setSolid(y > (solidAt ? solidAt(vh) : 40))), [solidAt]);
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', open);
