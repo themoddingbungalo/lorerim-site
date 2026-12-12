@@ -63,20 +63,35 @@ function buildEmblem() {
     bevelSegments: 2,
   });
   coreGeo.translate(0, 0, 0.1);
-  const core = new THREE.Mesh(
-    coreGeo,
+  // Silver faces with near-black sides and bevels: the wordmark's own look, which also keeps the
+  // letters readable against the silver strokes. ExtrudeGeometry groups: 0 = faces, 1 = sides.
+  const core = new THREE.Mesh(coreGeo, [
     new THREE.MeshStandardMaterial({
-      color: 0xffcc99, // Norden's gold accent
-      emissive: 0x4a2e14,
-      emissiveIntensity: 0.45,
-      metalness: 0.35,
-      roughness: 0.38,
+      color: 0xf4f6f8,
+      emissive: 0x6a7176,
+      emissiveIntensity: 0.55,
+      metalness: 0.4,
+      roughness: 0.24,
       transparent: true,
       opacity: 0,
-    })
+    }),
+    new THREE.MeshStandardMaterial({
+      color: 0x1a1d20,
+      metalness: 0.4,
+      roughness: 0.5,
+      transparent: true,
+      opacity: 0,
+    }),
+  ]);
+  // A dark drop edge behind, like the wordmark's shadow.
+  const edge = new THREE.Mesh(
+    coreGeo,
+    new THREE.MeshBasicMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0 })
   );
+  edge.position.set(0.03, -0.035, -0.04);
+  core.add(edge);
   group.add(core);
-  return { group, strokes, core };
+  return { group, strokes, core, edge };
 }
 
 function buildSnow(pixelRatio) {
@@ -152,7 +167,7 @@ export function createHeroScene(canvas, slot) {
   cold.position.set(3, -2, 3);
   scene.add(cold);
 
-  const { group, strokes, core } = buildEmblem();
+  const { group, strokes, core, edge } = buildEmblem();
   scene.add(group);
   const snow = buildSnow(pixelRatio);
   scene.add(snow.points);
@@ -231,7 +246,8 @@ export function createHeroScene(canvas, slot) {
     core.position.y = Math.sin(time * 0.9) * 0.02;
     const coreK = coreIn * (1 - smooth(0.05, 0.45, p));
     core.scale.setScalar(Math.max(0.0001, coreK));
-    core.material.opacity = coreK;
+    core.material.forEach((m) => (m.opacity = coreK));
+    edge.material.opacity = coreK;
 
     snow.mat.uniforms.uTime.value = time;
     snow.mat.uniforms.uFade.value = 1 - smooth(0.55, 1, p);
@@ -274,7 +290,7 @@ export function createHeroScene(canvas, slot) {
       document.removeEventListener('visibilitychange', onVis);
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
-        if (o.material) o.material.dispose();
+        if (o.material) [].concat(o.material).forEach((m) => m.dispose());
       });
       renderer.dispose();
     },

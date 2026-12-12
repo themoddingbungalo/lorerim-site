@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LINKS, NAV } from '../config.js';
+import { LINKS, NAV, url } from '../config.js';
 import { onScroll } from '../lib/scroll.js';
 import Emblem from './Emblem.jsx';
 import Icon from './Icons.jsx';
@@ -18,8 +18,8 @@ export default function Nav({ current }) {
   return (
     <nav className={`nav ${solid || open ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`} aria-label="Main">
       <a className="nav__brand" href={LINKS.home} aria-label="LoreRim home">
-        <Emblem />
-        <span>LoreRim</span>
+        <Emblem core="lr" />
+        <img className="nav__wordmark" src={url('img/wordmark-sm.webp')} alt="" width="360" height="99" />
       </a>
 
       <ul className="nav__links">
