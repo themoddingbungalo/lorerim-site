@@ -80,11 +80,17 @@ export default function Chapters() {
               {c.kicker}
             </Reveal>
             <Rise text={c.title} className="chapter__title" />
-            {c.body.map((text, k) => (
-              <Reveal as="p" delay={120 + k * 90} key={k}>
-                {text}
-              </Reveal>
-            ))}
+            <Reveal as="p" className="chapter__lead" delay={120}>
+              {c.lead}
+            </Reveal>
+            <ul className="chapter__points">
+              {c.points.map(([label, text], k) => (
+                <Reveal as="li" delay={180 + k * 70} key={label}>
+                  <b>{label}</b>
+                  <span>{text}</span>
+                </Reveal>
+              ))}
+            </ul>
             <Reveal as="ul" kind="fade" delay={260} className="tags">
               {c.tags.map((tag, k) => (
                 <li key={tag} style={{ '--i': k }}>

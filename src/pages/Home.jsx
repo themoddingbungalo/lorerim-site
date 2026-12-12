@@ -42,17 +42,6 @@ function Intro() {
           <Reveal as="p" className="lead" delay={80}>
             {INTRO.lead}
           </Reveal>
-          <Reveal as="p" delay={160}>
-            {INTRO.body.map((part, i) =>
-              Array.isArray(part) ? (
-                <a href={part[1]} target="_blank" rel="noreferrer" key={i}>
-                  {part[0]}
-                </a>
-              ) : (
-                part
-              )
-            )}
-          </Reveal>
           <ul className="pillars">
             {INTRO.pillars.map((p, i) => (
               <Reveal as="li" delay={240 + i * 90} key={p.title}>

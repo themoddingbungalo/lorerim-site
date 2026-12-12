@@ -10,16 +10,6 @@ export const INTRO = {
   kicker: 'What is LoreRim?',
   title: 'This is Skyrim, modernized.',
   lead: 'LoreRim rebuilds Skyrim as a modern action game, then brings back the roleplaying the original left out.',
-  // [text, href] pairs become links; plain strings are text.
-  body: [
-    'It integrates many of ',
-    ["EnaiSiaion's (EnaiRim)", 'https://www.nexusmods.com/skyrimspecialedition/users/3959191'],
-    ' mods and ',
-    ['Requiem - The Roleplaying Overhaul', 'https://www.nexusmods.com/skyrimspecialedition/mods/60888'],
-    ', as well as hundreds of custom addons, patches and more. The modlist installs itself for you through ',
-    ['Wabbajack', 'https://www.wabbajack.org/'],
-    '.',
-  ],
   // Three short points under the paragraph. icon: a name from src/components/Icons.jsx.
   pillars: [
     {
@@ -54,9 +44,12 @@ export const CHAPTERS = [
     kicker: 'Combat',
     title: 'Modern Combat, Animations & Gameplay',
     image: 'img/combat.webp',
-    body: [
-      'LoreRim features the best combat mechanics currently available. Third person combat has never felt so satisfying, and first person has its own unique stance animations and mechanics. You can dodge and perform bow dodge shots in first person too.',
-      "Many of the flashier mods such as Rapid Bow Combo have been taken down a notch and custom perk-locked, so you don't feel overwhelmingly powerful early on. Every setting has been tweaked so that your attacks have weight. Each hit will feel visceral. Each move you make matters.",
+    lead: 'The best combat available for Skyrim, in first and third person.',
+    // [label, text]: short points under the lead
+    points: [
+      ['Weighty hits', 'Every setting is tuned so each attack feels visceral.'],
+      ['First person too', 'Its own stances, dodges and bow dodge shots.'],
+      ['Power you earn', 'Flashy moves like Rapid Bow Combo are toned down and perk-locked.'],
     ],
     tags: ['Attack - MCO-DXP', 'Chocolate Poise', 'Stances', 'Precision', 'SCAR 2', 'Combat Pathing Revolution'],
   },
@@ -65,9 +58,13 @@ export const CHAPTERS = [
     kicker: 'World',
     title: 'Visuals, Atmosphere & World',
     image: 'img/world.webp',
-    body: [
-      "From the rolling tundra of Whiterun to the frigid glaciers of Winterhold and the mysterious depths of Blackreach, everything in LoreRim is modernized. Staying true to Skyrim's regional biomes, each hold should feel unique and diverse.",
-      'Textures and meshes were handpicked between literally hundreds of graphical mods. Each city and town is now much larger, and new world additions dot the landscape. Find hidden treasures, pet a dog or cat, go fishing or camping, become a bard.',
+    lead: "Every hold modernized, from Whiterun's tundra to the depths of Blackreach.",
+    // [label, text]: short points under the lead
+    points: [
+      ['Distinct regions', "Each hold keeps Skyrim's own biome and feels unique."],
+      ['Handpicked visuals', 'Textures and meshes chosen from hundreds of mods.'],
+      ['Bigger cities', 'Larger towns and new places across the landscape.'],
+      ['Live in it', 'Go fishing or camping, pet a dog or cat, become a bard.'],
     ],
     tags: ['Vanaheimr Landscapes & Caves', 'NAT3 Weather', 'Lux', 'Lux Via', 'Lux Orbis', 'Dawnfire', 'Cabbage', 'Amon', 'Rudy'],
   },
@@ -76,9 +73,13 @@ export const CHAPTERS = [
     kicker: 'Arsenal',
     title: 'New Armors, Weapons & Spells',
     image: 'img/arcane.webp',
-    body: [
-      "Every playstyle has been given new equipment and mechanics. Stealth fans will love LoreRim's countless new light armors, bow mechanics and throwing daggers. Craft alchemy oils to temporarily enchant your weapons, or use smoke bombs to get out of tough situations.",
-      "Magic users get hundreds of spells across each school. Combat-focused characters will enjoy new weapon types such as spears, javelins, pikes, halberds, katanas, tantos and shortswords. Each race has armor expansions, distributed to NPCs so you don't feel obligated to go a crafting route.",
+    lead: 'New gear and mechanics for every playstyle.',
+    // [label, text]: short points under the lead
+    points: [
+      ['Stealth', 'Light armors, bow mechanics, throwing daggers, smoke bombs and weapon oils.'],
+      ['Magic', 'Hundreds of new spells across every school.'],
+      ['Weapons', 'Spears, javelins, pikes, halberds, katanas, tantos and shortswords.'],
+      ['Armor on NPCs', 'Every race gets new armor sets, worn by NPCs, so crafting is optional.'],
     ],
     tags: ['Apocalypse', 'Triumvirate', "Kittytail's Spells", 'Requiem - Magic Redone'],
   },
@@ -87,9 +88,13 @@ export const CHAPTERS = [
     kicker: 'Roleplay',
     title: 'Quests, Lands & Roleplaying',
     image: 'img/quests.webp',
-    body: [
-      'Requiem isn\'t called "The Roleplaying Overhaul" for no reason, and LoreRim expands on that philosophy. You will hear hundreds of new NPC dialogues, and vanilla quests have been overhauled with a particular focus on the Companions, College of Winterhold, Thieves Guild, Dark Brotherhood and Bard\'s College.',
-      'New lands and DLC-sized quest mods work their way in for countless hours of new, lore-friendly content, all rebalanced and patched for the best possible visuals and gameplay.',
+    lead: "Requiem's roleplaying philosophy, taken further.",
+    // [label, text]: short points under the lead
+    points: [
+      ['New voices', 'Hundreds of new NPC dialogues.'],
+      ['Reworked guilds', 'Companions, College, Thieves Guild, Dark Brotherhood and Bards College quests overhauled.'],
+      ['New lands', 'DLC-sized quest mods with hours of lore-friendly content.'],
+      ['One game', 'Everything rebalanced and patched to play together.'],
     ],
     tags: ['The Gray Cowl of Nocturnal', 'Project AHO', 'Sirenroot', 'Siege at Icemoth', 'Unfaltered Virtue', 'Olenveld', 'Saints & Seducers Extended Cut', 'Clockwork'],
   },

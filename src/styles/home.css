@@ -448,6 +448,51 @@
   margin-bottom: 0.8em;
 }
 
+.chapter__lead {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.chapter__points {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter__points li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.45;
+}
+
+.chapter__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+.chapter__points b {
+  display: block;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chapter__points span {
+  color: var(--dim);
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
