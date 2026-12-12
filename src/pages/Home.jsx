@@ -235,9 +235,6 @@ function Community() {
             <Icon name="out" size={16} />
           </a>
         </Reveal>
-        <Reveal kind="fade" delay={520} as="p" className="community__tag">
-          {COMMUNITY.tag}
-        </Reveal>
       </div>
     </section>
   );

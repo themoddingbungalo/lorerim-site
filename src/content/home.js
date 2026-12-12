@@ -171,7 +171,6 @@ export const COMMUNITY = {
     'More modlists hosted there, with something for everyone',
     'A community that is always ready to help you get started',
   ],
-  tag: '#keepmoddingfree',
   cta: 'Join the Discord',
   site: 'Visit the website',
 };

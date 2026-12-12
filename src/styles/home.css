@@ -1085,17 +1085,6 @@
   gap: 0.8rem;
 }
 
-.community__tag {
-  margin: 1.8rem 0 0;
-  padding: 0.35em 1em;
-  border: 1px solid rgba(255, 204, 153, 0.45);
-  border-radius: 999px;
-  background: rgba(19, 19, 21, 0.6);
-  color: var(--gold) !important;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-}
-
 @media (max-width: 760px) {
   .community__points {
     grid-template-columns: 1fr;
