@@ -1,0 +1,74 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+The website for LoreRim, a Skyrim AE Wabbajack modlist. It replaces the old Google Sites page at lorerim.com. `README.md` is written for the modlist author, who is not a developer: it covers editing content, adding pages, deploying, the page/entry table and the brand tokens. Read it first, and keep it accurate when you change how content is authored.
+
+## Commands
+
+```bash
+npm run dev        # Vite dev server, http://localhost:5173
+npm run build      # production build into dist/ — the only automated check (no tests, no linter)
+npm run preview    # serve dist/
+npm run gen:pages  # regenerate support/**/index.html and guides/**/index.html from the docs.js lists
+npm run check:content  # broken links/anchors, duplicate headings, missing images, docs.js out of step
+npm run check:site     # every page in headless Chrome at 390px + 1440px (needs a build; see options below)
+```
+
+There is no unit test suite. Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/readme/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill.
+
+Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `themoddingbungalo/lorerim-site`, live at https://themoddingbungalo.github.io/lorerim-site/). It runs `check:content`, then builds with `BASE_PATH` set to the Pages base path.
+
+## Architecture
+
+**Multi-page static site with no router.** Every URL is its own HTML entry, registered in `vite.config.js`. `support/` and `guides/` are picked up automatically: the hub `index.html` plus every subfolder that has an `index.html`. Those HTML files are **generated** by `scripts/gen-pages.mjs` from `src/support/docs.js` and `src/guides/docs.js`; don't hand-edit them. Each one carries `data-doc="<id>"` on `#root`, and the shared entry (`src/support.jsx` / `src/guides.jsx`) passes that id to the page component, which picks the hub or a single page.
+
+**Content is data, not code.**
+- Markdown lives in `content/` and is pulled in at build time with `import.meta.glob(..., { query: '?raw', eager: true })`.
+- Three places glob the same files: `Support.jsx`, `Guides.jsx` and `src/lib/searchData.js`. The nav search index is built from the same sources, so a new content type must be added there too.
+- Food and Dolls are JSON card browsers (`kind: 'cards'`), rendered by `components/Browser.jsx`.
+- Home page copy is in `src/content/home.js`. Links and nav items are in `src/config.js`.
+
+**One doc layout, one Markdown renderer.** The readme, support pages and guides all render through `pages/Doc.jsx` (sticky contents sidebar; on ≤900px it becomes a horizontal pinned bar) and `components/Md.jsx`. Md.jsx gives Markdown site-specific meaning:
+- numbered lists become step panels;
+- blockquotes become callouts (a bold first line means a warning);
+- a bare YouTube URL becomes a click-to-load embed;
+- `####` headings become fold-out entries (or open cards with `open: true`);
+- paths starting with `/` are rewritten through `url()`.
+
+Heading ids come from `src/lib/slug.js`. Anchors and search links depend on it, so changing it breaks existing links.
+
+**Base path.** The site may be served under `/<repo>/`. Every internal link and asset path must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`). Never hard-code `/path`.
+
+**Page transitions.**
+- Each HTML file has an inline `<style>` that paints the dark background and sets up the cross-document view transition: the nav keeps `view-transition-name: nav` and only the content fades.
+- `src/lib/transition.js` is the fallback for browsers without that.
+- Entries render with `flushSync` behind `blocking="render"` (a Vite plugin in `vite.config.js` re-adds the attribute), so a page never paints without its nav.
+- If you change the inline head, change it in `index.html`, `readme/index.html` **and** the template in `gen-pages.mjs`, then rerun `gen:pages`.
+
+**Motion.**
+- `src/lib/scroll.js` is the single shared scroll listener (`onScroll(fn(y, vh))`, `clamp01`, `reducedMotion`). Use it instead of adding new listeners.
+- `components/Reveal.jsx` holds the scroll reveals.
+- All motion must respect `prefers-reduced-motion`.
+
+**Home hero ↔ nav logo coupling (desktop, >820px).**
+- On the home page the nav wordmark is hidden at the top. On scroll, `Hero.jsx` translates and scales the hero `<h1>` wordmark onto the nav wordmark's measured rect over `LOGO_RUN × viewport height`, then sets `html.logo-docked`.
+- `Home.jsx` passes the same `LOGO_RUN` to `<Nav solidAt>`, so the bar turns solid exactly when the logo docks.
+- The CSS that hides and shows the two logos is in `base.css` (`html:has(.hero):not(.logo-docked)`) and `home.css`.
+- If you change nav or wordmark sizing, recheck that the flight still lands exactly on the nav logo.
+- On mobile the nav shows the LR emblem instead, and the hero title just fades.
+
+**Logo geometry is code.**
+- `components/emblemShape.js` holds the diamond emblem's stroke list. It is shared by the flat SVG (`Emblem.jsx`) and the lazily loaded three.js hero scene (`heroScene.js`), so there is no model file.
+- `components/lrShape.js` holds the "LR" glyph outlines, generated by tracing `public/img/wordmark.webp`. Treat it as generated data.
+- `BungaloLogo.jsx` / `bungaloScene.js` are the same pattern for the Bungalo section.
+- three.js loads after first paint; without WebGL the SVG stays.
+
+## Styling
+
+Plain CSS in `src/styles/`. The look is Norden UI (the list's in-game UI): flat panels, 1px hairlines, a muted monochrome palette, the Jost font, and gold (`--gold`) as the only warm accent. The tokens are in `base.css` and the README.
+
+Layout gotchas already hit here:
+- Content width is `--wrap` (1240px) with `--gutter` padding. The nav's padding aligns it to the same column.
+- `backdrop-filter` on `.nav` creates a containing block for `position: fixed` children. The mobile menu and the mobile search turn the blur off while open for that reason.
+- Use `minmax(0, 1fr)` grid columns wherever a child scrolls horizontally. Keep side-entering reveals vertical on mobile. Both prevent horizontal page overflow on phones.

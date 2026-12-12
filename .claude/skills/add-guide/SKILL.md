@@ -1,0 +1,43 @@
+---
+name: add-guide
+description: Add a new guide or support page to the LoreRim site (or rename/remove one). Writes the content file, registers it in docs.js, converts its pictures to WebP, regenerates the page HTML and checks it shows up and is searchable. Use when asked to add, create, move, rename or remove a guide or support page.
+---
+
+# Add a guide or support page
+
+A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/docs.js`, in one of the groups: `character`, `world` or `quests`. A **support page** lives in `content/support/<id>.md` and is registered in `src/support/docs.js`.
+
+`<id>` is lowercase with dashes. It becomes the URL, `/guides/<id>/`, and is hard to change later because people link to it. If the user hasn't said which group it belongs in, or whether it's a guide or a support page, pick the obvious one and say so.
+
+## Steps
+
+1. **Write the content file.** Copy the structure of a similar existing page. The Markdown rules (also in `README.md`):
+   - `## ` and `### ` headings make the Contents sidebar.
+   - `#### ` headings make fold-out entries. Each runs until the next heading or a `---` line.
+   - Numbered lists become step panels, and `> ` quotes become callouts (a bold first line makes a warning).
+   - A bare YouTube URL on its own line becomes a video.
+   - Internal links and images start with `/`, for example `/support/faqs/#some-heading` or `/img/guides/<id>-1.webp`.
+   - Headings on one page must differ from each other, because two identical headings share one link.
+   - Start with a `# Title` line, then the intro paragraph shown in the page header. Use the same title as in `docs.js`.
+2. **Register it** in `docs.js` with `id`, `title`, a one-sentence `desc`, and either `image: true` or an `icon`. The icon must be a key of `PATHS` in `src/components/Icons.jsx`. To add a new one, write a 24×24 stroke path in the same thin style.
+
+   Optional flags:
+   - `search: true` adds a filter box over the entries. Use it for long lists of `####` entries.
+   - `open: true` shows the entries as open cards instead of fold-outs. Use it for short entries.
+   - `kind: 'cards'` with `noun` makes a JSON card browser, like Food and Dolls. That needs `content/guides/<id>.json` instead of `.md`; copy `food.json` or `dolls.json` for the shape.
+
+   Order in the list is the order on the hub page.
+3. **Pictures.** Convert each picture to WebP into `public/img/guides/` (or `public/img/support/`):
+   - hub card: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/card-<id>.webp --card` (16:9 crop, 900px wide);
+   - pictures inside the page: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/<id>-<n>.webp`.
+
+   Only use pictures the user supplied or that are already in the repo. If there is no card picture, use an `icon` instead of `image: true`.
+4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<id>/index.html`, which Vite picks up automatically. Commit it along with the rest.
+5. **Check**: `npm run check:content`, then the check-site skill limited to the new page and its hub at both widths, with `--shots`, for example `-- --pages /guides/,/guides/<id>/ --shots`. Look at the screenshots.
+
+   The nav search picks up new pages without any changes. Confirm it by searching for a word from the new page in the dev server, or by checking that `src/lib/searchData.js` still globs that content folder.
+
+## Renaming or removing
+
+- Change or delete the `docs.js` entry and the content file, then **delete the old `guides/<old-id>/` folder**. `gen:pages` never deletes, and the build would keep publishing the stale page.
+- Search `content/` for links to the old URL, or just run `npm run check:content`, which reports them.

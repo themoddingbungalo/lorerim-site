@@ -78,11 +78,15 @@ npm run dev      # dev server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the built dist/
 npm run gen:pages  # rewrite the support and guide pages' HTML files from their docs.js lists
+npm run check:content  # find broken links, duplicate headings and missing images in content/
+npm run check:site     # open every page in Chrome at phone and desktop size and report errors (run build first)
 ```
+
+`check:content` also runs on every deploy. If it finds a mistake (say, a link to a heading that was renamed), the deploy stops and the GitHub Actions log names the file and line to fix.
 
 ## Deploying
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main`. One-time setup in the GitHub repository: **Settings → Pages → Source: GitHub Actions**.
+The site lives in [themoddingbungalo/lorerim-site](https://github.com/themoddingbungalo/lorerim-site) and is served at https://themoddingbungalo.github.io/lorerim-site/. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main` (Pages is set to **Source: GitHub Actions**).
 
 The workflow passes the Pages base path to the build, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. To use `lorerim.com`, set it under Settings → Pages → Custom domain and add a `public/CNAME` file containing the domain.
 

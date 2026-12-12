@@ -305,6 +305,8 @@
   color: var(--text);
   font-family: 'Cascadia Code', Consolas, ui-monospace, monospace;
   font-size: 0.85em;
+  /* long file paths would otherwise run off a phone screen */
+  overflow-wrap: anywhere;
 }
 
 .callout {
