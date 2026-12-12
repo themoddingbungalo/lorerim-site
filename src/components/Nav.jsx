@@ -3,6 +3,7 @@ import { LINKS, NAV, url } from '../config.js';
 import { onScroll } from '../lib/scroll.js';
 import Emblem from './Emblem.jsx';
 import Icon from './Icons.jsx';
+import NavSearch from './NavSearch.jsx';
 
 export default function Nav({ current }) {
   const [solid, setSolid] = useState(false);
@@ -21,6 +22,8 @@ export default function Nav({ current }) {
         <Emblem core="lr" />
         <img className="nav__wordmark" src={url('img/wordmark-sm.webp')} alt="" width="360" height="99" />
       </a>
+
+      <NavSearch onOpen={() => setOpen(false)} />
 
       <ul className="nav__links">
         {NAV.map((item) => (

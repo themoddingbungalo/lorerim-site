@@ -1,0 +1,125 @@
+// The site-wide search index, built in the browser from the same markdown and JSON the pages render.
+// Loaded on demand (the first time someone uses the search box), so it costs nothing on page load.
+import { url } from '../config.js';
+import { slugify } from './slug.js';
+import { SUPPORT } from '../support/docs.js';
+import { ALL_GUIDES } from '../guides/docs.js';
+import readme from '../../content/readme.md?raw';
+
+const supportMd = import.meta.glob('../../content/support/*.md', { query: '?raw', import: 'default', eager: true });
+const guideMd = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
+const guideJson = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
+const byId = (files) => Object.fromEntries(Object.entries(files).map(([p, v]) => [p.match(/([^/]+)\.\w+$/)[1], v]));
+
+/** Markdown -> plain text. */
+const plain = (md) =>
+  md
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^\s*(>|[-*+]|\d+\.)\s+/gm, '')
+    .replace(/^\s*\|?[-:| ]+\|?\s*$/gm, '')
+    .replace(/[*_`#|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** One page's markdown -> sections, split at its ##, ### and #### headings. */
+function sections(md) {
+  const out = [];
+  let cur = { heading: '', id: '', lines: [] };
+  for (const line of md.split(/\r?\n/)) {
+    const m = line.match(/^(#{1,4})\s+(.+?)\s*#*\s*$/);
+    if (m && m[1].length > 1) {
+      out.push(cur);
+      const text = m[2].replace(/[*_`]/g, '');
+      cur = { heading: text, id: slugify(text), lines: [] };
+    } else if (!m) {
+      cur.lines.push(line);
+    }
+  }
+  out.push(cur);
+  return out
+    .map(({ heading, id, lines }) => ({ heading, id, text: plain(lines.join('\n')) }))
+    .filter((s) => s.heading || s.text);
+}
+
+function build() {
+  const pages = [];
+  pages.push({ page: 'ReadMe', href: url('readme/'), sections: sections(readme) });
+
+  const sup = byId(supportMd);
+  for (const d of SUPPORT) {
+    if (sup[d.id]) pages.push({ page: d.title, group: 'Support', href: url(`support/${d.id}/`), desc: d.desc, sections: sections(sup[d.id]) });
+  }
+
+  const gmd = byId(guideMd);
+  const gjson = byId(guideJson);
+  for (const g of ALL_GUIDES) {
+    const href = url(`guides/${g.id}/`);
+    if (gmd[g.id]) {
+      pages.push({ page: g.title, group: 'Guides', href, desc: g.desc, sections: sections(gmd[g.id]) });
+    } else if (gjson[g.id]) {
+      // Data guides (Food, Dolls): one section per card, linked to its category.
+      const data = gjson[g.id];
+      const secs = [{ heading: '', id: '', text: plain(data.intro || '') }];
+      for (const c of data.categories || []) {
+        for (const item of c.items || []) {
+          const rows = (item.rows || []).map((r) => r.t).join(' · ');
+          secs.push({ heading: item.name, id: slugify(c.title), text: plain(`${c.title}. ${rows}`) });
+        }
+      }
+      pages.push({ page: g.title, group: 'Guides', href, desc: g.desc, sections: secs });
+    }
+  }
+
+  // Flatten: one searchable record per section, plus one per page.
+  const records = [];
+  for (const p of pages) {
+    records.push({ page: p.page, group: p.group, heading: '', href: p.href, text: p.desc || p.sections[0]?.text || '' });
+    for (const s of p.sections) {
+      if (!s.heading) continue;
+      records.push({ page: p.page, group: p.group, heading: s.heading, href: `${p.href}#${s.id}`, text: s.text });
+    }
+  }
+  for (const r of records) {
+    r.hay = `${r.page} ${r.heading} ${r.text}`.toLowerCase();
+    r.head = `${r.page} ${r.heading}`.toLowerCase();
+  }
+  return records;
+}
+
+const RECORDS = build();
+
+/** Best matches for a query: every word must appear; title and heading hits rank first. */
+export function search(query, limit = 8) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const scored = [];
+  for (const r of RECORDS) {
+    if (!words.every((w) => r.hay.includes(w))) continue;
+    let score = 0;
+    for (const w of words) {
+      if (r.heading.toLowerCase().startsWith(w)) score += 6;
+      if (r.head.includes(w)) score += 4;
+      score += Math.min(3, r.text.toLowerCase().split(w).length - 1);
+    }
+    if (!r.heading) score += 1; // a whole page edges out a passing mention
+    scored.push({ r, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map(({ r }) => ({ ...r, snippet: snippet(r.text, words) }));
+}
+
+/** ~140 characters of text around the first matching word. */
+function snippet(text, words) {
+  const low = text.toLowerCase();
+  let at = -1;
+  for (const w of words) {
+    const i = low.indexOf(w);
+    if (i >= 0 && (at < 0 || i < at)) at = i;
+  }
+  if (at < 0) return text.slice(0, 140) + (text.length > 140 ? '…' : '');
+  const start = Math.max(0, at - 50);
+  const end = Math.min(text.length, start + 140);
+  return (start ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
+}

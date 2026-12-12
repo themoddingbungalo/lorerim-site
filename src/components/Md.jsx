@@ -3,14 +3,9 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { url } from '../config.js';
 import Icon from './Icons.jsx';
+import { slugify } from '../lib/slug.js';
 
-/** Heading text -> anchor id. Shared by the rendered headings and the table of contents. */
-export const slugify = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
+export { slugify };
 
 /** Flattens a heading's children (strings and elements) to plain text. */
 const textOf = (node) =>
