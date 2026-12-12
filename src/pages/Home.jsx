@@ -33,6 +33,18 @@ function Intro() {
   const media = useDrift();
   return (
     <section className="intro" id="about">
+      <div className="intro__bg">
+        <img
+          ref={media}
+          className="intro__img"
+          src={url(INTRO.image)}
+          alt={INTRO.imageAlt}
+          width="1100"
+          height="1218"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="wrap intro__grid">
         <div className="intro__text">
           <Reveal kind="fade" className="kicker">
@@ -54,18 +66,6 @@ function Intro() {
             ))}
           </ul>
         </div>
-        <Reveal kind="wipe" className="intro__media">
-          <img
-            ref={media}
-            className="intro__img"
-            src={url(INTRO.image)}
-            alt={INTRO.imageAlt}
-            width="1100"
-            height="1218"
-            loading="lazy"
-            decoding="async"
-          />
-        </Reveal>
       </div>
 
       <ul className="wrap stats">
