@@ -33,6 +33,25 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
   const [active, setActive] = useState(toc[0]?.id);
   const [query, setQuery] = useState('');
   const bar = useRef(null);
+  const tocList = useRef(null);
+  // The top-level section being read: the bar on small screens shows only those.
+  const section = useMemo(() => {
+    let cur = null;
+    for (const h of toc) {
+      if (h.level <= 2) cur = h.id;
+      if (h.id === active) break;
+    }
+    return cur;
+  }, [toc, active]);
+
+  // On small screens the contents are one sideways-scrolling bar: keep the current section in view.
+  useEffect(() => {
+    const ul = tocList.current;
+    const li = ul?.querySelector('.is-section');
+    if (!li || ul.scrollWidth <= ul.clientWidth) return;
+    const left = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
+    ul.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [section]);
 
   useEffect(
     () =>
@@ -95,13 +114,13 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
             </nav>
           )}
           {toc.length > 1 && (
-            <nav className="toc" aria-label="On this page">
+            <nav className="toc toc--page" aria-label="On this page">
               <p className="toc__title">
                 <Icon name="menu" size={15} /> On this page
               </p>
-              <ul>
+              <ul ref={tocList}>
                 {toc.map((h) => (
-                  <li key={h.id} className={`toc__l${h.level} ${h.id === active ? 'is-active' : ''}`}>
+                  <li key={h.id} className={`toc__l${h.level} ${h.id === active ? 'is-active' : ''} ${h.id === section ? 'is-section' : ''}`}>
                     <a href={`#${h.id}`}>{h.text}</a>
                   </li>
                 ))}

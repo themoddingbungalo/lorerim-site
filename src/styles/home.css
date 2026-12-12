@@ -200,7 +200,7 @@
 .intro {
   position: relative;
   z-index: 5;
-  padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 7vw, 6rem);
+  padding: max(clamp(4rem, 10vw, 9rem), calc(var(--nav-h) + 2.5rem)) 0 clamp(3rem, 7vw, 6rem);
 }
 
 /* The intro waits behind the hero, held at the top of the screen for the hero's whole pinned run
