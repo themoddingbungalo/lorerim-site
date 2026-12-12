@@ -162,7 +162,7 @@ export const COMMUNITY = {
   kicker: 'Join the LoreRim community',
   name: 'The Modding Bungalo',
   title: 'Help, modlists and modders',
-  image: 'img/bungalo.webp',
+  image: 'img/bungalo.svg',
   background: 'img/bungalo-gate.webp',
   intro:
     'The Modding Bungalo is the Discord server LoreRim calls home: a community of modders that hosts several Wabbajack lists, content creators and mod authors.',

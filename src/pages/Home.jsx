@@ -209,7 +209,7 @@ function Community() {
       <div ref={veil} className="community__veil" />
       <div className="wrap community__inner">
         <Reveal kind="wipe" className="community__logo">
-          <img src={url(COMMUNITY.image)} alt={COMMUNITY.name} width="200" height="200" loading="lazy" />
+          <img src={url(COMMUNITY.image)} alt={COMMUNITY.name} width="200" height="192" loading="lazy" />
         </Reveal>
         <Reveal kind="fade" className="kicker">
           {COMMUNITY.kicker}
