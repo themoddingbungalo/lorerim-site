@@ -161,13 +161,19 @@ export const CREATOR = {
 export const COMMUNITY = {
   kicker: 'Join the LoreRim community',
   name: 'The Modding Bungalo',
+  title: 'Help, modlists and modders',
   image: 'img/bungalo.webp',
   background: 'img/bungalo-gate.webp',
-  body: [
-    'The Modding Bungalo is a Discord server which has evolved into a community of modders who #keepmoddingfree, and now hosts several lists, content creators, mod authors and more.',
-    "Whether you're a veteran or new to modding, the lists there offer something for everyone, and the community is always ready to help you get started. Join to get support for LoreRim and many more modlists.",
+  intro:
+    'The Modding Bungalo is the Discord server LoreRim calls home: a community of modders that hosts several Wabbajack lists, content creators and mod authors.',
+  points: [
+    'Support for LoreRim, whether you are new to modding or a veteran',
+    'More modlists hosted there, with something for everyone',
+    'A community that is always ready to help you get started',
   ],
+  tag: '#keepmoddingfree',
   cta: 'Join the Discord',
+  site: 'Visit the website',
 };
 
 export const THANKS = [

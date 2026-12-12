@@ -14,6 +14,7 @@ export const LINKS = {
   planner: 'https://watchis.github.io/Lorerim-GigaPlannerPlus/',
   wabbajack: 'https://www.wabbajack.org/',
   discord: 'https://discord.gg/bungalo',
+  bungalo: 'https://themoddingbungalo.com',
 };
 
 export const NAV = [
@@ -23,7 +24,7 @@ export const NAV = [
 ];
 
 export const CREATOR_LINKS = [
-  { label: 'Discord', icon: 'chat', href: 'https://discord.gg/Tb5ETzBYjd' },
+  { label: 'Discord', icon: 'chat', href: LINKS.discord },
   { label: 'Ko-fi', icon: 'cup', href: 'https://ko-fi.com/biggieboss' },
   { label: 'YouTube', icon: 'play', href: 'https://www.youtube.com/channel/UCStyV65Kru6pNQ4YhVDvoYQ' },
 ];

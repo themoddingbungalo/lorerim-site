@@ -172,26 +172,39 @@ function Creator() {
 function Community() {
   const ref = useDrift();
   return (
-    <section className="community" id="community" ref={ref}>
+    <section className="community" id="community" ref={ref} aria-labelledby="community-title">
       <div className="community__bg" style={{ backgroundImage: `url(${url(COMMUNITY.background)})` }} />
+      <div className="community__glow" />
       <div className="wrap community__inner">
         <Reveal kind="wipe" className="community__logo">
-          <img src={url(COMMUNITY.image)} alt="" loading="lazy" />
+          <img src={url(COMMUNITY.image)} alt={COMMUNITY.name} width="200" height="200" loading="lazy" />
         </Reveal>
         <Reveal kind="fade" className="kicker">
           {COMMUNITY.kicker}
         </Reveal>
-        <Rise text={COMMUNITY.name} className="section-title" />
-        {COMMUNITY.body.map((text, i) => (
-          <Reveal as="p" delay={100 + i * 80} key={i}>
-            {text}
-          </Reveal>
-        ))}
-        <Reveal delay={280}>
+        <Rise text={COMMUNITY.title} className="section-title" id="community-title" />
+        <Reveal as="p" className="community__intro" delay={100}>
+          {COMMUNITY.intro}
+        </Reveal>
+        <ul className="community__points">
+          {COMMUNITY.points.map((text, i) => (
+            <Reveal as="li" delay={180 + i * 80} key={text}>
+              {text}
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal delay={420} className="community__actions">
           <a className="btn btn--solid" href={LINKS.discord} target="_blank" rel="noreferrer">
             <span>{COMMUNITY.cta}</span>
             <Icon name="out" size={16} />
           </a>
+          <a className="btn" href={LINKS.bungalo} target="_blank" rel="noreferrer">
+            <span>{COMMUNITY.site}</span>
+            <Icon name="out" size={16} />
+          </a>
+        </Reveal>
+        <Reveal kind="fade" delay={520} as="p" className="community__tag">
+          {COMMUNITY.tag}
         </Reveal>
       </div>
     </section>
