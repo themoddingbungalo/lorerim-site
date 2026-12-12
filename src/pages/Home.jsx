@@ -90,30 +90,72 @@ function Intro() {
   );
 }
 
+/** Spins the ring slowly with scroll and tilts the portrait toward the pointer. */
+function usePortraitMotion() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const off = onScroll((y, vh) => {
+      const top = el.getBoundingClientRect().top + y;
+      const p = clamp01((y + vh - top) / (el.offsetHeight + vh));
+      el.style.setProperty('--spin', `${((p - 0.5) * 50).toFixed(2)}deg`);
+    });
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return off;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      el.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    };
+    const leave = () => {
+      el.style.setProperty('--tx', 0);
+      el.style.setProperty('--ty', 0);
+    };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      off();
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+    };
+  }, []);
+  return ref;
+}
+
 function Creator() {
+  const portrait = usePortraitMotion();
   return (
-    <section className="creator" id="creator">
+    <section className="creator" id="creator" aria-labelledby="creator-title">
       <div className="wrap creator__grid">
-        <Reveal kind="wipe" className="creator__portrait">
-          <div className="diamond">
-            <img src={url(CREATOR.image)} alt={CREATOR.name} loading="lazy" />
-          </div>
-          <Emblem core={false} className="creator__ring" />
-        </Reveal>
+        <div ref={portrait} className="creator__stage">
+          <Reveal kind="wipe" className="creator__portrait">
+            <div className="creator__tilt">
+              <Emblem core={false} className="creator__ring" />
+              <div className="diamond">
+                <img src={url(CREATOR.image)} alt={CREATOR.imageAlt} width="460" height="460" loading="lazy" />
+              </div>
+            </div>
+          </Reveal>
+        </div>
         <div>
           <Reveal kind="fade" className="kicker">
             {CREATOR.kicker}
           </Reveal>
-          <Rise text={CREATOR.name} className="section-title" />
-          <Reveal as="blockquote" className="creator__quote" delay={80}>
-            “{CREATOR.quote}”
-          </Reveal>
+          <figure className="creator__quote">
+            <blockquote>
+              <Rise as="p" text={CREATOR.quote} className="section-title" />
+            </blockquote>
+            <Reveal as="figcaption" delay={120}>
+              <span aria-hidden="true">— </span>
+              <cite id="creator-title">{CREATOR.name}</cite>, {CREATOR.title}
+            </Reveal>
+          </figure>
           {CREATOR.body.map((text, i) => (
-            <Reveal as="p" delay={140 + i * 80} key={i}>
+            <Reveal as="p" delay={180 + i * 80} key={i}>
               {text}
             </Reveal>
           ))}
-          <Reveal kind="fade" delay={320} className="creator__links">
+          <Reveal kind="fade" delay={340} className="creator__links">
             {CREATOR_LINKS.map((link) => (
               <a className="btn btn--small" href={link.href} target="_blank" rel="noreferrer" key={link.label}>
                 <Icon name={link.icon} size={16} />

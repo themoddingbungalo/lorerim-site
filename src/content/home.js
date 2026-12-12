@@ -147,11 +147,14 @@ export const REQUIREMENTS = {
 export const CREATOR = {
   kicker: 'About the modlist creator',
   name: 'Biggie Boss',
-  quote: 'The #1 Modlist Enthusiast. I hate vanilla.',
+  // Shown large as the section's headline, credited to `name` and `title` underneath.
+  quote: 'I hate vanilla.',
+  title: 'The #1 Modlist Enthusiast',
   image: 'img/biggie.webp',
+  imageAlt: 'Biggie Boss avatar: a bearded warrior in a headband, painted in bright neon colours',
   body: [
-    'Biggie Boss is a modder, YouTuber and streamer primarily focused on Skyrim content, best known for videos and streams trying other modlists (mostly Wabbajack Skyrim lists).',
-    'In early 2024, having tested out multiple lists himself, Biggie released his first list, LoreRim, and has since streamed its development from version 1 to version 4.',
+    'Biggie Boss is a modder, YouTuber and streamer focused on Skyrim, best known for playing other Wabbajack modlists live on stream.',
+    'After testing list after list, he set out to build the one he wanted to play. LoreRim launched in early 2024, and he has streamed the development of every version since.',
   ],
 };
 

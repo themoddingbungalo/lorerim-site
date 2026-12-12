@@ -750,62 +750,103 @@
   align-items: center;
 }
 
+.creator__stage {
+  --tx: 0;
+  --ty: 0;
+  --spin: 0deg;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  perspective: 900px;
+}
+
 .creator__portrait {
   position: relative;
-  width: min(100%, 380px);
   aspect-ratio: 1;
-  margin-inline: auto;
+}
+
+.creator__tilt {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
+  transform: rotateX(calc(var(--ty) * -14deg)) rotateY(calc(var(--tx) * 14deg));
+  transition: transform 0.6s var(--ease);
+}
+
+.creator__tilt > * {
+  grid-area: 1 / 1;
 }
 
 .diamond {
-  width: 44%;
+  width: 52%;
   aspect-ratio: 1;
   overflow: hidden;
-  transform: rotate(45deg);
+  transform: translate(calc(var(--tx) * 10px), calc(var(--ty) * 10px)) rotate(45deg);
   border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  transition: transform 0.6s var(--ease);
 }
 
 .diamond img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: rotate(-45deg) scale(1.42);
-  filter: saturate(0.75);
+  filter: saturate(0.8);
   transition: filter 0.5s, transform 0.8s var(--ease);
 }
 
-.creator__portrait:hover .diamond img {
+.creator__stage:hover .diamond img {
   filter: none;
-  transform: rotate(-45deg) scale(1.52);
+  transform: rotate(-45deg) scale(1.5);
 }
 
 .creator__ring {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   color: var(--text);
-  translate: 0 -4%;
+  opacity: 0.85;
   pointer-events: none;
+  rotate: var(--spin);
+  translate: calc(var(--tx) * -14px) calc(var(--ty) * -14px);
+  transition: translate 0.6s var(--ease);
   animation: float 7s ease-in-out infinite;
 }
 
 @keyframes float {
   50% {
-    transform: translateY(-8px) rotate(1.5deg);
+    transform: translateY(-8px);
   }
 }
 
 .creator__quote {
-  margin: 0 0 1.4rem;
-  padding-left: 1.2rem;
-  border-left: 1px solid var(--gold);
-  color: var(--gold);
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  margin: 0 0 1.6rem;
+}
+
+.creator__quote blockquote {
+  margin: 0;
+}
+
+.creator__quote .section-title {
+  margin: 0 0 0.35em;
+  color: var(--text);
   font-weight: 300;
-  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.creator__quote figcaption {
+  color: var(--gold);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.creator__quote cite {
+  color: var(--text);
+  font-style: normal;
+  font-weight: 500;
 }
 
 .creator__links {
@@ -820,8 +861,8 @@
     grid-template-columns: 1fr;
   }
 
-  .creator__portrait {
-    width: min(70%, 300px);
+  .creator__stage {
+    width: min(78%, 320px);
   }
 }
 
