@@ -169,12 +169,44 @@ function Creator() {
   );
 }
 
+/**
+ * The gate "opens" as the section scrolls in: the picture zooms out and a dark veil lifts, then
+ * a warm glow takes over. Browsers with CSS scroll-driven animations do this in home.css, in step
+ * with the scroll itself; this script is the fallback and writes transforms and opacity straight
+ * onto the layers.
+ */
+function useGate() {
+  const section = useRef(null);
+  const bg = useRef(null);
+  const veil = useRef(null);
+  const glow = useRef(null);
+  useEffect(() => {
+    if (window.CSS?.supports?.('animation-timeline: view()')) return undefined;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return onScroll((y, vh) => {
+      const el = section.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
+      const drift = clamp01((vh - r.top) / (r.height + vh)) - 0.5;
+      const shut = still ? 0 : clamp01(-drift * 2);
+      bg.current.style.transform = `translate3d(0, ${(drift * -14).toFixed(2)}%, 0) scale(${(1 + shut * 0.25).toFixed(4)})`;
+      veil.current.style.opacity = shut.toFixed(3);
+      glow.current.style.opacity = (1 - shut).toFixed(3);
+    });
+  }, []);
+  return { section, bg, veil, glow };
+}
+
 function Community() {
-  const ref = useDrift();
+  const { section, bg, veil, glow } = useGate();
   return (
-    <section className="community" id="community" ref={ref} aria-labelledby="community-title">
-      <div className="community__bg" style={{ backgroundImage: `url(${url(COMMUNITY.background)})` }} />
-      <div className="community__glow" />
+    <section className="community" id="community" ref={section} aria-labelledby="community-title">
+      <div ref={bg} className="community__bg" style={{ backgroundImage: `url(${url(COMMUNITY.background)})` }} />
+      <div ref={glow} className="community__glow">
+        <i />
+      </div>
+      <div ref={veil} className="community__veil" />
       <div className="wrap community__inner">
         <Reveal kind="wipe" className="community__logo">
           <img src={url(COMMUNITY.image)} alt={COMMUNITY.name} width="200" height="200" loading="lazy" />

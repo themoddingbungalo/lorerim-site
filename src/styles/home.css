@@ -867,10 +867,9 @@
 }
 
 /* ---- Community ---- */
-/* The gate "opens" as the section scrolls in: --drift runs -0.5 (entering) to 0 (centred) to 0.5,
-   so --shut is 1 on the way in and 0 from the middle on. */
+/* The gate opens as the section scrolls in (see useGate in Home.jsx). Every moving layer only
+   changes transform or opacity, so the browser can move it without repainting. */
 .community {
-  --shut: clamp(0, calc(var(--drift, 0) * -2), 1);
   position: relative;
   overflow: hidden;
   padding: clamp(5rem, 12vw, 10rem) 0;
@@ -883,7 +882,6 @@
   inset: -15% 0;
   background: center / cover no-repeat;
   filter: saturate(0.85) brightness(0.7);
-  transform: translateY(calc(var(--drift, 0) * -14%)) scale(calc(1 + var(--shut) * 0.35));
   will-change: transform;
 }
 
@@ -891,17 +889,109 @@
 .community__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 28% 42% at 50% 42%, rgba(255, 170, 80, 0.32), transparent 70%);
-  mix-blend-mode: screen;
-  opacity: calc(1 - var(--shut));
-  animation: gate-pulse 6s ease-in-out infinite;
   pointer-events: none;
+  will-change: opacity;
+}
+
+.community__glow i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 28% 42% at 50% 42%, rgba(255, 170, 80, 0.2), transparent 70%);
+  animation: gate-pulse 6s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 @keyframes gate-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
   50% {
+    opacity: 1;
     transform: scale(1.08);
-    filter: brightness(1.35);
+  }
+}
+
+/* the dark that lifts as the gate opens */
+.community__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(19, 19, 21, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Scroll-driven version: runs in step with the scroll, so the zoom never trails behind it.
+   The view timeline goes 0% (section top enters at the bottom) to 100% (bottom leaves at the top);
+   the gate is fully open from 50%, when the section is centred. */
+@supports (animation-timeline: view()) {
+  .community {
+    view-timeline: --gate block;
+  }
+
+  .community__bg,
+  .community__veil,
+  .community__glow {
+    animation: linear both;
+    animation-timeline: --gate;
+  }
+
+  .community__bg {
+    animation-name: gate-open;
+  }
+
+  .community__veil {
+    animation-name: gate-veil;
+  }
+
+  .community__glow {
+    animation-name: gate-light;
+  }
+
+  @keyframes gate-open {
+    0% {
+      transform: translate3d(0, 7%, 0) scale(1.25);
+    }
+
+    50% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+      transform: translate3d(0, -7%, 0) scale(1);
+    }
+  }
+
+  @keyframes gate-veil {
+    0% {
+      opacity: 1;
+    }
+
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes gate-light {
+    0% {
+      opacity: 0;
+    }
+
+    50%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .community__bg,
+    .community__veil,
+    .community__glow {
+      animation: none;
+    }
   }
 }
 
@@ -912,14 +1002,8 @@
   background:
     linear-gradient(to bottom, var(--bg), transparent 30%, transparent 70%, var(--bg)),
     radial-gradient(ellipse 60% 45% at 50% 64%, rgba(19, 19, 21, 0.6), transparent),
-    rgba(19, 19, 21, calc(0.45 + var(--shut) * 0.45));
+    rgba(19, 19, 21, 0.45);
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .community {
-    --shut: 0;
-  }
 }
 
 .community__inner {
@@ -974,8 +1058,7 @@
 .community__points li {
   padding: 1.3rem 1.2rem;
   border: 1px solid var(--line);
-  background: rgba(19, 19, 21, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(19, 19, 21, 0.8);
   line-height: 1.5;
   font-size: 0.95rem;
 }
@@ -988,6 +1071,11 @@
   margin: 0 auto 0.8rem;
   border: 1px solid var(--gold);
   transform: rotate(45deg);
+}
+
+/* no backdrop blur here: re-blurring the moving gate every frame is what makes scrolling stutter */
+.community .btn {
+  backdrop-filter: none;
 }
 
 .community__actions {
