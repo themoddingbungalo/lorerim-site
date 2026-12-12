@@ -255,7 +255,10 @@ export default function Home() {
       <Nav />
       <Hero />
       <main>
-        <Intro />
+        {/* held in place behind the hero until it has opened onto it (home.css) */}
+        <div className="intro-hold">
+          <Intro />
+        </div>
         <Chapters />
         <Requirements />
         <Creator />

@@ -201,13 +201,25 @@
   padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 7vw, 6rem);
 }
 
-/* The intro sits right behind the last screen of the hero's pinned run. As the camera passes through
-   the mark, a diamond opens in the hero from the middle (--open, 0 to 1 over the second half of the
-   run) and the section is already there behind it. */
+/* The intro waits behind the hero, held at the top of the screen for the hero's whole pinned run
+   (it starts where the hero starts and sticks; the holder's spacer is the run's length). As the
+   camera passes through the mark, a diamond opens in the hero from the middle (--open, 0 to 1 over
+   the second half of the run) onto the section, which only moves once you scroll past the hero. */
 @media (prefers-reduced-motion: no-preference) {
+  .intro-hold {
+    margin-top: -220vh;
+    min-height: 220vh;
+  }
+
+  .intro-hold::after {
+    content: '';
+    display: block;
+    height: calc(220vh - 100svh);
+  }
+
   .intro {
-    margin-top: -100vh;
-    margin-top: -100svh;
+    position: sticky;
+    top: 0;
   }
 
   .hero {
