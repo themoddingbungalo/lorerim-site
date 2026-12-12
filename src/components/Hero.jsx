@@ -54,7 +54,7 @@ export default function Hero() {
 
         <div className="hero__content">
           <div className="hero__slot" ref={slot}>
-            <Emblem core="lr" className="hero__emblem" />
+            <Emblem core={false} className="hero__emblem" />
           </div>
           <h1 className="hero__title">
             <img src={url('img/wordmark.webp')} alt="LoreRim" width="1708" height="469" />

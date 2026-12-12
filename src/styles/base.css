@@ -289,7 +289,9 @@ ul {
   text-decoration: none;
 }
 
+/* Desktop shows the wordmark; small screens show the LR mark instead. */
 .nav__brand .emblem {
+  display: none;
   font-size: 2.6rem;
   transition: transform 0.6s var(--ease);
 }
@@ -301,7 +303,22 @@ ul {
 .nav__wordmark {
   display: block;
   width: auto;
-  height: 1.45rem;
+  height: 1.6rem;
+  transition: opacity 0.3s;
+}
+
+.nav__brand:hover .nav__wordmark {
+  opacity: 0.85;
+}
+
+@media (max-width: 820px) {
+  .nav__brand .emblem {
+    display: block;
+  }
+
+  .nav__wordmark {
+    display: none;
+  }
 }
 
 .nav__links {

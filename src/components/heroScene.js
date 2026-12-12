@@ -1,8 +1,7 @@
-// The hero's WebGL layer: the extruded diamond mark, the wordmark's "LR" inside it, and drifting snow.
+// The hero's WebGL layer: the extruded diamond mark and drifting snow.
 // Lazy-loaded by Hero.jsx so three.js stays out of the first paint.
 import * as THREE from 'three';
 import { STROKES, outline } from './emblemShape.js';
-import { LR_GLYPHS } from './lrShape.js';
 
 const SNOW = 1100;
 const BOX = { x: 14, y: 8, z: 12 }; // half extents of the snow volume
@@ -46,52 +45,7 @@ function buildEmblem() {
     return mesh;
   });
 
-  // The "LR" monogram, extruded and set slightly in front of the strokes (like the old favicon).
-  const LR_H = 0.98;
-  const toVecs = (pts) => pts.map(([x, y]) => new THREE.Vector2(x * LR_H, y * LR_H));
-  const lrShapes = LR_GLYPHS.map(({ outer, holes }) => {
-    const shape = new THREE.Shape(toVecs(outer));
-    holes.forEach((h) => shape.holes.push(new THREE.Path(toVecs(h))));
-    return shape;
-  });
-  const LR_DEPTH = 0.12;
-  const coreGeo = new THREE.ExtrudeGeometry(lrShapes, {
-    depth: LR_DEPTH,
-    bevelEnabled: true,
-    bevelThickness: 0.025,
-    bevelSize: 0.012,
-    bevelSegments: 2,
-  });
-  coreGeo.translate(0, 0, 0.1);
-  // Silver faces with near-black sides and bevels: the wordmark's own look, which also keeps the
-  // letters readable against the silver strokes. ExtrudeGeometry groups: 0 = faces, 1 = sides.
-  const core = new THREE.Mesh(coreGeo, [
-    new THREE.MeshStandardMaterial({
-      color: 0xf4f6f8,
-      emissive: 0x6a7176,
-      emissiveIntensity: 0.55,
-      metalness: 0.4,
-      roughness: 0.24,
-      transparent: true,
-      opacity: 0,
-    }),
-    new THREE.MeshStandardMaterial({
-      color: 0x1a1d20,
-      metalness: 0.4,
-      roughness: 0.5,
-      transparent: true,
-      opacity: 0,
-    }),
-  ]);
-  // A dark drop edge behind, like the wordmark's shadow.
-  const edge = new THREE.Mesh(
-    coreGeo,
-    new THREE.MeshBasicMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0 })
-  );
-  edge.position.set(0.03, -0.035, -0.04);
-  core.add(edge);
-  group.add(core);
-  return { group, strokes, core, edge };
+  return { group, strokes };
 }
 
 function buildSnow(pixelRatio) {
@@ -167,7 +121,7 @@ export function createHeroScene(canvas, slot) {
   cold.position.set(3, -2, 3);
   scene.add(cold);
 
-  const { group, strokes, core, edge } = buildEmblem();
+  const { group, strokes } = buildEmblem();
   scene.add(group);
   const snow = buildSnow(pixelRatio);
   scene.add(snow.points);
@@ -231,7 +185,6 @@ export function createHeroScene(canvas, slot) {
       mesh.position.set(-dx * (1 - k) * 1.1, -dy * (1 - k) * 1.1, 0);
       mesh.material.opacity = k;
     });
-    const coreIn = smooth(1.1, 1.9, intro);
 
     // Scrolling flies the camera through the open diamond.
     const p = progress;
@@ -242,12 +195,6 @@ export function createHeroScene(canvas, slot) {
     group.rotation.y = (Math.sin(time * 0.45) * 0.22 + pointer.x * 0.4) * calm;
     group.rotation.x = (Math.sin(time * 0.31) * 0.06 + pointer.y * 0.18) * calm;
 
-    core.rotation.y = Math.sin(time * 0.6) * 0.18;
-    core.position.y = Math.sin(time * 0.9) * 0.02;
-    const coreK = coreIn * (1 - smooth(0.05, 0.45, p));
-    core.scale.setScalar(Math.max(0.0001, coreK));
-    core.material.forEach((m) => (m.opacity = coreK));
-    edge.material.opacity = coreK;
 
     snow.mat.uniforms.uTime.value = time;
     snow.mat.uniforms.uFade.value = 1 - smooth(0.55, 1, p);
