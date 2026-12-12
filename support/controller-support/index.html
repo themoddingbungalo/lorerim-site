@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#131315" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Inline so the dark ground and the fade-in apply before the stylesheet loads (no white flash) -->
+    <style>
+      html { background: #131315; color-scheme: dark; }
+      #root { animation: page-in 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; transition: opacity 0.26s ease; }
+      html.is-leaving #root { opacity: 0; }
+      @keyframes page-in { from { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { #root { animation: none; } }
+    </style>
     <title>Controller Support — LoreRim Support</title>
     <meta name="description" content="Setting up a controller with Complete Controller Setup and picking a layout." />
     <meta property="og:type" content="website" />

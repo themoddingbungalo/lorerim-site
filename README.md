@@ -90,7 +90,7 @@ To add a page, create `<name>/index.html` and `src/<name>.jsx`, then register th
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
 - **Pages not rebuilt yet** (Guides) link to the live site from `src/config.js`. Point them at the new pages as those are built.
 - **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages) and `support.css` the pages.
-- **Motion**: `src/components/Reveal.jsx` has the scroll reveals (`Reveal`, `Rise`, `Count`); `src/lib/scroll.js` is the one shared scroll listener behind the parallax and the pinned hero. Everything respects the reduced-motion system setting.
+- **Motion**: `src/components/Reveal.jsx` has the scroll reveals (`Reveal`, `Rise`, `Count`); `src/lib/scroll.js` is the one shared scroll listener behind the parallax and the pinned hero. Pages fade out and in on navigation (`src/lib/transition.js`, plus a small inline `<style>` in each HTML file that paints the dark background before the stylesheet arrives). Everything respects the reduced-motion system setting.
 - **The 3D mark** in the hero is built in code (`src/components/heroScene.js`, three.js) from the same stroke list as the flat SVG logo (`src/components/emblemShape.js`), so there is no model file. It loads after first paint; without WebGL the SVG stays.
 
 ### Brand
