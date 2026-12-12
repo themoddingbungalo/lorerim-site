@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ReadMe page: header, contents sidebar and the rendered markdown.
+   Markdown pages (ReadMe, support): header, sidebar and the rendered markdown.
    ========================================================================== */
 
 .progress {
@@ -57,16 +57,21 @@
   animation: doc-in 0.9s var(--ease) 0.2s both;
 }
 
-/* ---- Contents ---- */
-.toc {
+/* ---- Sidebar: sibling pages and contents ---- */
+.doc__side {
   position: sticky;
   top: calc(var(--nav-h) + 1.5rem);
   max-height: calc(100vh - var(--nav-h) - 3rem);
   overflow-y: auto;
+  display: grid;
+  gap: 1rem;
+  scrollbar-width: thin;
+}
+
+.toc {
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--panel);
-  scrollbar-width: thin;
 }
 
 .toc__title {
@@ -120,7 +125,7 @@
     grid-template-columns: 1fr;
   }
 
-  .toc {
+  .doc__side {
     position: static;
     max-height: none;
   }
@@ -308,12 +313,8 @@
 }
 
 .md td:first-child {
-  color: var(--accent);
-  filter: brightness(1.3);
-  font-size: 0.8125rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--text);
+  font-weight: 500;
 }
 
 .md tbody tr:hover {
@@ -382,4 +383,30 @@
 
 .video button:hover .video__play {
   background: var(--select);
+}
+
+.md img {
+  margin: 1.6em 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kicker a:hover {
+  color: var(--text);
+}
+
+.kicker__sep {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+[hidden] {
+  display: none !important;
 }

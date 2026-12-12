@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { url } from '../config.js';
+import Icon from './Icons.jsx';
 
 /** Heading text -> anchor id. Shared by the rendered headings and the table of contents. */
 export const slugify = (text) =>
@@ -31,6 +33,9 @@ export function headings(md) {
   });
   return out;
 }
+
+/** A link or image path starting with "/" points inside this site, wherever it is hosted. */
+const local = (href = '') => (href.startsWith('/') ? url(href) : href);
 
 const youtubeId = (href = '') => {
   const m = href.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
@@ -79,10 +84,13 @@ const components = {
   a({ href = '', children }) {
     const external = /^https?:/.test(href);
     return (
-      <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+      <a href={local(href)} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
         {children}
       </a>
     );
+  },
+  img({ src = '', alt = '' }) {
+    return <img src={local(src)} alt={alt} loading="lazy" />;
   },
   // A paragraph that is nothing but a YouTube link becomes an embedded video.
   p({ node, children }) {
@@ -102,12 +110,118 @@ const components = {
   },
 };
 
-export default function Md({ children }) {
+const Markdown = ({ children }) => (
+  <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    {children}
+  </ReactMarkdown>
+);
+
+/**
+ * Splits markdown into plain runs and fold-outs. A `#### ` heading starts a fold-out that runs
+ * to the next heading of level 1-4 or a `---` line.
+ */
+function segments(md) {
+  const out = [];
+  let cur = { type: 'md', lines: [] };
+  let fenced = false;
+  const push = () => {
+    const text = cur.lines.join('\n').trim();
+    if (cur.type === 'fold' || text) out.push({ type: cur.type, title: cur.title, text });
+  };
+  md.split('\n').forEach((raw) => {
+    const line = raw.replace(/\r$/, '');
+    if (line.startsWith('```')) fenced = !fenced;
+    const fold = !fenced && line.match(/^####\s+(.+?)\s*$/);
+    const ends = !fenced && cur.type === 'fold' && (/^#{1,3}\s/.test(line) || /^---+\s*$/.test(line));
+    if (fold) {
+      push();
+      cur = { type: 'fold', title: fold[1], lines: [] };
+    } else if (ends) {
+      push();
+      cur = { type: 'md', lines: /^---/.test(line) ? [] : [line] };
+    } else {
+      cur.lines.push(line);
+    }
+  });
+  push();
+  return out;
+}
+
+function Fold({ title, text, hit }) {
+  const id = slugify(title.replace(/[*_`]/g, ''));
+  const ref = useRef(null);
+  // A link straight to this entry (#its-id) opens it.
+  useEffect(() => {
+    const open = () => {
+      if (decodeURIComponent(window.location.hash.slice(1)) === id && ref.current) {
+        ref.current.open = true;
+        ref.current.scrollIntoView({ block: 'start' });
+      }
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, [id]);
+  return (
+    <details className="fold" id={id} ref={ref} hidden={!hit}>
+      <summary>
+        <i className="fold__mark" />
+        <span>
+          <ReactMarkdown allowedElements={['code', 'em', 'strong']} unwrapDisallowed>
+            {title}
+          </ReactMarkdown>
+        </span>
+        <Icon name="down" size={16} />
+      </summary>
+      <div className="fold__body">
+        <Markdown>{text}</Markdown>
+      </div>
+    </details>
+  );
+}
+
+/**
+ * Renders markdown.
+ *   folds  treat `#### ` headings as fold-out entries (FAQs, known issues)
+ *   query  with folds: only show the entries containing this text
+ */
+export default function Md({ children, folds = false, query = '' }) {
+  const parts = useMemo(() => (folds ? segments(children) : null), [children, folds]);
+  if (!parts) {
+    return (
+      <div className="md">
+        <Markdown>{children}</Markdown>
+      </div>
+    );
+  }
+
+  const q = query.trim().toLowerCase();
+  const hit = (p) => !q || `${p.title}\n${p.text}`.toLowerCase().includes(q);
+  const any = parts.some((p) => p.type === 'fold' && hit(p));
+
+  // Consecutive fold-outs share one panel.
+  const groups = [];
+  parts.forEach((p) => {
+    const last = groups[groups.length - 1];
+    if (p.type === 'fold' && last?.type === 'folds') last.items.push(p);
+    else groups.push(p.type === 'fold' ? { type: 'folds', items: [p] } : p);
+  });
+
   return (
     <div className="md">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {children}
-      </ReactMarkdown>
+      {groups.map((g, i) =>
+        g.type === 'folds' ? (
+          <div className="folds" key={i} hidden={!g.items.some(hit)}>
+            {g.items.map((p) => (
+              <Fold key={p.title} title={p.title} text={p.text} hit={hit(p)} />
+            ))}
+          </div>
+        ) : (
+          // While searching, only the matching entries are listed: section headings would sit empty.
+          !q && <Markdown key={i}>{g.text}</Markdown>
+        )
+      )}
+      {q && !any && <p className="md__empty">Nothing matches “{query.trim()}”. Try another word, or ask on Discord.</p>}
     </div>
   );
 }

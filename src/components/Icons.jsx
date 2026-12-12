@@ -8,6 +8,14 @@ const PATHS = {
   down: 'M6 9l6 6 6-6',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.5 4.5',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.5v.5',
+  gamepad:
+    'M7 8h10a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.5L14.5 14h-5l-1 1.5A3 3 0 0 1 3 14v-2a4 4 0 0 1 4-4zM8 10.5v3M6.5 12h3M16 11.5h.01M17.5 13h.01',
+  gauge: 'M4 16a8 8 0 1 1 16 0M12 16l4-5M4 19h16',
+  alert: 'M12 4l9 15H3zM12 10v4M12 16.5v.5',
+  sliders: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
+  save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',
 };
 
 export default function Icon({ name, size = 18, className = '' }) {

@@ -99,7 +99,7 @@ export default function Requirements() {
           <a href={LINKS.readme}>
             <Key>Enter</Key> Full install guide
           </a>
-          <a href={LINKS.faq} target="_blank" rel="noreferrer">
+          <a href={LINKS.faq}>
             <Key>F</Key> FAQs
           </a>
           <a href={LINKS.discord} target="_blank" rel="noreferrer">

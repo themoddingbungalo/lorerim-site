@@ -61,7 +61,7 @@ Prior to installing LoreRim, please complete the following steps.
 6. Fully disable OneDrive and any other programs which hook into user file areas.
 7. Reinstall Skyrim into a location that is not Program Files. Somewhere like `C:\Games` is a good location. If you only have one drive, look into LostDragonist's [SteamLibrary tool](https://github.com/LostDragonist/steam-library-setup-tool/wiki/Usage-Guide).
 8. Start the game once and let it do the graphics check. Do not worry about the settings, as they will be replaced during installation.
-9. Launch the game to the main menu and allow it to download the paid addon files. **Do not verify your game files.** If you are having trouble with installing Creation Club content, check out our [missing downloads guide](https://lorerim.com/support/missing-downloads/).
+9. Launch the game to the main menu and allow it to download the paid addon files. **Do not verify your game files.** If you are having trouble with installing Creation Club content, check out our [missing downloads guide](/support/known-issues/#missing-manual-downloads).
 10. Remove or disable any 3rd party antivirus such as MalwareBytes or Webroot. These will mess with the installation and, in the case of the latter, cause more problems than they solve.
 
 ### Wabbajack Installation

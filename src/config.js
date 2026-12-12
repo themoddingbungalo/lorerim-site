@@ -12,7 +12,8 @@ const LIVE = 'https://www.lorerim.com';
 export const LINKS = {
   home: url(''),
   readme: url('readme/'),
-  faq: `${LIVE}/support/faqs`,
+  support: url('support/'),
+  faq: url('support/faqs/'),
   guides: `${LIVE}/guides/character`,
   planner: 'https://watchis.github.io/Lorerim-GigaPlannerPlus/',
   wabbajack: 'https://www.wabbajack.org/',
@@ -22,7 +23,7 @@ export const LINKS = {
 export const NAV = [
   { label: 'ReadMe', href: LINKS.readme },
   { label: 'Guides', href: LINKS.guides, external: true },
-  { label: 'Support', href: LINKS.faq, external: true },
+  { label: 'Support', href: LINKS.support },
   { label: 'GigaPlanner', href: LINKS.planner, external: true },
 ];
 

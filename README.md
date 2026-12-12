@@ -9,6 +9,7 @@ You do not need to know React to change what the site says.
 | What                          | Where                  | Format           |
 | ----------------------------- | ---------------------- | ---------------- |
 | The ReadMe / install guide    | `content/readme.md`    | Markdown         |
+| Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
 | Images                        | `public/img/`          | WebP             |
@@ -35,6 +36,23 @@ This is ordinary Markdown. Edit it on GitHub or in any editor, commit, and the s
   ```
 
 - Tables, **bold**, `code` and links work as usual.
+- A link or image path that starts with `/` points inside this site, e.g. `[FAQs](/support/faqs/)` or `![Steam menu](/img/support/steam-manage.webp)` (a file in `public/img/support/`).
+
+### Support pages (`content/support/`)
+
+One Markdown file per page, with everything above plus one extra:
+
+- A `#### ` heading starts a **fold-out entry**: the heading is the row you click, and everything up to the next heading (or a `---` line) is what opens. This is how each FAQ and known issue is written:
+
+  ```markdown
+  #### How do I make potions?
+
+  You need empty bottles. You can find them, buy them, or get them back from using potions.
+  ```
+
+  Each entry can be linked to directly, e.g. `/support/faqs/#how-do-i-make-potions`.
+
+To **add a support page**: create `content/support/<id>.md`, add it to the list in `src/support/docs.js` (title, description, icon, and `search: true` if it should have a search box over its fold-outs), then run `npm run gen:pages` and commit the new `support/<id>/index.html` with it.
 
 ## Running it locally
 
@@ -45,6 +63,7 @@ npm install
 npm run dev      # dev server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the built dist/
+npm run gen:pages  # rewrite the support pages' HTML files from src/support/docs.js
 ```
 
 ## Deploying
@@ -61,12 +80,16 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 | ---------- | ------------------- | ---------------- | ---------------------- |
 | `/`        | `index.html`        | `src/main.jsx`   | `src/pages/Home.jsx`   |
 | `/readme/` | `readme/index.html` | `src/readme.jsx` | `src/pages/Readme.jsx` |
+| `/support/` | `support/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (the hub) |
+| `/support/<id>/` | `support/<id>/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (one page) |
+
+The ReadMe and every support page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 
 To add a page, create `<name>/index.html` and `src/<name>.jsx`, then register the HTML file in `vite.config.js`.
 
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
-- **Pages not rebuilt yet** (Guides, Support) link to the live site from `src/config.js`. Point them at the new pages as those are built.
-- **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css` and `readme.css` the pages.
+- **Pages not rebuilt yet** (Guides) link to the live site from `src/config.js`. Point them at the new pages as those are built.
+- **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages) and `support.css` the pages.
 - **Motion**: `src/components/Reveal.jsx` has the scroll reveals (`Reveal`, `Rise`, `Count`); `src/lib/scroll.js` is the one shared scroll listener behind the parallax and the pinned hero. Everything respects the reduced-motion system setting.
 - **The 3D mark** in the hero is built in code (`src/components/heroScene.js`, three.js) from the same stroke list as the flat SVG logo (`src/components/emblemShape.js`), so there is no model file. It loads after first paint; without WebGL the SVG stays.
 
