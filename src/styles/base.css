@@ -260,7 +260,8 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: var(--gutter);
+  /* Same column as the page content (.wrap): the bar spans the screen, its contents don't. */
+  padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
   border-bottom: 1px solid transparent;
   transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
 }

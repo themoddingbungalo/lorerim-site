@@ -325,6 +325,8 @@
 }
 
 .stats {
+  position: relative;
+  z-index: 1; /* above the section's picture, like the text column */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: clamp(3rem, 7vw, 6rem);
@@ -332,6 +334,7 @@
 
 .stats li {
   padding: 2rem 1.5rem;
+  background: rgba(19, 19, 21, 0.72); /* the dragon picture runs behind the row: keep it readable */
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -353,7 +356,7 @@
 }
 
 .stats li > span {
-  color: var(--muted);
+  color: var(--dim);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
