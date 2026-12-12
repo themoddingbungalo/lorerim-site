@@ -23,7 +23,7 @@ export const INTRO = {
   ],
   body2:
     'Every single aspect of the game has been overhauled and modernized. Cities are bigger. Forests are lush. Enemies and areas from previous games are re-introduced. The list is heavily focused on immersion, role-playing and progression, while staying true to lore.',
-  image: 'img/tavern.webp',
+  image: 'img/intro.webp',
   stats: [
     { text: 'Hundreds', label: 'of custom addons and patches' },
     { value: 2, label: 'profiles: Default and Ultra' },

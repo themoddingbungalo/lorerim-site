@@ -229,6 +229,8 @@
   background: center / cover no-repeat;
   transform: translateY(calc(var(--drift, 0) * -16%));
   will-change: transform;
+  /* the night shot is very dark; lift it a little so the dragon reads */
+  filter: brightness(1.25) contrast(1.04);
 }
 
 .stats {
