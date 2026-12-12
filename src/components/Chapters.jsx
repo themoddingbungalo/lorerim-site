@@ -83,7 +83,7 @@ export default function Chapters() {
             <Reveal as="p" className="chapter__lead" delay={120}>
               {c.lead}
             </Reveal>
-            <ul className="chapter__points">
+            <ul className="points">
               {c.points.map(([label, text], k) => (
                 <Reveal as="li" delay={180 + k * 70} key={label}>
                   <b>{label}</b>

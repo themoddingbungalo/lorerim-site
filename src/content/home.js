@@ -102,18 +102,30 @@ export const CHAPTERS = [
 
 export const REQUIREMENTS = {
   kicker: 'Before you install',
-  title: 'Performance, Requirements & Stability',
-  body: [
-    'LoreRim has been optimized and bugfixed by hand for the smoothest and most playable ultra-modded experience possible. Meshes are checked so polygon counts never tank FPS for little visual gain. Texture sizes are chosen by how the texture is actually applied in the world. Custom edits reduce draw calls, and hundreds of files are packed into BSAs for VRAM optimization.',
+  title: 'Will it run?',
+  lead: 'Hand-optimised so an ultra-modded Skyrim still plays smoothly.',
+  // [label, text]: short points under the lead
+  points: [
+    ['Lean meshes', 'Polygon counts are checked so they never cost FPS for little visual gain.'],
+    ['Smart textures', 'Sizes are chosen by how each texture is actually seen in the world.'],
+    ['Packed for VRAM', 'Custom edits cut draw calls, and hundreds of files are packed into BSAs.'],
   ],
-  // The essentials, whatever profile you pick.
+  // Needed whatever profile you pick (from the ReadMe). href is optional.
   essentials: [
     { name: 'Skyrim Anniversary Edition', note: 'Legal Steam copy, English, latest version' },
-    { name: 'Visual C++ and .NET Runtime', note: 'Latest versions, even if you think you have them' },
-    { name: 'Pagefile', note: '40 GB minimum' },
-    { name: 'Memory', note: '16 GB of RAM' },
-    { name: 'Processor', note: '11th gen Intel i7 or AMD equivalent, or better' },
-    { name: 'Graphics memory', note: 'Roughly 16 GB for Ultra, 10 GB for Default' },
+    { name: 'Windows 10 or 11', note: '21H2 or newer; no LTSC or modified editions' },
+    { name: 'Visual C++ x64', note: 'Latest version', href: 'https://aka.ms/vs/17/release/vc_redist.x64.exe' },
+    {
+      name: '.NET 6 and 9 desktop runtimes',
+      note: 'Both, x64',
+      href: 'https://dotnet.microsoft.com/en-us/download/dotnet',
+    },
+    {
+      name: '40 GB pagefile',
+      note: 'Required; restart after setting it',
+      href: 'https://www.tomshardware.com/news/how-to-manage-virtual-memory-pagefile-windows-10,36929.html',
+    },
+    { name: 'An SSD', note: 'Not a hard drive or external drive' },
   ],
   storage: {
     total: 600,
@@ -122,31 +134,45 @@ export const REQUIREMENTS = {
       { label: 'Install', size: 350, note: 'must be on an SSD' },
     ],
   },
-  // Recommended specs for 1440p, from the ReadMe.
+  // Recommended specs for 1440p with the ENB, from the ReadMe.
   profiles: [
-    {
-      id: 'default',
-      name: 'Default',
-      blurb: '2D tree LODs, no grass LODs, lighter ENB.',
-      specs: [
-        ['CPU', '10th gen i7 (desktop) or better'],
-        ['RAM', '32 GB DDR4 + 40 GB pagefile'],
-        ['Storage', 'SATA SSD or higher'],
-        ['GPU', 'RTX 3070 (desktop) or better'],
-      ],
-    },
-    {
-      id: 'ultra',
-      name: 'Ultra',
-      blurb: 'Full 3D tree LODs, grass LODs, heavier ENB.',
-      specs: [
-        ['CPU', '12th gen i7 (desktop) or better'],
-        ['RAM', '32 GB DDR4 + 40 GB pagefile'],
-        ['Storage', 'M.2 SSD'],
-        ['GPU', 'RTX 4070 (desktop) or better'],
-      ],
-    },
+    { id: 'default', name: 'Default', blurb: '2D tree LODs, no grass LODs, lighter ENB' },
+    { id: 'ultra', name: 'Ultra', blurb: 'Full 3D tree LODs, grass LODs, heavier ENB' },
   ],
+  // [row, Default, Ultra]
+  specs: [
+    ['CPU', '10th gen i7 (desktop) or better', '12th gen i7 (desktop) or better'],
+    ['RAM', '32 GB DDR4 + 40 GB pagefile', '32 GB DDR4 + 40 GB pagefile'],
+    ['Storage', 'SATA SSD or faster', 'M.2 SSD'],
+    ['GPU', 'RTX 3070 (desktop) or better', 'RTX 4070 (desktop) or better'],
+  ],
+  specsNote:
+    'Recommended for 1440p with the ENB. With Community Shaders you can go a little lower, and some players run slightly weaker hardware.',
+  // The "Which profile?" picker. Each option's `level` feeds the verdict in Requirements.jsx.
+  picker: {
+    gpu: {
+      label: 'Your graphics card',
+      options: [
+        { id: 'low', label: 'Older or slower than an RTX 3070' },
+        { id: 'mid', label: 'RTX 3070 to RTX 4060 Ti class' },
+        { id: 'high', label: 'RTX 4070 or faster' },
+      ],
+    },
+    drive: {
+      label: 'Where you will install it',
+      options: [
+        { id: 'hdd', label: 'Hard drive or external drive' },
+        { id: 'sata', label: 'SATA SSD' },
+        { id: 'm2', label: 'M.2 (NVMe) SSD' },
+      ],
+    },
+    verdicts: {
+      hdd: ['Get an SSD first', 'LoreRim swaps a lot of content while you play, so hard drives and external drives are strongly advised against.'],
+      low: ['Below the recommended specs', 'Try the Default profile with Community Shaders. Some players run slightly weaker hardware, but your mileage may vary.'],
+      default: ['Go with Default', 'Your setup matches the Default profile.'],
+      ultra: ['Go with Ultra', 'Your setup can handle the full 3D trees, grass LODs and heavier ENB.'],
+    },
+  },
 };
 
 export const CREATOR = {
