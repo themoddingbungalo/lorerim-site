@@ -90,7 +90,15 @@ npm run check:site     # open every page in Chrome at phone and desktop size and
 
 The site lives in [themoddingbungalo/lorerim-site](https://github.com/themoddingbungalo/lorerim-site) and is served at https://themoddingbungalo.github.io/lorerim-site/. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main` (Pages is set to **Source: GitHub Actions**).
 
-The workflow passes the Pages base path to the build, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. To use `lorerim.com`, set it under Settings → Pages → Custom domain and add a `public/CNAME` file containing the domain.
+The workflow passes the Pages base path to the build, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. `public/CNAME` holds `lorerim.com`. Because the site is deployed by a GitHub Actions workflow, GitHub reads the custom domain from **Settings → Pages → Custom domain**, not from this file, so the domain has to be set there too. Do that only once the domain's DNS points at GitHub. Until then, setting it would send the github.io address to lorerim.com, which still shows the old site. The DNS records:
+
+| Host  | Type  | Value |
+| ----- | ----- | ----- |
+| `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `www` | CNAME | `themoddingbungalo.github.io` |
+
+With both set, GitHub redirects `www.lorerim.com` to `lorerim.com`. Once the DNS check passes, tick **Enforce HTTPS**.
 
 ## How it is put together
 
