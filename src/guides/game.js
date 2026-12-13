@@ -101,6 +101,8 @@ function birthsigns(get) {
     id: slugify(b.name),
     name: b.name,
     rows: [
+      // The pictures from the in-game birthsign menu (Sky Signs Thumbnails, Interface/SkySigns/doom<Id>Ability.dds).
+      { c: 'figure', src: `img/guides/birthsigns/${b.id}.webp`, alt: `The ${b.name} constellation` },
       filled(b.description) && { c: 'desc', t: safe(b.description) },
       filled(b.bonus) && { c: 'text', t: safe(b.bonus) },
       filled(b.group) && { c: 'note', t: safe(b.group) },

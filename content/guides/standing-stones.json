@@ -1,0 +1,301 @@
+{
+ "intro": "Thirteen standing stones stand in the wilds of Skyrim, one for each constellation. Touching one grants its blessing for 24 real-life hours. They are separate from the birthsign you chose at character creation, which is permanent.",
+ "legend": [
+  {
+   "k": "h",
+   "t": "**13 stones** across the holds"
+  },
+  {
+   "k": "w",
+   "t": "Each blessing lasts **24 real-life hours**"
+  },
+  {
+   "k": "s",
+   "t": "Find all 13 to gain a power that swaps between them anywhere"
+  }
+ ],
+ "categories": [
+  {
+   "id": "guardians",
+   "title": "The Guardian Stones",
+   "blurb": "The Warrior, the Mage and the Thief stand together on the road out of Helgen.",
+   "items": [
+    {
+     "id": "warrior",
+     "name": "Warrior",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/warrior.webp",
+       "alt": "The Warrior constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Health is increased by 25."
+      },
+      {
+       "c": "where",
+       "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
+      }
+     ]
+    },
+    {
+     "id": "mage",
+     "name": "Mage",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/mage.webp",
+       "alt": "The Mage constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Magicka is increased by 25."
+      },
+      {
+       "c": "where",
+       "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
+      }
+     ]
+    },
+    {
+     "id": "thief",
+     "name": "Thief",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/thief.webp",
+       "alt": "The Thief constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Stamina is increased by 25."
+      },
+      {
+       "c": "where",
+       "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warriors-charges",
+   "title": "The Warrior's Charges",
+   "blurb": "The Lady, the Steed and the Lord.",
+   "items": [
+    {
+     "id": "lady",
+     "name": "Lady",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/lady.webp",
+       "alt": "The Lady constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Buying and selling prices are 10% better."
+      },
+      {
+       "c": "where",
+       "t": "Falkreath Hold — on an island in Lake Ilinalta"
+      }
+     ]
+    },
+    {
+     "id": "steed",
+     "name": "Steed",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/steed.webp",
+       "alt": "The Steed constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Regain 0.3 flat Stamina per second."
+      },
+      {
+       "c": "where",
+       "t": "Haafingar"
+      }
+     ]
+    },
+    {
+     "id": "lord",
+     "name": "Lord",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/lord.webp",
+       "alt": "The Lord constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Regain 0.3 flat Health per second."
+      },
+      {
+       "c": "where",
+       "t": "The Pale"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mages-charges",
+   "title": "The Mage's Charges",
+   "blurb": "The Apprentice, the Atronach and the Ritual.",
+   "items": [
+    {
+     "id": "apprentice",
+     "name": "Apprentice",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/apprentice.webp",
+       "alt": "The Apprentice constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Regain 0.3 flat Magicka per second."
+      },
+      {
+       "c": "where",
+       "t": "Hjaalmarch — in the marshes near Morthal"
+      }
+     ]
+    },
+    {
+     "id": "atronach",
+     "name": "Atronach",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/atronach.webp",
+       "alt": "The Atronach constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Your magic resistance is increased by 5%."
+      },
+      {
+       "c": "where",
+       "t": "Eastmarch"
+      }
+     ]
+    },
+    {
+     "id": "ritual",
+     "name": "Ritual",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/ritual.webp",
+       "alt": "The Ritual constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Conjuration spells cost 10% less to cast."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun Hold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thiefs-charges",
+   "title": "The Thief's Charges",
+   "blurb": "The Lover, the Shadow and the Tower.",
+   "items": [
+    {
+     "id": "lover",
+     "name": "Lover",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/lover.webp",
+       "alt": "The Lover constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Gain 100 armor rating."
+      },
+      {
+       "c": "where",
+       "t": "The Reach"
+      }
+     ]
+    },
+    {
+     "id": "shadow",
+     "name": "Shadow",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/shadow.webp",
+       "alt": "The Shadow constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Sneaking is 10% more effective and your footsteps are 10% quieter."
+      },
+      {
+       "c": "where",
+       "t": "The Rift"
+      }
+     ]
+    },
+    {
+     "id": "tower",
+     "name": "Tower",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/tower.webp",
+       "alt": "The Tower constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Reflect 5% of physical damage taken."
+      },
+      {
+       "c": "where",
+       "t": "Winterhold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serpent",
+   "title": "The Serpent",
+   "blurb": "The wandering constellation, with no season and no guardian.",
+   "items": [
+    {
+     "id": "serpent",
+     "name": "Serpent",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/birthsigns/serpent.webp",
+       "alt": "The Serpent constellation"
+      },
+      {
+       "c": "bonus",
+       "t": "Crafted potions and poisons are 10% stronger."
+      },
+      {
+       "c": "where",
+       "t": "Winterhold — on an island in the Sea of Ghosts"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
