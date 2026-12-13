@@ -20,7 +20,9 @@ function lines(name) {
 }
 
 /**
- * A perk tree as a constellation: `tree` is { nodes: [{ id, name, x, y, ranks }], edges: [{ from, to, any }] }.
+ * A perk tree as a constellation: `tree` is { nodes: [{ id, name, x, y, ranks, req, free }], edges: [{ from, to, any }], cost }
+ * (`req`, the level shown beside a node; `free`, no point needed; `cost`, the key's wording for a paid perk; `unit`, px per grid step across, to override the fit;
+ * `bands`, [{ y, label, sub }]: a labelled line across the tree at a row, for the level it is reached at).
  * Selecting a node lights the path of perks leading to it and shows the perk in a bar that stays at
  * the bottom of the screen while the diagram is in view; `detail(id)` returns that bar's content.
  * The selected perk is kept in the address (#perk-id), so a link to a perk (the nav search, a
@@ -51,19 +53,23 @@ export default function PerkTree({ tree, title, detail }) {
     return () => removeEventListener('hashchange', follow);
   }, [nodes]);
 
-  const { at, width, height } = useMemo(() => {
+  const { at, width, height, rowY } = useMemo(() => {
     const xs = nodes.map((n) => n.x);
     const ys = nodes.map((n) => n.y);
     const x0 = Math.min(...xs);
     const y0 = Math.min(...ys);
     const span = Math.max(...xs) - x0;
-    const ux = Math.max(17, Math.min(UNIT, FIT / span));
+    // A tree may ask for wider columns (`unit`): Destiny's sit close together with long names.
+    const ux = tree.unit ?? Math.max(17, Math.min(UNIT, FIT / span));
+    // Level bands need room on the left for their labels.
+    const left = tree.bands?.length ? PAD.x + 40 : PAD.x;
     return {
-      at: Object.fromEntries(nodes.map((n) => [n.id, { x: PAD.x + (n.x - x0) * ux, y: PAD.top + (n.y - y0) * UNIT }])),
-      width: PAD.x * 2 + span * ux,
+      at: Object.fromEntries(nodes.map((n) => [n.id, { x: left + (n.x - x0) * ux, y: PAD.top + (n.y - y0) * UNIT }])),
+      width: left + PAD.x + span * ux,
       height: PAD.top + PAD.bottom + (Math.max(...ys) - y0) * UNIT,
+      rowY: (y) => PAD.top + (y - y0) * UNIT,
     };
-  }, [nodes]);
+  }, [nodes, tree.unit, tree.bands]);
 
   // The picked perk and everything that leads to it.
   const lit = useMemo(() => {
@@ -84,10 +90,59 @@ export default function PerkTree({ tree, title, detail }) {
     history.replaceState(null, '', next ? `#${next}` : location.pathname + location.search);
   };
 
+  const hasFree = nodes.some((n) => n.free);
+  const hasRanks = nodes.some((n) => n.ranks > 1);
+  const req = nodes.find((n) => n.req)?.req;
+
   return (
     <div className="ptree">
+      <ul className="ptree__key" aria-label="Key">
+        <li>
+          <svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true">
+            <path className="ptree__gem" d="M0 -5L5 0 0 5 -5 0z" />
+          </svg>
+          {tree.cost || 'Costs a perk point'}
+        </li>
+        {hasFree && (
+          <li>
+            <svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true">
+              <path className="ptree__gem ptree__gem--free" d="M0 -5L5 0 0 5 -5 0z" />
+            </svg>
+            Free
+          </li>
+        )}
+        {tree.bands?.length > 0 && (
+          <li>
+            <b className="ptree__req">Lv 10</b>
+            Earliest character level, with the points
+          </li>
+        )}
+        {req && !tree.bands?.length && (
+          <li>
+            <b className="ptree__req">{req.startsWith('Lv') ? 'Lv' : '50'}</b>
+            {req.startsWith('Lv') ? 'Character level needed' : 'Skill level needed'}
+          </li>
+        )}
+        {hasRanks && (
+          <li>
+            <b className="ptree__ranks">×3</b>
+            Ranks
+          </li>
+        )}
+      </ul>
       <div className="ptree__scroll" ref={scroller} tabIndex={0} role="group" aria-label={`${title} perk tree`}>
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+          {tree.bands?.map((b) => (
+            <g className="ptree__band" key={b.y} transform={`translate(0 ${rowY(b.y)})`}>
+              <line x1="78" x2={width - 12} y1="0" y2="0" />
+              <text className="ptree__band-lv" x="14" y="1">
+                {b.label}
+              </text>
+              <text className="ptree__band-sub" x="14" y="13">
+                {b.sub}
+              </text>
+            </g>
+          ))}
           {edges.map((e) => {
             const a = at[e.from];
             const b = at[e.to];
@@ -127,7 +182,17 @@ export default function PerkTree({ tree, title, detail }) {
               >
                 <rect className="ptree__hit" x={-UNIT * 1.4} y={-R - 5} width={UNIT * 2.8} height={R * 2 + 10 + label.length * 12} />
                 {n.ranks > 1 && <path className="ptree__ring" d={`M0 ${-R - 4}L${R + 4} 0 0 ${R + 4} ${-R - 4} 0z`} />}
-                <path className="ptree__gem" d={`M0 ${-R}L${R} 0 0 ${R} ${-R} 0z`} />
+                <path className={`ptree__gem ${n.free ? 'ptree__gem--free' : ''}`} d={`M0 ${-R}L${R} 0 0 ${R} ${-R} 0z`} />
+                {n.req && !tree.bands?.length && (
+                  <text className="ptree__req" x={R + 4} y={-R + 2}>
+                    {n.req}
+                  </text>
+                )}
+                {n.ranks > 1 && (
+                  <text className="ptree__ranks" x={-R - 4} y={-R + 2}>
+                    ×{n.ranks}
+                  </text>
+                )}
                 <text y={R + 14}>
                   {label.map((t, i) => (
                     <tspan x="0" dy={i ? 12 : 0} key={i}>

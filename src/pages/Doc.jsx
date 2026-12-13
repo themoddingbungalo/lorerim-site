@@ -39,6 +39,9 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
   const tocList = useRef(null);
   // The top-level section being read: the bar on small screens shows only those.
   const section = useMemo(() => {
+    // One section shown at a time (tabs): it is the one being read.
+    const current = toc.find((h) => h.current)?.id;
+    if (current) return current;
     let cur = null;
     for (const h of toc) {
       if (h.level <= 2) cur = h.id;
@@ -61,8 +64,9 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
       onScroll((y, vh) => {
         const max = document.documentElement.scrollHeight - vh;
         if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? clamp01(y / max) : 0})`;
-        // The last heading that has passed the top third of the screen is the one being read.
-        let cur = toc[0]?.id;
+        // The last heading that has passed the top third of the screen is the one being read (or, when
+        // only one section is shown at a time, that one: a `current` entry).
+        let cur = toc.find((h) => h.current)?.id ?? toc[0]?.id;
         for (const h of toc) {
           const el = document.getElementById(h.id);
           if (el && el.getBoundingClientRect().top < vh * 0.3) cur = h.id;

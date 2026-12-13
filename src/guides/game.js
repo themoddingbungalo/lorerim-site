@@ -27,13 +27,17 @@ export function gameFiles(id, perkIndex = {}) {
     case 'food':
       return [...common, 'food'];
     case 'perks':
-      return [...common, 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(Object.keys(perkIndex).filter((s) => !SUPERNATURAL_TREES.includes(s)))];
+      return [...common, 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(Object.keys(perkIndex).filter((s) => !NOT_SKILL_TREES.includes(s)))];
+    case 'destiny':
+      return [...common, 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(['destiny'])];
     default:
       return common;
   }
 }
 
 const SUPERNATURAL_TREES = ['vampire', 'werewolf', 'lich'];
+/** The trees that are not skills: each has a guide of its own (Supernatural, Destiny). */
+const NOT_SKILL_TREES = [...SUPERNATURAL_TREES, 'destiny'];
 const RACE_ORDER = ['altmer', 'argonian', 'bosmer', 'breton', 'dunmer', 'imperial', 'khajiit', 'nord', 'orsimer', 'redguard'];
 const real = (list) => (list || []).filter((x) => x.id !== 'none');
 const filled = (t) => t && t.trim() && t.trim() !== '-';
@@ -442,7 +446,7 @@ function perkText(description) {
  * One perk tree -> a browser category. Ranks of one perk share a grid cell in the data; they become
  * one card (and one node in the diagram), with a row per rank.
  */
-function treeCategory(tree, { title, blurb, levelReqs = {}, skillName }) {
+function treeCategory(tree, { title, blurb, levelReqs = {}, skillName, cost, unit, notes = {}, bands }) {
   const cells = new Map();
   for (const p of tree.perks) {
     const key = `${p.position.x},${p.position.y}`;
@@ -460,8 +464,14 @@ function treeCategory(tree, { title, blurb, levelReqs = {}, skillName }) {
       p.skillReq > 0 && `${skillName} ${p.skillReq}`,
       levelReqs[p.id] && `Level ${levelReqs[p.id]}`,
       p.costsPerkPoint === false && 'No perk point',
+      notes[p.id],
     ].filter(Boolean);
   const links = (ids) => [...new Set(ids.map((id) => cardOf.get(id)).filter(Boolean))].map((id) => ({ t: nameOf.get(id), id }));
+  // The perks that list a perk (any of its ranks) among their requirements.
+  const leadsTo = (id) =>
+    links(tree.perks.filter((p) => [...(p.prerequisites || []), ...(p.prerequisitesAny || [])].some((r) => cardOf.get(r) === id)).map((p) => p.id)).filter(
+      (l) => l.id !== id
+    );
 
   const items = stacks.map((s) => {
     const base = s[0];
@@ -470,26 +480,45 @@ function treeCategory(tree, { title, blurb, levelReqs = {}, skillName }) {
     const rows = [];
     if (all.length) rows.push({ c: 'needs', k: 'Requires', items: all });
     if (any.length) rows.push({ c: 'needs', k: any.length > 1 ? 'Requires one of' : 'Requires', items: any });
-    s.forEach((p, i) => {
-      const { flavour, effect } = perkText(p.description);
-      const req = reqLine(p);
-      if (s.length > 1) rows.push({ c: 'rank', t: `Rank ${i + 1}`, items: req });
-      else if (req.length) rows.push({ c: 'rank', items: req });
+    const next = leadsTo(base.id);
+    if (next.length) rows.push({ c: 'needs', k: 'Leads to', items: next });
+    if (s.length > 1) {
+      // Several ranks: one rung each, with what it takes and what it does. A flavour line every
+      // rank shares is shown once, above them.
+      const texts = s.map((p) => perkText(p.description));
+      const shared = texts.every((x) => x.flavour && x.flavour === texts[0].flavour) ? texts[0].flavour : null;
+      if (shared) rows.push({ c: 'desc', t: safe(shared) });
+      rows.push({
+        c: 'ranks',
+        items: s.map((p, i) => ({
+          k: `Rank ${i + 1}`,
+          req: reqLine(p),
+          flavour: !shared && texts[i].flavour ? safe(texts[i].flavour) : null,
+          t: texts[i].effect ? safe(texts[i].effect) : null,
+        })),
+      });
+    } else {
+      const { flavour, effect } = perkText(base.description);
+      const req = reqLine(base);
+      if (req.length) rows.push({ c: 'rank', items: req });
       if (flavour) rows.push({ c: 'desc', t: safe(flavour) });
       if (effect) rows.push({ c: 'text', t: safe(effect) });
-    });
+    }
     return {
       id: base.id,
       name: base.name,
       badge: s.length > 1 ? `${s.length} ranks` : null,
       sort: [base.skillReq, levelReqs[base.id] || 0, base.position.y * -1],
       pos: base.position,
+      // On the tree: the skill level (or, with none, the player level) and whether it is free.
+      req: base.skillReq > 0 ? String(base.skillReq) : levelReqs[base.id] ? `Lv ${levelReqs[base.id]}` : null,
+      free: base.costsPerkPoint === false,
       parents: { all: all.map((l) => l.id), any: any.map((l) => l.id) },
       rows,
     };
   });
 
-  const nodes = items.map((it) => ({ id: it.id, name: it.name, x: it.pos.x, y: it.pos.y, ranks: cells.get(`${it.pos.x},${it.pos.y}`).length }));
+  const nodes = items.map((it) => ({ id: it.id, name: it.name, x: it.pos.x, y: it.pos.y, ranks: cells.get(`${it.pos.x},${it.pos.y}`).length, req: it.req, free: it.free }));
   const edges = items.flatMap((it) => [
     ...it.parents.all.map((from) => ({ from, to: it.id })),
     ...it.parents.any.map((from) => ({ from, to: it.id, any: true })),
@@ -499,8 +528,10 @@ function treeCategory(tree, { title, blurb, levelReqs = {}, skillName }) {
     delete it.sort;
     delete it.pos;
     delete it.parents;
+    delete it.req;
+    delete it.free;
   }
-  return { id: tree.skillId, title, blurb, tree: { nodes, edges }, items };
+  return { id: tree.skillId, title, blurb, tree: { nodes, edges, cost, unit, bands }, items };
 }
 
 function perkTrees(get, skillIds) {
@@ -516,19 +547,15 @@ function perkTrees(get, skillIds) {
 
 function perks(get) {
   const manifest = get('manifest');
-  const ids = manifest.skills.filter((s) => !SUPERNATURAL_TREES.includes(s));
-  const categories = perkTrees(get, ids).map(({ id, tree, name, levelReqs }) =>
-    treeCategory(tree, {
-      title: name,
-      skillName: name,
-      levelReqs,
-      blurb: id === 'destiny' ? 'Destiny perks are bought with destiny points, not perk points. A perk with several lines leading to it needs only one of them.' : null,
-    })
-  );
+  const ids = manifest.skills.filter((s) => !NOT_SKILL_TREES.includes(s));
+  const categories = perkTrees(get, ids).map(({ tree, name, levelReqs }) => treeCategory(tree, { title: name, skillName: name, levelReqs }));
   const total = categories.reduce((n, c) => n + c.items.length, 0);
   return {
     legend: legend(plural(total, 'perk'), plural(categories.length, 'tree')),
     categories,
+    // One tree at a time: the contents bar's tabs switch between them (Browser.jsx).
+    tabs: true,
+    paths: categories.map((c) => ({ id: slugify(c.title), title: c.title, categories: [c.id] })),
   };
 }
 
@@ -759,7 +786,60 @@ function food(get) {
   };
 }
 
-const BUILDERS = { races, birthsigns, traits, blessings, supernatural, perks, food };
+/** The character levels at which a destiny point is given: one each, seven in all. */
+const DESTINY_POINT_LEVELS = [1, 5, 10, 15, 20, 25, 30];
+
+/**
+ * How many destiny perks you must own to take each perk, itself included: everything it requires,
+ * and the cheapest of any "one of" choices. That number of points is what decides its level.
+ */
+function destinyPoints(perks) {
+  const by = new Map(perks.map((p) => [p.id, p]));
+  const memo = new Map();
+  const owned = (id) => {
+    if (memo.has(id)) return memo.get(id);
+    const p = by.get(id);
+    let set = new Set([id]);
+    for (const r of p?.prerequisites || []) if (by.has(r)) for (const x of owned(r)) set.add(x);
+    const any = (p?.prerequisitesAny || []).filter((r) => by.has(r));
+    if (any.length) set = any.map((r) => new Set([...set, ...owned(r)])).reduce((a, b) => (b.size < a.size ? b : a));
+    memo.set(id, set);
+    return set;
+  };
+  return Object.fromEntries(perks.map((p) => [p.id, owned(p.id).size]));
+}
+
+/** The Destiny tree, on a page of its own. */
+function destiny(get) {
+  const categories = perkTrees(get, ['destiny']).map(({ tree, name, levelReqs }) => {
+    const points = destinyPoints(tree.perks);
+    const levelOf = (n) => DESTINY_POINT_LEVELS[n - 1];
+    // The earliest level each perk can be taken at, shown in the selected perk's bar.
+    const reqs = { ...levelReqs };
+    for (const [id, n] of Object.entries(points)) if (levelOf(n)) reqs[id] = levelOf(n);
+    // One band per row of the tree, where every perk on the row is the same number of points away
+    // (in today's tree, each row is one more point away); a row that mixes them gets no band.
+    const rows = new Map();
+    for (const p of tree.perks) rows.set(p.position.y, [...(rows.get(p.position.y) || []), points[p.id]]);
+    const bands = [...rows]
+      .filter(([, ns]) => ns.every((n) => n === ns[0]))
+      .map(([y, ns]) => ({ y, label: levelOf(ns[0]) ? `Lv ${levelOf(ns[0])}` : 'Out of reach', sub: plural(ns[0], 'pt').replace(/\*/g, '') }));
+    return treeCategory(tree, {
+      title: `The ${name} tree`,
+      skillName: name,
+      levelReqs: reqs,
+      notes: Object.fromEntries(Object.entries(points).map(([id, n]) => [id, `${n} destiny ${n === 1 ? 'point' : 'points'} in all`])),
+      bands,
+      blurb: `Destiny perks are bought with destiny points, not perk points: you get one at level ${DESTINY_POINT_LEVELS.slice(0, -1).join(', ')} and ${DESTINY_POINT_LEVELS.at(-1)}, ${DESTINY_POINT_LEVELS.length} in all. Each row of the tree is one more point away, so the level beside it is the earliest you can take its perks. A perk with several lines leading to it needs only one of them.`,
+      cost: 'Costs a destiny point',
+      unit: 26,
+    });
+  });
+  const total = categories.reduce((n, c) => n + c.items.length, 0);
+  return { legend: legend(plural(total, 'perk'), plural(DESTINY_POINT_LEVELS.length, 'destiny point')), categories };
+}
+
+const BUILDERS = { races, birthsigns, traits, blessings, supernatural, perks, destiny, food };
 
 /** The browser data for one game guide. */
 export function buildGame(id, get) {

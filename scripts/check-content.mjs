@@ -145,7 +145,8 @@ function addGame(route, id) {
       if (!c.items.some((it) => it.id === e.from)) err(where, `${id} guide: a perk in ${c.title} requires "${e.from}", which is not in that tree`);
     }
   }
-  for (const p of data.paths ?? []) {
+  // With tabs, a path is one section and shares its link.
+  for (const p of data.tabs ? [] : data.paths ?? []) {
     add(p.id, `the path card "${p.title}"`);
     if (p.img && !existsSync(at('public', p.img))) err(where, `${id} guide: picture not found for the "${p.title}" card: public/${p.img}`);
   }

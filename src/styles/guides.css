@@ -1903,3 +1903,129 @@
     transition: none;
   }
 }
+
+/* ---- Perk trees: cost, skill level and ranks on the nodes; a key; ranks as a ladder ---- */
+/* a perk that costs a point is filled; a free one is hollow and dashed */
+.ptree__gem {
+  fill: color-mix(in srgb, var(--accent) 65%, var(--bg));
+}
+
+.ptree__gem--free {
+  fill: var(--bg);
+  stroke-dasharray: 2.4 1.6;
+}
+
+.ptree__node text.ptree__req,
+.ptree__node text.ptree__ranks {
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptree__node text.ptree__req {
+  fill: var(--accent);
+  text-anchor: start;
+  filter: brightness(1.35);
+}
+
+.ptree__node text.ptree__ranks {
+  fill: var(--muted);
+  text-anchor: end;
+}
+
+.ptree__node.is-lit text.ptree__req,
+.ptree__node.is-picked text.ptree__req {
+  fill: var(--gold);
+  filter: none;
+}
+
+.ptree__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.ptree__key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ptree__key svg .ptree__gem {
+  stroke: var(--dim);
+  stroke-width: 1;
+}
+
+.ptree__key b {
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptree__key b.ptree__req {
+  color: var(--accent);
+  filter: brightness(1.35);
+}
+
+.ptree__key b.ptree__ranks {
+  color: var(--muted);
+}
+
+/* a perk's ranks in the detail bar */
+.ladder--ranks > li::before {
+  top: 0.5rem;
+}
+
+.ladder--ranks > li + li {
+  padding-top: 0.15rem;
+}
+
+.ladder__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.5rem;
+  margin: 0 !important;
+}
+
+.ladder__req {
+  padding: 0.05em 0.5em;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.8125rem;
+}
+
+.ladder--ranks .ladder__flavour {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Destiny: a band per row of the tree, with the character level it is reached at */
+.ptree__band line {
+  stroke: rgb(255 204 153 / 0.14);
+  stroke-width: 1;
+}
+
+.ptree__band text {
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: middle;
+}
+
+.ptree__band-lv {
+  fill: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.ptree__band-sub {
+  fill: var(--muted);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}

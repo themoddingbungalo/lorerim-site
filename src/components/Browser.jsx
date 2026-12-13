@@ -175,6 +175,34 @@ function Row({ row, picked }) {
       return <Thumb src={row.src} alt={row.alt} />;
     case 'tradeoff':
       return <Tradeoff row={row} />;
+    case 'ranks':
+      // A perk's ranks as rungs: what each needs, then what it does.
+      return (
+        <ol className="ladder ladder--ranks">
+          {row.items.map((r) => (
+            <li key={r.k}>
+              <p className="ladder__head">
+                <span className="ladder__k">{r.k}</span>
+                {r.req.map((t) => (
+                  <span className="ladder__req" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </p>
+              {r.flavour && (
+                <p className="ladder__flavour">
+                  <Inline>{r.flavour}</Inline>
+                </p>
+              )}
+              {r.t && (
+                <p>
+                  <Inline>{r.t}</Inline>
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      );
     case 'tags':
       return (
         <p className="bcard__tags">
@@ -425,13 +453,21 @@ const text = (item) =>
 
 /** The categories on show: with `paths` in the data, only the chosen path's (none until one is chosen). */
 const visible = (data, path) => {
-  const p = data.paths?.find((x) => x.id === path);
+  // With `tabs`, a path is always chosen: the first until another is.
+  const p = data.paths?.find((x) => x.id === path) ?? (data.tabs ? data.paths[0] : null);
   if (!data.paths) return data.categories;
   return p ? data.categories.filter((c) => p.categories.includes(c.id)) : [];
 };
 
 /** Table-of-contents entries for a data file's categories. */
-export const browserToc = (data, path) => visible(data, path).map((c) => ({ level: 2, text: c.title, id: slugify(c.title) }));
+export const browserToc = (data, path) => {
+  // With tabs, every section is listed and the one on show is marked `current`.
+  if (data.tabs) {
+    const on = new Set(visible(data, path).map((c) => c.id));
+    return data.categories.map((c) => ({ level: 2, text: c.title, id: slugify(c.title), current: on.has(c.id) }));
+  }
+  return visible(data, path).map((c) => ({ level: 2, text: c.title, id: slugify(c.title) }));
+};
 
 /** The path holding the thing an address's #id points at: the path itself, a section or a card. */
 function pathOf(data, id) {
@@ -456,7 +492,8 @@ export function usePath(data) {
       if (id && !p) return;
       // Rendered now, so the card the address points at exists to scroll to (a perk tree finds its own).
       flushSync(() => setPath(p));
-      if (p && id !== p) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+      // A card or perk inside the path, or (with tabs) the newly shown section's heading.
+      if (p && (id !== p || data.tabs)) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
     };
     addEventListener('hashchange', follow);
     return () => removeEventListener('hashchange', follow);
@@ -656,7 +693,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
 
       {data.picker && <Picker data={data} picker={data.picker} picked={picked} pick={pick} noun={noun} />}
 
-      {data.paths && <Paths paths={data.paths} path={path} choose={choose} />}
+      {data.paths && !data.tabs && <Paths paths={data.paths} path={path} choose={choose} />}
 
       {cats.map((c) => (
         <section className="browser__cat" key={c.id}>
