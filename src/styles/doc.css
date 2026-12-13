@@ -189,6 +189,80 @@
   }
 }
 
+/* ---- Guides: no sidebar, "On this page" as a bar under the nav at every size ---- */
+.doc--bar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.doc--bar .doc__body {
+  max-width: none;
+}
+
+html:has(.tocbar) {
+  scroll-padding-top: calc(var(--nav-h) + var(--tocbar-h) + 1rem);
+}
+
+:root {
+  --tocbar-h: 3.3rem;
+}
+
+.tocbar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 40;
+  border-block: 1px solid var(--line);
+  /* as the solid nav above it */
+  background: rgba(19, 19, 21, 0.82);
+  backdrop-filter: blur(14px);
+  animation: doc-in 0.9s var(--ease) 0.15s both;
+}
+
+/* Same column as the page (.wrap), edge to edge on scroll. */
+.tocbar__list {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  height: var(--tocbar-h);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+}
+
+.tocbar__list::-webkit-scrollbar {
+  display: none;
+}
+
+.tocbar li {
+  flex: none;
+}
+
+.tocbar a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.tocbar a:hover {
+  background: var(--lift);
+  color: var(--text);
+}
+
+.tocbar .is-section a {
+  background: var(--lift);
+  border-color: var(--text);
+  color: var(--text);
+}
+
 /* ---- Rendered markdown ---- */
 .md h2 {
   position: relative;
@@ -445,6 +519,147 @@
   margin: 1.6em 0;
   border: 1px solid var(--line);
   border-radius: 2px;
+}
+
+/* ---- Galleries: a paragraph of pictures (Gallery.jsx) ---- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.6rem;
+  margin: 1.2em 0 1.6em;
+}
+
+.gallery__item {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  cursor: zoom-in;
+}
+
+.md .gallery__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), opacity 0.3s;
+}
+
+.gallery__item:hover img,
+.gallery__item:focus-visible img {
+  transform: scale(1.04);
+}
+
+.gallery__item:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Phones: one row that scrolls sideways, rather than a tall column of pictures. */
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery__item {
+    scroll-snap-align: start;
+  }
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 10, 12, 0.92);
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100% - 4rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: min(100%, 60rem);
+}
+
+.lightbox__bar span {
+  flex: 1;
+  color: var(--dim);
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+}
+
+.lightbox__bar small {
+  margin-left: 0.9rem;
+  color: var(--muted);
+}
+
+.lightbox__bar button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lightbox__bar button:hover {
+  border-color: var(--text);
+}
+
+.icon--back {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md .gallery__item img {
+    transition: none;
+  }
+
+  .gallery__item:hover img {
+    transform: none;
+  }
 }
 
 .kicker a {

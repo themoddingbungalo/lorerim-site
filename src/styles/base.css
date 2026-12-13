@@ -336,7 +336,8 @@ ul {
   gap: clamp(1.2rem, 2.6vw, 2.4rem);
 }
 
-.nav__links a:not(.btn) {
+.nav__links > li > a:not(.btn),
+.nav__menu-btn {
   position: relative;
   padding: 0.5em 0;
   color: var(--dim);
@@ -346,7 +347,8 @@ ul {
   text-decoration: none;
 }
 
-.nav__links a:not(.btn)::after {
+.nav__links > li > a:not(.btn)::after,
+.nav__menu-btn::after {
   content: '';
   position: absolute;
   left: 0;
@@ -358,14 +360,116 @@ ul {
   transition: transform 0.35s var(--ease);
 }
 
-.nav__links a:not(.btn):hover,
-.nav__links a.is-current {
+.nav__links > li > a:not(.btn):hover,
+.nav__links a.is-current,
+.nav__menu-btn:hover,
+.nav__menu-btn.is-current,
+.nav__menu.is-open .nav__menu-btn {
   color: var(--text);
 }
 
-.nav__links a:not(.btn):hover::after,
-.nav__links a.is-current::after {
+.nav__links > li > a:not(.btn):hover::after,
+.nav__links a.is-current::after,
+.nav__menu-btn:hover::after,
+.nav__menu-btn.is-current::after {
   transform: scaleX(1);
+}
+
+/* ---- Nav: the Guides menu ---- */
+.nav__menu {
+  position: relative;
+}
+
+.nav__menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav__menu-btn .icon {
+  transition: transform 0.3s var(--ease);
+}
+
+.nav__menu.is-open .nav__menu-btn .icon {
+  transform: rotate(180deg);
+}
+
+.gmenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+  width: min(46rem, calc(100vw - 2 * var(--gutter)));
+  padding: 1rem 1.2rem 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  animation: nsearch-in 0.2s var(--ease);
+}
+
+/* bridges the gap under the button, so the pointer can reach the panel without closing it */
+.gmenu::before {
+  content: '';
+  position: absolute;
+  inset: -15px 0 100%;
+}
+
+.gmenu[hidden] {
+  display: none;
+}
+
+.gmenu a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.gmenu a:hover,
+.gmenu a:focus-visible {
+  background: var(--lift);
+  color: var(--text);
+  outline: 0;
+}
+
+.gmenu a[aria-current='page'] {
+  border-color: var(--line-strong);
+  background: var(--lift);
+  color: var(--text);
+}
+
+.gmenu .gmenu__all {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+  padding-block: 0.6rem;
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gmenu .gmenu__head {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .nav__toggle {
@@ -399,8 +503,44 @@ ul {
     visibility: visible;
   }
 
-  .nav__links a:not(.btn) {
+  .nav__links > li > a:not(.btn),
+  .nav__menu-btn {
     font-size: 1.25rem;
+  }
+
+  /* The Guides menu unfolds in place, so the menu may grow taller than the screen. */
+  .nav__links {
+    justify-content: safe center;
+    overflow-y: auto;
+    padding-block: 2rem;
+  }
+
+  .nav__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gmenu {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    width: min(22rem, calc(100vw - 2 * var(--gutter)));
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .gmenu::before {
+    content: none;
+  }
+
+  .gmenu .gmenu__all {
+    justify-content: center;
+    gap: 0.6rem;
   }
 }
 

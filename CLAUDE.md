@@ -32,14 +32,16 @@ Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `them
 - Races, Blessings, Birthsigns, Traits, Perks, Supernatural and Food are `kind: 'game'`: the same card browser, fed by `content/game/`. That folder is **generated** by `tools/import/` (the GigaPlanner Plus importer, MIT) from a local LoreRim install; don't hand-edit it, and don't delete it before an import (perk tree positions and some wording are carried over from the existing files). See `tools/import/README.md`.
   - `src/guides/game.js` turns the game files into browser data (one adapter per guide). It is plain JS so the nav search and `check-content.mjs` use it too.
   - Each game guide has its own entry, `src/game/<id>.jsx`, which statically imports just the files that guide reads and calls `mount()` from `guides.jsx`. Static imports on purpose: an `await` in a `blocking="render"` entry lets the browser paint an empty page. If an adapter starts reading another file, add it to `gameFiles()` and to the entry's import list (`check:content` compares the two).
-  - `components/PerkTree.jsx` draws a perk tree from the node positions in the data.
+  - `components/PerkTree.jsx` draws a perk tree from the node positions in the data. Tree sections have no cards: a perk is read in the tree's pinned detail bar, and `#perk-id` in the address selects it (nav search results and "Requires" links rely on this).
+  - Blessings are grouped by `DEITY_GROUPS` in `game.js` (the game data has no pantheons); `check:content` warns about a deity in no group.
   - Food (`content/game/food.json`) comes from the importer's `food` domain (`tools/import/lib/food.mjs`), which has its own fast reader (`lib/raw-records.mjs`) over the whole load order. The file holds facts only; the Food page's sections are decided by `foodSection()` in `game.js`.
 - Home page copy is in `src/content/home.js`. Links and nav items are in `src/config.js`.
 
-**One doc layout, one Markdown renderer.** The readme, support pages and guides all render through `pages/Doc.jsx` (sticky contents sidebar; on ≤900px it becomes a horizontal pinned bar) and `components/Md.jsx`. Md.jsx gives Markdown site-specific meaning:
+**One doc layout, one Markdown renderer.** The readme, support pages and guides all render through `pages/Doc.jsx` and `components/Md.jsx`. The readme and support pages have a sticky sidebar (sibling pages + "On this page"), which on ≤900px becomes a horizontal pinned bar. Guides pass `topBar`: no sidebar, full content width, and "On this page" is that pinned bar (`.tocbar`) at every size; the other guides are reached through the nav's Guides dropdown (`components/NavMenu.jsx`, listed from `src/guides/docs.js`; `menu: 'guides'` on the entry in `config.js` NAV). Md.jsx gives Markdown site-specific meaning:
 - numbered lists become step panels;
 - blockquotes become callouts (a bold first line means a warning);
 - a bare YouTube URL becomes a click-to-load embed;
+- a line of two or more pictures becomes a gallery (`components/Gallery.jsx`): `-sm.webp` thumbnails, lazy-loaded, and a `<dialog>` full-screen view that loads the large picture on demand;
 - `####` headings become fold-out entries (or open cards with `open: true`);
 - paths starting with `/` are rewritten through `url()`.
 

@@ -131,10 +131,28 @@ function traits(get) {
 
 // ---- Blessings --------------------------------------------------------------------------
 
+// Wintersun groups its deities into pantheons; the game data does not say which, so it is listed here
+// (as on the old lorerim.com Blessings page). A deity missing from this list is shown under Other
+// Deities, and check:content warns about it.
+export const DEITY_GROUPS = [
+  { id: 'nine-divines', title: 'The Nine Divines', deities: ['Akatosh', 'Arkay', 'Dibella', 'Julianos', 'Kynareth', 'Mara', 'Stendarr', 'Talos', 'Zenithar'] },
+  { id: 'elven-ancestors', title: 'Elven Ancestors', deities: ['Auriel', 'Jephre', 'Magnus', 'Phynaster', 'Syrabane', 'Trinimac', 'Xarxes', "Z'en"] },
+  { id: 'yokudan-pantheon', title: 'The Yokudan Pantheon', deities: ['Leki', 'Morwha', 'Satakal', 'Tall Papa', 'HoonDing'] },
+  { id: 'daedric-princes', title: 'The Daedric Princes', deities: ['Azura', 'Boethiah', 'Clavicus Vile', 'Hermaeus Mora', 'Hircine', 'Jyggalag', 'Malacath', 'Mehrunes Dagon', 'Mephala', 'Meridia', 'Molag Bal', 'Namira', 'Nocturnal', 'Peryite', 'Sanguine', 'Sheogorath', 'Vaermina'] },
+  { id: 'khajiiti-pantheon', title: 'The Khajiiti Pantheon', deities: ['Rajhin', "Riddle'Thar"] },
+  { id: 'tribunal', title: 'The Tribunal', deities: ['Almalexia', 'Sotha Sil', 'Vivec'] },
+  { id: 'other-deities', title: 'Other Deities', deities: ['Baan Dar', 'Ebonarm', 'Mannimarco', 'Sai', 'Shor', 'Sithis', 'St. Alessia', 'All-Maker', 'Hist', 'Magna-Ge', 'Old Ways'] },
+];
+/** "the All-Maker" and "All-Maker" are one deity. */
+export const deityKey = (name) => name.replace(/^the /i, '').toLowerCase();
+const DEITY_GROUP_OF = new Map(DEITY_GROUPS.flatMap((g) => g.deities.map((d) => [deityKey(d), g.id])));
+export const deityGroupOf = (name) => DEITY_GROUP_OF.get(deityKey(name)) ?? 'other-deities';
+
 function blessings(get) {
   const items = real(get('deities').deities)
     .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
     .map((d) => ({
+      group: deityGroupOf(d.name),
       id: slugify(d.name),
       name: d.name.replace(/^the /, 'The '),
       badge: d.race === 'All' ? null : 'Restricted',
@@ -161,7 +179,12 @@ function blessings(get) {
     }));
   return {
     legend: legend(get, plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),
-    categories: [{ id: 'deities', title: 'Deities', wide: true, items }],
+    categories: DEITY_GROUPS.map((g) => ({
+      id: g.id,
+      title: g.title,
+      wide: true,
+      items: items.filter((it) => it.group === g.id).map(({ group, ...it }) => it),
+    })).filter((c) => c.items.length),
   };
 }
 

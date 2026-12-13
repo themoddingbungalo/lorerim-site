@@ -3,6 +3,8 @@
     py -3 webp.py SRC OUT [--card] [--width N] [--quality Q]
 
 --card     centre-crop to 16:9 first (hub cards show a 16:9 picture) and default to 900px wide
+--gallery  a picture in a gallery (several pictures on one line of markdown): writes OUT at 1400px for
+           the full-screen view and OUT-sm.webp at 640px for the thumbnail
 --width    longest allowed width in pixels (default 900 for cards, 1200 otherwise); never upscales
 --quality  WebP quality, default 80
 
@@ -17,6 +19,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('src')
 ap.add_argument('out')
 ap.add_argument('--card', action='store_true')
+ap.add_argument('--gallery', action='store_true')
 ap.add_argument('--width', type=int)
 ap.add_argument('--quality', type=int, default=80)
 a = ap.parse_args()
@@ -34,10 +37,16 @@ if a.card:
         nh = round(w * 9 / 16)
         im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
 
-max_w = a.width or (900 if a.card else 1200)
-if im.width > max_w:
-    im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+def save(im, out, max_w, quality):
+    if im.width > max_w:
+        im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    im.save(out, 'WEBP', quality=quality, method=6)
+    print(f'{out}  {im.width}x{im.height}  {os.path.getsize(out) // 1024} KB')
 
-os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-im.save(a.out, 'WEBP', quality=a.quality, method=6)
-print(f'{a.out}  {im.width}x{im.height}  {os.path.getsize(a.out) // 1024} KB')
+
+if a.gallery:
+    save(im, a.out, a.width or 1400, a.quality)
+    save(im, a.out[: -len('.webp')] + '-sm.webp', 640, min(a.quality, 72))
+else:
+    save(im, a.out, a.width or (900 if a.card else 1200), a.quality)

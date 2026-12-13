@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icons.jsx';
 
 const UNIT = 21; // px per grid cell, less for the widest trees so they fit the column
@@ -23,10 +23,33 @@ function lines(name) {
  * A perk tree as a constellation: `tree` is { nodes: [{ id, name, x, y, ranks }], edges: [{ from, to, any }] }.
  * Selecting a node lights the path of perks leading to it and shows the perk in a bar that stays at
  * the bottom of the screen while the diagram is in view; `detail(id)` returns that bar's content.
+ * The selected perk is kept in the address (#perk-id), so a link to a perk (the nav search, a
+ * "Requires" link in the bar) selects it and brings it into view.
  */
 export default function PerkTree({ tree, title, detail }) {
   const [picked, setPicked] = useState(null);
   const { nodes, edges } = tree;
+  const scroller = useRef(null);
+
+  useEffect(() => {
+    const ids = new Set(nodes.map((n) => n.id));
+    const follow = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!ids.has(id)) return;
+      setPicked(id);
+      const node = document.getElementById(id);
+      const box = scroller.current;
+      if (!node || !box) return;
+      // Centre the node in the sideways-scrolling box, then bring the tree onto the screen.
+      const n = node.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      box.scrollLeft += n.left + n.width / 2 - (b.left + b.width / 2);
+      node.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    follow();
+    addEventListener('hashchange', follow);
+    return () => removeEventListener('hashchange', follow);
+  }, [nodes]);
 
   const { at, width, height } = useMemo(() => {
     const xs = nodes.map((n) => n.x);
@@ -54,11 +77,16 @@ export default function PerkTree({ tree, title, detail }) {
     return set;
   }, [picked, edges]);
 
-  const pick = (id) => setPicked((cur) => (cur === id ? null : id));
+  const pick = (id) => {
+    const next = picked === id ? null : id;
+    setPicked(next);
+    // Keep the selection linkable without jumping the page.
+    history.replaceState(null, '', next ? `#${next}` : location.pathname + location.search);
+  };
 
   return (
     <div className="ptree">
-      <div className="ptree__scroll" tabIndex={0} role="group" aria-label={`${title} perk tree`}>
+      <div className="ptree__scroll" ref={scroller} tabIndex={0} role="group" aria-label={`${title} perk tree`}>
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
           {edges.map((e) => {
             const a = at[e.from];
@@ -82,6 +110,7 @@ export default function PerkTree({ tree, title, detail }) {
             return (
               <g
                 key={n.id}
+                id={n.id}
                 className={`ptree__node ${lit.has(n.id) ? 'is-lit' : ''} ${picked === n.id ? 'is-picked' : ''}`}
                 transform={`translate(${p.x} ${p.y})`}
                 role="button"
@@ -113,7 +142,7 @@ export default function PerkTree({ tree, title, detail }) {
       </div>
       {picked ? (
         <aside className="ptree__detail" aria-live="polite">
-          <button className="ptree__close" onClick={() => setPicked(null)} aria-label="Close">
+          <button className="ptree__close" onClick={() => pick(picked)} aria-label="Close">
             <Icon name="close" size={16} />
           </button>
           {detail(picked)}

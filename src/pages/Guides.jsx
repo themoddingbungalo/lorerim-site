@@ -143,24 +143,13 @@ export default function Guides({ doc, group, game }) {
   const meta = ALL_GUIDES[i];
   const link = (g) => g && { label: g.title, href: href(g.id) };
 
+  // No sidebar on guides: the other guides are in the nav's Guides menu, and "On this page" is a bar.
   const shared = {
     nav: 'Guides',
+    topBar: true,
     kicker: <a href={groupHref(meta.group)}>{meta.groupTitle}</a>,
     crumb: { label: 'Guides', href: LINKS.guides },
-    group: {
-      title: 'Guides',
-      // The guide's own group in full; the other groups as one link each, to their part of the hub.
-      items: GUIDES.flatMap((g) =>
-        g.id === meta.group
-          ? [
-              { heading: g.title },
-              ...g.items.map((item) => ({ label: item.title, href: href(item.id), current: item.id === doc })),
-            ]
-          : [{ label: `${g.title} guides`, href: groupHref(g.id) }]
-      ),
-    },
     pager: { prev: link(ALL_GUIDES[i - 1]), next: link(ALL_GUIDES[i + 1]) },
-    search: meta.search,
     hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
   };
 

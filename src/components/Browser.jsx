@@ -132,7 +132,8 @@ export const browserToc = (data) => data.categories.map((c) => ({ level: 2, text
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
  * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
- * `wide` on a category for roomier cards; and `tree`, a perk tree drawn above the cards.
+ * `wide` on a category for roomier cards; and `tree`, a perk tree drawn instead of the cards: a perk
+ * is read by selecting it in the tree.
  */
 export default function Browser({ data, query = '', noun = 'entries' }) {
   const q = query.trim().toLowerCase();
@@ -168,7 +169,7 @@ export default function Browser({ data, query = '', noun = 'entries' }) {
               <Inline>{c.blurb}</Inline>
             </p>
           )}
-          {c.tree && !q && (
+          {c.tree ? (
             <PerkTree
               tree={c.tree}
               title={c.title}
@@ -188,7 +189,7 @@ export default function Browser({ data, query = '', noun = 'entries' }) {
                 );
               }}
             />
-          )}
+          ) : (
           <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''}`}>
             {c.shown.map((item) => (
               <article className="bcard" key={item.id || item.name} id={item.id}>
@@ -202,6 +203,7 @@ export default function Browser({ data, query = '', noun = 'entries' }) {
               </article>
             ))}
           </div>
+          )}
         </section>
       ))}
 

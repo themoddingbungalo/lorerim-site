@@ -20,8 +20,11 @@ import Nav from '../components/Nav.jsx';
  *   search   show a filter box over the entries
  *   page     instead of markdown: { title, intro, toc: [{ level, text, id }], render(query) }
  *   hints    [{ key, label, href }] key hints under the body
+ *   topBar   no sidebar: the body takes the full width and "On this page" is a bar pinned under the
+ *            nav at every screen size (the guides). Without it, the sidebar becomes that bar only on
+ *            small screens.
  */
-export default function Doc({ source = '', page, nav, kicker, crumb, group, pager, folds = false, open = false, search = false, hints = [] }) {
+export default function Doc({ source = '', page, nav, kicker, crumb, group, pager, folds = false, open = false, search = false, hints = [], topBar = false }) {
   const { title, intro, body } = useMemo(() => {
     if (page) return { title: page.title, intro: page.intro, body: '' };
     const m = source.match(/^#\s+(.+)\r?\n+([\s\S]*?)(?=^##\s)/m);
@@ -89,7 +92,22 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
         </div>
       </header>
 
-      <div className="wrap doc">
+      {topBar && toc.length > 1 && (
+        <nav className="tocbar" aria-label="On this page">
+          <ul className="tocbar__list" ref={tocList}>
+            {toc
+              .filter((h) => h.level <= 2)
+              .map((h) => (
+                <li key={h.id} className={h.id === section ? 'is-section' : ''}>
+                  <a href={`#${h.id}`}>{h.text}</a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      )}
+
+      <div className={`wrap doc ${topBar ? 'doc--bar' : ''}`}>
+        {!topBar && (
         <aside className="doc__side">
           {group && (
             <nav className="toc toc--group" aria-label={group.title}>
@@ -128,6 +146,7 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
             </nav>
           )}
         </aside>
+        )}
 
         <main className="doc__body">
           {search && (

@@ -3,6 +3,7 @@ import { LINKS, NAV, url } from '../config.js';
 import { onScroll } from '../lib/scroll.js';
 import Emblem from './Emblem.jsx';
 import Icon from './Icons.jsx';
+import NavMenu from './NavMenu.jsx';
 import NavSearch from './NavSearch.jsx';
 
 /** solidAt(viewportHeight): scroll distance at which the bar turns solid (default 40px). */
@@ -27,7 +28,10 @@ export default function Nav({ current, solidAt }) {
       <NavSearch onOpen={() => setOpen(false)} />
 
       <ul className="nav__links">
-        {NAV.map((item) => (
+        {NAV.map((item) =>
+          item.menu ? (
+            <NavMenu key={item.label} label={item.label} href={item.href} current={current === item.label} />
+          ) : (
           <li key={item.label}>
             <a
               href={item.href}
@@ -38,7 +42,8 @@ export default function Nav({ current, solidAt }) {
               {item.label}
             </a>
           </li>
-        ))}
+          )
+        )}
         <li className="nav__cta">
           <a className="btn btn--small" href={LINKS.discord} target="_blank" rel="noreferrer">
             Discord

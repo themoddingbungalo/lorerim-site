@@ -40,6 +40,11 @@ This is ordinary Markdown. Edit it on GitHub or in any editor, commit, and the s
 
 - Tables, **bold**, `code` and links work as usual.
 - A link or image path that starts with `/` points inside this site, e.g. `[FAQs](/support/faqs/)` or `![Steam menu](/img/support/steam-manage.webp)` (a file in `public/img/support/`).
+- Two or more pictures on one line, with nothing else on it, become a **gallery**: a row of thumbnails that open full screen when clicked (Player Homes uses these). Each picture needs a small thumbnail next to it, `name-sm.webp`; `webp.py --gallery` makes both (see the add-guide skill), and `check:content` reports a missing one.
+
+  ```markdown
+  ![Breezehome, picture 1](/img/guides/homes/breezehome-1.webp) ![Breezehome, picture 2](/img/guides/homes/breezehome-2.webp)
+  ```
 
 ### Support pages (`content/support/`)
 
@@ -59,9 +64,8 @@ To **add a support page**: create `content/support/<id>.md`, add it to the list 
 
 ### Guides (`content/guides/`)
 
-Guides work exactly like support pages: one Markdown file each, with `#### ` headings as entries. They are listed and grouped (Character, World, Quests) in `src/guides/docs.js`, where each guide can also set:
+Guides work like support pages: one Markdown file each, with `#### ` headings as entries. Guide pages have no sidebar and no search box of their own: "On this page" is a bar along the top, the other guides are in the nav's Guides menu, and the nav search covers every guide. They are listed and grouped (Character, World, Quests) in `src/guides/docs.js`, where each guide can also set:
 
-- `search: true` for a search box over its entries (Blessings, Traits),
 - `open: true` to show the entries open as a grid of cards instead of fold-outs (Traits, Birthsigns),
 - `image: true` if it has a hub card picture at `public/img/guides/card-<id>.webp` (otherwise give it an `icon`).
 

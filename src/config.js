@@ -19,7 +19,8 @@ export const LINKS = {
 export const NAV = [
   { label: 'ReadMe', href: LINKS.readme },
   { label: 'Support', href: LINKS.support },
-  { label: 'Guides', href: LINKS.guides },
+  // menu: the nav shows a dropdown of every guide (src/guides/docs.js) instead of a plain link.
+  { label: 'Guides', href: LINKS.guides, menu: 'guides' },
 ];
 
 export const CREATOR_LINKS = [

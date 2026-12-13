@@ -11,7 +11,7 @@ import { relative, resolve } from 'node:path';
 import { slugify } from '../src/lib/slug.js';
 import { SUPPORT } from '../src/support/docs.js';
 import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
-import { buildGame, gameFiles } from '../src/guides/game.js';
+import { DEITY_GROUPS, buildGame, deityKey, gameFiles } from '../src/guides/game.js';
 
 const root = resolve(import.meta.dirname, '..');
 const at = (...p) => resolve(root, ...p);
@@ -137,6 +137,12 @@ function addGame(route, id) {
     }
   }
   if (!data.categories.length) err(where, `the ${id} guide has nothing to show`);
+  if (id === 'blessings') {
+    const listed = new Set(DEITY_GROUPS.flatMap((g) => g.deities.map(deityKey)));
+    for (const d of read('deities')?.deities ?? []) {
+      if (d.id !== 'none' && !listed.has(deityKey(d.name))) warn('src/guides/game.js', `the deity "${d.name}" is in no group of DEITY_GROUPS, so it is shown under Other Deities`);
+    }
+  }
   // The data is imported game text, not authored links, so the link checker below skips it.
   pages.set(route, { file: GAME_DIR, md: '', anchors, json: true });
 }
@@ -271,8 +277,17 @@ for (const [, page] of pages) {
   }
   for (const { text, n } of lines(page.md)) {
     const line = text.replace(/`[^`]*`/g, ''); // inline code is not a link
-    for (const m of line.matchAll(/(!?)\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)) {
-      checkTarget(m[2], page, `${rel(page.file)}:${n}`, m[1] === '!');
+    const pics = [...line.matchAll(/(!?)\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\s*\)/g)];
+    for (const m of pics) checkTarget(m[2], page, `${rel(page.file)}:${n}`, m[1] === '!');
+    // A line of two or more pictures is a gallery: each .webp needs its -sm.webp thumbnail.
+    const gallery = pics.length > 1 && pics.every((m) => m[1] === '!') && !line.replace(/!\[[^\]]*\]\([^)]*\)/g, '').trim();
+    if (gallery) {
+      for (const m of pics) {
+        const thumb = m[2].replace(/\.webp$/, '-sm.webp');
+        if (m[2].endsWith('.webp') && m[2].startsWith('/') && !existsSync(at('public', thumb.slice(1)))) {
+          err(`${rel(page.file)}:${n}`, `gallery picture ${m[2]} has no thumbnail public${thumb}; make it with webp.py --gallery`);
+        }
+      }
     }
     for (const m of line.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) checkTarget(m[1], page, `${rel(page.file)}:${n}`, true);
   }

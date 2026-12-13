@@ -5,7 +5,6 @@
 // A guide's address is /guides/<group>/<slug>/, matching the old lorerim.com links; slug defaults to the id.
 //   slug: 'race'   use this in the address instead of the id (keep old links working; avoid changing it)
 //   image: true    the hub card shows public/img/guides/card-<id>.webp (otherwise the icon)
-//   search: true   adds a filter box over the page's entries (#### headings)
 //   open: true     entries are shown open, as a list, instead of as fold-outs
 //   kind: 'cards'  the page is a card browser fed by content/guides/<id>.json instead of markdown
 //   kind: 'game'   the page is a card browser fed by the imported game data in content/game/
@@ -16,12 +15,12 @@ export const GUIDES = [
     title: 'Character',
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
-      { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', search: true, noun: 'races' },
-      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', search: true, noun: 'deities' },
+      { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', noun: 'races' },
+      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },
-      { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', search: true, noun: 'traits' },
-      { id: 'perks', title: 'Perks', desc: 'Every skill tree and the Destiny tree: what each perk does and what it takes to unlock.', icon: 'tree', kind: 'game', search: true, noun: 'perks' },
-      { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', search: true, noun: 'entries' },
+      { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', noun: 'traits' },
+      { id: 'perks', title: 'Perks', desc: 'Every skill tree and the Destiny tree: what each perk does and what it takes to unlock.', icon: 'tree', kind: 'game', noun: 'perks' },
+      { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', noun: 'entries' },
       { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield' },
     ],
   },
@@ -32,8 +31,8 @@ export const GUIDES = [
     items: [
       { id: 'player-homes', title: 'Player Homes', desc: 'Every home you can buy, build or earn, and how to get it.', image: true },
       { id: 'followers', title: 'Followers', desc: 'The custom followers in the list and where to find them.', image: true },
-      { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', icon: 'bowl', kind: 'game', search: true, noun: 'recipes' },
-      { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', icon: 'doll', kind: 'cards', search: true, noun: 'dolls' },
+      { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', icon: 'bowl', kind: 'game', noun: 'recipes' },
+      { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', icon: 'doll', kind: 'cards', noun: 'dolls' },
     ],
   },
   {

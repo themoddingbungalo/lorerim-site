@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { url } from '../config.js';
+import Gallery from './Gallery.jsx';
 import Icon from './Icons.jsx';
 import { slugify } from '../lib/slug.js';
 
@@ -87,11 +88,17 @@ const components = {
   img({ src = '', alt = '' }) {
     return <img src={local(src)} alt={alt} loading="lazy" />;
   },
-  // A paragraph that is nothing but a YouTube link becomes an embedded video.
+  // A paragraph that is nothing but a YouTube link becomes an embedded video;
+  // one that is nothing but two or more pictures becomes a gallery.
   p({ node, children }) {
-    const only = node?.children?.length === 1 ? node.children[0] : null;
+    const kids = (node?.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()));
+    const only = kids.length === 1 ? kids[0] : null;
     const id = only?.tagName === 'a' ? youtubeId(only.properties?.href) : null;
-    return id ? <Video id={id} /> : <p>{children}</p>;
+    if (id) return <Video id={id} />;
+    if (kids.length > 1 && kids.every((c) => c.tagName === 'img')) {
+      return <Gallery images={kids.map((c) => ({ src: local(c.properties.src), alt: c.properties.alt ?? '' }))} />;
+    }
+    return <p>{children}</p>;
   },
   blockquote({ children }) {
     return <aside className="callout">{children}</aside>;

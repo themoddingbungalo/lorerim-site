@@ -22,7 +22,7 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
 2. **Register it** in `docs.js` with `id`, `title`, a one-sentence `desc`, and either `image: true` or an `icon`. The icon must be a key of `PATHS` in `src/components/Icons.jsx`. To add a new one, write a 24×24 stroke path in the same thin style.
 
    Optional flags:
-   - `search: true` adds a filter box over the entries. Use it for long lists of `####` entries.
+   - `search: true` adds a filter box over the entries (support pages only; guides rely on the nav search). Use it for long lists of `####` entries.
    - `open: true` shows the entries as open cards instead of fold-outs. Use it for short entries.
    - `kind: 'cards'` with `noun` makes a JSON card browser, like Food and Dolls. That needs `content/guides/<id>.json` instead of `.md`; copy `food.json` or `dolls.json` for the shape.
 
@@ -31,7 +31,8 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
    Order in the list is the order on the hub page.
 3. **Pictures.** Convert each picture to WebP into `public/img/guides/` (or `public/img/support/`):
    - hub card: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/card-<id>.webp --card` (16:9 crop, 900px wide);
-   - pictures inside the page: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/<id>-<n>.webp`.
+   - pictures inside the page: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/<id>-<n>.webp`;
+   - a gallery (two or more pictures on one markdown line, nothing else on it): `webp.py <src> <out>.webp --gallery` for each, which writes the 1400px picture and its 640px `-sm.webp` thumbnail.
 
    Only use pictures the user supplied or that are already in the repo. If there is no card picture, use an `icon` instead of `image: true`.
 4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<group>/<slug>/index.html`, which Vite picks up automatically, and removes generated pages that no longer match an entry. Commit the result along with the rest.
