@@ -128,6 +128,29 @@ function races(get) {
 
 // ---- Birthsigns and traits --------------------------------------------------------------
 
+/** A birthsign's bonus, one effect per line; drawbacks (weaknesses, things you cannot do) marked. */
+function signEffects(bonus) {
+  return safe(bonus)
+    .split(/(?<=[.,])\s+/)
+    .map((s) => s.replace(/[.,]$/, '').trim())
+    .filter(Boolean)
+    .map((s) => ({
+      k: /weakness|cannot|can't|chance to take \d+% more/i.test(s) ? 'down' : 'up',
+      t: s[0].toUpperCase() + s.slice(1),
+    }));
+}
+
+/** The facts in a birthsign's group sentence, as tags: its place in the sky and its season. */
+function signTags(group) {
+  const g = String(group ?? '');
+  const charge = g.match(/one of the (\w+)'s Charges/);
+  const season = g.match(/[Ss]eason is (?:the darkest month of )?([A-Z][\w']*(?: [A-Z][\w']*)*)/);
+  return [
+    charge ? { k: 'Constellation', t: `${charge[1]}'s Charge` } : /Guardian Constellation/.test(g) && { k: 'Constellation', t: 'Guardian' },
+    season ? { k: 'Season', t: season[1] } : /no Season/i.test(g) && { k: 'Season', t: 'No season' },
+  ].filter(Boolean);
+}
+
 function birthsigns(get) {
   const items = real(get('birthsigns').birthsigns).map((b) => ({
     id: slugify(b.name),
@@ -135,14 +158,16 @@ function birthsigns(get) {
     rows: [
       // The pictures from the in-game birthsign menu (Sky Signs Thumbnails, Interface/SkySigns/doom<Id>Ability.dds).
       { c: 'figure', src: `img/guides/birthsigns/${b.id}.webp`, alt: `The ${b.name} constellation` },
-      filled(b.description) && { c: 'desc', t: safe(b.description) },
-      filled(b.bonus) && { c: 'text', t: safe(b.bonus) },
-      filled(b.group) && { c: 'note', t: safe(b.group) },
-    ].filter(Boolean),
+      { c: 'tags', items: signTags(b.group) },
+      filled(b.bonus) && { c: 'effects', items: signEffects(b.bonus) },
+      // The lore: what the sign says of those born under it, then its place in the sky (the tags above, in full).
+      (filled(b.description) || filled(b.group)) && { c: 'epigraph', items: [b.description, b.group].filter(filled).map(safe) },
+    ].filter((r) => r && (!r.items || r.items.length)),
   }));
   return {
     legend: legend(plural(items.length, 'birthsign'), 'Chosen at character creation, and permanent'),
-    categories: [{ id: 'birthsigns', title: 'Birthsigns', items }],
+    // align: the picture, tags and effects line up across the cards in a row; the lore goes underneath.
+    categories: [{ id: 'birthsigns', title: 'Birthsigns', align: 3, items }],
   };
 }
 

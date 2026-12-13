@@ -100,6 +100,37 @@ function Row({ row, picked }) {
           </li>
         </ul>
       );
+    case 'tags':
+      return (
+        <p className="bcard__tags">
+          {row.items.map((x) => (
+            <span key={x.k} title={x.k}>
+              {x.t}
+            </span>
+          ))}
+        </p>
+      );
+    case 'effects':
+      // One effect per line; drawbacks ('down') marked in red.
+      return (
+        <ul className="bcard__effects">
+          {row.items.map((x) => (
+            <li className={`effect effect--${x.k}`} key={x.t}>
+              <Inline>{x.t}</Inline>
+            </li>
+          ))}
+        </ul>
+      );
+    case 'epigraph':
+      return (
+        <blockquote className="bcard__epigraph">
+          {row.items.map((t) => (
+            <p key={t}>
+              <Inline>{t}</Inline>
+            </p>
+          ))}
+        </blockquote>
+      );
     case 'chips':
       // Who can follow a deity: the ten races, lit if they can, gold if they start with it.
       return (

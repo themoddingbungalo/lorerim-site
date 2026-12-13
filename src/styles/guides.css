@@ -1706,3 +1706,80 @@
 .stat-key--off {
   background: var(--red);
 }
+
+/* ---- Birthsigns: tags, one effect per line, the lore as an epigraph ---- */
+.bcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px;
+}
+
+.bcard__tags span {
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.bcard__tags span[title='Constellation'] {
+  border-color: rgb(255 204 153 / 0.45);
+  color: var(--gold);
+}
+
+.bcard__effects {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.effect {
+  position: relative;
+  padding-left: 1.2rem;
+  color: var(--text);
+}
+
+.effect::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.effect--down {
+  color: #f0b3b3;
+}
+
+/* a drawback: a red bar instead of the diamond */
+.effect--down::before {
+  top: 0.75em;
+  width: 9px;
+  height: 0;
+  border-top: 1.5px solid var(--red);
+  background: none;
+  transform: none;
+}
+
+.bcard__epigraph {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.bcard__epigraph p {
+  margin: 0;
+}
