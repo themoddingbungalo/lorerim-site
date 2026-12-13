@@ -28,11 +28,12 @@ Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `them
 **Content is data, not code.**
 - Markdown lives in `content/` and is pulled in at build time with `import.meta.glob(..., { query: '?raw', eager: true })`.
 - Three places glob the same files: `Support.jsx`, `Guides.jsx` and `src/lib/searchData.js`. The nav search index is built from the same sources, so a new content type must be added there too.
-- Food and Dolls are JSON card browsers (`kind: 'cards'`), rendered by `components/Browser.jsx`.
-- Races, Blessings, Birthsigns, Traits, Perks and Supernatural are `kind: 'game'`: the same card browser, fed by `content/game/`. That folder is **generated** by `tools/import/` (the GigaPlanner Plus importer, MIT) from a local LoreRim install; don't hand-edit it, and don't delete it before an import (perk tree positions and some wording are carried over from the existing files). See `tools/import/README.md`.
+- Dolls is a JSON card browser (`kind: 'cards'`), rendered by `components/Browser.jsx`.
+- Races, Blessings, Birthsigns, Traits, Perks, Supernatural and Food are `kind: 'game'`: the same card browser, fed by `content/game/`. That folder is **generated** by `tools/import/` (the GigaPlanner Plus importer, MIT) from a local LoreRim install; don't hand-edit it, and don't delete it before an import (perk tree positions and some wording are carried over from the existing files). See `tools/import/README.md`.
   - `src/guides/game.js` turns the game files into browser data (one adapter per guide). It is plain JS so the nav search and `check-content.mjs` use it too.
   - Each game guide has its own entry, `src/game/<id>.jsx`, which statically imports just the files that guide reads and calls `mount()` from `guides.jsx`. Static imports on purpose: an `await` in a `blocking="render"` entry lets the browser paint an empty page. If an adapter starts reading another file, add it to `gameFiles()` and to the entry's import list (`check:content` compares the two).
   - `components/PerkTree.jsx` draws a perk tree from the node positions in the data.
+  - Food (`content/game/food.json`) comes from the importer's `food` domain (`tools/import/lib/food.mjs`), which has its own fast reader (`lib/raw-records.mjs`) over the whole load order. The file holds facts only; the Food page's sections are decided by `foodSection()` in `game.js`.
 - Home page copy is in `src/content/home.js`. Links and nav items are in `src/config.js`.
 
 **One doc layout, one Markdown renderer.** The readme, support pages and guides all render through `pages/Doc.jsx` (sticky contents sidebar; on ≤900px it becomes a horizontal pinned bar) and `components/Md.jsx`. Md.jsx gives Markdown site-specific meaning:

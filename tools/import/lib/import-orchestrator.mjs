@@ -6,6 +6,7 @@ import { importBirthsigns } from "../importers/birthsigns.mjs";
 import { importDeities } from "../importers/deities.mjs";
 import { importSupernatural } from "../importers/supernatural.mjs";
 import { importManifest } from "../importers/manifest.mjs";
+import { importFood } from "../importers/food.mjs";
 
 const DOMAIN_IMPORTERS = {
   perks: importPerks,
@@ -14,6 +15,7 @@ const DOMAIN_IMPORTERS = {
   birthsigns: importBirthsigns,
   deities: importDeities,
   supernatural: importSupernatural,
+  food: importFood,
   manifest: importManifest,
 };
 
@@ -105,6 +107,9 @@ export function reportDomainSummaries(domainResults, progress) {
               ? ` (${result.summary.phylacteryThresholds} phylactery thresholds)`
               : ""),
         );
+        break;
+      case "food":
+        progress.step(`Food — ${result.summary.food} dishes`);
         break;
       case "manifest": {
         const { modpackVersion, previousVersion } = result.summary;

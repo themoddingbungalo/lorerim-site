@@ -32,7 +32,7 @@ export const GUIDES = [
     items: [
       { id: 'player-homes', title: 'Player Homes', desc: 'Every home you can buy, build or earn, and how to get it.', image: true },
       { id: 'followers', title: 'Followers', desc: 'The custom followers in the list and where to find them.', image: true },
-      { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', icon: 'bowl', kind: 'cards', search: true, noun: 'recipes' },
+      { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', icon: 'bowl', kind: 'game', search: true, noun: 'recipes' },
       { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', icon: 'doll', kind: 'cards', search: true, noun: 'dolls' },
     ],
   },

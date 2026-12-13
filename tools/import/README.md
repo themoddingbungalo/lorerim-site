@@ -1,8 +1,8 @@
 # LoreRim data import
 
-Reads the plugins of a local LoreRim install and rewrites the game data in [`content/game/`](../../content/game/), which the Races, Blessings, Birthsigns, Traits, Perks and Supernatural guides are built from.
+Reads the plugins of a local LoreRim install and rewrites the game data in [`content/game/`](../../content/game/), which the Races, Blessings, Birthsigns, Traits, Perks, Supernatural and Food guides are built from.
 
-This code comes from [Lorerim GigaPlanner Plus](https://github.com/watchis/Lorerim-GigaPlannerPlus) by Warren Atchison (MIT, see [`LICENSE`](LICENSE)), where it fed the build planner. It is used here unchanged apart from where it writes its output. It is not part of the deployed site.
+This code comes from [Lorerim GigaPlanner Plus](https://github.com/watchis/Lorerim-GigaPlannerPlus) by Warren Atchison (MIT, see [`LICENSE`](LICENSE)), where it fed the build planner. It is used here unchanged apart from where it writes its output, plus a `food` domain written for this site. It is not part of the deployed site.
 
 ## Running it
 
@@ -11,13 +11,13 @@ npm run import:lorerim -- --install "D:\Wabbajack\Modlists\Lorerim" --dry-run   
 npm run import:lorerim -- --install "D:\Wabbajack\Modlists\Lorerim"             # write content/game/
 ```
 
-The install folder is the one that contains `ModOrganizer.exe`. A full load order is about 3,500 plugins; expect around a minute. Afterwards, read the diff of `content/game/`, run `npm run check:content` and `npm run build`, look at the guides in `npm run dev`, and commit.
+The install folder is the one that contains `ModOrganizer.exe`. A full load order is about 3,500 plugins; expect about three minutes. Afterwards, read the diff of `content/game/`, run `npm run check:content` and `npm run build`, look at the guides in `npm run dev`, and commit.
 
 | Flag | What it does |
 | --- | --- |
 | `--install`, `-i <path>` | LoreRim install root. Required. |
 | `--dry-run` | Print a diff without writing anything. |
-| `--only <domains>` | Comma-separated: `perks`, `traits`, `races`, `birthsigns`, `deities`, `supernatural`, `manifest`. |
+| `--only <domains>` | Comma-separated: `perks`, `traits`, `races`, `birthsigns`, `deities`, `supernatural`, `food`, `manifest`. |
 | `--rescan-plugins` | Reclassify every plugin, ignoring the skip cache in `tools/import/cache/`. |
 | `--plugin-limit <n>` | Scan only the first N plugins (debugging). |
 
@@ -36,7 +36,21 @@ The install folder is the one that contains `ModOrganizer.exe`. A full load orde
 | Big Tweaks birthsign abilities and messages | `birthsigns.json` |
 | Wintersun altar and worship text | `deities.json` |
 | Requiem vampire / werewolf abilities, Classical Lichdom messages | `supernatural.json` |
+| Cooking recipes (`COBJ`) at a cooking pot, campfire, oven or butter churn, and the food items they make (`ALCH`) | `food.json` |
 | The installed Wabbajack list's version | `manifest.json` → `version` (shown on each guide) |
+
+### Food
+
+`lib/food.mjs` reads the whole load order with its own reader (`lib/raw-records.mjs`), since recipes often sit in plugins the main scan skips; that takes about a second. For each food a cooking station makes, it writes the ingredients and stations of every recipe, and:
+
+- **hunger**: Survival Mode's `Survival_HungerRestore<Size>Amount` global for the size of the dish's Restore Hunger effect;
+- **stamina**: the Nutrition effect, restored out of combat;
+- **cold** and **warmth**: the magnitudes (and warmth's duration) of Survival Mode's food effects;
+- **heated**: a recipe that turns the dish plus Troll Fat into another food is its heated form, with its own cold, warmth and, if they differ, effects;
+- **strength** of a drink: its Alcohol effect's magnitude ÷ 40, and the Inebriation effect as its penalty;
+- **effects**: every other visible effect, written from the magic effect's own description with the numbers filled in; effects that only work with a trait (`Traits_<Name>…`) are listed under that trait.
+
+Dishes that several mods add under one name with the same effects are merged, with each ingredient list as a recipe. Hunger values that the player changes in the Survival Control Panel menu are not known here; the guide shows the list's defaults.
 
 ## What it keeps from the existing files
 
@@ -47,6 +61,7 @@ Most of each file is rebuilt from the plugins on every run. A few things are car
 - Hand-written wording in `supernatural.json`: stage and form descriptions, `bonusDetails`, and the names of racial bonuses.
 - Deity shrine locations, which come from [`lib/deity-faith-blessing-reference.csv`](lib/deity-faith-blessing-reference.csv) and not from the game.
 - `skills.json` and `manifest.json` apart from `version` are never rewritten.
+- `food.json` keeps nothing: it is rebuilt from the plugins every time.
 
 The `effects` arrays in the files were used by the planner's stat calculator. The site does not read them; they are left in so that a re-import gives a clean diff.
 

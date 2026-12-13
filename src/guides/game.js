@@ -23,6 +23,8 @@ export function gameFiles(id, perkIndex = {}) {
       return [...common, 'deities'];
     case 'supernatural':
       return [...common, 'supernatural', 'races', 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(SUPERNATURAL_TREES)];
+    case 'food':
+      return [...common, 'food'];
     case 'perks':
       return [...common, 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(Object.keys(perkIndex).filter((s) => !SUPERNATURAL_TREES.includes(s)))];
     default:
@@ -318,7 +320,93 @@ function supernatural(get) {
   return { legend: legend(get), categories };
 }
 
-const BUILDERS = { races, birthsigns, traits, blessings, supernatural, perks };
+// ---- Food -------------------------------------------------------------------------------
+
+// The importer gives facts (keywords, effects); which section a dish sits in is decided here, by
+// what it does first and then by its name.
+const FOOD_SECTIONS = [
+  { id: 'soups', title: 'Soups & Stews', blurb: 'Soups and stews restore **cold** as well as hunger, and give a short **warmth** buff. Many can be heated with troll fat for more of both.' },
+  { id: 'meat', title: 'Meat & Game', blurb: 'Roasted meat. Most of it can also be cooked over a campfire.' },
+  { id: 'fish', title: 'Fish & Seafood' },
+  { id: 'bread', title: 'Breads, Pies & Dumplings' },
+  { id: 'sweet', title: 'Sweets & Treats' },
+  { id: 'misc', title: 'Produce, Cheese & Oddities' },
+  { id: 'drinks', title: 'Drinks', blurb: 'Brewed at a cooking pot. Alcohol raises armor rating and health, then slows stamina and magicka regeneration for longer than the buff lasts. Listed weakest first.' },
+];
+const SOUP = /\b(soup|stew|chowder|bisque|broth|fondue|potage|porridge)\b/i;
+const FISH = /(fish|\b(mudcrab|salmon|angler|lyretail|anthias|trout|perch|carp|pike|clams?|crab|pollywog|daggermouth|cod|eel|herring|mackerel|scallop|oyster|mussel|shrimp|squid|seafood|char|grayling|bass))\b/i;
+const SWEET = /\b(sweet|treat|cake|tart|taffy|juice|honey|candy|cookie|pudding|creme|jam)\b/i;
+const BREAD = /\b(bread|pie|dumpling|loaf|bun|pastry|biscuit|muffin|crostata|quiche)\b/i;
+
+export function foodSection(dish) {
+  if (dish.strength != null || dish.keywords.some((k) => k.startsWith('Alcohol'))) return 'drinks';
+  if (dish.heated || SOUP.test(dish.name)) return 'soups';
+  if (FISH.test(dish.name)) return 'fish';
+  if (SWEET.test(dish.name)) return 'sweet';
+  if (BREAD.test(dish.name)) return 'bread';
+  if (dish.keywords.includes('FoodMeat')) return 'meat';
+  return 'misc';
+}
+
+const ingredients = (r) => r.ingredients.map((i) => `${i.count}× ${safe(i.name)}`).join(', ');
+const stations = (r) => r.stations.join(' or ');
+const warmthText = (w) => `**${w.amount} warmth** for ${w.seconds}s`;
+
+function food(get) {
+  const data = get('food');
+  const items = data.items.map((d) => {
+    const cold = d.cold != null && `**${d.cold}** cold${d.heated?.cold != null ? ` → **${d.heated.cold}** heated` : ''}`;
+    const rows = [
+      d.recipes.length === 1
+        ? { c: 'ing', t: `${ingredients(d.recipes[0])} · ${stations(d.recipes[0])}` }
+        : { c: 'alts', items: d.recipes.map((r, i) => ({ k: `Recipe ${i + 1}`, t: `${ingredients(r)} · ${stations(r)}` })) },
+      {
+        c: 'stats',
+        items: [
+          d.hunger != null && { k: 'h', t: `**${d.hunger}** hunger` },
+          d.stamina != null && { k: 's', t: `**${d.stamina}** stamina` },
+          cold && { k: 'c', t: cold },
+        ].filter(Boolean),
+      },
+      d.effects.length > 0 && { c: 'fx', items: d.effects.map(safe) },
+      d.heated?.effects && { c: 'note', t: `Heated instead: ${d.heated.effects.map(safe).join(' ')}` },
+      ...(d.traitEffects || []).map((t) => ({ c: 'note', t: `With the ${t.trait} trait: ${t.effects.map(safe).join(' ')}` })),
+      d.warmth && {
+        c: 'warmth',
+        items: [warmthText(d.warmth), d.heated?.warmth && `heated with 1× Troll Fat: ${warmthText(d.heated.warmth)}`].filter(Boolean),
+      },
+      d.penalty && { c: 'penalty', t: safe(d.penalty) },
+    ].filter((r) => r && (r.c !== 'stats' || r.items.length));
+    return {
+      section: foodSection(d),
+      strength: d.strength,
+      id: slugify(d.name),
+      name: d.name,
+      badge: d.strength != null ? `Strength ${d.strength}` : d.heated ? 'Heatable' : null,
+      rows,
+    };
+  });
+  const h = data.hunger;
+  const sizes = [h.VerySmall, h.Small, h.Medium, h.Large].filter((n) => n != null).join(', ');
+  return {
+    legend: [
+      { k: 'v', t: `Data from LoreRim **${get('manifest').version}**, **${items.length}** dishes` },
+      { k: 'h', t: `**Hunger** restored: ${sizes}, depending on the dish` },
+      { k: 's', t: '**Stamina** restored out of combat' },
+      { k: 'c', t: '**Cold** restored; the second value is when heated' },
+      { k: 'w', t: '**Warmth** buff, and the heated one' },
+    ],
+    categories: FOOD_SECTIONS.map((s) => ({
+      ...s,
+      items: items
+        .filter((it) => it.section === s.id)
+        .sort((a, b) => (s.id === 'drinks' ? (a.strength ?? 0) - (b.strength ?? 0) : 0) || a.name.localeCompare(b.name))
+        .map(({ section, strength, ...it }) => it),
+    })).filter((c) => c.items.length),
+  };
+}
+
+const BUILDERS = { races, birthsigns, traits, blessings, supernatural, perks, food };
 
 /** The browser data for one game guide. */
 export function buildGame(id, get) {

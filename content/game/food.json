@@ -1,0 +1,5845 @@
+{
+  "hunger": {
+    "VerySmall": 5,
+    "Small": 20,
+    "Medium": 40,
+    "Large": 80
+  },
+  "items": [
+    {
+      "id": "REQ_Drink_Ale",
+      "name": "Ale",
+      "keywords": [
+        "AlcoholGrain"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Wheat",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 1,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 40 points and health by a quarter for 5 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 30% and twice that for Magicka for 450 seconds. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Drink_WineAlto01",
+      "name": "Alto Noir Wine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 3
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_StewAppleCabbage",
+      "name": "Apple Cabbage Stew",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Red Apple",
+              "count": 2
+            },
+            {
+              "name": "Cabbage",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 40,
+      "cold": 20,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 15 minutes.",
+        "Health regenerates 25% faster for 15 minutes."
+      ],
+      "heated": {
+        "name": "Hot Apple Cabbage Stew",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_DumplingApple",
+      "name": "Apple Dumpling",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Red Apple",
+              "count": 1
+            },
+            {
+              "name": "Green Apple",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Ranged weapons deal 5% more damage for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_PieApple",
+      "name": "Apple Pie",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Chicken's Egg",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Red Apple",
+              "count": 2
+            },
+            {
+              "name": "Green Apple",
+              "count": 2
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Carrying capacity increases by 30 for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_AleWhiterunQuest",
+      "name": "Argonian Ale",
+      "keywords": [
+        "AlcoholGrain"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Nightshade",
+              "count": 1
+            },
+            {
+              "name": "Wheat",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 1,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 40 points and health by a quarter for 5 minutes.",
+        "Poison deals 5% less damage to you for 5 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 30% and twice that for Magicka for 450 seconds. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Drink_WineArgonianBloodwine",
+      "name": "Argonian Bloodwine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Heart",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes.",
+        "Poison deals 15% less damage to you for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "SOMRAshHopperStew",
+      "name": "Ash Hopper Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Hopper Leg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Hopper Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "SOMRAshYamSoup",
+      "name": "Ash Yam Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 0.75 per second for 15 minutes.",
+        "Poison deals 10% less damage to you for 15 minutes."
+      ]
+    },
+    {
+      "id": "FZR_Drink_MeadAshfire",
+      "name": "Ashfire Mead",
+      "keywords": [
+        "AlcoholMead"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Kyne's Boon",
+              "count": 1
+            },
+            {
+              "name": "Honeycomb",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 450 seconds.",
+        "Fire deals 10% less damage to you for 450 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_SaltSack",
+      "name": "Bag of Salt",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 20
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "stamina": 50,
+      "effects": [
+        "Its raw taste is revolting to anyone but those with a strong stomach."
+      ]
+    },
+    {
+      "id": "SOMRBakedAshYam",
+      "name": "Baked Yam",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Poison deals 10% less damage to you for 15 minutes.",
+        "You are 20% less likely to contract diseases."
+      ]
+    },
+    {
+      "id": "BantamMeatCooked",
+      "name": "Bantam Guar Roast",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Bantam Guar Thigh",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_StewBeef",
+      "name": "Beef Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Carrot",
+              "count": 1
+            },
+            {
+              "name": "Raw Beef",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1.25 per second for 1 hour.",
+        "Health increases by 30 for 1 hour."
+      ],
+      "heated": {
+        "name": "Hot Beef Stew",
+        "cold": 75,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_StewBestial",
+      "name": "Bestial Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Meat",
+              "count": 3
+            },
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 2
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Wolf Heart",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Its raw taste is revolting to anyone but those with a strong stomach.",
+        "A stew tartare which restores 2.5 stamina per second for 1 hour.",
+        "Wreaks havoc on the weak of stomach."
+      ]
+    },
+    {
+      "id": "REQ_Drink_MeadBlackBriar",
+      "name": "Black-Briar Mead",
+      "keywords": [
+        "AlcoholMead"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 1
+            },
+            {
+              "name": "Honeycomb",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 450 seconds.",
+        "Stamina regenerates 25% faster for 450 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Drink_MeadBlackBriarPrivateReserve",
+      "name": "Black-Briar Reserve",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Septim",
+              "count": 1
+            },
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Honeycomb",
+              "count": 3
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes.",
+        "Stamina regenerates 50% faster for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_SoupCabbage",
+      "name": "Boiled Cabbage Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Cabbage",
+              "count": 3
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "stamina": 20,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 15 minutes."
+      ],
+      "heated": {
+        "name": "Hot Boiled Cabbage Soup",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_TreatBoiledCreme",
+      "name": "Boiled Creme Treat",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Carrying capacity increases by 15 for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatMudcrabCooked",
+      "name": "Boiled Mudcrab Legs",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Mudcrab Legs",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_BreadBraided",
+      "name": "Braided Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Shock deals 10% less damage to you for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_BreadFull",
+      "name": "Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Stamina increases by 20 for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_Butter",
+      "name": "Butter",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Butter churn"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 10,
+      "effects": [
+        "Magicka increases by 10 for 5 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_SoupCabbagePotato",
+      "name": "Cabbage Potato Stew",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Cabbage",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 2
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Poison deals 10% less damage to you for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Cabbage Potato Stew",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "EC_SS_FoodPollywogTailCooked",
+      "name": "Charred Pollywog Tail",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Pollywog Tail",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatSkeeverCooked",
+      "name": "Charred Skeever Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Skeever Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ],
+      "traitEffects": [
+        {
+          "trait": "Nosferatu",
+          "effects": [
+            "Restore 5 health & stamina for 30 seconds.",
+            "Restore 5 magicka for 30 seconds.",
+            "Movement speed is increased by 10 for 30 seconds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SOMRCheeseSoup",
+      "name": "Cheese Soup",
+      "keywords": [
+        "FoodCheese",
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Eidar Cheese Wheel",
+              "count": 1
+            },
+            {
+              "name": "Bread",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 20,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_DumplingChicken",
+      "name": "Chicken Dumpling",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            },
+            {
+              "name": "Raw Chicken Breast",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "One-handed weapons deal 5% more damage for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_CinnabarBeer",
+      "name": "Cinnabar Beer",
+      "keywords": [
+        "AlcoholGrain"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Ale",
+              "count": 1
+            },
+            {
+              "name": "Jazbay Grapes",
+              "count": 1
+            },
+            {
+              "name": "Creep Cluster",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 1,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 40 points and health by a quarter for 5 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 30% and twice that for Magicka for 450 seconds. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_ClamChowder",
+      "name": "Clam Chowder",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Raw Clam Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Clam Chowder",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "mihailcliffracer_loot1_cookedDUPLICATE001",
+      "name": "Cliffracer Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 1
+            },
+            {
+              "name": "Raw Cliff Racer Tail",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Raw Cliffracer Tail",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Stamina increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_BrandyColovianMQ201",
+      "name": "Colovian Brandy",
+      "keywords": [
+        "AlcoholSpirit"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Snowberries",
+              "count": 2
+            },
+            {
+              "name": "Juniper Berries",
+              "count": 2
+            },
+            {
+              "name": "Red Apple",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 4,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 160 points and health by a quarter for 750 seconds.",
+        "Stamina increases by 20 for 750 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 120% and twice that for Magicka for 25 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "Skinwalker21FoodAlitCooked",
+      "name": "Cooked Alit Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Alit Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "EC_SS_FoodDaggermouthFinCooked",
+      "name": "Cooked Daggermouth Fin",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Daggermouth Fin",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "_GenericCookedMeat",
+      "name": "Cooked Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Animal Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE035_NixHoundMeatCooked",
+      "name": "Cooked Nix-Hound Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Nix-Hound Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_PotatoBaked",
+      "name": "Cooked Potato",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Potato",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Poison deals 10% less damage to you for 15 minutes.",
+        "You are 20% less likely to contract diseases."
+      ]
+    },
+    {
+      "id": "FoodShalkLegscooked0",
+      "name": "Cooked Shalk Legs",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Shalk Legs",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "Traits_CookedSkeeverTail",
+      "name": "Cooked Skeever Tail",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Skeever Tail",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ],
+      "traitEffects": [
+        {
+          "trait": "Nosferatu",
+          "effects": [
+            "Restore 5 health & stamina for 30 seconds.",
+            "Restore 5 magicka for 30 seconds.",
+            "Movement speed is increased by 10 for 30 seconds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodCrabCakes",
+      "name": "Crab Cakes",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Raw Crab Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodSoupPotatoCrabChowder",
+      "name": "Crab Chowder",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Crab Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Crab Chowder",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "SOMRCrabDumpling",
+      "name": "Crab Dumpling",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Raw Mudcrab Legs",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodSoupCrabStew",
+      "name": "Crab Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            },
+            {
+              "name": "Raw Crab Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Crab Stew",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "ccBGSSSE001_FoodSoupCreamyCrabBisque",
+      "name": "Creamy Crab Bisque",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Crab Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Creamy Crab Bisque",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "InigoDragonPie",
+      "name": "Dragon Pie",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Septim",
+              "count": 1
+            },
+            {
+              "name": "Thistle Branch",
+              "count": 1
+            },
+            {
+              "name": "Alto Noir Wine",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Dragon Scales",
+              "count": 1
+            },
+            {
+              "name": "Carrot",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 2
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Snow Thrush Egg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 75,
+      "warmth": {
+        "amount": 25,
+        "seconds": 480
+      },
+      "effects": [
+        "Fire deals 20% less damage to you for 1 hour."
+      ]
+    },
+    {
+      "id": "REQ_Drink_MeadFreeformDragonBridge",
+      "name": "Dragon's Breath Mead",
+      "keywords": [
+        "AlcoholMead"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dragon's Tongue",
+              "count": 1
+            },
+            {
+              "name": "Honeycomb",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 450 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_CheeseEidar_Wheel",
+      "name": "Eidar Cheese Wheel",
+      "keywords": [
+        "FoodCheese",
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "effects": [
+        "Magicka regenerates 75% faster for 1 hour.",
+        "Magicka increases by 30 for 1 hour."
+      ]
+    },
+    {
+      "id": "REQ_Food_ElsweyrFondue",
+      "name": "Elsweyr Fondue",
+      "keywords": [
+        "FoodCheese",
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Ale",
+              "count": 1
+            },
+            {
+              "name": "Eidar Cheese Wheel",
+              "count": 1
+            },
+            {
+              "name": "Moon Sugar",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 20,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Magicka increases by 60 for 1 hour.",
+        "Magicka recovers by 2 per second for 1 hour."
+      ],
+      "heated": {
+        "name": "Hot Elsweyr Fondue",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Drink_WineFirebrand",
+      "name": "Firebrand Wine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Troll Fat",
+              "count": 1
+            },
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes.",
+        "Frost deals 15% less damage to you for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "IniWaterBreathingSoup",
+      "name": "Fishlung Soup",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Slaughterfish Egg",
+              "count": 1
+            },
+            {
+              "name": "Nordic Barnacle",
+              "count": 1
+            },
+            {
+              "name": "Histcarp",
+              "count": 1
+            },
+            {
+              "name": "Snow Thrush Egg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "You can breathe underwater for 1 minute."
+      ]
+    },
+    {
+      "id": "FZR_Drink_Flin",
+      "name": "Flin",
+      "keywords": [
+        "AlcoholSpirit"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Wheat",
+              "count": 1
+            },
+            {
+              "name": "Ashen Grass Pod",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 4,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 160 points and health by a quarter for 750 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 120% and twice that for Magicka for 25 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "HopperMeatCooked",
+      "name": "Fried Ash Hopper",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Hopper Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "FriedFlyAmanitaMushroom",
+      "name": "Fried Fly Amanita",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Fly Amanita",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Poison deals 10% less damage to you for 15 minutes.",
+        "You are 20% less likely to contract diseases."
+      ]
+    },
+    {
+      "id": "mihailfrog_food_cooked",
+      "name": "Fried Frog Legs",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Frog Legs",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "WHWindhelmBread",
+      "name": "Frostwheat Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Frostwheat Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Frost deals 10% less damage to you for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_BreadGarlic",
+      "name": "Garlic Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Fire deals 10% less damage to you for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_CheeseGoat_Wheel",
+      "name": "Goat Cheese Wheel",
+      "keywords": [
+        "FoodCheese",
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "effects": [
+        "Magicka regenerates 75% faster for 1 hour.",
+        "Magicka increases by 30 for 1 hour."
+      ]
+    },
+    {
+      "id": "SOMRGourdSoup",
+      "name": "Gourd Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Red Apple",
+              "count": 1
+            },
+            {
+              "name": "Gourd",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Poison deals 10% less damage to you for 30 minutes."
+      ]
+    },
+    {
+      "id": "GwarMeatCooked",
+      "name": "Guar Haunch",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Guar Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "SOMRGuarPie",
+      "name": "Guar Pie",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Guar Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Bantam Guar Thigh",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_52",
+      "name": "Holy Banana",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Banana",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Stamina increases by 100 for 2 hours.",
+        "Health increases by 50 for 2 hours.",
+        "Magicka increases by 50 for 2 hours."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_22",
+      "name": "Holy Kiwi",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Kiwi",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Stamina recovers by 4 per second for 2 hours.",
+        "Health recovers by 2 per second for 2 hours.",
+        "Magicka recovers by 2 per second for 2 hours."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_12",
+      "name": "Holy Mango",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Mango",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Magicka recovers by 4 per second for 2 hours.",
+        "Stamina recovers by 2 per second for 2 hours.",
+        "Health recovers by 2 per second for 2 hours."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_32",
+      "name": "Holy Melon",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Melon",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Health increases by 100 for 2 hours.",
+        "Magicka increases by 50 for 2 hours.",
+        "Stamina increases by 50 for 2 hours."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_42",
+      "name": "Holy Papaya",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Papaya",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Magicka increases by 100 for 2 hours.",
+        "Health increases by 50 for 2 hours.",
+        "Stamina increases by 50 for 2 hours."
+      ]
+    },
+    {
+      "id": "WSN_Redguard_Morwha_Boon2_Food_02",
+      "name": "Holy Pineapple",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honey",
+              "count": 3
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 3
+            },
+            {
+              "name": "Sacred Pineapple",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "cold": 200,
+      "effects": [
+        "Health recovers by 4 per second for 2 hours.",
+        "Stamina recovers by 2 per second for 2 hours.",
+        "Magicka recovers by 2 per second for 2 hours."
+      ]
+    },
+    {
+      "id": "REQ_Food_TreatHoneyNut",
+      "name": "Honey Nut Treat",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Honey",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Carrying capacity increases by 15 for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "FZR_Food_StewHorkerAshYam",
+      "name": "Horker and Ash Yam Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Raw Horker Meat",
+              "count": 1
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1.25 per second for 1 hour.",
+        "Health increases by 30 for 1 hour."
+      ],
+      "heated": {
+        "name": "Hot Horker and Ash Yam Stew",
+        "cold": 75,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_StewHorker",
+      "name": "Horker Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Lavender",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Raw Horker Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1.25 per second for 1 hour.",
+        "Health increases by 30 for 1 hour."
+      ],
+      "heated": {
+        "name": "Hot Horker Stew",
+        "cold": 75,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "ccKRTSSE001_IronwoodNutSoupfakeHEAL",
+      "name": "Ironwood Soup",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Charred Skeever Hide",
+              "count": 1
+            },
+            {
+              "name": "Hidden Ironwood Salt Pile",
+              "count": 1
+            },
+            {
+              "name": "Hidden Ironwood Nut",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Charred Skeever Hide",
+              "count": 1
+            },
+            {
+              "name": "Ironwood Fruit",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 75,
+      "effects": [
+        "Stamina recovers by 2 per second for 30 minutes.",
+        "Cures all diseases somewhere in the next 1 to 3 days.",
+        "You are 50% less likely to contract diseases.",
+        "Health recovers by 1 per second for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Ironwood Soup",
+        "cold": 75,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        },
+        "effects": [
+          "Stamina recovers by 1.25 per second for 1 hour.",
+          "Health increases by 30 for 1 hour."
+        ]
+      }
+    },
+    {
+      "id": "REQ_Food_CrostataJazbay",
+      "name": "Jazbay Crostata",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Fire deals 10% less damage to you for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_WineAltoMS14",
+      "name": "Jessica's Wine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Honeycomb",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_CrostataJuniperBerry",
+      "name": "Juniper Crostata",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Juniper Berries",
+              "count": 3
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Shock deals 10% less damage to you for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "SOMRKagoutiStew",
+      "name": "Kagouti Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Carrot",
+              "count": 1
+            },
+            {
+              "name": "Raw Kagouti Flesh",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1.25 per second for 1 hour.",
+        "Health increases by 30 for 1 hour."
+      ]
+    },
+    {
+      "id": "SOMRKwamaQuiche",
+      "name": "Kwama Quiche",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Scathecraw",
+              "count": 2
+            },
+            {
+              "name": "Kwama Egg",
+              "count": 1
+            },
+            {
+              "name": "Guar Cheese Wheel",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_DumplingLavender",
+      "name": "Lavender Dumpling",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Lavender",
+              "count": 3
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Two-handed weapons deal 5% more damage for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_TreatLongTaffy",
+      "name": "Long Taffy Treat",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Honey",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Carrying capacity increases by 15 for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "Trad_067_Food_LichStew",
+      "name": "M'aiq's Broth",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Horse Hide",
+              "count": 1
+            },
+            {
+              "name": "Raw Meat",
+              "count": 2
+            },
+            {
+              "name": "Dragon's Tongue",
+              "count": 1
+            },
+            {
+              "name": "Lich Heart",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 100,
+      "effects": [
+        "Its sickly taste is deadly.",
+        "Wreaks havoc on the weak of stomach.",
+        "Health increases by 100 for 1 hour.",
+        "Stamina increases by 100 for 1 hour.",
+        "Frost deals 20% less damage to you for 1 hour.",
+        "Shock deals 20% less damage to you for 1 hour.",
+        "40% weaker to fire damage for 1 hour."
+      ]
+    },
+    {
+      "id": "REQ_Drink_MeadMQ101",
+      "name": "Mead with Juniper Berry",
+      "keywords": [
+        "AlcoholMead"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Juniper Berries",
+              "count": 1
+            },
+            {
+              "name": "Honeycomb",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 450 seconds.",
+        "Health regenerates 25% faster for 450 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_PieMeat",
+      "name": "Meat Pie",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Beef",
+              "count": 2
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "FoodMuleMeatCooked",
+      "name": "Mule Haunch",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Mule Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "SOMRMushroomSoup",
+      "name": "Mushroom Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Fly Amanita",
+              "count": 2
+            },
+            {
+              "name": "Mora Tapinella",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 0.75 per second for 15 minutes.",
+        "Poison deals 10% less damage to you for 15 minutes."
+      ]
+    },
+    {
+      "id": "FoodMead",
+      "name": "Nord Mead",
+      "keywords": [
+        "AlcoholMead"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Honeycomb",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 450 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_BreadPotato",
+      "name": "Potato Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magic deals 6% less damage to you for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_SoupPotato",
+      "name": "Potato Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 3
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "cold": 20,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 15 minutes.",
+        "Poison deals 10% less damage to you for 15 minutes."
+      ],
+      "heated": {
+        "name": "Hot Potato Soup",
+        "cold": 50,
+        "warmth": {
+          "amount": 45,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "FGCRabbitSoup",
+      "name": "Rabbit Soup",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Elves Ear",
+              "count": 1
+            },
+            {
+              "name": "Frost Mirriam",
+              "count": 1
+            },
+            {
+              "name": "Carrot",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Raw Rabbit Leg",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Stamina increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "SW21_FoodDireWolfMeat",
+      "name": "Raw Dire Wolf Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Dire Wolf Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Its raw taste is revolting to anyone but those with a strong stomach."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatFilletSalmon",
+      "name": "Raw Salmon Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Salmon",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Its raw taste is revolting to anyone but those with a strong stomach."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodFlameAngelfishCooked",
+      "name": "Roasted Angelfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Angelfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Angelfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodAnglerCooked",
+      "name": "Roasted Angler Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Angler",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Angler",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodAnglerLarvaeCooked",
+      "name": "Roasted Angler Larvae",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Angler Larvae",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodArcticCharCooked",
+      "name": "Roasted Arctic Char",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Arctic Char",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodArcticGraylingCooked",
+      "name": "Roasted Arctic Grayling",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Arctic Grayling",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatBeefCooked",
+      "name": "Roasted Beef Steak",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Beef",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "FZR_Food_MeatBoarCooked",
+      "name": "Roasted Boar Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Boar Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodBucketFishCooked",
+      "name": "Roasted Brook Bass",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Brook Bass",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodCarpCooked",
+      "name": "Roasted Carp",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Carp",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodCuckooCatfishCooked",
+      "name": "Roasted Catfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Catfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatChickenCooked",
+      "name": "Roasted Chicken Breast",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Chicken Breast",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodAtlanticCodCooked",
+      "name": "Roasted Cod",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Cod",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodGlassCatfishCooked",
+      "name": "Roasted Glass Catfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Glass Catfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodAsiaticGlassfishCooked",
+      "name": "Roasted Glassfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Glassfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatGoatCooked",
+      "name": "Roasted Goat Leg",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Goat Leg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodGoldfishCooked",
+      "name": "Roasted Goldfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Goldfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatHorkerCooked",
+      "name": "Roasted Horker Steak",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Horker Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodJuvenileMudcrabCooked",
+      "name": "Roasted Juvenile Mudcrab",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Juvenile Mudcrab",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "KagoutiFleshCooked",
+      "name": "Roasted Kagouti",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Kagouti Flesh",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_LeekGrilled",
+      "name": "Roasted Leek",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Leek",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Oven",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "stamina": 10,
+      "effects": [
+        "Poison deals 10% less damage to you for 15 minutes.",
+        "You are 20% less likely to contract diseases."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodLyretailAnthiasCooked",
+      "name": "Roasted Lyretail Anthias",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Lyretail Anthias",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Lyretail Anthias",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatMammothCooked",
+      "name": "Roasted Mammoth Snout",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Mammoth Snout",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Mammoth Snout",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_CookedMeat",
+      "name": "Roasted Meat",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodAustrolebiasCooked",
+      "name": "Roasted Pearlfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Pearlfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatPheasantCooked",
+      "name": "Roasted Pheasant Breast",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Pheasant Breast",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodTunaSalmonCooked",
+      "name": "Roasted Pogfish Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Pogfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Pogfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodPygmySunfishCooked",
+      "name": "Roasted Pygmy Sunfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Pygmy Sunfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatRabbitCooked",
+      "name": "Roasted Rabbit Haunch",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Rabbit Leg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatSalmonCooked",
+      "name": "Roasted Salmon Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodCabezonCooked",
+      "name": "Roasted Scorpion Fish Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Scorpion Fish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Scorpion Fish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatSlaughterfishCooked",
+      "name": "Roasted Slaughterfish Fillet",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Slaughterfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodPinnateSpadefishCooked",
+      "name": "Roasted Spadefish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Spadefish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodTripodFishCooked",
+      "name": "Roasted Tripod Spiderfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Tripod Spiderfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodVampireFishCooked",
+      "name": "Roasted Vampire Fish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Vampire Fish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_MeatVenisonCooked",
+      "name": "Roasted Venison",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Venison",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "ccBGSSSE001_FoodDragonfishCooked",
+      "name": "Roasted Whole Direfish",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Direfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire",
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "FGCFishAndTatos",
+      "name": "Salmon and Potatoes",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 2
+            },
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "MVFMFoodffishpot01",
+      "name": "Salmon in Oil",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 2
+            },
+            {
+              "name": "Fish Oil",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "MVFMFoodffishpot02",
+      "name": "Salmon in Oil (Small)",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 1
+            },
+            {
+              "name": "Fish Oil",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 10,
+      "effects": [
+        "Magicka regenerates 25% faster for 450 seconds.",
+        "Health increases by 10 for 450 seconds."
+      ]
+    },
+    {
+      "id": "REQ_NULL_SalmonCooked02",
+      "name": "Salmon Steak",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Salmon",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Salmon",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "MVRFFoodSaltedfish",
+      "name": "Salted Silverside Perch",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Silverside Perch",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "SOMRSaltricePorridge",
+      "name": "Saltrice Porridge",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Saltrice",
+              "count": 3
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 20,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Carrying capacity increases by 30 for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "FGCSausageTomatoBacon",
+      "name": "Sausage, Tomatos & Bacon",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Frost Mirriam",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Raw Beef",
+              "count": 1
+            },
+            {
+              "name": "Raw Horker Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Health increases by 20 for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ]
+    },
+    {
+      "id": "EC_SS_FoodLobsterfishCooked",
+      "name": "Seared Lobsterfish Tail",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Demented Lobsterfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        },
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Manic Lobsterfish",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot",
+            "Campfire"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "FZR_Drink_Shein",
+      "name": "Shein",
+      "keywords": [
+        "AlcoholSpirit"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Snowberries",
+              "count": 3
+            },
+            {
+              "name": "Scathecraw",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 4,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 160 points and health by a quarter for 750 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 120% and twice that for Magicka for 25 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "EC_SS_ShiveringSurprise",
+      "name": "Shivering Surprise",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 2
+            },
+            {
+              "name": "Shroom Beetle Legs",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Shivering Surprise",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "EC_SS_BeetleStew",
+      "name": "Shroom Beetle Broth",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Shroom Beetle Legs",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Shroom Beetle Broth",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "SOMRSkeeverMushroomStew",
+      "name": "Skeever and Mushroom Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Skeever Tail",
+              "count": 1
+            },
+            {
+              "name": "Fly Amanita",
+              "count": 1
+            },
+            {
+              "name": "Mora Tapinella",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Stamina increases by 20 for 30 minutes."
+      ],
+      "traitEffects": [
+        {
+          "trait": "Nosferatu",
+          "effects": [
+            "Restore 5 health & stamina for 30 seconds.",
+            "Restore 5 magicka for 30 seconds.",
+            "Movement speed is increased by 10 for 30 seconds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REQ_Food_CrostataSnowberry",
+      "name": "Snowberry Crostata",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Snowberries",
+              "count": 2
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Frost deals 10% less damage to you for 30 minutes.",
+        "Magicka increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "BYOHFoodWineBottle03WHSnowJuice",
+      "name": "Snowberry Juice",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Snowberries",
+              "count": 4
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "stamina": 10,
+      "effects": [
+        "Health regenerates 25% faster.",
+        "You are 20% less likely to contract diseases.",
+        "Food bonuses are 20% stronger for 15 minutes."
+      ]
+    },
+    {
+      "id": "MVFMFoodffishpot01A",
+      "name": "Spiced Salmon",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Garlic",
+              "count": 2
+            },
+            {
+              "name": "Frost Mirriam",
+              "count": 2
+            },
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 1
+            },
+            {
+              "name": "Dragon's Tongue",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Magicka regenerates 50% faster for 30 minutes.",
+        "Health increases by 20 for 30 minutes."
+      ]
+    },
+    {
+      "id": "MVFMFoodffishpot02A",
+      "name": "Spiced Salmon (Small)",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Frost Mirriam",
+              "count": 1
+            },
+            {
+              "name": "Raw Salmon Fillet",
+              "count": 1
+            },
+            {
+              "name": "Dragon's Tongue",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_WineSpiced",
+      "name": "Spiced Wine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Ysmir's Flame",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "SOMRScribLegCooked",
+      "name": "Steamed Ash Hopper Leg",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Ash Hopper Leg",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "SOMRScribCooked",
+      "name": "Steamed Ash Hopper Thorax",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Raw Ash Hopper Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magicka regenerates 25% faster for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Drink_RumFavorSorex",
+      "name": "Stros M'Kai Rum",
+      "keywords": [
+        "AlcoholSpirit"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Wheat",
+              "count": 1
+            },
+            {
+              "name": "Canis Root",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 4,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 160 points and health by a quarter for 750 seconds."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 120% and twice that for Magicka for 25 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "FZR_Drink_Sujamma",
+      "name": "Sujamma",
+      "keywords": [
+        "AlcoholRectifiedSpirit"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Ashen Grass Pod",
+              "count": 2
+            },
+            {
+              "name": "Scathecraw",
+              "count": 2
+            },
+            {
+              "name": "Raw Ash Yam",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 5,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 200 points and health by a quarter for 15 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 150% and twice that for Magicka for 30 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Drink_WineSurilieBrothers",
+      "name": "Surilie Brothers Wine",
+      "keywords": [],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Honeycomb",
+              "count": 1
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 2,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 80 points and health by a quarter for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 60% and twice that for Magicka for 15 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "REQ_Food_TreatSweetRoll",
+      "name": "Sweet Roll",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Chicken's Egg",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Magic deals 3% less damage to you for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_TreatSweetRoll_Candy",
+      "name": "Sweet Roll, Candy",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Chicken's Egg",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Shock deals 5% less damage to you for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_TreatSweetRoll_Chocolate",
+      "name": "Sweet Roll, Chocolate",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Chicken's Egg",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Frost deals 5% less damage to you for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_TreatSweetRoll_Strawberry",
+      "name": "Sweet Roll, Strawberry",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Chicken's Egg",
+              "count": 1
+            },
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Jug of Milk",
+              "count": 1
+            },
+            {
+              "name": "Sack of Flour",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Fire deals 5% less damage to you for 15 minutes.",
+        "Magicka increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "REQ_Food_SoupTomato",
+      "name": "Tomato Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Garlic",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 2
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Health regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Tomato Soup",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        },
+        "effects": [
+          "Stamina recovers by 1 per second for 30 minutes.",
+          "Poison deals 10% less damage to you for 30 minutes."
+        ]
+      }
+    },
+    {
+      "id": "ccBGSSSE001_FoodSoupTomatoCrabBisque",
+      "name": "Tomato-Crab Bisque",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Butter",
+              "count": 1
+            },
+            {
+              "name": "Raw Crab Meat",
+              "count": 2
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Magicka regenerates 50% faster for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Tomato-Crab Bisque",
+        "cold": 75,
+        "warmth": {
+          "amount": 30,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_SoupVegetable",
+      "name": "Vegetable Soup",
+      "keywords": [
+        "FoodVegan"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Cabbage",
+              "count": 1
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Tomato",
+              "count": 1
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1 per second for 30 minutes.",
+        "Poison deals 10% less damage to you for 30 minutes."
+      ],
+      "heated": {
+        "name": "Hot Vegetable Soup",
+        "cold": 50,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Food_StewVenison",
+      "name": "Venison Stew",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 2
+            },
+            {
+              "name": "Raw Potato",
+              "count": 1
+            },
+            {
+              "name": "Raw Venison",
+              "count": 2
+            },
+            {
+              "name": "Leek",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 80,
+      "stamina": 80,
+      "cold": 25,
+      "warmth": {
+        "amount": 10,
+        "seconds": 120
+      },
+      "effects": [
+        "Stamina recovers by 1.25 per second for 1 hour.",
+        "Health increases by 30 for 1 hour."
+      ],
+      "heated": {
+        "name": "Hot Venison Stew",
+        "cold": 75,
+        "warmth": {
+          "amount": 25,
+          "seconds": 480
+        }
+      }
+    },
+    {
+      "id": "REQ_Drink_Wine01",
+      "name": "Village Red Wine",
+      "keywords": [
+        "AlcoholWine"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Jazbay Grapes",
+              "count": 2
+            },
+            {
+              "name": "Empty Potion Bottle",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 5,
+      "strength": 3,
+      "effects": [
+        "Numbs your sense of pain, increasing armor rating by 120 points and health by a quarter for 10 minutes."
+      ],
+      "penalty": "Impairs coordination and focus, slowing the regeneration of Stamina by 90% and twice that for Magicka for 20 minutes. At least you get to feel good for a while!"
+    },
+    {
+      "id": "FoodVvardvarkCooked",
+      "name": "Vvardvark Roast",
+      "keywords": [
+        "FoodMeat"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Dash of Salt",
+              "count": 1
+            },
+            {
+              "name": "Raw Vvardvark Meat",
+              "count": 1
+            }
+          ],
+          "stations": [
+            "Cooking pot"
+          ]
+        }
+      ],
+      "hunger": 20,
+      "stamina": 20,
+      "effects": [
+        "Stamina increases by 10 for 15 minutes.",
+        "Health increases by 10 for 15 minutes."
+      ]
+    },
+    {
+      "id": "SOMRWickwheatBread",
+      "name": "Wickwheaten Bread",
+      "keywords": [
+        "FoodVegetarian"
+      ],
+      "recipes": [
+        {
+          "ingredients": [
+            {
+              "name": "Ash Salts",
+              "count": 1
+            },
+            {
+              "name": "Wickwheat",
+              "count": 4
+            }
+          ],
+          "stations": [
+            "Oven"
+          ]
+        }
+      ],
+      "hunger": 40,
+      "stamina": 40,
+      "effects": [
+        "Poison deals 20% less damage to you for 30 minutes.",
+        "Carrying capacity increases by 30 for 30 minutes."
+      ]
+    }
+  ]
+}

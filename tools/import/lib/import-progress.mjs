@@ -84,6 +84,7 @@ export function formatImportSummary(summary, { elapsed, dryRun = false } = {}) {
     `Races: ${formatCount(summary.races)}`,
     `Birthsigns: ${formatCount(summary.birthsigns)}`,
     `Deities: ${formatCount(summary.deities)}`,
+    ...(summary.food != null ? [`Food: ${formatCount(summary.food)}`] : []),
   );
 
   if (summary.modpackVersion) {
