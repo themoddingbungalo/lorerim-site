@@ -118,25 +118,25 @@ function main() {
     for (const edid of pieces) {
       const armo = armoByEdid.get(edid.toLowerCase());
       if (!armo) {
-        console.warn(`  ${edid}: no such armor`);
+        console.log(`  ${edid}: no such armor`);
         continue;
       }
       const arma = humanAddon(armo, records);
       if (!arma) {
-        console.warn(`  ${edid}: no human worn model`);
+        console.log(`  ${edid}: no human worn model`);
         continue;
       }
       // Prefer the heavier (_1) of a weight pair.
       const model = normPath(`meshes\\${zstring(sub(arma, "MOD2"))}`).replace(/_0\.nif$/, "_1.nif");
       const nif = stageFile(model);
       if (!nif) {
-        console.warn(`  ${edid}: ${model} not found`);
+        console.log(`  ${edid}: ${model} not found`);
         continue;
       }
       console.log(`  ${edid} [${armo.plugin}] -> ${model}\n      from ${nif.source}`);
       const missing = [];
       for (const tex of nifTextures(nif.bytes)) if (!stageFile(tex)) missing.push(tex);
-      if (missing.length) console.warn(`      missing textures: ${missing.join(", ")}`);
+      if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
       nifs.push(nif.out);
     }
     return nifs;

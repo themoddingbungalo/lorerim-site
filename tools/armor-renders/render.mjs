@@ -8,7 +8,7 @@
  * each set in Blender, webp.py trims and converts the result.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,11 +28,17 @@ const stage = join(here, ".stage");
 const pngDir = join(stage, "out");
 const outDir = join(root, "public", "img", "guides", "armor");
 mkdirSync(pngDir, { recursive: true });
+// Every run's logs stay here for review: stage.log, and one Blender log per figure.
+const logDir = join(stage, "logs");
+mkdirSync(logDir, { recursive: true });
 mkdirSync(outDir, { recursive: true });
 
-execFileSync(process.execPath, [join(here, "stage.mjs"), ...argv.filter((a, i) => a !== "--blender" && argv[i - 1] !== "--blender")], {
-  stdio: "inherit",
+const stageLog = execFileSync(process.execPath, [join(here, "stage.mjs"), ...argv.filter((a, i) => a !== "--blender" && argv[i - 1] !== "--blender")], {
+  encoding: "utf8",
+  maxBuffer: 64 * 1024 * 1024,
 });
+process.stdout.write(stageLog);
+writeFileSync(join(logDir, "stage.log"), stageLog);
 
 const manifest = JSON.parse(readFileSync(join(stage, "manifest.json"), "utf8"));
 for (const set of manifest.sets) {
@@ -55,6 +61,7 @@ for (const set of manifest.sets) {
       break;
     }
     for (const line of log.split("\n")) if (line.startsWith("UNSKINNED")) process.stdout.write(`\n    ${line.trim()}`);
+    writeFileSync(join(logDir, `${set.id}-${i}.log`), log);
     pngs.push(png);
   }
   if (pngs.length === set.figures.length) {
