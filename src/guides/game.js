@@ -4,6 +4,7 @@
 // Plain JS with no Vite imports, so the site (the entries in src/game/), the nav search and
 // scripts/check-content.mjs can all use it. `get(name)` returns one parsed file, e.g. get('races') or get('perks/block').
 import { slugify } from '../lib/slug.js';
+import foodPictures from './food-pictures.js';
 
 /**
  * The files each guide reads, as names under content/game/ without ".json".
@@ -465,6 +466,10 @@ function food(get) {
   const items = data.items.map((d) => {
     const cold = d.cold != null && `**${d.cold}** cold${d.heated?.cold != null ? ` → **${d.heated.cold}** heated` : ''}`;
     const rows = [
+      // Rendered from the dish's world model by tools/armor-renders (foods.json); check:content
+      // reports a dish without one, e.g. after an import adds a dish (rerun food-list.mjs and render).
+      // Dishes that share a model share its picture (food-pictures.js, written by the render).
+      { c: 'figure', src: `img/guides/food/${foodPictures[slugify(d.name)] ?? slugify(d.name)}.webp`, alt: d.name },
       d.recipes.length === 1
         ? { c: 'ing', t: `${ingredients(d.recipes[0])} · ${stations(d.recipes[0])}` }
         : { c: 'alts', items: d.recipes.map((r, i) => ({ k: `Recipe ${i + 1}`, t: `${ingredients(r)} · ${stations(r)}` })) },

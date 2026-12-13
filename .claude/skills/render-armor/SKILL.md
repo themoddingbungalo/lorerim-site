@@ -30,6 +30,10 @@ npm run render:armor -- --install "C:/modding/modlists/LoreRim" --only ebony,dra
   - `no human worn model`: the ARMO has no ARMA for the default or Nord race (beast-only, or a body mod's own race).
   - `UNSKINNED <shape>`: that piece's skinning didn't reproduce the mesh at rest, so it's shown as modelled. That's harmless on legs and helmets. On a gauntlet or sleeve it won't follow the lowered arm, so look at that picture.
 
+## Dolls, food and other items
+
+`--sets tools/armor-renders/dolls.json --out dolls` renders the Dolls guide's dolls (MISC world models) into `public/img/guides/dolls/`. `--sets tools/armor-renders/foods.json --out food --aliases src/guides/food-pictures.js` renders the Food guide's 157 dishes (about 40 minutes: run it in the background); regenerate `foods.json` with `node tools/armor-renders/food-list.mjs` after an import adds dishes, since `game.js` expects a picture for every dish and `check:content` fails without one. Dishes with byte-identical models share one picture: `--aliases` writes the map `game.js` reads, and the duplicates' pictures are deleted; always pass it for food. An entry is `{ "id", "name", "item": "<MISC/ALCH/INGR EDID>", "rotate"?: [x, y, z], "view"?: [x, y, z] }` (`view` is the direction to the camera; dishes use `[-0.45, 1, 0.75]` to look down on them). Dolls use `"rotate": [90, 0, 180]`: the Hearthfire dolls are modelled lying on their backs, and that rotation stands them up facing the camera. For a new item that comes out lying down or turned away, try rotations with `blender -b --python render.py -- .stage/manifest.json <id> 0 <out.png> --rotate x,y,z` and put the right one in the list. Items are rendered as modelled (no mannequin head, no pose). The doll cards in `content/guides/dolls.json` carry `id` = the render id and a first `figure` row.
+
 ## Add a set
 
 1. Find the pieces' editor IDs: `node tools/query/find.mjs "<name or pattern>"` (see the query-lorerim skill). LoreRim's Requiem names follow `REQ_<Heavy|Light>_<Material>_<Body|Head|Hands|Feet>`; CC and mod armor keep their own names (`ccBGSSSE025_ArmorAmberCuirass`, renamed `REQ_NULL_cc...` when Requiem nulls the original).

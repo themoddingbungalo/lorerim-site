@@ -4,7 +4,11 @@
  * names, copied out of the winning mod folder or archive into <stage>/Data. Writes
  * <stage>/manifest.json for render.py.
  *
- *   node tools/armor-renders/stage.mjs --install "<LoreRim>" [--stage <dir>] [--only id,id]
+ *   node tools/armor-renders/stage.mjs --install "<LoreRim>" [--sets <file>] [--stage <dir>] [--only id,id]
+ *
+ * --sets names another list (default sets.json). Its entries may be objects instead of armor:
+ * `{ "id", "name", "item": "<MISC/ALCH/INGR editor ID>", "rotate"?, "view"? }` stages that item's
+ * world model, rendered as is (see render.py for rotate and view).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -17,11 +21,12 @@ import { Vfs } from "./lib/vfs.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 
 function args() {
-  const out = { stage: join(here, ".stage"), only: null, install: null };
+  const out = { stage: join(here, ".stage"), only: null, install: null, sets: join(here, "sets.json") };
   const argv = process.argv.slice(2);
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--install") out.install = argv[++i];
     else if (argv[i] === "--stage") out.stage = resolve(argv[++i]);
+    else if (argv[i] === "--sets") out.sets = resolve(argv[++i]);
     else if (argv[i] === "--only") out.only = new Set(argv[++i].split(","));
   }
   if (!out.install) throw new Error("--install <LoreRim install> is required");
@@ -29,6 +34,8 @@ function args() {
 }
 
 const PARTS = ["Body", "Head", "Hands", "Feet"];
+/** Record types an `item` entry may name: misc items (dolls), potions and food, ingredients. */
+const ITEM_TYPES = ["MISC", "ALCH", "INGR"];
 /** Biped slot 30, Head: taken by helmets that hide the face. */
 const HEAD_SLOT = 0x1;
 
@@ -73,17 +80,21 @@ function nifTextures(nif) {
 
 function main() {
   const opts = args();
-  const sets = JSON.parse(readFileSync(join(here, "sets.json"), "utf8")).filter(
+  const sets = JSON.parse(readFileSync(opts.sets, "utf8")).filter(
     (s) => !opts.only || opts.only.has(s.id),
   );
   const install = discoverInstall(opts.install);
   console.log(`Install: ${install.installDir} (profile ${install.profile}, ${install.plugins.length} plugins)`);
 
   let t = Date.now();
-  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA"]);
-  console.log(`Read ${records.size} ARMO/ARMA records in ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", ...ITEM_TYPES]);
+  console.log(`Read ${records.size} ARMO/ARMA/item records in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   const armoByEdid = new Map();
-  for (const r of records.values()) if (r.type === "ARMO" && r.edid) armoByEdid.set(r.edid.toLowerCase(), r);
+  const itemByEdid = new Map();
+  for (const r of records.values()) {
+    if (r.type === "ARMO" && r.edid) armoByEdid.set(r.edid.toLowerCase(), r);
+    if (ITEM_TYPES.includes(r.type) && r.edid) itemByEdid.set(r.edid.toLowerCase(), r);
+  }
 
   const vfs = new Vfs(install);
   const dataDir = join(opts.stage, "Data");
@@ -108,6 +119,11 @@ function main() {
   t = Date.now();
   for (const set of sets) {
     console.log(`\n${set.name}`);
+    if (set.item) {
+      const nifs = stageItem(set.item);
+      manifest.sets.push({ id: set.id, name: set.name, static: true, rotate: set.rotate ?? null, view: set.view ?? null, same: set.same ?? null, figures: nifs.length ? [nifs] : [] });
+      continue;
+    }
     // A set is one figure, or several shown side by side (`figures`, e.g. the light and heavy versions).
     const figures = (set.figures ?? [set]).map((figure) => stageFigure(figure)).filter((f) => f.nifs.length);
     manifest.sets.push({
@@ -117,6 +133,25 @@ function main() {
       // A piece in the Head slot (full helmets, masks) replaces the head in game: no mannequin head.
       coversHead: figures.map((f) => f.coversHead),
     });
+  }
+
+  /** An item's world model (MODL) and its textures. */
+  function stageItem(edid) {
+    const misc = itemByEdid.get(edid.toLowerCase());
+    if (!misc || !sub(misc, "MODL")) {
+      console.log(`  ${edid}: ${misc ? "no model" : "no such item"}`);
+      return [];
+    }
+    const model = normPath(`meshes\\${zstring(sub(misc, "MODL"))}`);
+    const nif = stageFile(model);
+    if (!nif) {
+      console.log(`  ${edid}: ${model} not found`);
+      return [];
+    }
+    console.log(`  ${edid} [${misc.plugin}] -> ${model}\n      from ${nif.source}`);
+    const missing = nifTextures(nif.bytes).filter((tex) => !stageFile(tex));
+    if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
+    return [nif.out];
   }
 
   function stageFigure(figure) {

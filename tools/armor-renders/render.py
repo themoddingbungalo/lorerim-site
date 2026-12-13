@@ -19,6 +19,8 @@ manifest_path, set_id, figure, out_path = argv[0], argv[1], int(argv[2]), argv[3
 with open(manifest_path, encoding="utf-8") as f:
     manifest = json.load(f)
 armor = next(s for s in manifest["sets"] if s["id"] == set_id)
+# An item rather than worn armor (a doll): rendered as modelled, no mannequin head.
+static = bool(armor.get("static"))
 
 addon_utils.enable("io_scene_nifly", default_set=True, persistent=False)
 
@@ -49,6 +51,19 @@ for mat in bpy.data.materials:
             if glow and colour and not glow.is_linked:
                 glow.default_value = colour.default_value
 meshes = [o for o in scene.objects if o.type == "MESH"]
+
+# An item may be modelled lying down (the Hearthfire dolls lie on their backs): "rotate" turns it
+# upright, in degrees about X, Y, Z, so it faces the camera like a figure. --rotate x,y,z overrides it.
+rotate = armor.get("rotate")
+if "--rotate" in argv:
+    rotate = [float(v) for v in argv[argv.index("--rotate") + 1].split(",")]
+if rotate:
+    turn = Matrix.Rotation(math.radians(rotate[2]), 4, "Z") @ Matrix.Rotation(math.radians(rotate[1]), 4, "Y") \
+        @ Matrix.Rotation(math.radians(rotate[0]), 4, "X")
+    for obj in list(scene.objects):
+        if obj.parent is None:
+            obj.matrix_world = turn @ obj.matrix_world
+    bpy.context.view_layer.update()
 
 
 def texture_paths(obj):
@@ -99,7 +114,7 @@ for obj in meshes:
 # over an empty collar (Dark Seducer, Akaviri, Ancient Falmer). A piece in the Head slot (Dwarven's
 # face mask, Chitin's wrap) replaces the head in game, and the head would poke through it here.
 covers_head = (armor.get("coversHead") or [False] * len(armor["figures"]))[figure]
-if manifest.get("head") and not covers_head:
+if manifest.get("head") and not covers_head and not static:
     before = set(scene.objects)
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = None
@@ -204,14 +219,15 @@ if "--debug" in argv:
 center = (lo + hi) / 2
 size = hi - lo
 
-# Skyrim actors face +Y. A three-quarter view from the front left.
-view = Vector((-0.45, 1.0, 0.08)).normalized()
+# Skyrim actors face +Y. A three-quarter view from the front left; an item may look down on itself
+# instead ("view": the direction to the camera), as a plate of food is best seen from above.
+view = Vector(armor.get("view") or (-0.45, 1.0, 0.08)).normalized()
 cam_data = bpy.data.cameras.new("cam")
 cam_data.lens = 85
 cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
-res_x, res_y = 900, 1400
+res_x, res_y = (1200, 1200) if static else (900, 1400)
 scene.render.resolution_x, scene.render.resolution_y = res_x, res_y
 scene.render.resolution_percentage = 100
 cam_data.sensor_fit = "VERTICAL"
@@ -236,7 +252,7 @@ def area(name, direction, energy, size_):
     obj.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
 
 
-h = size.z
+h = max(size) if static else size.z  # a flat item still needs light for its width
 area("key", (-1.0, 1.0, 0.9), 3.0e6 * (h / 128) ** 2, h * 0.8)
 area("fill", (1.0, 0.8, 0.2), 1.2e6 * (h / 128) ** 2, h * 1.2)
 area("rim", (0.6, -1.0, 0.6), 3.5e6 * (h / 128) ** 2, h * 0.6)

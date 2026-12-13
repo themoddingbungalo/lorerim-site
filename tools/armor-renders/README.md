@@ -17,6 +17,26 @@ Needs:
 
 Add a line to `sets.json`. `armor` is the Requiem editor ID prefix: the four pieces are `<armor>_Body`, `_Head`, `_Hands` and `_Feet` (for example `REQ_Heavy_Ebony`). If a set does not follow that pattern, give `pieces`, a list of ARMO editor IDs, instead.
 
+## Dolls, food and other items
+
+The same pipeline renders items from their world model. `dolls.json` lists the Dolls guide's dolls (`item`: the MISC, ALCH or INGR editor ID, `rotate`: degrees about X, Y, Z to stand a model that lies down upright and facing the camera; the Hearthfire dolls need `[90, 0, 180]`):
+
+```bash
+npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/armor-renders/dolls.json --out dolls
+```
+
+Pictures go to `public/img/guides/dolls/<id>.webp`; the card's `figure` row in `content/guides/dolls.json` points at them. Items get no mannequin head and no posing, a square render, and a width cap (900px) so a wide plate isn't huge.
+
+The Food guide's dishes are listed in `foods.json`, written from the imported `content/game/food.json` by `node tools/armor-renders/food-list.mjs` (rerun it after an import that adds dishes). Each has `view`, the direction to the camera, set to look down on the dish from the front left. `src/guides/game.js` gives every dish card a `figure` row at `img/guides/food/<card id>.webp`, and `check:content` reports a dish without a picture.
+
+```bash
+npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/armor-renders/foods.json --out food --aliases src/guides/food-pictures.js
+```
+
+Many dishes share a model (the meads, the sweet rolls, the dumplings). Items whose nif files are identical get one picture: the first is rendered, the rest are skipped and their old pictures deleted, and `--aliases` writes which picture each of them uses. `game.js` reads that file. `--dedupe-only` redoes just this from the last staging. Dishes whose models are different files that render the same (LoreRim patcher copies of one stew bowl) are listed by hand in `SAME` in `food-list.mjs`; to find more, compare the pictures (a mean difference near 0 at 64×64).
+
+ To find a new item's orientation, render it with `--rotate x,y,z` added after the Blender arguments.
+
 ## How it works
 
 1. `stage.mjs` reads every ARMO and ARMA record in the load order (the importer's reader), follows each piece to its male worn model, and copies that nif and every texture it names into `.stage/Data`. A file is taken from where the game would load it: loose files in MO2 mod priority (the top of `modlist.txt` wins), then BSAs in load order (`lib/bsa.mjs`, `lib/vfs.mjs`).

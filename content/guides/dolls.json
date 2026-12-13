@@ -21,8 +21,14 @@
    "blurb": "Weapon and armour skills.",
    "items": [
     {
+     "id": "blacksmith",
      "name": "Blacksmith",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/blacksmith.webp",
+       "alt": "The Blacksmith doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Block"
@@ -34,9 +40,15 @@
      ]
     },
     {
+     "id": "executioner",
      "name": "Executioner",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/executioner.webp",
+       "alt": "The Executioner doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Two Handed"
@@ -52,9 +64,15 @@
      ]
     },
     {
+     "id": "redguard",
      "name": "Redguard",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/redguard.webp",
+       "alt": "The Redguard doll"
+      },
       {
        "c": "bonus",
        "t": "+5 One Handed"
@@ -70,9 +88,15 @@
      ]
     },
     {
+     "id": "nightingale",
      "name": "Nightingale",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/nightingale.webp",
+       "alt": "The Nightingale doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Archery"
@@ -88,8 +112,14 @@
      ]
     },
     {
+     "id": "companion",
      "name": "Companion",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/companion.webp",
+       "alt": "The Companion doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Light Armor"
@@ -101,8 +131,14 @@
      ]
     },
     {
+     "id": "orc",
      "name": "Orc",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/orc.webp",
+       "alt": "The Orc doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Heavy Armor"
@@ -121,8 +157,14 @@
    "blurb": "One doll for each school of magic.",
    "items": [
     {
+     "id": "mage",
      "name": "Mage",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/mage.webp",
+       "alt": "The Mage doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Illusion"
@@ -134,9 +176,15 @@
      ]
     },
     {
+     "id": "mythic-dawn",
      "name": "Mythic Dawn",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/mythic-dawn.webp",
+       "alt": "The Mythic Dawn doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Destruction"
@@ -152,8 +200,14 @@
      ]
     },
     {
+     "id": "dragon-priest",
      "name": "Dragon Priest",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/dragon-priest.webp",
+       "alt": "The Dragon Priest doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Conjuration"
@@ -165,8 +219,14 @@
      ]
     },
     {
+     "id": "spriggan",
      "name": "Spriggan",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/spriggan.webp",
+       "alt": "The Spriggan doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Restoration"
@@ -178,9 +238,15 @@
      ]
     },
     {
+     "id": "psijic",
      "name": "Psijic",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/psijic.webp",
+       "alt": "The Psijic doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Alteration"
@@ -203,8 +269,14 @@
    "blurb": "The subtler skills — most of these sit behind guild questlines.",
    "items": [
     {
+     "id": "dark-brotherhood",
      "name": "Dark Brotherhood",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/dark-brotherhood.webp",
+       "alt": "The Dark Brotherhood doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Sneak"
@@ -216,9 +288,15 @@
      ]
     },
     {
+     "id": "hooded",
      "name": "Hooded",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/hooded.webp",
+       "alt": "The Hooded doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Speech"
@@ -234,9 +312,15 @@
      ]
     },
     {
+     "id": "jester",
      "name": "Jester",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/jester.webp",
+       "alt": "The Jester doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Finesse"
@@ -252,9 +336,15 @@
      ]
     },
     {
+     "id": "thief",
      "name": "Thief",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/thief.webp",
+       "alt": "The Thief doll"
+      },
       {
        "c": "bonus",
        "t": "+5 Wayfarer"
@@ -277,9 +367,15 @@
    "blurb": "Percentage regeneration boosts and the one carry-weight doll.",
    "items": [
     {
+     "id": "archmage",
      "name": "Archmage",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/archmage.webp",
+       "alt": "The Archmage doll"
+      },
       {
        "c": "bonus",
        "t": "+25% Magicka Regeneration"
@@ -295,8 +391,14 @@
      ]
     },
     {
+     "id": "stormcloak",
      "name": "Stormcloak",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/stormcloak.webp",
+       "alt": "The Stormcloak doll"
+      },
       {
        "c": "bonus",
        "t": "+20% Stamina Regeneration"
@@ -308,8 +410,14 @@
      ]
     },
     {
+     "id": "imperial",
      "name": "Imperial",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/imperial.webp",
+       "alt": "The Imperial doll"
+      },
       {
        "c": "bonus",
        "t": "+20% Health Regeneration"
@@ -321,8 +429,14 @@
      ]
     },
     {
+     "id": "prisoner",
      "name": "Prisoner",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/prisoner.webp",
+       "alt": "The Prisoner doll"
+      },
       {
        "c": "bonus",
        "t": "+20 Carry Weight"
@@ -341,8 +455,14 @@
    "blurb": "Elemental resistance and shout cooldown reduction.",
    "items": [
     {
+     "id": "chef",
      "name": "Chef",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/chef.webp",
+       "alt": "The Chef doll"
+      },
       {
        "c": "bonus",
        "t": "+5% Fire Resistance"
@@ -354,8 +474,14 @@
      ]
     },
     {
+     "id": "frost-atronach",
      "name": "Frost Atronach",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/frost-atronach.webp",
+       "alt": "The Frost Atronach doll"
+      },
       {
        "c": "bonus",
        "t": "+5% Frost Resistance"
@@ -367,9 +493,15 @@
      ]
     },
     {
+     "id": "thalmor",
      "name": "Thalmor",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/thalmor.webp",
+       "alt": "The Thalmor doll"
+      },
       {
        "c": "bonus",
        "t": "+5% Shock Resistance"
@@ -389,9 +521,15 @@
      ]
     },
     {
+     "id": "greybeard",
      "name": "Greybeard",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/greybeard.webp",
+       "alt": "The Greybeard doll"
+      },
       {
        "c": "bonus",
        "t": "+5% Shout Cooldown"
@@ -407,9 +545,15 @@
      ]
     },
     {
+     "id": "dragonborn",
      "name": "Dragonborn",
      "badge": "Quest-gated",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/dolls/dragonborn.webp",
+       "alt": "The Dragonborn doll"
+      },
       {
        "c": "bonus",
        "t": "+2% Shout Cooldown"

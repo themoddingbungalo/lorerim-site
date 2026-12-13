@@ -138,7 +138,7 @@ function addGame(route, id) {
     for (const it of c.items) add(it.id, `"${it.name}" in ${c.title}`);
     for (const it of c.items) {
       for (const r of it.rows) {
-        if (r.c === 'img' && !existsSync(at('public', r.src))) err(where, `${id} guide: picture not found for "${it.name}": public/${r.src}`);
+        if ((r.c === 'img' || r.c === 'figure') && !existsSync(at('public', r.src))) err(where, `${id} guide: picture not found for "${it.name}": public/${r.src}`);
       }
     }
     for (const e of c.tree?.edges ?? []) {
