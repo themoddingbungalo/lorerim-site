@@ -69,7 +69,7 @@ function build() {
       for (const c of data.categories || []) {
         for (const item of c.items || []) {
           const rows = (item.rows || [])
-            .flatMap((r) => [r.t, ...(r.items || []).map((x) => (typeof x === 'string' ? x : x.t))])
+            .flatMap((r) => [r.t, ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])
             .filter(Boolean)
             .join(' · ');
           secs.push({ heading: item.name, id: item.id || slugify(c.title), text: plain(`${c.title}. ${rows}`) });

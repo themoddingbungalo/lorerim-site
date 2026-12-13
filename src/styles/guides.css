@@ -630,6 +630,20 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
 }
 
+/* a card whose rows line up with its neighbours' (align in the data; Card in Browser.jsx) */
+.bcard--aligned {
+  display: grid;
+  grid-row: span var(--rows);
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.bcard__rest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
 .bcard:target {
   border-color: var(--gold);
 }
@@ -917,6 +931,356 @@
   .ptree__edge,
   .ptree__gem,
   .ptree__node text {
+    transition: none;
+  }
+}
+
+/* ---- Races: attribute meters, figures, starting-skill tree, fold-out traits ---- */
+
+/* Norden's meters: a flat hairline frame, filled from the middle out like the in-game HUD */
+.bcard__meters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 0.2rem 0 0.1rem;
+}
+
+.meter {
+  --c: var(--accent);
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.meter--hp {
+  --c: var(--health);
+}
+
+.meter--mp {
+  --c: var(--cold);
+}
+
+.meter--sp {
+  --c: var(--stamina);
+}
+
+.meter p {
+  margin: 0;
+}
+
+.meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.meter__head span {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.meter__head b {
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__bar {
+  position: relative;
+  display: block;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  background: rgb(0 0 0 / 0.35);
+}
+
+.meter__bar::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 70%, black));
+  clip-path: inset(0 calc((100% - var(--fill)) / 2));
+}
+
+.meter__bar--regen {
+  height: 4px;
+  border-color: var(--line);
+}
+
+.meter__bar--regen::after {
+  inset: 0;
+  background: color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.meter__regen {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.meter__regen b {
+  color: var(--dim);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* unarmed damage and carry weight, side by side */
+.bcard__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.bcard__figures > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem 0.45rem 0.1rem;
+}
+
+.bcard__figures > div + div {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+
+.bcard__figures dt {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bcard__figures dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* starting skills: a fold-out (styled as the traits below) holding a small tree: a rail across
+   the top, a branch per skill group, a node per skill */
+.skilltree__best {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.skilltree__best b {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.bcard__skills .skilltree {
+  padding: 0.2rem 0.8rem 0.8rem;
+}
+
+/* branches wrap onto a new row when there are many; each carries its own stretch of the rail */
+.skilltree {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  row-gap: 0.9rem;
+}
+
+.skilltree__branch {
+  position: relative;
+  min-width: 0;
+  padding: 0.55rem 0.75rem 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* the branch hangs off the rail */
+.skilltree__branch::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  transform: rotate(45deg);
+}
+
+.bcard:hover .skilltree__branch::before {
+  background: var(--lift);
+}
+
+.skilltree__group {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding-left: 1rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skilltree ul {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the branch's line, from the rail down to its last node */
+.skilltree ul::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: -1.5rem;
+  bottom: 0.7em;
+  border-left: 1px solid var(--line-strong);
+}
+
+.skilltree li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding-left: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.skilltree li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.42em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.skilltree li span {
+  min-width: 0;
+  color: var(--dim);
+}
+
+.skilltree li b {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.skilltree li.is-major::before {
+  background: var(--gold);
+  box-shadow: 0 0 6px rgb(255 204 153 / 0.55);
+}
+
+.skilltree li.is-major span,
+.skilltree li.is-major b {
+  color: var(--gold);
+}
+
+/* racial traits: one fold-out per trait */
+.bcard__traits {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bcard__traits details {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.02);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.bcard__traits details:hover,
+.bcard__traits details[open] {
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.bcard__traits summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.7rem;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.bcard__traits summary::-webkit-details-marker {
+  display: none;
+}
+
+.bcard__traits summary > span {
+  flex: 1;
+}
+
+.trait__mark {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  transition: background 0.2s;
+}
+
+.bcard__traits details:hover .trait__mark,
+.bcard__traits details[open] .trait__mark {
+  background: var(--gold);
+}
+
+.bcard__traits summary .icon {
+  color: var(--muted);
+  transition: transform 0.35s var(--ease);
+}
+
+.bcard__traits details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.bcard__traits details p,
+.bcard__traits > li > p {
+  padding: 0 0.8rem 0.7rem 1.95rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.bcard__traits > li > p {
+  padding: 0.5rem 0.7rem;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .bcard__traits details {
+    interpolate-size: allow-keywords;
+  }
+
+  .bcard__traits details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.35s var(--ease),
+      opacity 0.35s,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .bcard__traits details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcard__traits details::details-content,
+  .bcard__traits summary .icon {
     transition: none;
   }
 }

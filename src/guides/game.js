@@ -51,15 +51,37 @@ function legend(...extra) {
 
 // ---- Races ------------------------------------------------------------------------------
 
+/** The skill groups of a race's starting-skill tree, in the order they are drawn. */
+const SKILL_GROUPS = [
+  ['combat', 'Combat'],
+  ['magic', 'Magic'],
+  ['stealth', 'Stealth'],
+  ['crafting', 'Crafting'],
+  ['utility', 'Utility'],
+];
+const ATTRS = [
+  ['health', 'hp', 'Health'],
+  ['magicka', 'mp', 'Magicka'],
+  ['stamina', 'sp', 'Stamina'],
+];
+const pct = (v, max) => (max > 0 ? Math.round((v / max) * 100) : 0);
+
 function races(get) {
-  const skills = Object.fromEntries(get('skills').skills.map((s) => [s.id, s.name]));
+  const skills = Object.fromEntries(get('skills').skills.map((s) => [s.id, s]));
   const list = real(get('races').races).sort((a, b) => a.name.localeCompare(b.name));
+  // The meters are drawn against the best of all the races, so the cards compare at a glance.
+  const best = (f) => Math.max(...list.map(f));
+  const top = Object.fromEntries(ATTRS.map(([a]) => [a, { start: best((r) => r.startingAttributes[a]), regen: best((r) => r.regen[a]) }]));
   const items = list.map((r) => {
-    const a = r.startingAttributes;
-    const started = Object.entries(r.startingSkills || {})
-      .filter(([id, v]) => v > 0 && skills[id] && !['destiny', 'traits'].includes(id))
-      .sort((x, y) => y[1] - x[1])
-      .map(([id, v]) => `${skills[id]} ${v}`);
+    const started = Object.entries(r.startingSkills || {}).filter(([id, v]) => v > 0 && skills[id] && skills[id].category !== 'special');
+    const most = Math.max(0, ...started.map(([, v]) => v));
+    const branches = SKILL_GROUPS.map(([cat, title]) => ({
+      t: title,
+      items: started
+        .filter(([id]) => skills[id].category === cat)
+        .sort((x, y) => y[1] - x[1] || skills[x[0]].name.localeCompare(skills[y[0]].name))
+        .map(([id, v]) => ({ t: `${skills[id].name} ${v}`, skill: skills[id].name, v, major: v === most })),
+    })).filter((b) => b.items.length);
     const n = RACE_ORDER.indexOf(r.id) + 1;
     return {
       id: slugify(r.name),
@@ -68,29 +90,39 @@ function races(get) {
         n > 0 && { c: 'img', src: `img/guides/races-${n}.webp`, alt: r.name },
         { c: 'desc', t: safe(r.description) },
         {
-          c: 'stats',
-          items: [
-            { k: 'hp', t: `Health **${a.health}**` },
-            { k: 'mp', t: `Magicka **${a.magicka}**` },
-            { k: 'sp', t: `Stamina **${a.stamina}**` },
-          ],
+          c: 'meters',
+          items: ATTRS.map(([a, k, name]) => ({
+            k,
+            label: name,
+            v: r.startingAttributes[a],
+            pct: pct(r.startingAttributes[a], top[a].start),
+            regen: r.regen[a],
+            regenPct: pct(r.regen[a], top[a].regen),
+            t: `${name} ${r.startingAttributes[a]}, regenerates ${r.regen[a]} per second`,
+          })),
         },
         {
-          c: 'kv',
+          c: 'figures',
           items: [
-            { k: 'Regen / sec', t: `Health ${r.regen.health} · Magicka ${r.regen.magicka} · Stamina ${r.regen.stamina}` },
             { k: 'Unarmed damage', t: String(r.unarmedDamage) },
             { k: 'Carry weight', t: String(r.startingCarryWeight) },
-            started.length > 0 && { k: 'Starting skills', t: started.join(', ') },
-          ].filter(Boolean),
+          ],
         },
-        r.bonuses?.length > 0 && { c: 'fx', items: r.bonuses.map((b) => lead(safe(b))) },
+        branches.length > 0 && { c: 'skilltree', t: 'Starting skills', items: branches.flatMap((b) => b.items), branches },
+        r.bonuses?.length > 0 && {
+          c: 'traits',
+          items: r.bonuses.map((b) => {
+            const m = safe(b).match(/^([^:.]{2,40}):\s+([\s\S]*)$/);
+            return m ? { name: m[1], t: m[2] } : { t: safe(b) };
+          }),
+        },
       ].filter(Boolean),
     };
   });
   return {
     legend: legend(plural(items.length, 'playable race')),
-    categories: [{ id: 'races', title: 'Playable races', wide: true, items }],
+    // align: the picture, description, meters and figures line up across the cards in a row.
+    categories: [{ id: 'races', title: 'Playable races', wide: true, align: 4, items }],
   };
 }
 

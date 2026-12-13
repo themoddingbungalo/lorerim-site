@@ -31,6 +31,102 @@ function Row({ row }) {
           ))}
         </p>
       );
+    case 'meters':
+      // Health, Magicka and Stamina as the in-game meters (filled from the middle out), each with
+      // its regeneration as a thinner meter underneath. `pct` is against the best of the list.
+      return (
+        <div className="bcard__meters">
+          {row.items.map((m) => (
+            <div className={`meter meter--${m.k}`} key={m.k}>
+              <p className="meter__head">
+                <span>{m.label}</span>
+                <b>{m.v}</b>
+              </p>
+              <span className="meter__bar" style={{ '--fill': `${m.pct}%` }} />
+              <span className="meter__bar meter__bar--regen" style={{ '--fill': `${m.regenPct}%` }} />
+              <p className="meter__regen">
+                <b>{m.regen}</b>/s regen
+              </p>
+            </div>
+          ))}
+        </div>
+      );
+    case 'figures':
+      return (
+        <dl className="bcard__figures">
+          {row.items.map((a) => (
+            <div key={a.k}>
+              <dt>{a.k}</dt>
+              <dd>{a.t}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case 'skilltree':
+      // A small tree, folded away: one branch per skill group, a node per skill; the race's best
+      // skill is lit, and named on the fold's title.
+      return (
+        <ul className="bcard__traits bcard__skills">
+          <li>
+            <details>
+              <summary>
+                <i className="trait__mark" />
+                <span>{row.t}</span>
+                {row.items
+                  .filter((s) => s.major)
+                  .map((s) => (
+                    <small className="skilltree__best" key={s.skill}>
+                      {s.skill} <b>{s.v}</b>
+                    </small>
+                  ))}
+                <Icon name="down" size={15} />
+              </summary>
+              <div className="skilltree">
+                {row.branches.map((b) => (
+                  <div className="skilltree__branch" key={b.t}>
+                    <span className="skilltree__group">{b.t}</span>
+                    <ul>
+                      {b.items.map((s) => (
+                        <li className={s.major ? 'is-major' : undefined} key={s.skill}>
+                          <span>{s.skill}</span>
+                          <b>{s.v}</b>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </li>
+        </ul>
+      );
+    case 'traits':
+      return (
+        <ul className="bcard__traits">
+          {row.items.map((x) =>
+            x.name ? (
+              <li key={x.name}>
+                <details>
+                  <summary>
+                    <i className="trait__mark" />
+                    <span>{x.name}</span>
+                    <Icon name="down" size={15} />
+                  </summary>
+                  <p>
+                    <Inline>{x.t}</Inline>
+                  </p>
+                </details>
+              </li>
+            ) : (
+              <li key={x.t}>
+                <p>
+                  <Inline>{x.t}</Inline>
+                </p>
+              </li>
+            )
+          )}
+        </ul>
+      );
     case 'fx':
       return (
         <ul className="bcard__fx">
@@ -118,7 +214,7 @@ function Row({ row }) {
 }
 
 export const rowText = (item) =>
-  [item.name, item.badge, ...item.rows.flatMap((r) => [r.t, ...(r.items || []).map((x) => (typeof x === 'string' ? x : x.t))])]
+  [item.name, item.badge, ...item.rows.flatMap((r) => [r.t, ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])]
     .filter(Boolean)
     .join(' ');
 
@@ -212,6 +308,38 @@ function Paths({ paths, path, choose }) {
 }
 
 /**
+ * One card. With `align` (a number of rows), the card's title and its first `align` rows sit on the
+ * grid's own row tracks (a subgrid), so they line up with the cards beside it whatever the length
+ * of their text; the rest of the card goes in one last track, so a fold-out opening there does not
+ * stretch its neighbours.
+ */
+function Card({ item, align }) {
+  const head = (
+    <header>
+      <h3>{item.name}</h3>
+      {item.badge && <span className="bcard__badge">{item.badge}</span>}
+    </header>
+  );
+  const rows = (list) => list.map((row, i) => <Row row={row} key={i} />);
+  if (!align) {
+    return (
+      <article className="bcard" id={item.id}>
+        {head}
+        {rows(item.rows)}
+      </article>
+    );
+  }
+  const rest = item.rows.slice(align);
+  return (
+    <article className="bcard bcard--aligned" id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) }}>
+      {head}
+      {rows(item.rows.slice(0, align))}
+      {rest.length > 0 && <div className="bcard__rest">{rows(rest)}</div>}
+    </article>
+  );
+}
+
+/**
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
  * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
@@ -279,15 +407,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
           ) : (
           <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''}`}>
             {c.shown.map((item) => (
-              <article className="bcard" key={item.id || item.name} id={item.id}>
-                <header>
-                  <h3>{item.name}</h3>
-                  {item.badge && <span className="bcard__badge">{item.badge}</span>}
-                </header>
-                {item.rows.map((row, i) => (
-                  <Row row={row} key={i} />
-                ))}
-              </article>
+              <Card item={item} align={c.align} key={item.id || item.name} />
             ))}
           </div>
           )}
