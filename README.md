@@ -79,6 +79,8 @@ A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google 
 
 Seven guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. Each of those pages shows which LoreRim version its data is from.
 
+The Supernatural page opens on three picture cards (Vampire Lord, Werewolf, Lich); choosing one shows its sections. Until a card has a picture it shows an icon. To add the pictures, save them as `public/img/guides/supernatural-vampire-lord.webp`, `supernatural-werewolf.webp` and `supernatural-lich.webp`, and add `img: 'img/guides/supernatural-<id>.webp'` to each card in the `paths` list in `src/guides/game.js`. `npm run check:content` reports a picture that is named there but missing.
+
 To update them after a new LoreRim release, on a computer that has the list installed:
 
 ```bash

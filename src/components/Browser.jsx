@@ -1,4 +1,5 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { url } from '../config.js';
 import Icon from './Icons.jsx';
 import PerkTree from './PerkTree.jsx';
@@ -125,19 +126,101 @@ const text = (item) =>
     .join(' ')
     .toLowerCase();
 
+/** The categories on show: with `paths` in the data, only the chosen path's (none until one is chosen). */
+const visible = (data, path) => {
+  const p = data.paths?.find((x) => x.id === path);
+  if (!data.paths) return data.categories;
+  return p ? data.categories.filter((c) => p.categories.includes(c.id)) : [];
+};
+
 /** Table-of-contents entries for a data file's categories. */
-export const browserToc = (data) => data.categories.map((c) => ({ level: 2, text: c.title, id: slugify(c.title) }));
+export const browserToc = (data, path) => visible(data, path).map((c) => ({ level: 2, text: c.title, id: slugify(c.title) }));
+
+/** The path holding the thing an address's #id points at: the path itself, a section or a card. */
+function pathOf(data, id) {
+  if (!id || !data.paths) return null;
+  const holds = (c) => c.id === id || slugify(c.title) === id || c.items.some((it) => it.id === id);
+  return data.paths.find((p) => p.id === id || data.categories.some((c) => p.categories.includes(c.id) && holds(c)))?.id ?? null;
+}
+const hashId = () => decodeURIComponent(location.hash.slice(1));
+const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+/**
+ * The chosen path of a browser with `paths`, kept in step with the address: #<path id>, or the #id of
+ * anything inside a path (a nav search result), opens that path. Returns [path, choose].
+ */
+export function usePath(data) {
+  const [path, setPath] = useState(() => pathOf(data, hashId()));
+  useEffect(() => {
+    if (!data.paths) return;
+    const follow = () => {
+      const id = hashId();
+      const p = id ? pathOf(data, id) : null;
+      if (id && !p) return;
+      // Rendered now, so the card the address points at exists to scroll to (a perk tree finds its own).
+      flushSync(() => setPath(p));
+      if (p && id !== p) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+    };
+    addEventListener('hashchange', follow);
+    return () => removeEventListener('hashchange', follow);
+  }, [data]);
+  const choose = (id) => {
+    history.pushState(null, '', `#${id}`);
+    flushSync(() => setPath(id));
+    // Phones stack the cards: bring the sections up if they start below the screen.
+    const first = document.querySelector('.browser__cat');
+    if (first && first.getBoundingClientRect().top > innerHeight * 0.75) first.scrollIntoView({ block: 'start', behavior: motion() });
+  };
+  return [path, choose];
+}
+
+/** The picture cards a browser with `paths` opens on. */
+function Paths({ paths, path, choose }) {
+  return (
+    <ul className="paths" aria-label="Choose one">
+      {paths.map((p) => (
+        <li key={p.id}>
+          <a
+            className={`gcard paths__card ${p.img ? '' : 'gcard--plain'} ${p.id === path ? 'is-current' : ''}`}
+            href={`#${p.id}`}
+            aria-current={p.id === path ? 'true' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              choose(p.id);
+            }}
+          >
+            <span className="gcard__media">
+              {p.img ? (
+                <img src={url(p.img)} alt="" loading="lazy" />
+              ) : (
+                <span className="gcard__icon">
+                  <Icon name={p.icon} size={30} />
+                </span>
+              )}
+            </span>
+            <span className="gcard__body">
+              <b>{p.title}</b>
+              <span>{p.desc}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
  * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
- * `wide` on a category for roomier cards; and `tree`, a perk tree drawn instead of the cards: a perk
- * is read by selecting it in the tree.
+ * `wide` on a category for roomier cards; `tree`, a perk tree drawn instead of the cards: a perk
+ * is read by selecting it in the tree; and `paths` ([{ id, title, desc, icon, img, categories }]):
+ * picture cards the page opens on, each showing only its categories. `path` and `choose` come from
+ * usePath(). A search with no path chosen looks through every category.
  */
-export default function Browser({ data, query = '', noun = 'entries' }) {
+export default function Browser({ data, query = '', noun = 'entries', path = null, choose }) {
   const q = query.trim().toLowerCase();
-  const cats = data.categories
+  const cats = (q && !path ? data.categories : visible(data, path))
     .map((c) => ({ ...c, shown: q ? c.items.filter((item) => text(item).includes(q)) : c.items }))
     .filter((c) => c.shown.length);
 
@@ -155,6 +238,8 @@ export default function Browser({ data, query = '', noun = 'entries' }) {
           ))}
         </ul>
       )}
+
+      {data.paths && <Paths paths={data.paths} path={path} choose={choose} />}
 
       {cats.map((c) => (
         <section className="browser__cat" key={c.id}>

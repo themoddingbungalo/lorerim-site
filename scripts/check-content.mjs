@@ -136,6 +136,14 @@ function addGame(route, id) {
       if (!c.items.some((it) => it.id === e.from)) err(where, `${id} guide: a perk in ${c.title} requires "${e.from}", which is not in that tree`);
     }
   }
+  for (const p of data.paths ?? []) {
+    add(p.id, `the path card "${p.title}"`);
+    if (p.img && !existsSync(at('public', p.img))) err(where, `${id} guide: picture not found for the "${p.title}" card: public/${p.img}`);
+  }
+  if (data.paths) {
+    const shown = new Set(data.paths.flatMap((p) => p.categories));
+    for (const c of data.categories) if (!shown.has(c.id)) err(where, `${id} guide: the section "${c.title}" is in none of the path cards, so it is never shown`);
+  }
   if (!data.categories.length) err(where, `the ${id} guide has nothing to show`);
   if (id === 'blessings') {
     const listed = new Set(DEITY_GROUPS.flatMap((g) => g.deities.map(deityKey)));

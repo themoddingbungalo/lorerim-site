@@ -318,15 +318,32 @@ function supernatural(get) {
   const tree = (id, title, blurb) =>
     trees[id] && treeCategory(trees[id].tree, { title, blurb, skillName: trees[id].name, levelReqs: trees[id].levelReqs });
 
+  // Lycanthropy and lichdom are one form each: their effects are split into a card apiece, with the
+  // form's own text as the section's blurb.
+  // Card ids start with the section's id: some effects share a name with a perk ("Lycanthropic Speed").
+  const curse = (id, title, f) =>
+    f && {
+      id,
+      title,
+      blurb: [f.description, f.bonus].filter(filled).map(safe).join(' '),
+      items: [
+        ...curseStats(f.effects, id),
+        ...(f.bonusDetails || []).map((t) => {
+          const { name, text, badge } = curseDetail(t);
+          return { id: slugify(`${id} ${name}`), name, badge, rows: [{ c: 'text', t: safe(text) }] };
+        }),
+      ],
+    };
+
   const ph = s.lichdom?.phylactery;
   const categories = [
     { id: 'vampirism', title: 'Vampirism', blurb: 'The longer a vampire goes without feeding, the further the stages advance.', items: real(s.vampirism?.stages).map((f) => form(f)) },
     { id: 'vampire-races', title: 'Vampire racial bonuses', items: racial(s.vampirism?.racialBonuses, 'vampire') },
     tree('vampire', 'Vampire Lord perks'),
-    { id: 'lycanthropy', title: 'Lycanthropy', items: real(s.lycanthropy?.forms).map((f) => form(f)) },
+    curse('lycanthropy', 'Lycanthropy', real(s.lycanthropy?.forms)[0]),
     { id: 'werewolf-races', title: 'Werewolf racial bonuses', items: racial(s.lycanthropy?.racialBonuses, 'werewolf') },
     tree('werewolf', 'Werewolf perks'),
-    { id: 'lichdom', title: 'Lichdom', items: real(s.lichdom?.forms).map((f) => form(f)) },
+    curse('lichdom', 'Lichdom', real(s.lichdom?.forms)[0]),
     ph?.thresholds?.length > 0 && {
       id: 'phylactery',
       title: 'Phylactery',
@@ -340,7 +357,74 @@ function supernatural(get) {
     },
     tree('lich', 'Lich perks'),
   ].filter((c) => c && c.items.length);
-  return { legend: legend(get), categories };
+  const has = new Set(categories.map((c) => c.id));
+  // The page opens on these three picture cards; choosing one shows its sections.
+  // `img` is a picture under public/ (img/guides/supernatural-<id>.webp); without one, the card shows its icon.
+  const paths = [
+    { id: 'vampire-lord', title: 'Vampire Lord', icon: 'drop', desc: 'Vampirism stages, racial bonuses and the Vampire Lord perk tree.', categories: ['vampirism', 'vampire-races', 'vampire'] },
+    { id: 'werewolf', title: 'Werewolf', icon: 'moon', desc: 'The curse of lycanthropy, racial bonuses and the werewolf perk tree.', categories: ['lycanthropy', 'werewolf-races', 'werewolf'] },
+    { id: 'lich', title: 'Lich', icon: 'skull', desc: 'Lichdom, the powers of the phylactery and the lich perk tree.', categories: ['lichdom', 'phylactery', 'lich'] },
+  ]
+    .map((p) => ({ ...p, categories: p.categories.filter((id) => has.has(id)) }))
+    .filter((p) => p.categories.length);
+  return { legend: legend(get), paths, categories };
+}
+
+// What the effects of a curse are called on its stats card.
+const STAT_NAMES = {
+  health: 'Health',
+  magicka: 'Magicka',
+  stamina: 'Stamina',
+  carryWeight: 'Carry weight',
+  unarmedDamage: 'Unarmed damage',
+  armorRating: 'Armor rating',
+  meleeDamage: 'Melee damage',
+  moveSpeed: 'Movement speed',
+  staminaRegen: 'Stamina regeneration',
+  healthRegen: 'Health regeneration',
+  magickaRegen: 'Magicka regeneration',
+  fireResist: 'Fire resistance',
+  frostResist: 'Frost resistance',
+  shockResist: 'Shock resistance',
+  poisonResist: 'Poison resistance',
+  diseaseResist: 'Disease resistance',
+  magicResist: 'Magic resistance',
+  potionEffectiveness: 'Potion effectiveness',
+  detectDifficulty: 'Sneak',
+};
+const FLAG_NAMES = { waterbreathing: 'Waterbreathing', strongStomach: 'Strong stomach', rawFood: 'Can eat raw food' };
+
+/** A curse's numeric effects as one card. Immunities (1000%) are left to the card that says so. */
+function curseStats(effects = [], prefix) {
+  const lines = effects
+    .map((e) => {
+      if (e.type === 'flag') return FLAG_NAMES[e.stat];
+      if (Math.abs(e.value) >= 1000) return null;
+      const name = STAT_NAMES[e.stat] || e.stat.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+      return `${name} **${e.value > 0 ? '+' : '−'}${Math.abs(e.value)}${e.isPercent ? '%' : ''}**`;
+    })
+    .filter(Boolean);
+  return lines.length ? [{ id: slugify(`${prefix} stats`), name: 'Stats', rows: [{ c: 'fx', items: lines }] }] : [];
+}
+
+// Names for a curse's detail lines that do not name themselves ("Name: what it does").
+// The first that matches wins; `bad` marks a drawback. A line that matches none is named by its first words.
+const CURSE_DETAILS = [
+  { re: /immune to disease and poison/i, name: 'Disease & poison immunity' },
+  { re: /immune to (all )?diseases?/i, name: 'Disease immunity' },
+  { re: /silver and holy/i, name: 'Silver & holy weakness', bad: true },
+  { re: /silent dovah/i, name: 'Trait restriction', bad: true },
+  { re: /passive health regeneration/i, name: 'No natural regeneration', bad: true },
+  { re: /healing spells and potions/i, name: 'No mortal healing', bad: true },
+  { re: /resurrect/i, name: 'Phylactery resurrection' },
+];
+
+function curseDetail(t) {
+  const named = t.match(/^([^:.]{2,40}):\s+(.+)$/);
+  if (named) return { name: named[1], text: named[2].replace(/^./, (c) => c.toUpperCase()) };
+  const known = CURSE_DETAILS.find((d) => d.re.test(t));
+  if (known) return { name: known.name, text: t, badge: known.bad ? 'Drawback' : null };
+  return { name: t.split(/\s+/).slice(0, 4).join(' ').replace(/[.,;:]$/, ''), text: t };
 }
 
 // ---- Food -------------------------------------------------------------------------------

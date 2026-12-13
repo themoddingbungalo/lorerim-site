@@ -1,6 +1,6 @@
 import { LINKS, url } from '../config.js';
 import { ALL_GUIDES, GUIDES, STARTING, groupPath } from '../guides/docs.js';
-import Browser, { browserToc } from '../components/Browser.jsx';
+import Browser, { browserToc, usePath } from '../components/Browser.jsx';
 import Footer from '../components/Footer.jsx';
 import Icon, { Key } from '../components/Icons.jsx';
 import Nav from '../components/Nav.jsx';
@@ -154,18 +154,23 @@ export default function Guides({ doc, group, game }) {
   };
 
   if (meta.kind === 'cards' || meta.kind === 'game') {
-    const data = meta.kind === 'game' ? game : DATA[doc];
-    return (
-      <Doc
-        {...shared}
-        page={{
-          title: meta.title,
-          intro: data.intro || meta.desc,
-          toc: browserToc(data),
-          render: (query) => <Browser data={data} query={query} noun={meta.noun} />,
-        }}
-      />
-    );
+    return <BrowserDoc shared={shared} meta={meta} data={meta.kind === 'game' ? game : DATA[doc]} />;
   }
   return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
+}
+
+/** A card browser guide. With `paths` in its data, the contents bar follows the chosen path. */
+function BrowserDoc({ shared, meta, data }) {
+  const [path, choose] = usePath(data);
+  return (
+    <Doc
+      {...shared}
+      page={{
+        title: meta.title,
+        intro: data.intro || meta.desc,
+        toc: browserToc(data, path),
+        render: (query) => <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} />,
+      }}
+    />
+  );
 }
