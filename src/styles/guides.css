@@ -1284,3 +1284,286 @@
     transition: none;
   }
 }
+
+/* ---- Deities: race chips, the worship ladder, tenets, shrine fold ---- */
+
+/* the label line above the chips and the tenets */
+.chips__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.45rem;
+}
+
+.chips__head span {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chips__head small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chips__head small::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--disabled);
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.chips li.is-on {
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--text);
+}
+
+.chips li.is-start {
+  border-color: rgb(255 204 153 / 0.55);
+  background: rgb(255 204 153 / 0.09);
+  color: var(--gold);
+}
+
+.chips__also {
+  margin-top: 0.45rem !important;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.chips__also b {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+/* shrine -> follower -> devotee: rungs on a rail, the later ones folded */
+.ladder {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.6rem;
+  bottom: 0.9rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.ladder > li {
+  position: relative;
+  padding-left: 1.3rem;
+}
+
+.ladder > li::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 0.45rem;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.ladder > li:first-child::before {
+  background: var(--gold);
+}
+
+.ladder > li:has(details[open])::before {
+  background: var(--text);
+}
+
+.ladder__k {
+  display: block;
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.ladder > li:first-child .ladder__k {
+  color: var(--gold);
+  filter: none;
+}
+
+.ladder p {
+  margin: 0.1rem 0 0;
+  color: var(--text);
+}
+
+.ladder details p {
+  padding-bottom: 0.2rem;
+  color: var(--dim);
+}
+
+.ladder summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ladder summary::-webkit-details-marker {
+  display: none;
+}
+
+.ladder summary:hover .ladder__k {
+  color: var(--text);
+}
+
+.ladder summary .icon {
+  color: var(--muted);
+  transition: transform 0.35s var(--ease);
+}
+
+.ladder details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+/* tenets: a checklist; "never" lines crossed in red; whom the deity favours as a tag */
+.bcard__tenets ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tenet {
+  position: relative;
+  padding-left: 1.3rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.tenet--do::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.38em;
+  width: 4px;
+  height: 8px;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.tenet--never::before,
+.tenet--never::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  border-top: 1.5px solid var(--red);
+  transform: rotate(45deg);
+}
+
+.tenet--never::after {
+  transform: rotate(-45deg);
+}
+
+.tenet--favour {
+  margin-top: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border-left: 2px solid var(--gold);
+  background: rgb(255 204 153 / 0.06);
+  color: var(--text);
+}
+
+.tenet--favour small {
+  margin-right: 0.3rem;
+  color: var(--gold);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* shrine locations: one fold, styled as the racial traits */
+.bcard__places details summary .icon:first-child {
+  color: var(--accent);
+  transform: none;
+}
+
+.bcard__places summary small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bcard__places details ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0 0.8rem 0.7rem 2.25rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+  list-style: disc;
+}
+
+.bcard__places details li::marker {
+  color: var(--accent);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .ladder details {
+    interpolate-size: allow-keywords;
+  }
+
+  .ladder details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.35s var(--ease),
+      opacity 0.35s,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .ladder details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ladder details::details-content,
+  .ladder summary .icon {
+    transition: none;
+  }
+}

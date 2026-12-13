@@ -167,7 +167,7 @@ function traits(get) {
   };
 }
 
-// ---- Blessings --------------------------------------------------------------------------
+// ---- Deities (id blessings) --------------------------------------------------------------------------
 
 // Wintersun groups its deities into pantheons; the game data does not say which, so it is listed here
 // (as on the old lorerim.com Blessings page). A deity missing from this list is shown under Other
@@ -186,6 +186,52 @@ export const deityKey = (name) => name.replace(/^the /i, '').toLowerCase();
 const DEITY_GROUP_OF = new Map(DEITY_GROUPS.flatMap((g) => g.deities.map((d) => [deityKey(d), g.id])));
 export const deityGroupOf = (name) => DEITY_GROUP_OF.get(deityKey(name)) ?? 'other-deities';
 
+/** The playable races, as the deity data names them. */
+const RACE_NAMES = ['Altmer', 'Argonian', 'Bosmer', 'Breton', 'Dunmer', 'Imperial', 'Khajiit', 'Nord', 'Orsimer', 'Redguard'];
+
+/**
+ * Who can follow a deity, as chips for the ten races (lit: can follow; gold: starts with it), and
+ * the other ways in ("Anyone who has completed "X"") as notes under them.
+ */
+function followChips(d) {
+  const parts = String(d.race ?? '').split(/\s*\/\s*/).filter(Boolean);
+  const everyone = parts.some((p) => /^all$/i.test(p));
+  const can = new Set(parts.filter((p) => RACE_NAMES.includes(p)));
+  const starts = new Set(String(d.starting ?? '').split(/\s*\/\s*/).filter((p) => RACE_NAMES.includes(p)));
+  const also = parts
+    .filter((p) => !RACE_NAMES.includes(p) && !/^all$/i.test(p))
+    .map((p) => {
+      const quest = p.match(/"([^"]+)"/);
+      if (quest) return `Or anyone who has completed **${safe(quest[1])}**`;
+      if (/^diseased$/i.test(p)) return 'Or anyone with a disease';
+      return safe(p);
+    });
+  return {
+    c: 'chips',
+    k: everyone ? 'Can follow · everyone' : 'Can follow',
+    key: starts.size > 0 ? 'Starting deity' : null,
+    t: [everyone ? 'Everyone' : safe(d.race), filled(d.starting) && `Starting deity for ${safe(d.starting)}`].filter(Boolean).join('. '),
+    items: RACE_NAMES.map((r) => ({ t: r, on: everyone || can.has(r) || starts.has(r), start: starts.has(r) })),
+    also,
+  };
+}
+
+/** A deity's tenets, one per line: things to do, things never to do, and whom it favours. */
+function tenets(text) {
+  if (!filled(text)) return null;
+  const items = safe(text)
+    .split(/(?<=\.)\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => {
+      const fav = s.match(/^(.+?) (?:is|are) most deserving of (?:my|our) favou?r\.?$/i);
+      if (fav) return { k: 'favour', t: fav[1] };
+      if (/^(never|do not|don't)\b/i.test(s)) return { k: 'never', t: s };
+      return { k: 'do', t: s };
+    });
+  return { c: 'tenets', k: 'Tenets', items };
+}
+
 function blessings(get) {
   const items = real(get('deities').deities)
     .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
@@ -195,25 +241,20 @@ function blessings(get) {
       name: d.name.replace(/^the /, 'The '),
       badge: d.race === 'All' ? null : 'Restricted',
       rows: [
+        followChips(d),
+        filled(d.requirement) && !/^(none|race restricted)$/i.test(d.requirement) && { c: 'gate', t: `Requirement: ${safe(d.requirement)}` },
+        // The three stages of worship: the shrine's blessing shows, the other two fold out.
         {
-          c: 'kv',
-          items: [
-            { k: 'Can follow', t: d.race === 'All' ? 'Everyone' : safe(d.race) },
-            filled(d.starting) && { k: 'Starting deity for', t: safe(d.starting) },
-            filled(d.requirement) && !/^(none|race restricted)$/i.test(d.requirement) && { k: 'Requirement', t: safe(d.requirement) },
-          ].filter(Boolean),
-        },
-        {
-          c: 'kv',
+          c: 'ladder',
           items: [
             filled(d.shrine) && { k: 'Shrine', t: safe(d.shrine) },
             filled(d.follower) && { k: 'Follower', t: safe(d.follower) },
             filled(d.devotee) && { k: 'Devotee', t: safe(d.devotee) },
-            filled(d.tenets) && { k: 'Tenets', t: safe(d.tenets) },
           ].filter(Boolean),
         },
-        d.shrineLocations?.length > 0 && { c: 'where', t: d.shrineLocations.map(safe).join(' · ') },
-      ].filter(Boolean),
+        tenets(d.tenets),
+        d.shrineLocations?.length > 0 && { c: 'places', k: 'Shrines', items: d.shrineLocations.map(safe) },
+      ].filter((r) => r && (!r.items || r.items.length)),
     }));
   return {
     legend: legend(plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),

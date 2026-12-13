@@ -16,7 +16,7 @@ export const GUIDES = [
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
       { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', noun: 'races' },
-      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
+      { id: 'blessings', slug: 'deity', title: 'Deities', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },
       { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', noun: 'traits' },
       { id: 'perks', title: 'Perks', desc: 'Every skill tree and the Destiny tree: what each perk does and what it takes to unlock.', icon: 'tree', kind: 'game', noun: 'perks' },

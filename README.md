@@ -12,7 +12,7 @@ You do not need to know React to change what the site says.
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Guides                        | `content/guides/*.md`  | Markdown         |
 | Dolls, Standing Stones and Armor guides | `content/guides/dolls.json`, `standing-stones.json`, `armor.json` | JSON |
-| Races, Blessings, Birthsigns, Traits, Perks, Supernatural, Food | `content/game/` | Imported from the list; not edited by hand |
+| Races, Deities, Birthsigns, Traits, Perks, Supernatural, Food | `content/game/` | Imported from the list; not edited by hand |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
 | Images                        | `public/img/`          | WebP             |
@@ -71,7 +71,7 @@ Guides work like support pages: one Markdown file each, with `#### ` headings as
 
 To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and commit the new `guides/<group>/<id>/index.html` with it.
 
-A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google Sites page, e.g. `/guides/character/race/`. Where the old address used a different name than the file, the entry sets `slug` (Races is `slug: 'race'`, Blessings is `slug: 'divine'`). Avoid changing a slug once it is live: links to the old address would stop working. Each group also has its own page, `/guides/character/` etc.
+A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google Sites page, e.g. `/guides/character/race/`. Where the old address used a different name than the file, the entry sets `slug` (Races is `slug: 'race'`, Deities is `slug: 'deity'`, its id is still `blessings`). Avoid changing a slug once it is live: links to the old address would stop working, unless a redirect page is left there, as `public/guides/character/divine/` does for the Deities guide's old address (and `public/home/` for the old home page). Each group also has its own page, `/guides/character/` etc.
 
 **Dolls** is a card browser fed by `content/guides/dolls.json` (**Standing Stones** works the same way, from `standing-stones.json`). The file has an `intro`, a `legend`, and `categories`, each holding `items` with a `name`, an optional `badge` and `rows`. A row's `c` says what kind of line it is (`bonus`, `where`, `gate`); copy an existing entry to add one. (Food used to work the same way; it is now imported, see below.) `**bold**` and `*italic*` work inside the text.
 
@@ -83,7 +83,7 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 
 ### Game data guides (`content/game/`)
 
-Seven guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. The LoreRim version that data comes from is shown next to the logo in the nav, on every page.
+Seven guides are not written by hand: **Races, Deities, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. The LoreRim version that data comes from is shown next to the logo in the nav, on every page.
 
 The Supernatural page opens on three picture cards (Vampire Lord, Werewolf, Lich); choosing one shows its sections. Until a card has a picture it shows an icon. To add the pictures, save them as `public/img/guides/supernatural-vampire-lord.webp`, `supernatural-werewolf.webp` and `supernatural-lich.webp`, and add `img: 'img/guides/supernatural-<id>.webp'` to each card in the `paths` list in `src/guides/game.js`. `npm run check:content` reports a picture that is named there but missing.
 

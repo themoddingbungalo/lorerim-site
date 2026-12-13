@@ -100,6 +100,99 @@ function Row({ row }) {
           </li>
         </ul>
       );
+    case 'chips':
+      // Who can follow a deity: the ten races, lit if they can, gold if they start with it.
+      return (
+        <div className="bcard__chips">
+          <p className="chips__head">
+            <span>{row.k}</span>
+            {row.key && <small>{row.key}</small>}
+          </p>
+          <ul className="chips">
+            {row.items.map((x) => (
+              <li className={x.start ? 'is-start' : x.on ? 'is-on' : undefined} key={x.t}>
+                {x.t}
+              </li>
+            ))}
+          </ul>
+          {row.also.map((t) => (
+            <p className="chips__also" key={t}>
+              <Inline>{t}</Inline>
+            </p>
+          ))}
+        </div>
+      );
+    case 'ladder':
+      // The stages of worship as rungs: the first shows, the rest fold out.
+      return (
+        <ol className="ladder">
+          {row.items.map((s, i) =>
+            i === 0 ? (
+              <li key={s.k}>
+                <span className="ladder__k">{s.k}</span>
+                <p>
+                  <Inline>{s.t}</Inline>
+                </p>
+              </li>
+            ) : (
+              <li key={s.k}>
+                <details>
+                  <summary>
+                    <span className="ladder__k">{s.k}</span>
+                    <Icon name="down" size={15} />
+                  </summary>
+                  <p>
+                    <Inline>{s.t}</Inline>
+                  </p>
+                </details>
+              </li>
+            )
+          )}
+        </ol>
+      );
+    case 'tenets':
+      return (
+        <div className="bcard__tenets">
+          <p className="chips__head">
+            <span>{row.k}</span>
+          </p>
+          <ul>
+            {row.items.map((x) => (
+              <li className={`tenet tenet--${x.k}`} key={x.t}>
+                {x.k === 'favour' ? (
+                  <>
+                    <small>Favours</small> <Inline>{x.t}</Inline>
+                  </>
+                ) : (
+                  <Inline>{x.t}</Inline>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    case 'places':
+      return (
+        <ul className="bcard__traits bcard__places">
+          <li>
+            <details>
+              <summary>
+                <Icon name="pin" size={15} />
+                <span>{row.k}</span>
+                <small>{row.items.length}</small>
+                <Icon name="down" size={15} />
+              </summary>
+              <ul>
+                {row.items.map((t) => (
+                  <li key={t}>
+                    <Inline>{t}</Inline>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        </ul>
+      );
     case 'traits':
       return (
         <ul className="bcard__traits">
