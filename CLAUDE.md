@@ -34,6 +34,7 @@ Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `them
   - Each game guide has its own entry, `src/game/<id>.jsx`, which statically imports just the files that guide reads and calls `mount()` from `guides.jsx`. Static imports on purpose: an `await` in a `blocking="render"` entry lets the browser paint an empty page. If an adapter starts reading another file, add it to `gameFiles()` and to the entry's import list (`check:content` compares the two).
   - `components/PerkTree.jsx` draws a perk tree from the node positions in the data. Tree sections have no cards: a perk is read in the tree's pinned detail bar, and `#perk-id` in the address selects it (nav search results and "Requires" links rely on this).
   - Deities are grouped by `DEITY_GROUPS` in `game.js` (the game data has no pantheons); `check:content` warns about a deity in no group.
+  - Traits are grouped by playstyle by `TRAIT_GROUPS` in `game.js`, and `check:content` warns about a trait in no group. Each trait's text is split into benefits and costs by wording rules in `traitRules()`; when a new trait is sorted wrongly, add a phrase to `GAIN` or `TURN` there.
   - Food (`content/game/food.json`) comes from the importer's `food` domain (`tools/import/lib/food.mjs`), which has its own fast reader (`lib/raw-records.mjs`) over the whole load order. The file holds facts only; the Food page's sections are decided by `foodSection()` in `game.js`.
 - Home page copy is in `src/content/home.js`. Links and nav items are in `src/config.js`.
 

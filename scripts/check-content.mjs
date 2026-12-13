@@ -11,7 +11,7 @@ import { relative, resolve } from 'node:path';
 import { slugify } from '../src/lib/slug.js';
 import { SUPPORT } from '../src/support/docs.js';
 import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
-import { DEITY_GROUPS, buildGame, deityKey, gameFiles } from '../src/guides/game.js';
+import { DEITY_GROUPS, TRAIT_GROUPS, buildGame, deityKey, gameFiles } from '../src/guides/game.js';
 
 const root = resolve(import.meta.dirname, '..');
 const at = (...p) => resolve(root, ...p);
@@ -158,6 +158,12 @@ function addGame(route, id) {
     const listed = new Set(DEITY_GROUPS.flatMap((g) => g.deities.map(deityKey)));
     for (const d of read('deities')?.deities ?? []) {
       if (d.id !== 'none' && !listed.has(deityKey(d.name))) warn('src/guides/game.js', `the deity "${d.name}" is in no group of DEITY_GROUPS, so it is shown under Other Deities`);
+    }
+  }
+  if (id === 'traits') {
+    const listed = new Set(TRAIT_GROUPS.flatMap((g) => g.traits));
+    for (const t of read('traits')?.traits ?? []) {
+      if (t.id !== 'none' && !listed.has(t.id)) warn('src/guides/game.js', `the trait "${t.name}" (${t.id}) is in no group of TRAIT_GROUPS, so it is shown under ${TRAIT_GROUPS.at(-1).title}`);
     }
   }
   // The data is imported game text, not authored links, so the link checker below skips it.

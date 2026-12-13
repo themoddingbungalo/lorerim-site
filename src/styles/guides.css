@@ -1783,3 +1783,123 @@
 .bcard__epigraph p {
   margin: 0;
 }
+
+/* ---- Traits: a small picture beside the title, benefits and costs ---- */
+.bcard:has(> .bcard__thumb) {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  column-gap: 0.95rem;
+}
+
+.bcard:has(> .bcard__thumb) > :not(.bcard__thumb, header, .bcard__epigraph) {
+  grid-column: 1 / -1;
+}
+
+.bcard:has(> .bcard__thumb) > header,
+.bcard:has(> .bcard__thumb) > .bcard__epigraph {
+  grid-column: 2;
+}
+
+.bcard:has(> .bcard__thumb) > header {
+  align-self: end;
+}
+
+.bcard:has(> .bcard__thumb) > .bcard__epigraph {
+  align-self: start;
+}
+
+.bcard__thumb {
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.bcard__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 550;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+
+.bcard__thumb:hover img,
+.bcard__thumb:focus-visible img {
+  transform: scale(1.06);
+}
+
+.bcard__tradeoff {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.tradeoff__note {
+  padding: 0.35rem 0.7rem;
+  border-left: 2px solid var(--accent);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.tradeoff__block {
+  padding: 0.55rem 0.75rem 0.65rem;
+  border: 1px solid var(--line);
+  border-left-width: 2px;
+  border-radius: 2px;
+}
+
+.tradeoff__block--gain {
+  border-left-color: var(--stamina);
+}
+
+.tradeoff__block--cost {
+  border-left-color: var(--red);
+  background: rgb(238 93 93 / 0.04);
+}
+
+.tradeoff__k {
+  margin: 0 0 0.25rem !important;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tradeoff__block--gain .tradeoff__k {
+  color: var(--stamina);
+}
+
+.tradeoff__block--cost .tradeoff__k {
+  color: var(--red);
+}
+
+.tradeoff__block ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.tradeoff__block--cost ul {
+  color: #f0c4c4;
+}
+
+.tradeoff__turn {
+  color: #f0b3b3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcard__thumb img {
+    transition: none;
+  }
+}

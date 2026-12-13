@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { url } from '../config.js';
 import Icon from './Icons.jsx';
@@ -15,6 +15,77 @@ function Inline({ children }) {
     ) : (
       <Fragment key={i}>{part}</Fragment>
     )
+  );
+}
+
+/** A small picture beside a card's title that opens full size in the site's lightbox (Gallery.jsx). */
+function Thumb({ src, alt }) {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef(null);
+  useEffect(() => {
+    const d = dialog.current;
+    if (open && d && !d.open) d.showModal();
+  }, [open]);
+  return (
+    <>
+      <button type="button" className="bcard__thumb" onClick={() => setOpen(true)} aria-label={`View ${alt} larger`}>
+        <img src={url(src)} alt={alt} loading="lazy" decoding="async" width="800" height="550" />
+      </button>
+      {open && (
+        <dialog
+          className="lightbox"
+          ref={dialog}
+          aria-label={alt}
+          onClose={() => setOpen(false)}
+          onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        >
+          <img src={url(src)} alt={alt} decoding="async" />
+          <div className="lightbox__bar">
+            <span>{alt}</span>
+            <button onClick={() => dialog.current?.close()} aria-label="Close" autoFocus>
+              <Icon name="close" size={18} />
+            </button>
+          </div>
+        </dialog>
+      )}
+    </>
+  );
+}
+
+/** A trait's benefits and costs, in the order its text gives them; a benefit's costly tail in red. */
+function Tradeoff({ row }) {
+  const block = (k, title, list) =>
+    list.length > 0 && (
+      <div className={`tradeoff__block tradeoff__block--${k}`} key={k}>
+        <p className="tradeoff__k">{title}</p>
+        <ul>
+          {list.map((x) => (
+            <li key={x.t}>
+              <Inline>{x.t}</Inline>
+              {x.turn && (
+                <>
+                  {' '}
+                  <span className="tradeoff__turn">
+                    <Inline>{x.turn}</Inline>
+                  </span>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  const gain = block('gain', 'Benefit', row.gains);
+  const cost = block('cost', 'Cost', row.costs);
+  return (
+    <div className="bcard__tradeoff">
+      {row.notes.map((n) => (
+        <p className="tradeoff__note" key={n.t}>
+          <Inline>{n.t}</Inline>
+        </p>
+      ))}
+      {row.costFirst ? [cost, gain] : [gain, cost]}
+    </div>
   );
 }
 
@@ -100,6 +171,10 @@ function Row({ row, picked }) {
           </li>
         </ul>
       );
+    case 'thumb':
+      return <Thumb src={row.src} alt={row.alt} />;
+    case 'tradeoff':
+      return <Tradeoff row={row} />;
     case 'tags':
       return (
         <p className="bcard__tags">

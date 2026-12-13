@@ -171,24 +171,155 @@ function birthsigns(get) {
   };
 }
 
+/**
+ * The Traits guide's sections, by playstyle (the game data has no groups). A trait missing from
+ * here is shown under the last group, and check:content warns about it.
+ */
+export const TRAIT_GROUPS = [
+  { id: 'combat', title: 'Combat', traits: ['bane-of-the-wicked', 'big-swing', 'blighted-fists', 'defiler', 'disbeliever', 'fatal-attraction', 'fencer', 'focused-combat', 'gambler', 'giantkin', 'good-natured', 'monk', 'old-fashioned', 'phalanx', 'soul-reaver'] },
+  { id: 'archery', title: 'Archery', traits: ['disciplined', 'fast-shot', 'focused-precision'] },
+  { id: 'under-pressure', title: 'Under pressure', blurb: 'Defence, and traits that change as the fight turns.', traits: ['adrenaline-rush', 'blood-warrior', 'bulwark', 'focused', 'introvert', 'iron-knees', 'pacifist', 'rage', 'unshakable'] },
+  { id: 'magic', title: 'Magic', traits: ['acoustic-arcanist', 'autodidact', 'balanced-casting', 'blood-mage', 'drunken-mage', 'elemental-conduit', 'focused-magic', 'jack-of-all-spells', 'king-of-worms', 'plagued-mind', 'shehai', 'sunkissed', 'the-true-apprentice', 'touch-of-the-arcane', 'unbound-hands', 'wizard-s-wardrobe'] },
+  { id: 'the-voice', title: 'The Voice', traits: ['dovah-tinvaak', 'silent-dovah', 'soul-embed', 'way-of-the-voice'] },
+  { id: 'stealth', title: 'Stealth', traits: ['bad-natured', 'light-foot', 'lurker'] },
+  { id: 'body-and-appetite', title: 'Body and appetite', traits: ['addict', 'au-naturel', 'glutton', 'marathon-runner', 'nosferatu', 'witcher'] },
+  { id: 'nature', title: 'Nature', traits: ['angler', 'druid', 'swimmer'] },
+  { id: 'speech-and-trade', title: 'Speech and trade', traits: ['dominating-will', 'hoarder', 'serene-presence'] },
+  { id: 'growth-and-destiny', title: 'Growth and destiny', traits: ['heir-to-the-relic', 'master-of-destiny', 'master-of-one', 'quester', 'self-taught', 'skilled', 'wanderer'] },
+];
+const TRAIT_GROUP_OF = new Map(TRAIT_GROUPS.flatMap((g) => g.traits.map((t) => [t, g.id])));
+export const traitGroupOf = (id) => TRAIT_GROUP_OF.get(id) ?? TRAIT_GROUPS.at(-1).id;
+
+/** Wording that marks a part of a trait as a cost. */
+const COST = [
+  /\b(weaker|slower|worse|shorter|lacking|expensive|unrefined|never free|staggered|only applies)\b/i,
+  /\b(deals?|do|does) \d+% less\b/i,
+  /\btakes? \d+% more\b|\btakes? \d+% more \w+ damage/i,
+  /\b(more vulnerable|weakness|cannot|can't|unable|will not|won't|don't gain|almost never|half as likely|opposite effect|rejects)\b/i,
+  /\b(regenerate no|no (health|magicka) |provides no|offers no|deal no)\b/i,
+  /\b(less|reduced) (health|magicka|stamina)|\bstart with \d+ less\b|^-\d+/i,
+  /\b(is|are) reduced\b|\bremoved\b|\bdrain|\blose\b|\bhurt\b|\bonly benefit|\bonly \d+%|less (effective|powerful)/i,
+  /\bcost \d+% more|more to cast|increasing prices|prices are \d+% worse|\bharder\b/i,
+];
+/** Parts the wording rules above would misread. */
+const GAIN = [/effect of diseases on you is reduced/i, /shield bashes deal/i];
+/** Where a single clause turns from benefit to cost, when no "but" says so. */
+const TURN = { 'dovah-tinvaak': ', at ', 'jack-of-all-spells': ', expert' };
+
+/**
+ * A trait's rules as benefits and costs. The text is cut at sentences, "However" and ", but"; a
+ * clause that turns in the middle ("…cost 60% less but are 40% weaker") stays whole as a benefit,
+ * with `turn`, its costly tail. A clause that only sets up a choice ("Pick a resistance…") is a note.
+ */
+function traitRules(t) {
+  // Two traits keep their rules in the description, one starts them there.
+  const text = filled(t.bonus) ? (t.id === 'elemental-conduit' ? `${t.description} ${t.bonus}` : t.bonus) : t.description;
+  const parts = safe(text)
+    .split(/(?<=[.!])\s+/)
+    .flatMap((s) => s.split(/,?\s+(?=however\b)|,\s+but\s+/i))
+    .map((s) => s.replace(/^(however|but|additionally),?\s+/i, '').replace(/[.,;]+$/, '').trim())
+    .filter(Boolean)
+    .map((s) => s[0].toUpperCase() + s.slice(1));
+  const notes = [];
+  const gains = [];
+  const costs = [];
+  let costFirst = null;
+  for (const s of parts) {
+    if (/^(pick|you can choose)\b/i.test(s) && !/\d+%/.test(s)) {
+      notes.push({ t: s });
+      continue;
+    }
+    const at = TURN[t.id] && s.includes(TURN[t.id]) ? s.indexOf(TURN[t.id]) + 1 : s.search(/\s+but\s+/i) + 1;
+    if (at > 0) {
+      gains.push({ t: s.slice(0, at).trim().replace(/,$/, ''), turn: s.slice(at).trim() });
+      continue;
+    }
+    const cost = !GAIN.some((r) => r.test(s)) && COST.some((r) => r.test(s));
+    (cost ? costs : gains).push({ t: s });
+    costFirst ??= cost;
+  }
+  // The blocks keep the text's order: a trait that leads with its cost (Quester: "Start with 50 less…",
+  // then "Gain 2 of each…") still reads in sequence.
+  return { notes, gains, costs, costFirst: !!costFirst };
+}
+
+/**
+ * Flavour lines written for the site, for the traits the game gives none. The game's own line wins
+ * if a later LoreRim version adds one.
+ */
+const TRAIT_FLAVOUR = {
+  autodidact: 'No master, no school, no one to tell you that you are doing it wrong.',
+  'balanced-casting': 'What you take from them, you give up yourself.',
+  'big-swing': 'Every blow is meant to be the last.',
+  'blood-warrior': 'You bleed easily, and you have plenty to spare.',
+  bulwark: 'Plant your feet and let them come.',
+  'dovah-tinvaak': 'You speak the tongue of dragons, if not with their force.',
+  druid: 'The wild knows you as one of its own.',
+  'drunken-mage': 'Your magic only flows when the mead does.',
+  fencer: 'Quick, light and never where they expect.',
+  focused: 'Panic is for other people.',
+  'focused-combat': 'One weapon, mastered at the cost of all others.',
+  'focused-magic': 'One school, studied at the expense of the rest.',
+  'iron-knees': 'You took an arrow to the knee, and you were fine.',
+  lurker: 'Nothing between you and the dark.',
+  'marathon-runner': 'You were born to run, and not to stop.',
+  monk: 'A staff, bare skin and discipline are all you need.',
+  pacifist: 'You raise your hands only when there is no other way.',
+  phalanx: 'Keep them at the point of your spear, and never turn your back.',
+  'plagued-mind': 'Your dead serve long and drink deep of your power.',
+  quester: 'You grow with every deed done.',
+  'self-taught': 'Every book is a teacher, and you have read them all.',
+  shehai: 'Your blade is your spirit, made solid.',
+  skilled: 'You learn from books and teachers, not from the fight.',
+  'soul-embed': "A dragon's soul, spent to make the world tremble.",
+  'the-true-apprentice': 'You cast often, if not well.',
+  'touch-of-the-arcane': 'Your magic is strongest close at hand.',
+  wanderer: 'The road makes you stronger with every step.',
+  'way-of-the-voice': 'The Voice is for worship, not for war.',
+  witcher: 'Your body is a laboratory, and it has its limits.',
+  'wizard-s-wardrobe': 'A proper wizard is never seen without the hat.',
+  // These three keep their rules in the description, so it is not their flavour line.
+  'elemental-conduit': 'Your magic answers to the sky.',
+  'heir-to-the-relic': 'Your family left you more than a name.',
+  'master-of-one': 'Perfect in one thing, and nothing else.',
+};
+
+/** Traits with no bonus text (and Elemental Conduit) keep their rules in the description, so it is no flavour line. */
+const traitFlavour = (t) => {
+  if (filled(t.bonus) && t.id !== 'elemental-conduit' && filled(t.description)) {
+    return safe(t.description.replace(new RegExp(`^${t.name}:\\s*`, 'i'), ''));
+  }
+  return TRAIT_FLAVOUR[t.id] ?? null;
+};
+
 function traits(get) {
   const limit = get('manifest').limits?.traits;
   const items = real(get('traits').traits)
     .sort(byName)
-    .map((t) => ({
-      id: slugify(t.name),
-      name: t.name,
-      rows: [
-        // The pictures from the in-game traits menu (Interface/TraitPics/<ability editor ID>.dds, matched by spell name).
-        { c: 'img', src: `img/guides/traits/${t.id}.webp`, alt: t.name },
-        // Some descriptions repeat the trait's name in front: "Addict: You've developed…"
-        filled(t.description) && { c: 'desc', t: safe(t.description.replace(new RegExp(`^${t.name}:\\s*`, 'i'), '')) },
-        filled(t.bonus) && { c: 'text', t: safe(t.bonus) },
-      ].filter(Boolean),
-    }));
+    .map((t) => {
+      const { notes, gains, costs, costFirst } = traitRules(t);
+      const flavour = traitFlavour(t);
+      return {
+        group: traitGroupOf(t.id),
+        id: slugify(t.name),
+        name: t.name,
+        rows: [
+          // The pictures from the in-game traits menu (Interface/TraitPics/<ability editor ID>.dds, matched by spell name).
+          { c: 'thumb', src: `img/guides/traits/${t.id}.webp`, alt: t.name },
+          flavour && { c: 'epigraph', items: [flavour] },
+          { c: 'tradeoff', notes, gains, costs, costFirst, t: [...notes, ...gains, ...costs].map((x) => [x.t, x.turn].filter(Boolean).join(' ')).join(' ') },
+        ].filter(Boolean),
+      };
+    });
   return {
     legend: legend(plural(items.length, 'trait'), limit ? `Every character starts with **${limit}**` : null).filter((l) => l.t),
-    categories: [{ id: 'traits', title: 'All traits', items }],
+    categories: TRAIT_GROUPS.map((g) => ({
+      id: g.id,
+      title: g.title,
+      blurb: g.blurb,
+      wide: true,
+      items: items.filter((it) => it.group === g.id).map(({ group, ...it }) => it),
+    })).filter((c) => c.items.length),
   };
 }
 
