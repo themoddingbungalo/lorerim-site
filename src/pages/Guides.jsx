@@ -59,9 +59,9 @@ function Hub({ only }) {
               below.
             </Reveal>
             <Reveal delay={180}>
-              <a className="btn btn--small" href={LINKS.planner} target="_blank" rel="noreferrer">
-                <span>Plan a build in GigaPlanner</span>
-                <Icon name="out" size={15} />
+              <a className="btn btn--small" href={href('perks')}>
+                <span>Browse the perk trees</span>
+                <Icon name="arrow" size={15} />
               </a>
             </Reveal>
           </div>
@@ -135,9 +135,9 @@ function Hub({ only }) {
 
 /**
  * `doc` is the guide id from the HTML file's data-doc attribute, `group` a group id from data-group;
- * with neither this is the hub.
+ * with neither this is the hub. `game` is the page data of a kind: 'game' guide, loaded by guides.jsx.
  */
-export default function Guides({ doc, group }) {
+export default function Guides({ doc, group, game }) {
   const i = ALL_GUIDES.findIndex((g) => g.id === doc);
   if (i < 0) return <Hub only={group} />;
   const meta = ALL_GUIDES[i];
@@ -164,8 +164,8 @@ export default function Guides({ doc, group }) {
     hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
   };
 
-  if (meta.kind === 'cards') {
-    const data = DATA[doc];
+  if (meta.kind === 'cards' || meta.kind === 'game') {
+    const data = meta.kind === 'game' ? game : DATA[doc];
     return (
       <Doc
         {...shared}

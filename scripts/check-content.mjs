@@ -3,12 +3,15 @@
 //   - links to #anchors or pages that do not exist, and images missing from public/
 //   - support/guide pages listed in docs.js without a content file or generated HTML (and the reverse)
 //   - guides marked image: true without a hub card picture
+//   - the imported game data in content/game/: missing files, cards that would share a link, perks that
+//     require a perk that is not in their tree
 // Run: npm run check:content   (exits with 1 if it finds errors; warnings alone do not fail it)
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { slugify } from '../src/lib/slug.js';
 import { SUPPORT } from '../src/support/docs.js';
 import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
+import { buildGame, gameFiles } from '../src/guides/game.js';
 
 const root = resolve(import.meta.dirname, '..');
 const at = (...p) => resolve(root, ...p);
@@ -81,6 +84,63 @@ function addJson(route, file) {
   pages.set(route, { file, md: JSON.stringify(data), anchors, json: true });
 }
 
+// A guide fed by the imported game data (kind: 'game'): built the same way the site builds it.
+const GAME_DIR = at('content/game');
+function addGame(route, id) {
+  const where = 'content/game';
+  const read = (name) => {
+    const file = resolve(GAME_DIR, `${name}.json`);
+    if (!existsSync(file)) return undefined;
+    try {
+      return JSON.parse(readFileSync(file, 'utf8'));
+    } catch (e) {
+      err(rel(file), `is not valid JSON: ${e.message}`);
+      return undefined;
+    }
+  };
+  const index = read('perks/index') ?? {};
+  const missing = gameFiles(id, index).filter((n) => !existsSync(resolve(GAME_DIR, `${n}.json`)));
+  if (missing.length) {
+    err(where, `the ${id} guide needs ${missing.map((n) => `${n}.json`).join(', ')}; run npm run import:lorerim`);
+    return;
+  }
+  // The guide's entry script imports its files by name: every file game.js reads must be listed there.
+  const entry = at('src/game', `${id}.jsx`);
+  if (!existsSync(entry)) err(`src/guides/docs.js (${id})`, `a kind: 'game' guide needs an entry script: ${rel(entry)}`);
+  else {
+    const listed = [...readFileSync(entry, 'utf8').matchAll(/content\/game\/([^']+)\.json'/g)].map((m) => m[1]);
+    const covers = (n) => listed.some((l) => l === n || (l.endsWith('/*') && n.startsWith(l.slice(0, -1))));
+    for (const n of gameFiles(id, index)) if (!covers(n)) err(rel(entry), `does not import content/game/${n}.json, which the ${id} guide reads`);
+  }
+  let data;
+  try {
+    data = buildGame(id, read);
+  } catch (e) {
+    err(where, `the ${id} guide could not be built from the game data: ${e.message}`);
+    return;
+  }
+  const anchors = new Set();
+  const add = (anchor, what) => {
+    if (anchors.has(anchor)) err(where, `${id} guide: ${what} would share the link #${anchor} with something else on the page`);
+    anchors.add(anchor);
+  };
+  for (const c of data.categories) {
+    add(slugify(c.title), `the section "${c.title}"`);
+    for (const it of c.items) add(it.id, `"${it.name}" in ${c.title}`);
+    for (const it of c.items) {
+      for (const r of it.rows) {
+        if (r.c === 'img' && !existsSync(at('public', r.src))) err(where, `${id} guide: picture not found for "${it.name}": public/${r.src}`);
+      }
+    }
+    for (const e of c.tree?.edges ?? []) {
+      if (!c.items.some((it) => it.id === e.from)) err(where, `${id} guide: a perk in ${c.title} requires "${e.from}", which is not in that tree`);
+    }
+  }
+  if (!data.categories.length) err(where, `the ${id} guide has nothing to show`);
+  // The data is imported game text, not authored links, so the link checker below skips it.
+  pages.set(route, { file: GAME_DIR, md: '', anchors, json: true });
+}
+
 // The readme
 const readmeFile = at('content/readme.md');
 addMd('/read-me/', readmeFile);
@@ -94,7 +154,7 @@ function checkList(kind, list, contentFor, pathOf, extra = []) {
     ids.add(d.id);
 
     const file = contentFor(d);
-    if (!existsSync(file)) err(where, `no content file: ${rel(file)}`);
+    if (d.kind !== 'game' && !existsSync(file)) err(where, `no content file: ${rel(file)}`);
 
     const html = at(pathOf(d), 'index.html');
     if (!existsSync(html)) err(where, `no ${pathOf(d)}index.html; run npm run gen:pages`);
@@ -103,7 +163,8 @@ function checkList(kind, list, contentFor, pathOf, extra = []) {
     }
 
     const route = `/${pathOf(d)}`;
-    if (d.kind === 'cards') addJson(route, file);
+    if (d.kind === 'game') addGame(route, d.id);
+    else if (d.kind === 'cards') addJson(route, file);
     else addMd(route, file);
   }
 

@@ -26,6 +26,8 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
    - `open: true` shows the entries as open cards instead of fold-outs. Use it for short entries.
    - `kind: 'cards'` with `noun` makes a JSON card browser, like Food and Dolls. That needs `content/guides/<id>.json` instead of `.md`; copy `food.json` or `dolls.json` for the shape.
 
+   - `kind: 'game'` is for the guides built from the imported game data in `content/game/` (Races, Perks and so on). Adding one is code, not content: an adapter in `src/guides/game.js` (`BUILDERS` and `gameFiles`), an entry `src/game/<id>.jsx` copied from a sibling, then the steps below. There is no file in `content/guides/` for it.
+
    Order in the list is the order on the hub page.
 3. **Pictures.** Convert each picture to WebP into `public/img/guides/` (or `public/img/support/`):
    - hub card: `py -3 .claude/skills/add-guide/webp.py <src> public/img/guides/card-<id>.webp --card` (16:9 crop, 900px wide);

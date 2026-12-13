@@ -1,0 +1,330 @@
+// Turns the game data in content/game/ (written by `npm run import:lorerim`) into the shape the card
+// browser renders: { legend, categories: [{ id, title, blurb, wide, tree, items: [{ id, name, badge, rows }] }] }.
+//
+// Plain JS with no Vite imports, so the site (the entries in src/game/), the nav search and
+// scripts/check-content.mjs can all use it. `get(name)` returns one parsed file, e.g. get('races') or get('perks/block').
+import { slugify } from '../lib/slug.js';
+
+/**
+ * The files each guide reads, as names under content/game/ without ".json".
+ * Keep the import list in src/game/<id>.jsx in step with this; check:content compares them.
+ */
+export function gameFiles(id, perkIndex = {}) {
+  const trees = (ids) => ids.filter((s) => perkIndex[s]).map((s) => `perks/${perkIndex[s].replace(/\.json$/, '')}`);
+  const common = ['manifest'];
+  switch (id) {
+    case 'races':
+      return [...common, 'races', 'skills'];
+    case 'birthsigns':
+      return [...common, 'birthsigns'];
+    case 'traits':
+      return [...common, 'traits'];
+    case 'blessings':
+      return [...common, 'deities'];
+    case 'supernatural':
+      return [...common, 'supernatural', 'races', 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(SUPERNATURAL_TREES)];
+    case 'perks':
+      return [...common, 'skills', 'perk-player-level-reqs', 'perks/index', ...trees(Object.keys(perkIndex).filter((s) => !SUPERNATURAL_TREES.includes(s)))];
+    default:
+      return common;
+  }
+}
+
+const SUPERNATURAL_TREES = ['vampire', 'werewolf', 'lich'];
+const RACE_ORDER = ['altmer', 'argonian', 'bosmer', 'breton', 'dunmer', 'imperial', 'khajiit', 'nord', 'orsimer', 'redguard'];
+const real = (list) => (list || []).filter((x) => x.id !== 'none');
+const filled = (t) => t && t.trim() && t.trim() !== '-';
+const plural = (n, word) => `**${n}** ${word}${n === 1 ? '' : 's'}`;
+/** "Name: what it does" -> "**Name** what it does". */
+const lead = (t) => t.replace(/^([^:.]{2,40}):\s+/, '**$1** — ');
+/** The data's own asterisks would read as bold or italic markers. */
+const safe = (t) => String(t ?? '').replace(/\*/g, '∗');
+const byName = (a, b) => a.name.localeCompare(b.name);
+
+function legend(get, ...extra) {
+  return [{ k: 'h', t: `Data from LoreRim **${get('manifest').version}**` }, ...extra.map((t, i) => ({ k: 'sc'[i % 2], t }))];
+}
+
+// ---- Races ------------------------------------------------------------------------------
+
+function races(get) {
+  const skills = Object.fromEntries(get('skills').skills.map((s) => [s.id, s.name]));
+  const list = real(get('races').races).sort((a, b) => a.name.localeCompare(b.name));
+  const items = list.map((r) => {
+    const a = r.startingAttributes;
+    const started = Object.entries(r.startingSkills || {})
+      .filter(([id, v]) => v > 0 && skills[id] && !['destiny', 'traits'].includes(id))
+      .sort((x, y) => y[1] - x[1])
+      .map(([id, v]) => `${skills[id]} ${v}`);
+    const n = RACE_ORDER.indexOf(r.id) + 1;
+    return {
+      id: slugify(r.name),
+      name: r.name,
+      rows: [
+        n > 0 && { c: 'img', src: `img/guides/races-${n}.webp`, alt: r.name },
+        { c: 'desc', t: safe(r.description) },
+        {
+          c: 'stats',
+          items: [
+            { k: 'hp', t: `Health **${a.health}**` },
+            { k: 'mp', t: `Magicka **${a.magicka}**` },
+            { k: 'sp', t: `Stamina **${a.stamina}**` },
+          ],
+        },
+        {
+          c: 'kv',
+          items: [
+            { k: 'Regen / sec', t: `Health ${r.regen.health} · Magicka ${r.regen.magicka} · Stamina ${r.regen.stamina}` },
+            { k: 'Unarmed damage', t: String(r.unarmedDamage) },
+            { k: 'Carry weight', t: String(r.startingCarryWeight) },
+            started.length > 0 && { k: 'Starting skills', t: started.join(', ') },
+          ].filter(Boolean),
+        },
+        r.bonuses?.length > 0 && { c: 'fx', items: r.bonuses.map((b) => lead(safe(b))) },
+      ].filter(Boolean),
+    };
+  });
+  return {
+    legend: legend(get, plural(items.length, 'playable race')),
+    categories: [{ id: 'races', title: 'Playable races', wide: true, items }],
+  };
+}
+
+// ---- Birthsigns and traits --------------------------------------------------------------
+
+function birthsigns(get) {
+  const items = real(get('birthsigns').birthsigns).map((b) => ({
+    id: slugify(b.name),
+    name: b.name,
+    rows: [
+      filled(b.description) && { c: 'desc', t: safe(b.description) },
+      filled(b.bonus) && { c: 'text', t: safe(b.bonus) },
+      filled(b.group) && { c: 'note', t: safe(b.group) },
+    ].filter(Boolean),
+  }));
+  return {
+    legend: legend(get, plural(items.length, 'birthsign'), 'Chosen at character creation, and permanent'),
+    categories: [{ id: 'birthsigns', title: 'Birthsigns', items }],
+  };
+}
+
+function traits(get) {
+  const limit = get('manifest').limits?.traits;
+  const items = real(get('traits').traits)
+    .sort(byName)
+    .map((t) => ({
+      id: slugify(t.name),
+      name: t.name,
+      rows: [
+        // Some descriptions repeat the trait's name in front: "Addict: You've developed…"
+        filled(t.description) && { c: 'desc', t: safe(t.description.replace(new RegExp(`^${t.name}:\\s*`, 'i'), '')) },
+        filled(t.bonus) && { c: 'text', t: safe(t.bonus) },
+      ].filter(Boolean),
+    }));
+  return {
+    legend: legend(get, plural(items.length, 'trait'), limit ? `Every character starts with **${limit}**` : null).filter((l) => l.t),
+    categories: [{ id: 'traits', title: 'All traits', items }],
+  };
+}
+
+// ---- Blessings --------------------------------------------------------------------------
+
+function blessings(get) {
+  const items = real(get('deities').deities)
+    .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
+    .map((d) => ({
+      id: slugify(d.name),
+      name: d.name.replace(/^the /, 'The '),
+      badge: d.race === 'All' ? null : 'Restricted',
+      rows: [
+        {
+          c: 'kv',
+          items: [
+            { k: 'Can follow', t: d.race === 'All' ? 'Everyone' : safe(d.race) },
+            filled(d.starting) && { k: 'Starting deity for', t: safe(d.starting) },
+            filled(d.requirement) && !/^(none|race restricted)$/i.test(d.requirement) && { k: 'Requirement', t: safe(d.requirement) },
+          ].filter(Boolean),
+        },
+        {
+          c: 'kv',
+          items: [
+            filled(d.shrine) && { k: 'Shrine', t: safe(d.shrine) },
+            filled(d.follower) && { k: 'Follower', t: safe(d.follower) },
+            filled(d.devotee) && { k: 'Devotee', t: safe(d.devotee) },
+            filled(d.tenets) && { k: 'Tenets', t: safe(d.tenets) },
+          ].filter(Boolean),
+        },
+        d.shrineLocations?.length > 0 && { c: 'where', t: d.shrineLocations.map(safe).join(' · ') },
+      ].filter(Boolean),
+    }));
+  return {
+    legend: legend(get, plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),
+    categories: [{ id: 'deities', title: 'Deities', wide: true, items }],
+  };
+}
+
+// ---- Perk trees -------------------------------------------------------------------------
+
+/** "Flavour text. [What it does]" -> the two halves. */
+function perkText(description) {
+  const m = String(description || '').match(/^([\s\S]*?)\s*\[([\s\S]+)\]\s*$/);
+  return m ? { flavour: m[1].trim(), effect: m[2].trim() } : { flavour: '', effect: String(description || '').trim() };
+}
+
+/**
+ * One perk tree -> a browser category. Ranks of one perk share a grid cell in the data; they become
+ * one card (and one node in the diagram), with a row per rank.
+ */
+function treeCategory(tree, { title, blurb, levelReqs = {}, skillName }) {
+  const cells = new Map();
+  for (const p of tree.perks) {
+    const key = `${p.position.x},${p.position.y}`;
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(p);
+  }
+  const rankOrder = (a, b) => a.skillReq - b.skillReq || a.id.localeCompare(b.id, 'en', { numeric: true });
+  const stacks = [...cells.values()].map((s) => s.sort(rankOrder));
+  const cardOf = new Map(); // any rank's id -> its card's id
+  for (const s of stacks) for (const p of s) cardOf.set(p.id, s[0].id);
+  const nameOf = new Map(tree.perks.map((p) => [p.id, p.name]));
+
+  const reqLine = (p) =>
+    [
+      p.skillReq > 0 && `${skillName} ${p.skillReq}`,
+      levelReqs[p.id] && `Level ${levelReqs[p.id]}`,
+      p.costsPerkPoint === false && 'No perk point',
+    ].filter(Boolean);
+  const links = (ids) => [...new Set(ids.map((id) => cardOf.get(id)).filter(Boolean))].map((id) => ({ t: nameOf.get(id), id }));
+
+  const items = stacks.map((s) => {
+    const base = s[0];
+    const all = links(base.prerequisites || []).filter((l) => l.id !== base.id);
+    const any = links(base.prerequisitesAny || []).filter((l) => l.id !== base.id);
+    const rows = [];
+    if (all.length) rows.push({ c: 'needs', k: 'Requires', items: all });
+    if (any.length) rows.push({ c: 'needs', k: any.length > 1 ? 'Requires one of' : 'Requires', items: any });
+    s.forEach((p, i) => {
+      const { flavour, effect } = perkText(p.description);
+      const req = reqLine(p);
+      if (s.length > 1) rows.push({ c: 'rank', t: `Rank ${i + 1}`, items: req });
+      else if (req.length) rows.push({ c: 'rank', items: req });
+      if (flavour) rows.push({ c: 'desc', t: safe(flavour) });
+      if (effect) rows.push({ c: 'text', t: safe(effect) });
+    });
+    return {
+      id: base.id,
+      name: base.name,
+      badge: s.length > 1 ? `${s.length} ranks` : null,
+      sort: [base.skillReq, levelReqs[base.id] || 0, base.position.y * -1],
+      pos: base.position,
+      parents: { all: all.map((l) => l.id), any: any.map((l) => l.id) },
+      rows,
+    };
+  });
+
+  const nodes = items.map((it) => ({ id: it.id, name: it.name, x: it.pos.x, y: it.pos.y, ranks: cells.get(`${it.pos.x},${it.pos.y}`).length }));
+  const edges = items.flatMap((it) => [
+    ...it.parents.all.map((from) => ({ from, to: it.id })),
+    ...it.parents.any.map((from) => ({ from, to: it.id, any: true })),
+  ]);
+  items.sort((a, b) => a.sort[0] - b.sort[0] || a.sort[1] - b.sort[1] || a.sort[2] - b.sort[2] || a.name.localeCompare(b.name));
+  for (const it of items) {
+    delete it.sort;
+    delete it.pos;
+    delete it.parents;
+  }
+  return { id: tree.skillId, title, blurb, tree: { nodes, edges }, items };
+}
+
+function perkTrees(get, skillIds) {
+  const index = get('perks/index');
+  const names = Object.fromEntries(get('skills').skills.map((s) => [s.id, s.name]));
+  const levelReqs = get('perk-player-level-reqs') || {};
+  return skillIds
+    .filter((id) => index[id])
+    .map((id) => ({ id, tree: get(`perks/${index[id].replace(/\.json$/, '')}`) }))
+    .filter(({ tree }) => tree?.perks?.length)
+    .map(({ id, tree }) => ({ id, tree, name: names[id] || tree.skillName, levelReqs }));
+}
+
+function perks(get) {
+  const manifest = get('manifest');
+  const ids = manifest.skills.filter((s) => !SUPERNATURAL_TREES.includes(s));
+  const categories = perkTrees(get, ids).map(({ id, tree, name, levelReqs }) =>
+    treeCategory(tree, {
+      title: name,
+      skillName: name,
+      levelReqs,
+      blurb: id === 'destiny' ? 'Destiny perks are bought with destiny points, not perk points. A perk with several lines leading to it needs only one of them.' : null,
+    })
+  );
+  const total = categories.reduce((n, c) => n + c.items.length, 0);
+  return {
+    legend: legend(get, plural(total, 'perk'), plural(categories.length, 'tree')),
+    categories,
+  };
+}
+
+// ---- Supernatural -----------------------------------------------------------------------
+
+function supernatural(get) {
+  const s = get('supernatural');
+  const raceName = Object.fromEntries(get('races').races.map((r) => [r.id, r.name]));
+  const form = (f, badge) => ({
+    id: slugify(f.name),
+    name: f.name,
+    badge,
+    rows: [
+      filled(f.description) && { c: 'desc', t: safe(f.description) },
+      filled(f.bonus) && { c: 'text', t: safe(f.bonus) },
+      f.bonusDetails?.length > 0 && { c: 'fx', items: f.bonusDetails.map((b) => lead(safe(b))) },
+    ].filter(Boolean),
+  });
+  const racial = (bonuses, prefix) =>
+    Object.entries(bonuses || {})
+      .map(([race, b]) => ({
+        id: slugify(`${prefix} ${raceName[race] || race}`),
+        name: raceName[race] || race,
+        badge: b.name,
+        rows: [{ c: 'text', t: safe(b.description) }, b.bonusDetails?.length > 0 && { c: 'fx', items: b.bonusDetails.map(safe) }].filter(Boolean),
+      }))
+      .sort(byName);
+  const trees = Object.fromEntries(perkTrees(get, SUPERNATURAL_TREES).map((t) => [t.id, t]));
+  const tree = (id, title, blurb) =>
+    trees[id] && treeCategory(trees[id].tree, { title, blurb, skillName: trees[id].name, levelReqs: trees[id].levelReqs });
+
+  const ph = s.lichdom?.phylactery;
+  const categories = [
+    { id: 'vampirism', title: 'Vampirism', blurb: 'The longer a vampire goes without feeding, the further the stages advance.', items: real(s.vampirism?.stages).map((f) => form(f)) },
+    { id: 'vampire-races', title: 'Vampire racial bonuses', items: racial(s.vampirism?.racialBonuses, 'vampire') },
+    tree('vampire', 'Vampire Lord perks'),
+    { id: 'lycanthropy', title: 'Lycanthropy', items: real(s.lycanthropy?.forms).map((f) => form(f)) },
+    { id: 'werewolf-races', title: 'Werewolf racial bonuses', items: racial(s.lycanthropy?.racialBonuses, 'werewolf') },
+    tree('werewolf', 'Werewolf perks'),
+    { id: 'lichdom', title: 'Lichdom', items: real(s.lichdom?.forms).map((f) => form(f)) },
+    ph?.thresholds?.length > 0 && {
+      id: 'phylactery',
+      title: 'Phylactery',
+      blurb: `A lich grows by feeding souls to the phylactery, up to **${ph.maxSouls}**. Each power below unlocks at the number of souls shown.`,
+      items: ph.thresholds.map((t) => ({
+        id: slugify(t.name),
+        name: t.name,
+        badge: `${t.souls} soul${t.souls === 1 ? '' : 's'}`,
+        rows: [{ c: 'text', t: safe(t.description) }, t.bonusDetails?.length > 0 && { c: 'fx', items: t.bonusDetails.map(safe) }].filter(Boolean),
+      })),
+    },
+    tree('lich', 'Lich perks'),
+  ].filter((c) => c && c.items.length);
+  return { legend: legend(get), categories };
+}
+
+const BUILDERS = { races, birthsigns, traits, blessings, supernatural, perks };
+
+/** The browser data for one game guide. */
+export function buildGame(id, get) {
+  const build = BUILDERS[id];
+  if (!build) throw new Error(`No game data adapter for the guide "${id}"`);
+  return build(get);
+}
+
+export const GAME_GUIDES = Object.keys(BUILDERS);

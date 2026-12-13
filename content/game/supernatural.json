@@ -1,0 +1,695 @@
+{
+  "incompatibleTraitIds": [
+    "silent-dovah"
+  ],
+  "vampirism": {
+    "stages": [
+      {
+        "id": "none",
+        "name": "None",
+        "description": "",
+        "bonus": "",
+        "effects": [],
+        "bonusDetails": []
+      },
+      {
+        "id": "stage-1",
+        "name": "Stage 1",
+        "description": "Early vampirism — modest attribute bonuses with growing weaknesses to fire and sunlight.",
+        "bonus": "Health, magicka, and stamina increase by 50. Frost resistance +25%. Sneak +15%. Melee damage +5%. Fire resistance -75%.",
+        "effects": [
+          {
+            "type": "attribute",
+            "stat": "health",
+            "value": 50
+          },
+          {
+            "type": "attribute",
+            "stat": "magicka",
+            "value": 50
+          },
+          {
+            "type": "attribute",
+            "stat": "stamina",
+            "value": 50
+          },
+          {
+            "type": "derivedStat",
+            "stat": "frostResist",
+            "value": 25,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "detectDifficulty",
+            "value": 15,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "meleeDamage",
+            "value": 5,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "fireResist",
+            "value": -75,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Take 2× damage from silver and holy weapons.",
+          "Deity shrine and follower effects reduced by 75%.",
+          "Normal healing spells and potions do not affect vampires.",
+          "Cannot take the Silent Dovah trait."
+        ]
+      },
+      {
+        "id": "stage-2",
+        "name": "Stage 2",
+        "description": "Hungry vampire — stronger bonuses and waterbreathing, with harsher fire weakness.",
+        "bonus": "Health, magicka, and stamina increase by 75. Waterbreathing. Frost resistance +40%. Sneak +20%. Melee damage +10%. Fire resistance -85%.",
+        "effects": [
+          {
+            "type": "attribute",
+            "stat": "health",
+            "value": 75
+          },
+          {
+            "type": "attribute",
+            "stat": "magicka",
+            "value": 75
+          },
+          {
+            "type": "attribute",
+            "stat": "stamina",
+            "value": 75
+          },
+          {
+            "type": "flag",
+            "stat": "waterbreathing"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "frostResist",
+            "value": 40,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "detectDifficulty",
+            "value": 20,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "meleeDamage",
+            "value": 10,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "fireResist",
+            "value": -85,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Take 2× damage from silver and holy weapons.",
+          "Deity shrine and follower effects reduced by 65%.",
+          "Normal healing spells and potions do not affect vampires.",
+          "Cannot take the Silent Dovah trait."
+        ]
+      },
+      {
+        "id": "stage-3",
+        "name": "Stage 3",
+        "description": "Starving vampire — powerful resistances and combat bonuses with severe fire vulnerability.",
+        "bonus": "Health, magicka, and stamina increase by 100. Poison and disease resistance +100%. Frost resistance +60%. Sneak +25%. Melee damage +15%. Fire resistance -100%.",
+        "effects": [
+          {
+            "type": "attribute",
+            "stat": "health",
+            "value": 100
+          },
+          {
+            "type": "attribute",
+            "stat": "magicka",
+            "value": 100
+          },
+          {
+            "type": "attribute",
+            "stat": "stamina",
+            "value": 100
+          },
+          {
+            "type": "flag",
+            "stat": "waterbreathing"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "poisonResist",
+            "value": 100,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "diseaseResist",
+            "value": 1000,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "frostResist",
+            "value": 60,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "detectDifficulty",
+            "value": 25,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "meleeDamage",
+            "value": 15,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "fireResist",
+            "value": -100,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Take 2× damage from silver and holy weapons.",
+          "Deity shrine and follower effects reduced by 55%.",
+          "Normal healing spells and potions do not affect vampires.",
+          "Aedric Presence debuff when inside temples.",
+          "Cannot take the Silent Dovah trait."
+        ]
+      },
+      {
+        "id": "stage-4",
+        "name": "Stage 4",
+        "description": "Fully realized vampire — peak power with devastating fire weakness.",
+        "bonus": "Health and stamina +100, magicka +125. Movement speed +10%. Armor rating +100. Unarmed damage +30. Frost resistance +50%. Sneak +30%. Melee damage +20%. Fire resistance -150%.",
+        "effects": [
+          {
+            "type": "attribute",
+            "stat": "health",
+            "value": 100
+          },
+          {
+            "type": "attribute",
+            "stat": "magicka",
+            "value": 125
+          },
+          {
+            "type": "attribute",
+            "stat": "stamina",
+            "value": 100
+          },
+          {
+            "type": "flag",
+            "stat": "waterbreathing"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "poisonResist",
+            "value": 100,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "diseaseResist",
+            "value": 1000,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "moveSpeed",
+            "value": 10,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "armorRating",
+            "value": 100
+          },
+          {
+            "type": "derivedStat",
+            "stat": "unarmedDamage",
+            "value": 30
+          },
+          {
+            "type": "derivedStat",
+            "stat": "frostResist",
+            "value": 50,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "detectDifficulty",
+            "value": 30,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "meleeDamage",
+            "value": 20,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "fireResist",
+            "value": -150,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Take 2× damage from silver and holy weapons.",
+          "Deity shrine and follower effects reduced by 45%.",
+          "Normal healing spells and potions do not affect vampires.",
+          "Aedric Presence debuff when inside temples.",
+          "Cannot take the Silent Dovah trait."
+        ]
+      }
+    ],
+    "racialBonuses": {
+      "argonian": {
+        "name": "Aquatic Predator",
+        "description": "Your Argonian blood allows you to sate your Vampiric hunger by catching docile fish.",
+        "bonusDetails": []
+      },
+      "breton": {
+        "name": "Dolmen Haunt",
+        "description": "Your Breton heritage allows you to sate your Vampiric hunger by activating a Standing Stone, once a day.",
+        "bonusDetails": []
+      },
+      "dunmer": {
+        "name": "Promiscuous",
+        "description": "Your Dark Elven blood copies the racial Vampire ability of the race you prey on. You can have only one at a time.",
+        "bonusDetails": []
+      },
+      "altmer": {
+        "name": "Pale Gold",
+        "description": "Your High Elven blood slows Vampiric hunger by 100% and you gain Vampiric ranks 30% faster, if you are Sated.",
+        "bonusDetails": []
+      },
+      "imperial": {
+        "name": "Connoisseur",
+        "description": "Your Imperial sophistication enables you to bottle a Potion of Blood when you Drain a victim.",
+        "bonusDetails": []
+      },
+      "khajiit": {
+        "name": "Prey Drive",
+        "description": "Your Khajiit fangs enable you to sate your Vampiric hunger by using or consuming Human Flesh or Human Hearts.",
+        "bonusDetails": []
+      },
+      "nord": {
+        "name": "Preserved Blood",
+        "description": "Your Nord heritage grants 10% to bottle a Potion of Blood when looting people you killed.",
+        "bonusDetails": []
+      },
+      "orsimer": {
+        "name": "Battle Hunger",
+        "description": "Your Orc strength enables you to Feed or Drain in combat by activating an enemy person who is bleeding out.",
+        "bonusDetails": []
+      },
+      "redguard": {
+        "name": "Mummified Body",
+        "description": "Your Redguard blood slows Vampiric hunger by 50% and you gain Vampiric ranks 15% faster.",
+        "bonusDetails": []
+      },
+      "bosmer": {
+        "name": "Blood Hunt",
+        "description": "Your Wood Elven heritage grants 10% to bottle a Potion of Blood when looting animals you killed.",
+        "bonusDetails": []
+      }
+    }
+  },
+  "lycanthropy": {
+    "forms": [
+      {
+        "id": "none",
+        "name": "None",
+        "description": "",
+        "bonus": "",
+        "effects": [],
+        "bonusDetails": []
+      },
+      {
+        "id": "werewolf",
+        "name": "Werewolf",
+        "description": "Curse of the werewolf — enhanced physical power, disease immunity, and beast-form perks with silver vulnerability.",
+        "bonus": "Your beast blood bestows upon you an immunity to diseases.",
+        "effects": [
+          {
+            "type": "attribute",
+            "stat": "health",
+            "value": 50
+          },
+          {
+            "type": "attribute",
+            "stat": "stamina",
+            "value": 50
+          },
+          {
+            "type": "derivedStat",
+            "stat": "carryWeight",
+            "value": 25
+          },
+          {
+            "type": "derivedStat",
+            "stat": "diseaseResist",
+            "value": 1000,
+            "isPercent": true
+          },
+          {
+            "type": "flag",
+            "stat": "diseaseImmunity"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "unarmedDamage",
+            "value": 15
+          },
+          {
+            "type": "derivedStat",
+            "stat": "staminaRegen",
+            "value": 25,
+            "isPercent": true
+          },
+          {
+            "type": "flag",
+            "stat": "strongStomach"
+          },
+          {
+            "type": "flag",
+            "stat": "rawFood"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "poisonResist",
+            "value": -50,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Immune to all diseases (1000% disease resistance).",
+          "Take 2× damage from silver and holy weapons.",
+          "Cannot take the Silent Dovah trait.",
+          "Lycanthropic Speed: movement speed +10% in and out of beast form.",
+          "Lycanthropic Regen: regenerate health and stamina in and out of beast form.",
+          "Call of the Blood: at night, chance to be forced into beast form based on moon phase."
+        ]
+      }
+    ],
+    "racialBonuses": {
+      "altmer": {
+        "name": "Golden Mane",
+        "description": "Your High Elven blood grants 15% bonus magic resistance in beast form.",
+        "bonusDetails": []
+      },
+      "argonian": {
+        "name": "Rabies",
+        "description": "Your Argonian blood adds poison damage based on level to your attacks in beast form.",
+        "bonusDetails": []
+      },
+      "bosmer": {
+        "name": "Moonchaser",
+        "description": "Your Wood Elven blood grants 10% extra movement speed in beast form.",
+        "bonusDetails": []
+      },
+      "breton": {
+        "name": "Skinwalker",
+        "description": "Your Breton blood reduces the cooldown of Beast Form by 50%.",
+        "bonusDetails": []
+      },
+      "dunmer": {
+        "name": "Raging Hatred",
+        "description": "Your Dark Elven blood extends the duration of Beast Form by 60 seconds.",
+        "bonusDetails": []
+      },
+      "imperial": {
+        "name": "Pack Leader",
+        "description": "Your Imperial blood reduces the cooldown of howls in beast form by 50%.",
+        "bonusDetails": []
+      },
+      "khajiit": {
+        "name": "Hunting Instinct",
+        "description": "Your Khajiit blood reduces the Stamina cost of power attacks in beast form by 20%.",
+        "bonusDetails": []
+      },
+      "nord": {
+        "name": "Vargr",
+        "description": "Your Nord blood grants 20% bonus attack damage for 30 seconds after feeding in beast form.",
+        "bonusDetails": []
+      },
+      "orsimer": {
+        "name": "Primal Rage",
+        "description": "Your Orc blood halves attack damage taken for 15 seconds upon activating Beast Form.",
+        "bonusDetails": []
+      },
+      "redguard": {
+        "name": "Strong Stomach",
+        "description": "Your Redguard blood restores 100 points of Stamina when you feed in beast form.",
+        "bonusDetails": []
+      }
+    }
+  },
+  "lichdom": {
+    "forms": [
+      {
+        "id": "none",
+        "name": "None",
+        "description": "",
+        "bonus": "",
+        "effects": [],
+        "bonusDetails": []
+      },
+      {
+        "id": "lich",
+        "name": "Lich",
+        "description": "Curse of lichdom — undead immortality and magicka mastery with fire weakness and lost mortal healing. Deposit up to 50 souls into your phylactery for stacking power.",
+        "bonus": "As a lich, health does not regenerate passively and conventional healing spells do not work on you. Healing potions and consumed food have no effect, while other potions have 50% reduced efficacy and duration.",
+        "effects": [
+          {
+            "type": "derivedStat",
+            "stat": "frostResist",
+            "value": 50,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "diseaseResist",
+            "value": 1000,
+            "isPercent": true
+          },
+          {
+            "type": "flag",
+            "stat": "diseaseImmunity"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "poisonResist",
+            "value": 1000,
+            "isPercent": true
+          },
+          {
+            "type": "flag",
+            "stat": "waterbreathing"
+          },
+          {
+            "type": "derivedStat",
+            "stat": "fireResist",
+            "value": -100,
+            "isPercent": true
+          },
+          {
+            "type": "derivedStat",
+            "stat": "potionEffectiveness",
+            "value": -50,
+            "isPercent": true
+          }
+        ],
+        "bonusDetails": [
+          "Immune to disease and poison.",
+          "No passive health regeneration.",
+          "Conventional healing spells and potions do not heal you — use Necrotic Rejuvenation and other undead healing.",
+          "Take 2× damage from silver and holy weapons.",
+          "Improved Physical Form: 15% resistance to non-silver melee and 33% resistance to arrows (upgrades at 10 souls).",
+          "Resurrect at your phylactery when you die.",
+          "Cannot take the Silent Dovah trait."
+        ]
+      }
+    ],
+    "racialBonuses": {},
+    "phylactery": {
+      "maxSouls": 50,
+      "perSoul": {
+        "armorRating": 2,
+        "magicka": 4,
+        "magicAbsorb": 0.5,
+        "magicAbsorbInForm": 0.5,
+        "spellDurationInForm": 0.5
+      },
+      "thresholds": [
+        {
+          "souls": 1,
+          "name": "Magicka Flood",
+          "description": "Gain 50 magicka. For each soul fed to your phylactery, gain an additional 4 magicka. Spells in lich form last 0.5% longer for each soul fed.",
+          "effects": [
+            {
+              "type": "attribute",
+              "stat": "magicka",
+              "value": 50
+            }
+          ],
+          "bonusDetails": [
+            "Base +50 magicka from Magicka Flood.",
+            "+4 magicka per soul in the phylactery.",
+            "+0.5% spell duration in lich form per soul."
+          ]
+        },
+        {
+          "souls": 2,
+          "name": "Lich Barrier",
+          "description": "For each soul fed to your phylactery, gain 2 armor rating and 0.5% spell absorption, with an additional 0.5% in lich form.",
+          "effects": [],
+          "bonusDetails": [
+            "+2 armor rating per soul.",
+            "+0.5% spell absorption per soul.",
+            "+0.5% spell absorption in lich form per soul."
+          ]
+        },
+        {
+          "souls": 3,
+          "name": "Bane of Life",
+          "description": "As your necromantic abilities grow, you learn to manipulate the energy of living souls into raw magicka. You may now cast Bane of Life.",
+          "effects": []
+        },
+        {
+          "souls": 5,
+          "name": "Necromantic Affinity",
+          "description": "Your affinity for necromancy grows. Necrotic Rejuvenation, Bane of Life, and Death Grip are 50 percent more effective.",
+          "effects": [],
+          "bonusDetails": [
+            "Necrotic Rejuvenation, Bane of Life, and Death Grip are 50% more effective."
+          ]
+        },
+        {
+          "souls": 8,
+          "name": "Phylactery Conduit",
+          "description": "Use your staff as a conduit for the potent magic that surges through your phylactery. In lich form, while wielding a staff, all spells last 10 percent longer, while magicka regenerates 1 percent faster for each soul in your phylactery.",
+          "effects": [],
+          "bonusDetails": [
+            "In lich form while wielding a staff: spells last 10% longer.",
+            "In lich form while wielding a staff: magicka regenerates 1% faster per soul in your phylactery."
+          ]
+        },
+        {
+          "souls": 10,
+          "name": "Improved Physical Form",
+          "description": "You learn to construct a stronger physical form for yourself, gaining higher resistance to ordinary weapons. You are now 25 percent resistant to non-silver melee weapons and 50 percent resistant to ranged weapons.",
+          "effects": [],
+          "bonusDetails": [
+            "25% resistance to non-silver melee weapons.",
+            "50% resistance to ranged weapons."
+          ]
+        },
+        {
+          "souls": 12,
+          "name": "Mighty Lich Form",
+          "description": "Your lich form is mightier than ever. Augmented by the souls stored in your phylactery, it is faster, stronger, and more durable than before.",
+          "effects": []
+        },
+        {
+          "souls": 15,
+          "name": "Tempered Form",
+          "description": "Even the the innate disadvantages of unlife can be overcome with the right magic. You construct a physical form that is 50 percent less weak to fire than before.",
+          "effects": [
+            {
+              "type": "derivedStat",
+              "stat": "fireResist",
+              "value": 50,
+              "isPercent": true
+            }
+          ],
+          "bonusDetails": [
+            "Fire weakness reduced by half (base -100% fire resistance becomes -50%)."
+          ]
+        },
+        {
+          "souls": 18,
+          "name": "Apocryphal Clarity",
+          "description": "Untethered from the mortal shell, you see behind the veil of the world and perceive the nature of reality with newfound clarity. Gazing into strange Apocrypha, you learn esoteric secrets buried within its labyrinthine libraries. The unknowable becomes known. Experience gain from Transcendence is 5 percent faster, and reading skill books grants you an extra skill point.",
+          "effects": [],
+          "bonusDetails": [
+            "Transcendence experience gain is 5% faster.",
+            "Reading skill books grants an extra skill point."
+          ]
+        },
+        {
+          "souls": 20,
+          "name": "Mind Flay",
+          "description": "You learn to temporarily disrupt the minds of living beings, preventing them from accessing magic. You may now cast Mind Flay.",
+          "effects": []
+        },
+        {
+          "souls": 22,
+          "name": "Enslave Mind",
+          "description": "You learn to dominate the wills of living targets, temporarily putting them under your control. You may now cast Enslave Mind.",
+          "effects": []
+        },
+        {
+          "souls": 25,
+          "name": "Veil of Deceit",
+          "description": "As the stench of death grows on you, you shroud yourself in an unbreaking magical aura, permanently concealing the true nature of your ghastly appearance. All eyes are deceived by the illusion - your lich form is no longer hated and feared, and will not be attacked on sight.",
+          "effects": [],
+          "bonusDetails": [
+            "Lich form is no longer attacked on sight."
+          ]
+        },
+        {
+          "souls": 30,
+          "name": "Enslave Undead",
+          "description": "While the light of human experience dims, your affinity towards the unliving strengthens. Your arcane might overpowers the wills of all undead creatures. You may now cast Enslave Undead.",
+          "effects": []
+        },
+        {
+          "souls": 35,
+          "name": "Mannimarco's Favor",
+          "description": "An unholy presence creeps on you, a sense of being seen by the leering eyes of a god that should not be. The King Of Worm watches over you. When Mannimarco's Moon passes over Nirn, offer at his altar a filled black soul gem to create a scroll of Mannimarco's Will. Cast the scroll to raise your summon limit by 1 for 2 hours. Scrolls may stack up to 12 times.",
+          "effects": [],
+          "bonusDetails": [
+            "Offer a filled black soul gem at Mannimarco's altar during Mannimarco's Moon to create a scroll of Mannimarco's Will.",
+            "Scroll raises summon limit by 1 for 2 hours; stacks up to 12 times."
+          ]
+        },
+        {
+          "souls": 40,
+          "name": "Mass Reanimate",
+          "description": "Reanimating a corpse is an arduous task - for a mortal. As a lich, the dark practice is second nature. Your boundless magicka and profane knowledge allows you to raise armies of the dead at will. You may now cast Mass Reanimate, resurrecting all dead targets in the area to fight for you.",
+          "effects": []
+        },
+        {
+          "souls": 45,
+          "name": "Call Dracolich",
+          "description": "You may call forth a dracolich from Oblivion to fight for you.",
+          "effects": []
+        },
+        {
+          "souls": 50,
+          "name": "Devour Soul",
+          "description": "You have become a master over life and death, and the forces that demarcate the two. The souls of living beings can be torn out at a lift of a finger. You may now cast Devour Soul.",
+          "effects": []
+        }
+      ]
+    }
+  }
+}

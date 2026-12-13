@@ -1,0 +1,42 @@
+{
+  "version": "5.0.4.2",
+  "name": "LoreRim",
+  "limits": {
+    "majorSkills": 3,
+    "minorSkills": 6,
+    "traits": 2,
+    "initialAttributePoints": 0
+  },
+  "nonAllocatableSkills": [
+    "destiny",
+    "traits",
+    "vampire",
+    "werewolf",
+    "lich"
+  ],
+  "skills": [
+    "smithing",
+    "heavy-armor",
+    "block",
+    "two-handed",
+    "one-handed",
+    "marksman",
+    "evasion",
+    "sneak",
+    "wayfarer",
+    "finesse",
+    "speech",
+    "alchemy",
+    "illusion",
+    "conjuration",
+    "destruction",
+    "restoration",
+    "alteration",
+    "enchanting",
+    "destiny",
+    "traits",
+    "vampire",
+    "werewolf",
+    "lich"
+  ]
+}

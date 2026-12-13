@@ -11,7 +11,6 @@ export const LINKS = {
   support: url('support/'),
   faq: url('support/faqs/'),
   guides: url('guides/'),
-  planner: 'https://watchis.github.io/Lorerim-GigaPlannerPlus/',
   wabbajack: 'https://www.wabbajack.org/',
   discord: 'https://discord.gg/bungalo',
   bungalo: 'https://themoddingbungalo.com',

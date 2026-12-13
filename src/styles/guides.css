@@ -549,3 +549,290 @@
   color: var(--gold);
   font-size: 0.875rem;
 }
+
+/* ---- Game data guides (Races, Blessings, Perks…): extra card rows ---- */
+.browser {
+  --health: #d9938c;
+}
+
+.browser__grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+}
+
+.bcard:target {
+  border-color: var(--gold);
+}
+
+.bcard__img {
+  width: calc(100% + 2.3rem);
+  max-width: none;
+  margin: -1rem -1.15rem 0.2rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+/* the picture sits above the card's title */
+.bcard:has(.bcard__img) > header {
+  order: 1;
+}
+
+.bcard:has(.bcard__img) > :not(header, .bcard__img) {
+  order: 2;
+}
+
+.bcard__desc {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bcard__text {
+  color: var(--text);
+}
+
+.stat--hp {
+  border-color: var(--health);
+}
+
+.stat--mp {
+  border-color: var(--cold);
+}
+
+.stat--sp {
+  border-color: var(--stamina);
+}
+
+.bcard__kv {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.bcard__kv + .bcard__kv,
+.bcard__rank ~ .bcard__rank {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.bcard__kv dt {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bcard__kv dd {
+  margin: 0.1rem 0 0;
+  color: var(--dim);
+}
+
+.bcard__needs,
+.bcard__rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.bcard__needs small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bcard__needs a {
+  color: var(--dim);
+  text-decoration-color: var(--line-strong);
+}
+
+.bcard__needs a:hover {
+  color: var(--gold);
+}
+
+.bcard__rank b {
+  color: var(--text);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bcard__rank span {
+  padding: 0.1em 0.55em;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+/* ---- Perk tree diagram ---- */
+.ptree {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.ptree__scroll {
+  overflow-x: auto;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.ptree__scroll:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.ptree svg {
+  display: inline-block;
+  vertical-align: top;
+  max-width: none;
+}
+
+.ptree__edge {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke 0.2s;
+}
+
+.ptree__edge--any {
+  stroke-dasharray: 3 4;
+}
+
+.ptree__edge.is-lit {
+  stroke: var(--gold);
+}
+
+.ptree__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.ptree__hit {
+  fill: transparent;
+}
+
+.ptree__gem {
+  fill: var(--bg);
+  stroke: var(--dim);
+  stroke-width: 1;
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.ptree__ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.ptree__node text {
+  fill: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  transition: fill 0.2s;
+  /* a dark edge so labels stay readable where a line passes behind them */
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ptree__node:hover text,
+.ptree__node:focus-visible text {
+  fill: var(--text);
+}
+
+.ptree__node:hover .ptree__gem,
+.ptree__node:focus-visible .ptree__gem {
+  stroke: var(--text);
+  fill: var(--lift);
+}
+
+.ptree__node.is-lit .ptree__gem,
+.ptree__node.is-lit .ptree__ring {
+  stroke: var(--gold);
+}
+
+.ptree__node.is-lit text {
+  fill: var(--dim);
+}
+
+.ptree__node.is-picked .ptree__gem {
+  fill: var(--gold);
+}
+
+.ptree__node.is-picked text {
+  fill: var(--gold);
+}
+
+/* The selected perk: pinned to the bottom of the screen for as long as its tree is in view. */
+.ptree__detail {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 40svh;
+  overflow-y: auto;
+  padding: 1.1rem 3.2rem 1.2rem 1.25rem;
+  border-top: 1px solid var(--gold);
+  background: var(--lift);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ptree__detail p {
+  max-width: 62em;
+  margin: 0;
+}
+
+.ptree__detail h3 {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.ptree__detail h3 a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.ptree__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.ptree__close:hover {
+  color: var(--text);
+}
+
+.ptree__hint {
+  margin: 0;
+  padding: 0.7rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptree__edge,
+  .ptree__gem,
+  .ptree__node text {
+    transition: none;
+  }
+}

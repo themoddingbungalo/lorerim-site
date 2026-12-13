@@ -1,0 +1,253 @@
+{
+  "skillId": "smithing",
+  "skillName": "Smithing",
+  "grid": {
+    "width": 35,
+    "height": 24
+  },
+  "perks": [
+    {
+      "id": "smithing-craftsmanship",
+      "name": "Craftsmanship",
+      "skillReq": 10,
+      "position": {
+        "x": 17,
+        "y": 15
+      },
+      "prerequisites": [],
+      "description": "You've read The Armorer's Encyclopedia and know how to properly use all kinds of tools. You now also understand the secondary material properties of weapons.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-dwarven-smithing",
+      "name": "Dwarven Smithing",
+      "skillReq": 30,
+      "position": {
+        "x": 28,
+        "y": 15
+      },
+      "prerequisites": [],
+      "description": "You've read The Art of Dwarven Blacksmithing and acquired the secret knowledge of how to create and improve Dwarven equipment efficiently.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-craftsmanship"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-orcish-smithing",
+      "name": "Orcish Smithing",
+      "skillReq": 50,
+      "position": {
+        "x": 28,
+        "y": 8
+      },
+      "prerequisites": [],
+      "description": "Orcish equipment is hard to craft, but you've got what it takes. By studying The Almanac of Orcish Blacksmithing, you can craft and improve it easily and most efficiently.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-advanced-light-armors",
+        "smithing-dwarven-smithing"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-ebony-smithing",
+      "name": "Ebony Smithing",
+      "skillReq": 75,
+      "position": {
+        "x": 34,
+        "y": 2
+      },
+      "prerequisites": [],
+      "description": "Ebony weapons and armor - some even fail at heating the metal. But not you. Now that you've studied the related schematics, you can craft and improve ebony equipment with ease.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-elven-smithing",
+        "smithing-orcish-smithing"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-daedric-smithing",
+      "name": "Daedric Smithing",
+      "skillReq": 90,
+      "position": {
+        "x": 17,
+        "y": 4
+      },
+      "prerequisites": [],
+      "description": "The creation of daedric weapons and armor is a secret few mortals know - still, you managed to acquire this knowledge by reading Daedric Craftsmanship...",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-ebony-smithing",
+        "smithing-glass-smithing"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-draconic-blacksmithing",
+      "name": "Draconic Blacksmithing",
+      "skillReq": 90,
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "prerequisites": [],
+      "description": "The scales and bones of dragons are probably the hardest material to work with, but you've mastered even this art since you studied The Compendium of Dragonic Armor.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-ebony-smithing",
+        "smithing-glass-smithing"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-advanced-blacksmithing",
+      "name": "Advanced Blacksmithing",
+      "skillReq": 30,
+      "position": {
+        "x": 17,
+        "y": 23
+      },
+      "prerequisites": [
+        "smithing-craftsmanship"
+      ],
+      "description": "You've gained quite some finesse, allowing you to craft plate armor and fine jewelry. You have also found a way to melt and crush certain gems into alchemically usable dust.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-legendary-blacksmithing",
+      "name": "Legendary Blacksmithing",
+      "skillReq": 90,
+      "position": {
+        "x": 23,
+        "y": 23
+      },
+      "prerequisites": [
+        "smithing-advanced-blacksmithing"
+      ],
+      "description": "After reading Saint Jiub's Opus, your hammer is no longer a mere tool, but a loom that weaves the fabric of myths. You can even improve the divine artifacts of Aedra and Daedra.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-arcane-craftsmanship",
+      "name": "Arcane Craftsmanship",
+      "skillReq": 50,
+      "position": {
+        "x": 11,
+        "y": 23
+      },
+      "prerequisites": [
+        "smithing-advanced-blacksmithing"
+      ],
+      "description": "After studying Arcane Craftsmanship, you've learned the necessary techniques to craft bolts and arrows that will explode with elemental fury upon impact.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-advanced-light-armors",
+      "name": "Advanced Light Armors",
+      "skillReq": 30,
+      "position": {
+        "x": 6,
+        "y": 15
+      },
+      "prerequisites": [],
+      "description": "You've been read An Introduction to Scale Armors, allowing you to craft and efficiently improve scale armor.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-craftsmanship"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-elven-smithing",
+      "name": "Elven Smithing",
+      "skillReq": 50,
+      "position": {
+        "x": 6,
+        "y": 8
+      },
+      "prerequisites": [],
+      "description": "You've gained enough finesse to create and improve Elven armor and weapons by studying the book \"About Elven Craftsmanship\"",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-dwarven-smithing",
+        "smithing-advanced-light-armors"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-glass-smithing",
+      "name": "Glass Smithing",
+      "skillReq": 70,
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "prerequisites": [],
+      "description": "Crafting and improving Glass equipment is not for the unskilled, but having studied An Introduction to Malachite, you aren't one of them any more.",
+      "effects": [],
+      "prerequisitesAny": [
+        "smithing-orcish-smithing",
+        "smithing-elven-smithing"
+      ],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-tailoring-polishing",
+      "name": "Tailoring & Polishing",
+      "skillReq": 10,
+      "position": {
+        "x": 14,
+        "y": 19
+      },
+      "prerequisites": [
+        "smithing-advanced-blacksmithing"
+      ],
+      "description": "You've read The Complete History of the Radiant Raiment. You are able to craft a variety of clothing items. Also, each article of worn clothing provides additional warmth and you can polish rough gems.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": false
+    },
+    {
+      "id": "smithing-smithing-specialization",
+      "name": "Smithing Specialization",
+      "skillReq": 60,
+      "position": {
+        "x": 20,
+        "y": 19
+      },
+      "prerequisites": [
+        "smithing-advanced-blacksmithing"
+      ],
+      "description": "You may choose an item type: One-Handed, Two-Handed, Light Armor, Heavy Armor or Archery. Items of the chosen type can be improved 10% better at a grindstone or workbench.",
+      "effects": [],
+      "prerequisitesAny": [],
+      "costsPerkPoint": true
+    },
+    {
+      "id": "smithing-iron-lore",
+      "name": "Iron Lore",
+      "skillReq": 80,
+      "position": {
+        "x": 26,
+        "y": 19
+      },
+      "prerequisites": [
+        "smithing-smithing-specialization"
+      ],
+      "description": "If you Specialized in an armor type, your attacks ignore 15% of the armor rating of enemies wearing items of the chosen type. If you Specialized in a weapon type, you take 10% less damage from weapons of the chosen type.",
+      "effects": [],
+      "prerequisitesAny": []
+    }
+  ]
+}

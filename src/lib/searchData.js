@@ -4,11 +4,14 @@ import { url } from '../config.js';
 import { slugify } from './slug.js';
 import { SUPPORT } from '../support/docs.js';
 import { ALL_GUIDES } from '../guides/docs.js';
+import { buildGame } from '../guides/game.js';
 import readme from '../../content/readme.md?raw';
 
 const supportMd = import.meta.glob('../../content/support/*.md', { query: '?raw', import: 'default', eager: true });
 const guideMd = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
 const guideJson = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
+const gameJson = import.meta.glob('../../content/game/**/*.json', { import: 'default', eager: true });
+const game = (name) => gameJson[`../../content/game/${name}.json`];
 const byId = (files) => Object.fromEntries(Object.entries(files).map(([p, v]) => [p.match(/([^/]+)\.\w+$/)[1], v]));
 
 /** Markdown -> plain text. */
@@ -58,14 +61,18 @@ function build() {
     const href = url(g.path);
     if (gmd[g.id]) {
       pages.push({ page: g.title, group: 'Guides', href, desc: g.desc, sections: sections(gmd[g.id]) });
-    } else if (gjson[g.id]) {
-      // Data guides (Food, Dolls): one section per card, linked to its category.
-      const data = gjson[g.id];
+    } else if (gjson[g.id] || g.kind === 'game') {
+      // Data guides (Food, Dolls, and the game data guides): one section per card, linked to the card
+      // if it has an id of its own, otherwise to its category.
+      const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
       const secs = [{ heading: '', id: '', text: plain(data.intro || '') }];
       for (const c of data.categories || []) {
         for (const item of c.items || []) {
-          const rows = (item.rows || []).map((r) => r.t).join(' · ');
-          secs.push({ heading: item.name, id: slugify(c.title), text: plain(`${c.title}. ${rows}`) });
+          const rows = (item.rows || [])
+            .flatMap((r) => [r.t, ...(r.items || []).map((x) => (typeof x === 'string' ? x : x.t))])
+            .filter(Boolean)
+            .join(' · ');
+          secs.push({ heading: item.name, id: item.id || slugify(c.title), text: plain(`${c.title}. ${rows}`) });
         }
       }
       pages.push({ page: g.title, group: 'Guides', href, desc: g.desc, sections: secs });

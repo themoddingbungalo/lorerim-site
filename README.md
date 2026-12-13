@@ -12,6 +12,7 @@ You do not need to know React to change what the site says.
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Guides                        | `content/guides/*.md`  | Markdown         |
 | Food and Dolls guides         | `content/guides/food.json`, `dolls.json` | JSON |
+| Races, Blessings, Birthsigns, Traits, Perks, Supernatural | `content/game/` | Imported from the list; not edited by hand |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
 | Images                        | `public/img/`          | WebP             |
@@ -70,6 +71,23 @@ A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google 
 
 **Food and Dolls** are card browsers fed by `content/guides/food.json` and `dolls.json`. Each file has an `intro`, a `legend`, and `categories`, each holding `items` with a `name`, an optional `badge` and `rows`. A row's `c` says what kind of line it is (`ing`, `stats`, `fx`, `warmth`, `alts`, `penalty`, `note` for food; `bonus`, `where`, `gate` for dolls); copy an existing entry to add one. `**bold**` and `*italic*` work inside the text.
 
+### Game data guides (`content/game/`)
+
+Six of the Character guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks** and **Supernatural** are built from data read straight out of a LoreRim install, so they say what the game says. Each of those pages shows which LoreRim version its data is from.
+
+To update them after a new LoreRim release, on a computer that has the list installed:
+
+```bash
+npm run import:lorerim -- --install "D:\Wabbajack\Modlists\Lorerim" --dry-run   # shows what would change
+npm run import:lorerim -- --install "D:\Wabbajack\Modlists\Lorerim"             # updates content/game/
+```
+
+Use the folder that contains `ModOrganizer.exe`. It reads about 3,500 plugins and takes around a minute. Then run `npm run check:content`, look at the guides with `npm run dev`, and commit the changed files in `content/game/`. The deploy does the rest.
+
+- Do not edit the files in `content/game/` by hand: the next import overwrites most of it. If a guide says something wrong, the game data (or the importer) is what needs fixing. `tools/import/README.md` lists the few things an import keeps.
+- The title and one-line intro of each of these guides are in `src/guides/docs.js`. What each page shows from the data is decided in `src/guides/game.js`.
+- The importer was written by Warren Atchison for the Lorerim GigaPlanner Plus (MIT licence) and lives in `tools/import/`.
+
 ## Running it locally
 
 Needs [Node.js](https://nodejs.org) 22 or newer.
@@ -82,6 +100,8 @@ npm run preview  # serve the built dist/
 npm run gen:pages  # rewrite the support and guide pages' HTML files from their docs.js lists
 npm run check:content  # find broken links, duplicate headings and missing images in content/
 npm run check:site     # open every page in Chrome at phone and desktop size and report errors (run build first)
+npm run import:lorerim -- --install "<path>"  # refresh content/game/ from a LoreRim install (see above)
+npm run test:import    # the importer's own tests
 ```
 
 `check:content` also runs on every deploy. If it finds a mistake (say, a link to a heading that was renamed), the deploy stops and the GitHub Actions log names the file and line to fix.
@@ -114,6 +134,7 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 | `/guides/` | `guides/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (the hub) |
 | `/guides/<group>/` | `guides/<group>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one group) |
 | `/guides/<group>/<slug>/` | `guides/<group>/<slug>/index.html` (generated) | `src/guides.jsx` | `src/pages/Guides.jsx` (one guide) |
+| a game data guide, e.g. `/guides/character/perks/` | the same (generated) | `src/game/<id>.jsx` | `src/pages/Guides.jsx` (one guide) |
 
 The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 

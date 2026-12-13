@@ -1,0 +1,9 @@
+{
+  "skillId": "lich",
+  "skillName": "Lich",
+  "grid": {
+    "width": 1,
+    "height": 1
+  },
+  "perks": []
+}

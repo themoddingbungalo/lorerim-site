@@ -8,17 +8,20 @@
 //   search: true   adds a filter box over the page's entries (#### headings)
 //   open: true     entries are shown open, as a list, instead of as fold-outs
 //   kind: 'cards'  the page is a card browser fed by content/guides/<id>.json instead of markdown
+//   kind: 'game'   the page is a card browser fed by the imported game data in content/game/
+//                  (src/guides/game.js decides what each of these shows; they have no file in content/guides/)
 export const GUIDES = [
   {
     id: 'character',
     title: 'Character',
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
-      { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true },
-      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, search: true },
-      { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and the standing stone buffs.', image: true, open: true },
-      { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, search: true, open: true },
-      { id: 'supernatural', title: 'Supernatural', desc: 'Lycanthropy and vampirism: boons, detriments and racial bonuses.', image: true },
+      { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', search: true, noun: 'races' },
+      { id: 'blessings', slug: 'divine', title: 'Blessings', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', search: true, noun: 'deities' },
+      { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },
+      { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', search: true, noun: 'traits' },
+      { id: 'perks', title: 'Perks', desc: 'Every skill tree and the Destiny tree: what each perk does and what it takes to unlock.', icon: 'tree', kind: 'game', search: true, noun: 'perks' },
+      { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', search: true, noun: 'entries' },
       { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield' },
     ],
   },

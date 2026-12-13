@@ -1,0 +1,40 @@
+{
+  "perks": [
+    {
+      "skillId": "speech",
+      "name": "Haggling",
+      "extension": "speech-haggling"
+    },
+    {
+      "skillId": "enchanting",
+      "name": "Artifact Enchanter",
+      "extension": "enchanting-artifact-enchanter",
+      "allocation": {
+        "kind": "perkPointsBudget",
+        "totalLabel": "infinity"
+      }
+    }
+  ],
+  "characterOptions": [
+    {
+      "optionId": "oghma-infinium",
+      "extension": "oghma-infinium"
+    },
+    {
+      "optionId": "vampire",
+      "extension": "supernatural-vampire"
+    },
+    {
+      "optionId": "werewolf",
+      "extension": "supernatural-werewolf"
+    },
+    {
+      "optionId": "lich",
+      "extension": "supernatural-lich"
+    },
+    {
+      "optionId": "au-naturel-gear",
+      "extension": "au-naturel"
+    }
+  ]
+}

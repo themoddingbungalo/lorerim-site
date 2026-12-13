@@ -6,3 +6,6 @@ dist
 .DS_Store
 Thumbs.db
 .check
+
+# importer: list of plugins with no game mechanics, rebuilt on demand
+tools/import/cache/

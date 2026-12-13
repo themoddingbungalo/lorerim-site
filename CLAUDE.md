@@ -13,9 +13,11 @@ npm run preview    # serve dist/
 npm run gen:pages  # regenerate support/**/index.html and guides/**/index.html from the docs.js lists
 npm run check:content  # broken links/anchors, duplicate headings, missing images, docs.js out of step
 npm run check:site     # every page in headless Chrome at 390px + 1440px (needs a build; see options below)
+npm run import:lorerim -- --install "<LoreRim install>"  # rewrite content/game/ from the list's plugins (--dry-run to preview)
+npm run test:import    # the importer's tests (node --test over tools/import)
 ```
 
-There is no unit test suite. Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/read-me/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill.
+The site has no unit test suite (only the importer does, `test:import`). Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/read-me/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill.
 
 Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `themoddingbungalo/lorerim-site`, live at https://themoddingbungalo.github.io/lorerim-site/). It runs `check:content`, then builds with `BASE_PATH` set to the Pages base path.
 
@@ -27,6 +29,10 @@ Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `them
 - Markdown lives in `content/` and is pulled in at build time with `import.meta.glob(..., { query: '?raw', eager: true })`.
 - Three places glob the same files: `Support.jsx`, `Guides.jsx` and `src/lib/searchData.js`. The nav search index is built from the same sources, so a new content type must be added there too.
 - Food and Dolls are JSON card browsers (`kind: 'cards'`), rendered by `components/Browser.jsx`.
+- Races, Blessings, Birthsigns, Traits, Perks and Supernatural are `kind: 'game'`: the same card browser, fed by `content/game/`. That folder is **generated** by `tools/import/` (the GigaPlanner Plus importer, MIT) from a local LoreRim install; don't hand-edit it, and don't delete it before an import (perk tree positions and some wording are carried over from the existing files). See `tools/import/README.md`.
+  - `src/guides/game.js` turns the game files into browser data (one adapter per guide). It is plain JS so the nav search and `check-content.mjs` use it too.
+  - Each game guide has its own entry, `src/game/<id>.jsx`, which statically imports just the files that guide reads and calls `mount()` from `guides.jsx`. Static imports on purpose: an `await` in a `blocking="render"` entry lets the browser paint an empty page. If an adapter starts reading another file, add it to `gameFiles()` and to the entry's import list (`check:content` compares the two).
+  - `components/PerkTree.jsx` draws a perk tree from the node positions in the data.
 - Home page copy is in `src/content/home.js`. Links and nav items are in `src/config.js`.
 
 **One doc layout, one Markdown renderer.** The readme, support pages and guides all render through `pages/Doc.jsx` (sticky contents sidebar; on ≤900px it becomes a horizontal pinned bar) and `components/Md.jsx`. Md.jsx gives Markdown site-specific meaning:

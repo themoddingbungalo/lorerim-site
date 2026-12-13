@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
+import { url } from '../config.js';
 import Icon from './Icons.jsx';
+import PerkTree from './PerkTree.jsx';
 import { slugify } from './Md.jsx';
 
 /** **bold** and *italic* inside a data string. */
@@ -58,6 +60,41 @@ function Row({ row }) {
           ))}
         </ul>
       );
+    case 'img':
+      return <img className="bcard__img" src={url(row.src)} alt={row.alt} loading="lazy" />;
+    case 'kv':
+      return (
+        <dl className="bcard__kv">
+          {row.items.map((a) => (
+            <div key={a.k}>
+              <dt>{a.k}</dt>
+              <dd>
+                <Inline>{a.t}</Inline>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+    case 'needs':
+      return (
+        <p className="bcard__needs">
+          <small>{row.k}</small>
+          {row.items.map((n) => (
+            <a href={`#${n.id}`} key={n.id}>
+              {n.t}
+            </a>
+          ))}
+        </p>
+      );
+    case 'rank':
+      return (
+        <p className="bcard__rank">
+          {row.t && <b>{row.t}</b>}
+          {row.items.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </p>
+      );
     case 'where':
       return (
         <p className="bcard__where">
@@ -68,7 +105,7 @@ function Row({ row }) {
         </p>
       );
     default:
-      // ing, bonus, gate, penalty, note
+      // ing, bonus, gate, penalty, note, desc, text
       return (
         <p className={`bcard__${row.c}`}>
           <Inline>{row.t}</Inline>
@@ -77,8 +114,13 @@ function Row({ row }) {
   }
 }
 
-const text = (item) =>
+export const rowText = (item) =>
   [item.name, item.badge, ...item.rows.flatMap((r) => [r.t, ...(r.items || []).map((x) => (typeof x === 'string' ? x : x.t))])]
+    .filter(Boolean)
+    .join(' ');
+
+const text = (item) =>
+  [rowText(item)]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -89,6 +131,8 @@ export const browserToc = (data) => data.categories.map((c) => ({ level: 2, text
 /**
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
+ * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
+ * `wide` on a category for roomier cards; and `tree`, a perk tree drawn above the cards.
  */
 export default function Browser({ data, query = '', noun = 'entries' }) {
   const q = query.trim().toLowerCase();
@@ -124,9 +168,30 @@ export default function Browser({ data, query = '', noun = 'entries' }) {
               <Inline>{c.blurb}</Inline>
             </p>
           )}
-          <div className="browser__grid">
+          {c.tree && !q && (
+            <PerkTree
+              tree={c.tree}
+              title={c.title}
+              detail={(id) => {
+                const item = c.items.find((it) => it.id === id);
+                return (
+                  item && (
+                    <>
+                      <h3>
+                        <a href={`#${item.id}`}>{item.name}</a>
+                      </h3>
+                      {item.rows.map((row, i) => (
+                        <Row row={row} key={i} />
+                      ))}
+                    </>
+                  )
+                );
+              }}
+            />
+          )}
+          <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''}`}>
             {c.shown.map((item) => (
-              <article className="bcard" key={item.name}>
+              <article className="bcard" key={item.id || item.name} id={item.id}>
                 <header>
                   <h3>{item.name}</h3>
                   {item.badge && <span className="bcard__badge">{item.badge}</span>}

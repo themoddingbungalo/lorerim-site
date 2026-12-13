@@ -8,7 +8,7 @@ import { SUPPORT } from '../src/support/docs.js';
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const page = ({ title, desc, doc, group, entry = 'support' }) => `<!doctype html>
+const page = ({ title, desc, doc, group, game, entry = 'support' }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -47,7 +47,7 @@ const page = ({ title, desc, doc, group, entry = 'support' }) => `<!doctype html
     <script type="module" blocking="render" src="/src/${entry}.jsx"></script>
   </head>
   <body>
-    <div id="root"${doc ? ` data-doc="${doc}"` : ''}${group ? ` data-group="${group}"` : ''}></div>
+    <div id="root"${doc ? ` data-doc="${doc}"` : ''}${group ? ` data-group="${group}"` : ''}${game ? ' data-game' : ''}></div>
   </body>
 </html>
 `;
@@ -79,7 +79,11 @@ GUIDES.forEach((g) =>
   write(groupPath(g.id).slice(0, -1), page({ title: `${g.title} — LoreRim Guides`, desc: g.desc, group: g.id, entry: 'guides' }))
 );
 ALL_GUIDES.forEach((d) =>
-  write(d.path.slice(0, -1), page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, entry: 'guides' }))
+  // A guide fed by the imported game data has its own entry script, which imports the data it shows.
+  write(
+    d.path.slice(0, -1),
+    page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, game: d.kind === 'game', entry: d.kind === 'game' ? `game/${d.id}` : 'guides' })
+  )
 );
 
 // Remove generated pages that no longer match an entry (a guide renamed, moved or deleted), so the

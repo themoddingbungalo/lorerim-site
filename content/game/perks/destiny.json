@@ -1,0 +1,926 @@
+{
+  "skillId": "destiny",
+  "skillName": "Destiny",
+  "perks": [
+    {
+      "id": "destiny-01",
+      "name": "Destiny",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 18
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [],
+      "description": "Increases carry weight by 25.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "carryWeight",
+          "value": 25,
+          "isPercent": false
+        }
+      ]
+    },
+    {
+      "id": "destiny-02",
+      "name": "Focus",
+      "skillReq": 0,
+      "position": {
+        "x": 15,
+        "y": 15
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-01"
+      ],
+      "description": "Your Magicka Regeneration is increased by 50%.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "magickaRegen",
+          "value": 50,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-03",
+      "name": "Constitution",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 15
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-01"
+      ],
+      "description": "Your Health Regeneration is increased by 50%.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "healthRegen",
+          "value": 50,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-04",
+      "name": "Endurance",
+      "skillReq": 0,
+      "position": {
+        "x": 27,
+        "y": 15
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-01"
+      ],
+      "description": "Your Stamina Regeneration is increased by 50%.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "staminaRegen",
+          "value": 50,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-05",
+      "name": "Mage",
+      "skillReq": 0,
+      "position": {
+        "x": 9,
+        "y": 12
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-02"
+      ],
+      "description": "Your spells are 5% stronger or last 10% longer.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "spellDamage",
+          "value": 5,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-06",
+      "name": "Warrior",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 12
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-03"
+      ],
+      "description": "You deal 5% more weapon damage.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "meleeDamage",
+          "value": 5,
+          "isPercent": true
+        },
+        {
+          "type": "derivedStat",
+          "stat": "rangedDamage",
+          "value": 5,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-07",
+      "name": "Thief",
+      "skillReq": 0,
+      "position": {
+        "x": 33,
+        "y": 12
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-04"
+      ],
+      "description": "You are 20% harder to detect.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "detectDifficulty",
+          "value": 20,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-08",
+      "name": "Fortification",
+      "skillReq": 0,
+      "position": {
+        "x": 3,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-05"
+      ],
+      "description": "Your Health, Magicka and Stamina are increased by 10 each.",
+      "effects": [
+        {
+          "type": "attribute",
+          "stat": "health",
+          "value": 10
+        },
+        {
+          "type": "attribute",
+          "stat": "magicka",
+          "value": 10
+        },
+        {
+          "type": "attribute",
+          "stat": "stamina",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "destiny-09",
+      "name": "Magicka Surge",
+      "skillReq": 0,
+      "position": {
+        "x": 9,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-05"
+      ],
+      "description": "Your Magicka Regeneration is increased by 400% when your Magicka falls below 25%.",
+      "effects": []
+    },
+    {
+      "id": "destiny-10",
+      "name": "Magic Shell",
+      "skillReq": 0,
+      "position": {
+        "x": 15,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-05",
+        "destiny-06"
+      ],
+      "description": "Your magic resistance is increased by 10%.",
+      "effects": []
+    },
+    {
+      "id": "destiny-11",
+      "name": "Iron Skin",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-06"
+      ],
+      "description": "Every 10 seconds, taking damage increases your Armor Rating by 150 for 6 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-12",
+      "name": "Battle Spirit",
+      "skillReq": 0,
+      "position": {
+        "x": 27,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-06",
+        "destiny-07"
+      ],
+      "description": "Power attacks increase your attack damage by 10% for 6 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-13",
+      "name": "Adrenaline",
+      "skillReq": 0,
+      "position": {
+        "x": 33,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-07"
+      ],
+      "description": "Your Stamina Regeneration is increased by 200% when your Stamina falls below 25%.",
+      "effects": []
+    },
+    {
+      "id": "destiny-14",
+      "name": "Swiftness",
+      "skillReq": 0,
+      "position": {
+        "x": 39,
+        "y": 9
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-07"
+      ],
+      "description": "Every 10 seconds, taking damage increases your movement speed by 20% for 6 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-15",
+      "name": "Agent",
+      "skillReq": 0,
+      "position": {
+        "x": 3,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-08"
+      ],
+      "description": "Enemy attacks against you slows them by 25% for 5 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-16",
+      "name": "Sorcerer",
+      "skillReq": 0,
+      "position": {
+        "x": 9,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-09"
+      ],
+      "description": "You take 10% less damage while casting spells.",
+      "effects": []
+    },
+    {
+      "id": "destiny-17",
+      "name": "Spellsword",
+      "skillReq": 0,
+      "position": {
+        "x": 15,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-10"
+      ],
+      "description": "You restore 15 magicka per weapon attack.",
+      "effects": []
+    },
+    {
+      "id": "destiny-18",
+      "name": "Knight",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-11"
+      ],
+      "description": "You take 10% less damage while power attacking, drawing a bow, or blocking.",
+      "effects": []
+    },
+    {
+      "id": "destiny-19",
+      "name": "Acrobat",
+      "skillReq": 0,
+      "position": {
+        "x": 27,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-12"
+      ],
+      "description": "You regenerate stamina 100% faster.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "staminaRegen",
+          "value": 200,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-20",
+      "name": "Scout",
+      "skillReq": 0,
+      "position": {
+        "x": 33,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-13"
+      ],
+      "description": "Your bows, crossbows and throwing knives do 10% more damage.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "bowDamage",
+          "value": 10,
+          "isPercent": true
+        },
+        {
+          "type": "derivedStat",
+          "stat": "crossbowDamage",
+          "value": 10,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-21",
+      "name": "Spellblade",
+      "skillReq": 0,
+      "position": {
+        "x": 39,
+        "y": 6
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-14"
+      ],
+      "description": "Attacks with weapons have a 30% chance to interupt casting enemies.",
+      "effects": []
+    },
+    {
+      "id": "destiny-22",
+      "name": "Leadership",
+      "skillReq": 0,
+      "position": {
+        "x": 0,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-15"
+      ],
+      "description": "Nearby allies move 15% faster during combat.",
+      "effects": []
+    },
+    {
+      "id": "destiny-23",
+      "name": "Hard Skin",
+      "skillReq": 0,
+      "position": {
+        "x": 3,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-15"
+      ],
+      "description": "Your Armor Rating is increased by 100.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "armorRating",
+          "value": 100,
+          "isPercent": false
+        }
+      ]
+    },
+    {
+      "id": "destiny-24",
+      "name": "Healing Presence",
+      "skillReq": 0,
+      "position": {
+        "x": 6,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-15",
+        "destiny-16"
+      ],
+      "description": "You heal yourself and nearby allies for 10 Health every 10 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-25",
+      "name": "Absorbtion",
+      "skillReq": 0,
+      "position": {
+        "x": 9,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-16"
+      ],
+      "description": "You have a 10% chance to absorb the Magicka from incoming spells.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "magicAbsorb",
+          "value": 10,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-26",
+      "name": "Conjuring Presence",
+      "skillReq": 0,
+      "position": {
+        "x": 12,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-16",
+        "destiny-17"
+      ],
+      "description": "Nearby summoned or reanimated allies have 50 increased Health, 50 increased Armor Rating and reflect 15% physical damage.",
+      "effects": []
+    },
+    {
+      "id": "destiny-27",
+      "name": "Corrosive Weapon",
+      "skillReq": 0,
+      "position": {
+        "x": 15,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-17"
+      ],
+      "description": "Power attacks reduces enemies magic resistance by 15% and Armor Rating by 75 for 10 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-28",
+      "name": "Leeching Spikes",
+      "skillReq": 0,
+      "position": {
+        "x": 18,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-17",
+        "destiny-18"
+      ],
+      "description": "You absorb 15 Health over 5 seconds from enemies attacking you once every 10 seconds for each enemy. While below 33% Health, absorbed Health is doubled.",
+      "effects": []
+    },
+    {
+      "id": "destiny-29",
+      "name": "Unyielding",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-18"
+      ],
+      "description": "While blocking, your health, magicka, stamina regeneration is increased by 50% and take 25% less poise damage.",
+      "effects": []
+    },
+    {
+      "id": "destiny-30",
+      "name": "Overwhelming Presence",
+      "skillReq": 0,
+      "position": {
+        "x": 24,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-18",
+        "destiny-19"
+      ],
+      "description": "Close enemies have 100 reduced Armor Rating and 10% reduced elemental resist.",
+      "effects": []
+    },
+    {
+      "id": "destiny-31",
+      "name": "Smash",
+      "skillReq": 0,
+      "position": {
+        "x": 27,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-19"
+      ],
+      "description": "Bashing does 20% more damage and power attacks deal 10% more damage.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "meleeDamage",
+          "value": 30,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-32",
+      "name": "Trickster",
+      "skillReq": 0,
+      "position": {
+        "x": 30,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-19",
+        "destiny-20"
+      ],
+      "description": "You have a 10% chance to evade enemy weapon attacks.",
+      "effects": []
+    },
+    {
+      "id": "destiny-33",
+      "name": "Swift Shadow",
+      "skillReq": 0,
+      "position": {
+        "x": 33,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-20"
+      ],
+      "description": "You move 25% faster while sneaking and deal 10% more crtitical damage.",
+      "effects": []
+    },
+    {
+      "id": "destiny-34",
+      "name": "Viper's Blade",
+      "skillReq": 0,
+      "position": {
+        "x": 36,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-20",
+        "destiny-21"
+      ],
+      "description": "Attacks reduces enemies poison resistance by 25% for 10 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-35",
+      "name": "Evasion",
+      "skillReq": 0,
+      "position": {
+        "x": 39,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-21"
+      ],
+      "description": "You have a 10% chance to evade spells and attacks.",
+      "effects": []
+    },
+    {
+      "id": "destiny-36",
+      "name": "Silent Blade",
+      "skillReq": 0,
+      "position": {
+        "x": 42,
+        "y": 3
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-21"
+      ],
+      "description": "Your attacks deal 25 damage to Magicka and Stamina.",
+      "effects": []
+    },
+    {
+      "id": "destiny-37",
+      "name": "Bard",
+      "skillReq": 0,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-22"
+      ],
+      "description": "Nearby allies deal 15% more physical damage and have 15% magic resistance during combat. Prices are 10% better.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "priceModifier",
+          "value": 10,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-38",
+      "name": "Shaman",
+      "skillReq": 0,
+      "position": {
+        "x": 3,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-23"
+      ],
+      "description": "If health, magicka or stamina are under 75%, weapons and spells are 5% better and an additional 5% when under 50% (stack up to 34% with all 3 under 50%)",
+      "effects": []
+    },
+    {
+      "id": "destiny-39",
+      "name": "Templar",
+      "skillReq": 0,
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-24"
+      ],
+      "description": "Every 60 seconds, falling below 25% Health, you are immune to any damage for 3 seconds and heal yourself afterwards for 200 Health.",
+      "effects": []
+    },
+    {
+      "id": "destiny-40",
+      "name": "Archmage",
+      "skillReq": 0,
+      "position": {
+        "x": 9,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-25"
+      ],
+      "description": "Your Spells are 15% stronger or last 30% longer.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "spellDamage",
+          "value": 15,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-41",
+      "name": "Summoner",
+      "skillReq": 0,
+      "position": {
+        "x": 12,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-26"
+      ],
+      "description": "You can summon or reanimate one additional minion.",
+      "effects": []
+    },
+    {
+      "id": "destiny-42",
+      "name": "Battlemage",
+      "skillReq": 0,
+      "position": {
+        "x": 15,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-27"
+      ],
+      "description": "Power attacks cost 25% less stamina if you have a spell in your left hand. Spells are 15% stronger if you have a weapon in your right hand.",
+      "effects": []
+    },
+    {
+      "id": "destiny-43",
+      "name": "Blood Knight",
+      "skillReq": 0,
+      "position": {
+        "x": 18,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-28"
+      ],
+      "description": "While above 50% Health you deal 15% more weapon damage and while below 50% Health, you take 25% less magic damage.",
+      "effects": []
+    },
+    {
+      "id": "destiny-44",
+      "name": "General",
+      "skillReq": 0,
+      "position": {
+        "x": 21,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-29"
+      ],
+      "description": "Your tempering ability, weapon damage and Armor Rating is increased by 10%.",
+      "effects": [
+        {
+          "type": "derivedStat",
+          "stat": "meleeDamage",
+          "value": 10,
+          "isPercent": true
+        },
+        {
+          "type": "derivedStat",
+          "stat": "rangedDamage",
+          "value": 10,
+          "isPercent": true
+        },
+        {
+          "type": "derivedStat",
+          "stat": "armorRating",
+          "value": 10,
+          "isPercent": true
+        }
+      ]
+    },
+    {
+      "id": "destiny-45",
+      "name": "Monk",
+      "skillReq": 0,
+      "position": {
+        "x": 24,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-30"
+      ],
+      "description": "Your attacks absorb 60 health, magicka and stamina over 60 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-46",
+      "name": "Berserker",
+      "skillReq": 0,
+      "position": {
+        "x": 27,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-31"
+      ],
+      "description": "You take 25% less damage while power attacking and power attack stamina usage is reduced by 25%.",
+      "effects": []
+    },
+    {
+      "id": "destiny-47",
+      "name": "Saboteur",
+      "skillReq": 0,
+      "position": {
+        "x": 30,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-32"
+      ],
+      "description": "Your deal 25% more poise damage and deal 25% more damage against staggered enemies.",
+      "effects": []
+    },
+    {
+      "id": "destiny-48",
+      "name": "Assassin",
+      "skillReq": 0,
+      "position": {
+        "x": 33,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-33"
+      ],
+      "description": "Every 60 seconds, your next sneak attack deals 100% more damage.",
+      "effects": []
+    },
+    {
+      "id": "destiny-49",
+      "name": "Rogue",
+      "skillReq": 0,
+      "position": {
+        "x": 36,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-34"
+      ],
+      "description": "Your attacks deal an additional 150 irresistible damage over 60 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-50",
+      "name": "Stalker",
+      "skillReq": 0,
+      "position": {
+        "x": 39,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-35"
+      ],
+      "description": "Your attacks slows enemies by 50% and reduce magic resistance by 25% for 5 seconds.",
+      "effects": []
+    },
+    {
+      "id": "destiny-51",
+      "name": "Nightblade",
+      "skillReq": 0,
+      "position": {
+        "x": 42,
+        "y": 0
+      },
+      "prerequisites": [],
+      "prerequisitesAny": [
+        "destiny-36"
+      ],
+      "description": "Against enemies that are out of Magicka or Stamina, your attacks deal 20% more damage.",
+      "effects": []
+    }
+  ],
+  "grid": {
+    "width": 43,
+    "height": 19
+  }
+}
