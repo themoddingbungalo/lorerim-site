@@ -122,6 +122,8 @@ function traits(get) {
       id: slugify(t.name),
       name: t.name,
       rows: [
+        // The pictures from the in-game traits menu (Interface/TraitPics/<ability editor ID>.dds, matched by spell name).
+        { c: 'img', src: `img/guides/traits/${t.id}.webp`, alt: t.name },
         // Some descriptions repeat the trait's name in front: "Addict: You've developed…"
         filled(t.description) && { c: 'desc', t: safe(t.description.replace(new RegExp(`^${t.name}:\\s*`, 'i'), '')) },
         filled(t.bonus) && { c: 'text', t: safe(t.bonus) },
