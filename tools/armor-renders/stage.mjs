@@ -29,6 +29,8 @@ function args() {
 }
 
 const PARTS = ["Body", "Head", "Hands", "Feet"];
+/** Biped slot 30, Head: taken by helmets that hide the face. */
+const HEAD_SLOT = 0x1;
 
 /** Races a worn model may be made for: the default and Nord. */
 const HUMAN_RACES = new Set(["skyrim.esm|19", "skyrim.esm|13746"]);
@@ -107,12 +109,19 @@ function main() {
   for (const set of sets) {
     console.log(`\n${set.name}`);
     // A set is one figure, or several shown side by side (`figures`, e.g. the light and heavy versions).
-    const figures = (set.figures ?? [set]).map((figure) => stageFigure(figure));
-    manifest.sets.push({ id: set.id, name: set.name, figures: figures.filter((f) => f.length) });
+    const figures = (set.figures ?? [set]).map((figure) => stageFigure(figure)).filter((f) => f.nifs.length);
+    manifest.sets.push({
+      id: set.id,
+      name: set.name,
+      figures: figures.map((f) => f.nifs),
+      // A piece in the Head slot (full helmets, masks) replaces the head in game: no mannequin head.
+      coversHead: figures.map((f) => f.coversHead),
+    });
   }
 
   function stageFigure(figure) {
     const nifs = [];
+    let coversHead = false;
     // Requiem's names: REQ_<Heavy|Light>_<Material>_<Body|Head|Hands|Feet>. `pieces` lists EDIDs instead.
     const pieces = figure.pieces ?? PARTS.map((part) => `${figure.armor}_${part}`);
     for (const edid of pieces) {
@@ -137,10 +146,14 @@ function main() {
       const missing = [];
       for (const tex of nifTextures(nif.bytes)) if (!stageFile(tex)) missing.push(tex);
       if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
+      if ((sub(armo, "BOD2")?.readUInt32LE(0) ?? 0) & HEAD_SLOT) coversHead = true;
       nifs.push(nif.out);
     }
-    return nifs;
+    return { nifs, coversHead };
   }
+
+  // The mannequin's head and neck, for armor that shows its wearer (render.py).
+  manifest.head = stageFile("meshes\\actors\\character\\character assets\\malehead.nif")?.out ?? null;
 
   mkdirSync(opts.stage, { recursive: true });
   writeFileSync(join(opts.stage, "manifest.json"), JSON.stringify(manifest, null, 2));

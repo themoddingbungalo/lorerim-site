@@ -231,6 +231,11 @@
      "name": "Quicksilver Armor",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/armor/quicksilver.webp",
+       "alt": "Quicksilver Armor (the Nordic armor), as worn"
+      },
+      {
        "c": "text",
        "t": "Spells are 3% more effective."
       },

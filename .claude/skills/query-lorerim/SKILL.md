@@ -32,7 +32,7 @@ For something they don't cover, write a short script on `tools/query/lib.mjs` (`
 - **Dragon priest masks and the Masque of Clavicus Vile are clothing** in Requiem (no armor weight). Filter by artifact marker, not by armor type, or they vanish.
 - **Names**: `FULL` is plain text in LoreRim's patch plugins. A plugin with the localized flag stores string-table IDs instead, and `name()` returns "" for those. The winning record is almost always a non-localized LoreRim merge (`LoreRim - Armor Merges.esp`).
 - **Biped slots** (BOD2): helmets are often `Hair+Circlet` without `Head`. Treat Head/Hair/Circlet together.
-- **File priority**: loose files beat archives. Among loose files the **top** of `profiles/Ultra/modlist.txt` wins (separators and DLCs are at the bottom). The comment in `tools/import/lib/lorerim-install.mjs` says the opposite; it only matters for same-named plugins. Archives load in plugin order, the base game's `Skyrim - *.bsa` first. `tools/armor-renders/lib/vfs.mjs` implements this and `lib/bsa.mjs` reads SSE (LZ4) and LE (zlib) BSAs.
+- **File priority**: loose files beat archives. Among loose files the **top** of `profiles/Ultra/modlist.txt` wins (separators and DLCs are at the bottom). The comment in `tools/import/lib/lorerim-install.mjs` says the opposite; it only matters for same-named plugins. Archives load in plugin order, the base game's `Skyrim - *.bsa` first. Those load by name from wherever MO2 puts them: LoreRim's vanilla textures (`Skyrim - Textures0-8.bsa`) are in the mod "Cleaned Skyrim SE Textures", not in Stock Game. Until the resolver handled that, every vanilla texture no mod replaces looked missing. `tools/armor-renders/lib/vfs.mjs` implements this and `lib/bsa.mjs` reads SSE (LZ4) and LE (zlib) BSAs.
 
 ## Reporting
 

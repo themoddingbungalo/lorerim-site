@@ -17,6 +17,7 @@
   { "id": "linwe", "name": "Linwe's Armor", "armor": "REQ_Light_Linwe" },
   { "id": "nightingale", "name": "Nightingale Armor", "armor": "REQ_Light_Nightingale" },
   { "id": "elven", "name": "Elven Armor", "armor": "REQ_Light_Elven" },
+  { "id": "quicksilver", "name": "Quicksilver Armor", "armor": "REQ_Heavy_Nordic" },
   { "id": "forsworn", "name": "Forsworn Armor", "armor": "REQ_Light_Forsworn" },
   { "id": "penitus-oculatus", "name": "Penitus Oculatus Armor", "armor": "REQ_Light_PenitusOculatus" },
   {

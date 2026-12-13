@@ -36,6 +36,18 @@ for nif in armor["figures"][figure]:
     bpy.ops.import_scene.pynifly(filepath=nif, rotate_bones_pretty=True, import_collisions=False,
                                  import_tris=False, import_animations=False)
 armatures = [o for o in scene.objects if o.type == "ARMATURE"]
+
+# PyNifly's Skyrim shader mixes the nif's emissive colour with a "Glow Map" input that defaults to
+# white when the material has no glow map, so any emissive multiplier lit the whole piece grey
+# (Daedric came out pale instead of near-black). Without a glow map, emit only the nif's own colour.
+for mat in bpy.data.materials:
+    if not mat.use_nodes:
+        continue
+    for node in mat.node_tree.nodes:
+        if node.type == "GROUP" and node.node_tree and node.node_tree.name.startswith("SkyrimShader:Default"):
+            glow, colour = node.inputs.get("Glow Map"), node.inputs.get("Emission Color")
+            if glow and colour and not glow.is_linked:
+                glow.default_value = colour.default_value
 meshes = [o for o in scene.objects if o.type == "MESH"]
 
 
@@ -66,16 +78,39 @@ bsdf = mannequin.node_tree.nodes["Principled BSDF"]
 bsdf.inputs["Base Color"].default_value = (0.004, 0.004, 0.005, 1)
 bsdf.inputs["Roughness"].default_value = 0.8
 bsdf.inputs["Specular IOR Level"].default_value = 0.15
+def to_mannequin(obj):
+    for slot in obj.material_slots:
+        slot.link = "OBJECT"
+        slot.material = mannequin
+    if not obj.material_slots:
+        obj.data.materials.append(mannequin)
+    if "--debug" in argv:
+        print("MANNEQUIN", obj.name)
+
+
 for obj in meshes:
     paths = texture_paths(obj)
     if not paths:
         obj.hide_render = True
     elif any("\\actors\\character\\" in p for p in paths):
-        for slot in obj.material_slots:
-            slot.link = "OBJECT"
-            slot.material = mannequin
-        if "--debug" in argv:
-            print("MANNEQUIN", obj.name, [s.material.name for s in obj.material_slots], len(obj.material_slots))
+        to_mannequin(obj)
+
+# The mannequin wears the vanilla male head, as in game: open helmets and crowns otherwise float
+# over an empty collar (Dark Seducer, Akaviri, Ancient Falmer). A piece in the Head slot (Dwarven's
+# face mask, Chitin's wrap) replaces the head in game, and the head would poke through it here.
+covers_head = (armor.get("coversHead") or [False] * len(armor["figures"]))[figure]
+if manifest.get("head") and not covers_head:
+    before = set(scene.objects)
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = None
+    bpy.ops.import_scene.pynifly(filepath=manifest["head"], rotate_bones_pretty=True, import_collisions=False,
+                                 import_tris=False, import_animations=False)
+    for obj in set(scene.objects) - before:
+        if obj.type == "MESH":
+            to_mannequin(obj)
+            meshes.append(obj)
+        elif obj.type == "ARMATURE":
+            armatures.append(obj)
 
 # A piece whose skinning doesn't agree with the armature PyNifly builds for it (Nightingale's boots
 # are drawn crossed) would be pulled out of place. Unposed, the skin must reproduce the mesh as

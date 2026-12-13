@@ -43,8 +43,10 @@ export class Vfs {
       stock,
     ].filter(existsSync);
 
-    // Lowest priority first; opened on first use.
-    const archives = STOCK_ARCHIVES.map((n) => join(stock, n)).filter(existsSync);
+    // Lowest priority first; opened on first use. The base game's archives are loaded by name, from
+    // wherever MO2 puts them: LoreRim ships the vanilla textures (Skyrim - Textures0-8.bsa) in a mod
+    // ("Cleaned Skyrim SE Textures"), not in Stock Game.
+    const archives = STOCK_ARCHIVES.map((n) => this.looseRoots.map((root) => join(root, n)).find(existsSync)).filter(Boolean);
     const seen = new Set(archives.map((a) => a.toLowerCase()));
     const listings = new Map();
     for (const plugin of plugins) {
