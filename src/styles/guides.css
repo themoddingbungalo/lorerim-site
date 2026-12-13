@@ -1567,3 +1567,142 @@
     transition: none;
   }
 }
+
+/* ---- Race picker (Deities): choose a race, the cards it cannot follow fade ---- */
+.picker {
+  display: grid;
+  gap: 0.7rem;
+  margin: -1.5rem 0 2.5rem;
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.picker__label {
+  margin: 0;
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.picker__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+  gap: 4px;
+}
+
+.picker__options button {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.picker__options button:hover {
+  background: var(--lift);
+  color: var(--text);
+}
+
+.picker__options button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: rgb(255 204 153 / 0.1);
+  color: var(--gold);
+}
+
+.picker__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.picker__sum span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.picker__sum b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.picker__clear {
+  margin-left: auto;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.picker__clear:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+/* the cards, against the chosen race */
+.bcard {
+  transition: background 0.2s, border-color 0.2s, opacity 0.3s;
+}
+
+/* closed to the chosen race: faded, with a red mark; a quest's way in stays at full strength */
+.bcard--off {
+  border-top-color: rgb(238 93 93 / 0.6);
+  opacity: 0.4;
+}
+
+.bcard--off:hover,
+.bcard--off:focus-within {
+  opacity: 1;
+}
+
+.bcard__badge--off {
+  border-color: rgb(238 93 93 / 0.55);
+  color: var(--red);
+}
+
+.bcard__badge--quest {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.bcard--start {
+  border-color: rgb(255 204 153 / 0.5);
+}
+
+.bcard__badge--start {
+  border-color: rgb(255 204 153 / 0.6);
+  color: var(--gold);
+}
+
+.chips li.is-picked {
+  outline: 1px solid var(--text);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcard {
+    transition: none;
+  }
+}
+
+.stat-key--off {
+  background: var(--red);
+}

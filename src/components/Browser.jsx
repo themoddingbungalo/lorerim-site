@@ -19,7 +19,7 @@ function Inline({ children }) {
 }
 
 /** One line of a card. `c` is the kind of line, as written in the data file. */
-function Row({ row }) {
+function Row({ row, picked }) {
   switch (row.c) {
     case 'stats':
       return (
@@ -110,7 +110,7 @@ function Row({ row }) {
           </p>
           <ul className="chips">
             {row.items.map((x) => (
-              <li className={x.start ? 'is-start' : x.on ? 'is-on' : undefined} key={x.t}>
+              <li className={[x.start ? 'is-start' : x.on ? 'is-on' : '', x.t === picked ? 'is-picked' : ''].join(' ').trim() || undefined} key={x.t}>
                 {x.t}
               </li>
             ))}
@@ -401,22 +401,105 @@ function Paths({ paths, path, choose }) {
 }
 
 /**
+ * How a card fits the race chosen in the picker: 'start' (starts with it), 'can' (can follow it),
+ * 'other' (only through a quest or the like) or 'off' (cannot); null with no race chosen or no `pick`.
+ */
+function pickFit(item, picked) {
+  const p = item.pick;
+  if (!picked || !p) return null;
+  if (p.start.includes(picked)) return 'start';
+  if (p.can.includes(picked)) return 'can';
+  return p.other ? 'other' : 'off';
+}
+
+const PICK_KEY = 'lorerim-race';
+/** The race chosen in a picker, remembered between visits (and between guides that offer one). */
+function usePicked(picker) {
+  const [picked, setPicked] = useState(() => {
+    try {
+      const v = localStorage.getItem(PICK_KEY);
+      return picker?.options.includes(v) ? v : null;
+    } catch {
+      return null;
+    }
+  });
+  const pick = (v) => {
+    setPicked(v);
+    try {
+      if (v) localStorage.setItem(PICK_KEY, v);
+      else localStorage.removeItem(PICK_KEY);
+    } catch {
+      /* private mode: just don't remember */
+    }
+  };
+  return [picked, pick];
+}
+
+/** The race picker: one button per race, and what the choice means across the whole list. */
+function Picker({ data, picker, picked, pick, noun }) {
+  const all = data.categories.flatMap((c) => c.items);
+  const count = (fit) => all.filter((it) => pickFit(it, picked) === fit).length;
+  return (
+    <div className="picker">
+      <p className="picker__label">{picker.label}</p>
+      <div className="picker__options" role="group" aria-label={picker.label}>
+        {picker.options.map((o) => (
+          <button type="button" key={o} aria-pressed={o === picked} onClick={() => pick(o === picked ? null : o)}>
+            {o}
+          </button>
+        ))}
+      </div>
+      <p className="picker__sum" aria-live="polite">
+        {picked ? (
+          <>
+            <span>
+              <i className="stat-key stat-key--h" /> <b>{count('start')}</b> to start with
+            </span>
+            <span>
+              <i className="stat-key" /> <b>{count('start') + count('can')}</b> you can follow
+            </span>
+            {count('other') > 0 && (
+              <span>
+                <i className="stat-key" /> <b>{count('other')}</b> through a quest
+              </span>
+            )}
+            <span>
+              <i className="stat-key stat-key--off" /> <b>{count('off')}</b> closed to {/^[AEIOU]/.test(picked) ? 'an' : 'a'} {picked}
+            </span>
+            <button type="button" className="picker__clear" onClick={() => pick(null)}>
+              Clear
+            </button>
+          </>
+        ) : (
+          <span>Choose a race to see which {noun} it can follow.</span>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/**
  * One card. With `align` (a number of rows), the card's title and its first `align` rows sit on the
  * grid's own row tracks (a subgrid), so they line up with the cards beside it whatever the length
  * of their text; the rest of the card goes in one last track, so a fold-out opening there does not
  * stretch its neighbours.
  */
-function Card({ item, align }) {
+function Card({ item, align, picked }) {
+  const fit = pickFit(item, picked);
   const head = (
     <header>
       <h3>{item.name}</h3>
-      {item.badge && <span className="bcard__badge">{item.badge}</span>}
+      {fit === 'start' && <span className="bcard__badge bcard__badge--start">Your starting deity</span>}
+      {fit === 'other' && <span className="bcard__badge bcard__badge--quest">Through a quest</span>}
+      {fit === 'off' && <span className="bcard__badge bcard__badge--off">Closed to {picked}</span>}
+      {item.badge && !['start', 'other', 'off'].includes(fit) && <span className="bcard__badge">{item.badge}</span>}
     </header>
   );
-  const rows = (list) => list.map((row, i) => <Row row={row} key={i} />);
+  const rows = (list) => list.map((row, i) => <Row row={row} picked={picked} key={i} />);
+  const cls = `bcard${align ? ' bcard--aligned' : ''}${fit ? ` bcard--${fit}` : ''}`;
   if (!align) {
     return (
-      <article className="bcard" id={item.id}>
+      <article className={cls} id={item.id}>
         {head}
         {rows(item.rows)}
       </article>
@@ -424,7 +507,7 @@ function Card({ item, align }) {
   }
   const rest = item.rows.slice(align);
   return (
-    <article className="bcard bcard--aligned" id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) }}>
+    <article className={cls} id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) }}>
       {head}
       {rows(item.rows.slice(0, align))}
       {rest.length > 0 && <div className="bcard__rest">{rows(rest)}</div>}
@@ -439,9 +522,12 @@ function Card({ item, align }) {
  * `wide` on a category for roomier cards; `tree`, a perk tree drawn instead of the cards: a perk
  * is read by selecting it in the tree; and `paths` ([{ id, title, desc, icon, img, categories }]):
  * picture cards the page opens on, each showing only its categories. `path` and `choose` come from
- * usePath(). A search with no path chosen looks through every category.
+ * usePath(). A search with no path chosen looks through every category. `picker` ({ label, options })
+ * shows a race picker over the cards; each item's `pick` ({ can, start, other }) says how it fits
+ * the chosen race, and the card is faded or marked to match (Deities).
  */
 export default function Browser({ data, query = '', noun = 'entries', path = null, choose }) {
+  const [picked, pick] = usePicked(data.picker);
   const q = query.trim().toLowerCase();
   const cats = (q && !path ? data.categories : visible(data, path))
     .map((c) => ({ ...c, shown: q ? c.items.filter((item) => text(item).includes(q)) : c.items }))
@@ -461,6 +547,8 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
           ))}
         </ul>
       )}
+
+      {data.picker && <Picker data={data} picker={data.picker} picked={picked} pick={pick} noun={noun} />}
 
       {data.paths && <Paths paths={data.paths} path={path} choose={choose} />}
 
@@ -500,7 +588,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
           ) : (
           <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''}`}>
             {c.shown.map((item) => (
-              <Card item={item} align={c.align} key={item.id || item.name} />
+              <Card item={item} align={c.align} picked={picked} key={item.id || item.name} />
             ))}
           </div>
           )}

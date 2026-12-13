@@ -207,6 +207,9 @@ function followChips(d) {
       return safe(p);
     });
   return {
+    // For the race picker above the cards (Browser.jsx): who can follow, who starts with it, and
+    // whether there is a way in for anyone else (a quest, a disease).
+    pick: { can: everyone ? RACE_NAMES : [...can], start: [...starts], other: also.length > 0 },
     c: 'chips',
     k: everyone ? 'Can follow · everyone' : 'Can follow',
     key: starts.size > 0 ? 'Starting deity' : null,
@@ -235,13 +238,15 @@ function tenets(text) {
 function blessings(get) {
   const items = real(get('deities').deities)
     .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
-    .map((d) => ({
+    .map((d) => [d, followChips(d)])
+    .map(([d, { pick, ...follow }]) => ({
       group: deityGroupOf(d.name),
       id: slugify(d.name),
       name: d.name.replace(/^the /, 'The '),
       badge: d.race === 'All' ? null : 'Restricted',
+      pick,
       rows: [
-        followChips(d),
+        follow,
         filled(d.requirement) && !/^(none|race restricted)$/i.test(d.requirement) && { c: 'gate', t: `Requirement: ${safe(d.requirement)}` },
         // The three stages of worship: the shrine's blessing shows, the other two fold out.
         {
@@ -258,6 +263,8 @@ function blessings(get) {
     }));
   return {
     legend: legend(plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),
+    // Choosing a race fades the deities it cannot follow and marks those it starts with.
+    picker: { label: 'Your race', options: RACE_NAMES },
     categories: DEITY_GROUPS.map((g) => ({
       id: g.id,
       title: g.title,
