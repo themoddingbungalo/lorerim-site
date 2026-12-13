@@ -79,7 +79,16 @@ function addJson(route, file) {
     if (anchors.has(id)) err(rel(file), `two categories are called "${c.title}"`);
     anchors.add(id);
     if (!Array.isArray(c.items)) err(rel(file), `category "${c.title}" has no items list`);
-    else c.items.forEach((it, i) => it?.name || err(rel(file), `item ${i + 1} in "${c.title}" has no name`));
+    else
+      c.items.forEach((it, i) => {
+        if (!it?.name) err(rel(file), `item ${i + 1} in "${c.title}" has no name`);
+        if (it?.id) anchors.add(it.id);
+        for (const r of it?.rows ?? []) {
+          if ((r.c === 'img' || r.c === 'figure') && !existsSync(at('public', r.src ?? ''))) {
+            err(rel(file), `picture not found for "${it.name}": public/${r.src}`);
+          }
+        }
+      });
   }
   pages.set(route, { file, md: JSON.stringify(data), anchors, json: true });
 }

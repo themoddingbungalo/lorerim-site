@@ -1,0 +1,83 @@
+[
+  { "id": "akaviri", "name": "Akaviri Armor", "armor": "REQ_Heavy_Akaviri" },
+  { "id": "ancient-shrouded", "name": "Ancient Shrouded Armor", "armor": "REQ_Light_AncientShrouded" },
+  { "id": "netch-leather", "name": "Netch Leather Armor", "armor": "REQ_Light_NetchLeather" },
+  { "id": "wolf", "name": "Wolf Armor", "armor": "REQ_Heavy_Wolf" },
+  {
+    "id": "guard-hide",
+    "name": "Guard Armor & Hide Armor",
+    "figures": [
+      { "pieces": ["REQ_Light_Guard_Body_Whiterun", "REQ_Light_Guard_Head_Whiterun", "REQ_Light_Guard_Hands_Whiterun", "REQ_Light_Guard_Feet_Whiterun"] },
+      { "armor": "REQ_Light_Hide" }
+    ]
+  },
+  { "id": "blackguard", "name": "Blackguard Armor", "armor": "REQ_Light_Blackguard" },
+  { "id": "thieves-guild", "name": "Thieves Guild Armor", "armor": "REQ_Light_ThievesGuild" },
+  { "id": "shrouded", "name": "Shrouded Armor", "armor": "REQ_Light_Shrouded" },
+  { "id": "linwe", "name": "Linwe's Armor", "armor": "REQ_Light_Linwe" },
+  { "id": "nightingale", "name": "Nightingale Armor", "armor": "REQ_Light_Nightingale" },
+  { "id": "elven", "name": "Elven Armor", "armor": "REQ_Light_Elven" },
+  { "id": "forsworn", "name": "Forsworn Armor", "armor": "REQ_Light_Forsworn" },
+  { "id": "penitus-oculatus", "name": "Penitus Oculatus Armor", "armor": "REQ_Light_PenitusOculatus" },
+  {
+    "id": "dark-seducer",
+    "name": "Dark Seducer Armor",
+    "pieces": ["ccBGSSSE025_ArmorDarkSeducerCuirass", "ccBGSSSE025_ArmorDarkSeducerHelmet", "ccBGSSSE025_ArmorDarkSeducerGauntlets", "ccBGSSSE025_ArmorDarkSeducerBoots"]
+  },
+  {
+    "id": "golden-saint",
+    "name": "Golden Saint Armor",
+    "pieces": ["ccBGSSSE025_ArmorGoldenSaintCuirass", "ccBGSSSE025_ArmorGoldenSaintHelmet", "ccBGSSSE025_ArmorGoldenSaintGauntlets", "ccBGSSSE025_ArmorGoldenSaintBoots"]
+  },
+  { "id": "imperial", "name": "Imperial Armor (Heavy & Light)", "figures": [{ "armor": "REQ_Heavy_Imperial" }, { "armor": "REQ_Light_Imperial" }] },
+  { "id": "steel", "name": "Steel Armor", "armor": "REQ_Heavy_Steel" },
+  { "id": "orcish", "name": "Orcish Armor (Heavy & Light)", "figures": [{ "armor": "REQ_Heavy_Orcish" }, { "armor": "REQ_Light_Orcish" }] },
+  { "id": "scale", "name": "Scale Armor", "armor": "REQ_Light_Scale" },
+  { "id": "chainmail", "name": "Chainmail Armor", "armor": "REQ_Light_Chainmail" },
+  { "id": "steel-plate", "name": "Steel Plate Armor", "armor": "REQ_Heavy_SteelPlate" },
+  { "id": "ebony", "name": "Ebony Armor", "armor": "REQ_Heavy_Ebony" },
+  { "id": "glass", "name": "Glass Armor", "armor": "REQ_Light_Glass" },
+  { "id": "fur", "name": "Fur Armor", "armor": "REQ_Light_Fur" },
+  { "id": "skaal", "name": "Skaal Armor", "armor": "REQ_Light_Skaal" },
+  { "id": "stalhrim", "name": "Stalhrim Armor", "figures": [{ "armor": "REQ_Heavy_Stalhrim" }, { "armor": "REQ_Light_Stalhrim" }] },
+  { "id": "iron", "name": "Iron Armor", "armor": "REQ_Heavy_Iron" },
+  { "id": "bonemold", "name": "Bonemold Armor", "armor": "REQ_Heavy_Bonemold" },
+  {
+    "id": "remnant",
+    "name": "Remnant Armor",
+    "pieces": ["REQ_NULL_ccEDHSSE003_RedguardEliteArmor", "REQ_NULL_ccEDHSSE003_RedguardEliteHelm", "REQ_NULL_ccEDHSSE003_RedguardEliteGloves", "REQ_NULL_ccEDHSSE003_RedguardEliteBoots"]
+  },
+  { "id": "falmer-heavy", "name": "Falmer Armor (Heavy)", "armor": "REQ_Heavy_Falmer" },
+  { "id": "falmer-light", "name": "Falmer Armor (Light)", "armor": "REQ_Light_Falmer" },
+  { "id": "ancient-falmer", "name": "Ancient Falmer Armor", "armor": "REQ_Light_SnowElf" },
+  { "id": "daedric", "name": "Daedric Armor", "armor": "REQ_Heavy_Daedric" },
+  { "id": "chitin", "name": "Chitin Armor", "figures": [{ "armor": "REQ_Light_Chitin" }, { "armor": "REQ_Heavy_Chitin" }] },
+  { "id": "dwarven", "name": "Dwarven Armor", "figures": [{ "armor": "REQ_Light_Dwarven" }, { "armor": "REQ_Heavy_Dwarven" }] },
+  {
+    "id": "amber",
+    "name": "Amber Armor",
+    "pieces": ["ccBGSSSE025_ArmorAmberCuirass", "ccBGSSSE025_ArmorAmberHelmet", "ccBGSSSE025_ArmorAmberGauntlets", "ccBGSSSE025_ArmorAmberBoots"]
+  },
+  {
+    "id": "madness",
+    "name": "Madness Armor",
+    "pieces": ["ccBGSSSE025_ArmorMadnessCuirass", "ccBGSSSE025_ArmorMadnessHelmet", "ccBGSSSE025_ArmorMadnessGauntlets", "ccBGSSSE025_ArmorMadnessBoots"]
+  },
+  { "id": "ancient-nordic", "name": "Ancient Nordic Armor", "armor": "REQ_Heavy_AncientNord" },
+  {
+    "id": "dawnguard",
+    "name": "Dawnguard Armor",
+    "figures": [
+      { "pieces": ["REQ_Light_Dawnguard_Body_Grey", "REQ_Light_Dawnguard_Head", "REQ_Light_Dawnguard_Hands", "REQ_Light_Dawnguard_Feet"] },
+      { "pieces": ["REQ_Heavy_Dawnguard_Body_Grey", "REQ_Heavy_Dawnguard_Head", "REQ_Heavy_Dawnguard_Hands", "REQ_Heavy_Dawnguard_Feet"] }
+    ]
+  },
+  { "id": "dragon", "name": "Dragonplate/Dragonscale Armor", "figures": [{ "armor": "REQ_Heavy_Dragonplate" }, { "armor": "REQ_Light_Dragonscale" }] },
+  {
+    "id": "silver",
+    "name": "Silver Armor",
+    "pieces": ["REQ_NULL_ccBGSSSE056_ArmorBladesCuirass", "REQ_NULL_ccBGSSSE056_ArmorBladesHelmet", "REQ_NULL_ccBGSSSE056_ArmorBladesGauntlets", "REQ_NULL_ccBGSSSE056_ArmorBladesBoots"]
+  },
+  { "id": "vampire", "name": "Vampire Armor", "pieces": ["REQ_Light_Vampire_Body_Red", "REQ_Light_Vampire_Hands", "REQ_Light_Vampire_Feet"] },
+  { "id": "vigilant", "name": "Vigilant Armor", "armor": "REQ_Heavy_Vigilant" }
+]

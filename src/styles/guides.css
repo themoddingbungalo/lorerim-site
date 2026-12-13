@@ -643,12 +643,25 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* a figure (an armor set as worn): a tall cut-out shown whole, under a soft light */
+.bcard__figure {
+  box-sizing: border-box;
+  width: calc(100% + 2.3rem);
+  max-width: none;
+  height: 300px;
+  margin: -1rem -1.15rem 0.2rem;
+  padding: 1.1rem 0 0.7rem;
+  object-fit: contain;
+  background: radial-gradient(ellipse 55% 50% at 50% 55%, rgb(255 255 255 / 0.06), transparent 75%);
+  border-bottom: 1px solid var(--line);
+}
+
 /* the picture sits above the card's title */
-.bcard:has(.bcard__img) > header {
+.bcard:has(.bcard__img, .bcard__figure) > header {
   order: 1;
 }
 
-.bcard:has(.bcard__img) > :not(header, .bcard__img) {
+.bcard:has(.bcard__img, .bcard__figure) > :not(header, .bcard__img, .bcard__figure) {
   order: 2;
 }
 

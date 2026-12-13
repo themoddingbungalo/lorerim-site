@@ -11,7 +11,7 @@ You do not need to know React to change what the site says.
 | The ReadMe / install guide    | `content/readme.md`    | Markdown         |
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Guides                        | `content/guides/*.md`  | Markdown         |
-| Dolls guide                   | `content/guides/dolls.json` | JSON |
+| Dolls and Armor guides        | `content/guides/dolls.json`, `armor.json` | JSON |
 | Races, Blessings, Birthsigns, Traits, Perks, Supernatural, Food | `content/game/` | Imported from the list; not edited by hand |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
@@ -75,6 +75,12 @@ A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google 
 
 **Dolls** is a card browser fed by `content/guides/dolls.json`. The file has an `intro`, a `legend`, and `categories`, each holding `items` with a `name`, an optional `badge` and `rows`. A row's `c` says what kind of line it is (`bonus`, `where`, `gate`); copy an existing entry to add one. (Food used to work the same way; it is now imported, see below.) `**bold**` and `*italic*` work inside the text.
 
+**Armor** works the same way, from `content/guides/armor.json`. Each card has a `figure` row (the picture of the set as worn), a `text` row (what the trait does) and a `note` row (the flavour line under it). The pictures in `public/img/guides/armor/` are rendered from the list itself, not screenshots. To redo them after a release, or to add a set, see `tools/armor-renders/README.md`:
+
+```bash
+npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blender and the PyNifly add-on
+```
+
 ### Game data guides (`content/game/`)
 
 Seven guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. Each of those pages shows which LoreRim version its data is from.
@@ -108,6 +114,7 @@ npm run check:content  # find broken links, duplicate headings and missing image
 npm run check:site     # open every page in Chrome at phone and desktop size and report errors (run build first)
 npm run import:lorerim -- --install "<path>"  # refresh content/game/ from a LoreRim install (see above)
 npm run test:import    # the importer's own tests
+npm run render:armor -- --install "<path>"   # re-render the Armor guide's pictures (see tools/armor-renders/)
 ```
 
 `check:content` also runs on every deploy. If it finds a mistake (say, a link to a heading that was renamed), the deploy stops and the GitHub Actions log names the file and line to fix.

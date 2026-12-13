@@ -1,0 +1,908 @@
+{
+ "intro": "Each armor comes with additional traits built in, which act as mini enchantments on your gear.",
+ "categories": [
+  {
+   "id": "movement-mobility-boosts",
+   "title": "Movement & Mobility Boosts",
+   "items": [
+    {
+     "id": "akaviri-armor",
+     "name": "Akaviri Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/akaviri.webp",
+       "alt": "Akaviri Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Movement is 3% faster."
+      },
+      {
+       "c": "note",
+       "t": "The armor design of the mysterious Akaviri features less bulk and more freedom of movement than Tamrielic styles."
+      }
+     ]
+    },
+    {
+     "id": "ancient-shrouded-armor",
+     "name": "Ancient Shrouded Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/ancient-shrouded.webp",
+       "alt": "Ancient Shrouded Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You move 3% quicker."
+      },
+      {
+       "c": "note",
+       "t": "Ancient shrouded armor is cloaked with a strong enchantment."
+      }
+     ]
+    },
+    {
+     "id": "netch-leather-armor",
+     "name": "Netch Leather Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/netch-leather.webp",
+       "alt": "Netch Leather Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Movement is 2% faster."
+      },
+      {
+       "c": "note",
+       "t": "The leather is soaked in the netch's venomous flesh and touching it results in a tingling sensation."
+      }
+     ]
+    },
+    {
+     "id": "wolf-armor",
+     "name": "Wolf Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/wolf.webp",
+       "alt": "Wolf Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Increases movement speed by 2%."
+      },
+      {
+       "c": "note",
+       "t": "Armor of choice for the companions."
+      }
+     ]
+    },
+    {
+     "id": "guard-armor-hide-armor",
+     "name": "Guard Armor & Hide Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/guard-hide.webp",
+       "alt": "Guard Armor & Hide Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You gain 10 stamina."
+      },
+      {
+       "c": "note",
+       "t": "Your form-fitting armor improves your overall mobility."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stealth-thief-enhancements",
+   "title": "Stealth & Thief Enhancements",
+   "items": [
+    {
+     "id": "blackguard-armor",
+     "name": "Blackguard Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/blackguard.webp",
+       "alt": "Blackguard Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "15% harder to detect."
+      },
+      {
+       "c": "note",
+       "t": "Armor enhances the wearer's aptitude for stealth."
+      }
+     ]
+    },
+    {
+     "id": "thieves-guild-armor",
+     "name": "Thieves Guild Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/thieves-guild.webp",
+       "alt": "Thieves Guild Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "10% harder to detect."
+      },
+      {
+       "c": "note",
+       "t": "Thieves Guild Armor enhances the wearer's aptitude for stealth."
+      }
+     ]
+    },
+    {
+     "id": "shrouded-armor",
+     "name": "Shrouded Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/shrouded.webp",
+       "alt": "Shrouded Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You use 20% less stamina when moving while sneaking."
+      },
+      {
+       "c": "note",
+       "t": "Shrouded armor is designed for sneaking."
+      }
+     ]
+    },
+    {
+     "id": "linwes-armor",
+     "name": "Linwe's Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/linwe.webp",
+       "alt": "Linwe's Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You use 25% less stamina when moving while sneaking."
+      },
+      {
+       "c": "note",
+       "t": "Linwe's armor is designed for sneaking."
+      }
+     ]
+    },
+    {
+     "id": "nightingale-armor",
+     "name": "Nightingale Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/nightingale.webp",
+       "alt": "Nightingale Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You move 1% quicker and have 2% resistance to magic."
+      },
+      {
+       "c": "note",
+       "t": "Nightingale armor is cloaked with a strong enchantment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic-spellcasting-boosts",
+   "title": "Magic & Spellcasting Boosts",
+   "items": [
+    {
+     "id": "elven-armor",
+     "name": "Elven Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/elven.webp",
+       "alt": "Elven Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Spells are 2% more effective."
+      },
+      {
+       "c": "note",
+       "t": "Moonstone is an excellent magical conductor."
+      }
+     ]
+    },
+    {
+     "id": "quicksilver-armor",
+     "name": "Quicksilver Armor",
+     "rows": [
+      {
+       "c": "text",
+       "t": "Spells are 3% more effective."
+      },
+      {
+       "c": "note",
+       "t": "Quicksilver is an excellent magical conductor."
+      }
+     ]
+    },
+    {
+     "id": "forsworn-armor",
+     "name": "Forsworn Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/forsworn.webp",
+       "alt": "Forsworn Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Reduce cost of alteration spells by 7%."
+      },
+      {
+       "c": "note",
+       "t": "Reachmen armor enhances the wearer's spellcasting abilities."
+      }
+     ]
+    },
+    {
+     "id": "penitus-oculatus-armor",
+     "name": "Penitus Oculatus Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/penitus-oculatus.webp",
+       "alt": "Penitus Oculatus Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Reduce cost of illusion spells by 5%."
+      },
+      {
+       "c": "note",
+       "t": "Penitus armor enhances the wearer's spellcasting abilities."
+      }
+     ]
+    },
+    {
+     "id": "dark-seducer-armor",
+     "name": "Dark Seducer Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/dark-seducer.webp",
+       "alt": "Dark Seducer Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Speech is increased by 3 and magic resistance is increased by 2%."
+      },
+      {
+       "c": "note",
+       "t": "Chosen armor by Sheogorath's favoured servants."
+      }
+     ]
+    },
+    {
+     "id": "golden-saint-armor",
+     "name": "Golden Saint Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/golden-saint.webp",
+       "alt": "Golden Saint Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Speech is increased by 3 and magic resistance is increased by 3%."
+      },
+      {
+       "c": "note",
+       "t": "Chosen armor by Sheogorath's favoured servants."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "general-defence-survivability",
+   "title": "General Defence & Survivability",
+   "items": [
+    {
+     "id": "imperial-armor-heavy-light",
+     "name": "Imperial Armor (Heavy & Light)",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/imperial.webp",
+       "alt": "Imperial Armor (Heavy & Light), as worn"
+      },
+      {
+       "c": "text",
+       "t": "You gain 5 health."
+      },
+      {
+       "c": "note",
+       "t": "Your armor is made from sturdy materials, improving your overall endurance."
+      }
+     ]
+    },
+    {
+     "id": "steel-armor",
+     "name": "Steel Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/steel.webp",
+       "alt": "Steel Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You gain 5 health."
+      },
+      {
+       "c": "note",
+       "t": "Your armor is made from sturdy materials, improving your overall endurance."
+      }
+     ]
+    },
+    {
+     "id": "orcish-armor-heavy-light",
+     "name": "Orcish Armor (Heavy & Light)",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/orcish.webp",
+       "alt": "Orcish Armor (Heavy & Light), as worn"
+      },
+      {
+       "c": "text",
+       "t": "Each piece grants +5 stamina and armor rating."
+      },
+      {
+       "c": "note",
+       "t": "Orichalcum is exceptionally rigid and extremely temperamental while allowing movement."
+      }
+     ]
+    },
+    {
+     "id": "scale-armor",
+     "name": "Scale Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/scale.webp",
+       "alt": "Scale Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You take 2% less damage from offensive spells."
+      },
+      {
+       "c": "note",
+       "t": "Scale armor is built for impact resistance."
+      }
+     ]
+    },
+    {
+     "id": "chainmail-armor",
+     "name": "Chainmail Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/chainmail.webp",
+       "alt": "Chainmail Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Slashing attacks deal 8% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Corundum alloy is nigh impenetrable by blades."
+      }
+     ]
+    },
+    {
+     "id": "steel-plate-armor",
+     "name": "Steel Plate Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/steel-plate.webp",
+       "alt": "Steel Plate Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Slashing attacks deal 12% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Your armor is made of material designed to withstand bladed attacks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fire-resistance",
+   "title": "Fire Resistance",
+   "items": [
+    {
+     "id": "ebony-armor",
+     "name": "Ebony Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/ebony.webp",
+       "alt": "Ebony Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Fire deals 9% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Ebony is a volcanic glass with extraordinary heat resistance."
+      }
+     ]
+    },
+    {
+     "id": "glass-armor",
+     "name": "Glass Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/glass.webp",
+       "alt": "Glass Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Fire deals 6% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Malachite is a volcanic glass with remarkable heat resistance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frost-resistance",
+   "title": "Frost Resistance",
+   "items": [
+    {
+     "id": "fur-armor",
+     "name": "Fur Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/fur.webp",
+       "alt": "Fur Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Frost resistance is increased by 7%."
+      },
+      {
+       "c": "note",
+       "t": "Fur provides good frost resistance."
+      }
+     ]
+    },
+    {
+     "id": "skaal-armor",
+     "name": "Skaal Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/skaal.webp",
+       "alt": "Skaal Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Frost resistance is increased by 10%."
+      },
+      {
+       "c": "note",
+       "t": "Skaal armor provides remarkable frost resistance."
+      }
+     ]
+    },
+    {
+     "id": "stalhrim-armor",
+     "name": "Stalhrim Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/stalhrim.webp",
+       "alt": "Stalhrim Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Frost deals (Heavy: 6%/Light: 4%) less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Stalhrim gives off a distinct chill that far surpasses mundane ice."
+      }
+     ]
+    },
+    {
+     "id": "iron-armor",
+     "name": "Iron Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/iron.webp",
+       "alt": "Iron Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Increases frost resistance by 5%."
+      },
+      {
+       "c": "note",
+       "t": "Common armor providing insulation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shock-resistance",
+   "title": "Shock Resistance",
+   "items": [
+    {
+     "id": "bonemold-armor",
+     "name": "Bonemold Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/bonemold.webp",
+       "alt": "Bonemold Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Increases shock resistance by 7%."
+      },
+      {
+       "c": "note",
+       "t": "Blend of bone with magical stabilizing provides good shock resistance."
+      }
+     ]
+    },
+    {
+     "id": "remnant-armor",
+     "name": "Remnant Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/remnant.webp",
+       "alt": "Remnant Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Fire and Shock resist are increased by 2%."
+      },
+      {
+       "c": "note",
+       "t": "Yokudan armor designed to be anti-thalmor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poison-resistance",
+   "title": "Poison Resistance",
+   "items": [
+    {
+     "id": "falmer-armor-heavy",
+     "name": "Falmer Armor (Heavy)",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/falmer-heavy.webp",
+       "alt": "Falmer Armor (Heavy), as worn"
+      },
+      {
+       "c": "text",
+       "t": "Poison deals 15% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Chaurus chitin absorbs most venoms it is exposed to."
+      }
+     ]
+    },
+    {
+     "id": "falmer-armor-light",
+     "name": "Falmer Armor (Light)",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/falmer-light.webp",
+       "alt": "Falmer Armor (Light), as worn"
+      },
+      {
+       "c": "text",
+       "t": "Poison deals 10% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Chaurus chitin absorbs most venoms it is exposed to."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magic-resistance",
+   "title": "Magic Resistance",
+   "items": [
+    {
+     "id": "ancient-falmer-armor",
+     "name": "Ancient Falmer Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/ancient-falmer.webp",
+       "alt": "Ancient Falmer Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Magic deals 6% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "This sanctified moonstone is a relic from the Merethic Era, allegedly blessed by Auriel himself."
+      }
+     ]
+    },
+    {
+     "id": "daedric-armor",
+     "name": "Daedric Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/daedric.webp",
+       "alt": "Daedric Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Magic deals (Light: 6%/Heavy: 8%) less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Daedric armor is infused by the animus of a resilient dremora."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "physical-damage-mitigation",
+   "title": "Physical Damage Mitigation",
+   "items": [
+    {
+     "id": "chitin-armor",
+     "name": "Chitin Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/chitin.webp",
+       "alt": "Chitin Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Ranged attacks deal (Light: 6%/Heavy: 9%) less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Chitin provides excellent protection against projectiles."
+      }
+     ]
+    },
+    {
+     "id": "dwarven-armor",
+     "name": "Dwarven Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/dwarven.webp",
+       "alt": "Dwarven Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Blunt attacks deal (Light: 4%/Heavy: 6%) less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Dwarven metal has distinct impact-absorbing qualities."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "support-aura-effects",
+   "title": "Support & Aura Effects",
+   "items": [
+    {
+     "id": "amber-armor",
+     "name": "Amber Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/amber.webp",
+       "alt": "Amber Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Nearby allies gain increased health/stamina/magicka. Lower levels enemies can fall into a state of calm."
+      },
+      {
+       "c": "note",
+       "t": "Material of Mania, the bright, vibrant, and artistically inspired half of the Shivering Isles."
+      }
+     ]
+    },
+    {
+     "id": "madness-armor",
+     "name": "Madness Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/madness.webp",
+       "alt": "Madness Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Nearby allies deal 4% more damage."
+      },
+      {
+       "c": "note",
+       "t": "Material of Dementia, the dark, paranoid, and violent half of the Shivering Isles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uniquelore-based-effects",
+   "title": "Unique/Lore-Based Effects",
+   "items": [
+    {
+     "id": "ancient-nordic-armor",
+     "name": "Ancient Nordic Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/ancient-nordic.webp",
+       "alt": "Ancient Nordic Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Shout cooldown reduced by 2.5%."
+      },
+      {
+       "c": "note",
+       "t": "Ancient Nord armor resonates with the Thu'um."
+      }
+     ]
+    },
+    {
+     "id": "dawnguard-armor",
+     "name": "Dawnguard Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/dawnguard.webp",
+       "alt": "Dawnguard Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You take (Light:14%/Heavy: 21%) less damage from Vampiric Drain and half that from physical attacks by vampires."
+      },
+      {
+       "c": "note",
+       "t": "The silver-plated lamellae are engraved with ancient runes that ward off vampires."
+      }
+     ]
+    },
+    {
+     "id": "dragonplatedragonscale-armor",
+     "name": "Dragonplate/Dragonscale Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/dragon.webp",
+       "alt": "Dragonplate/Dragonscale Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "The Voice can be used more often and hostile shouts deal 5% less damage to you. You are immune to Unrelenting Force when wearing at least 3 pieces."
+      },
+      {
+       "c": "note",
+       "t": "Part of a dragon's soul lingers in their bones."
+      }
+     ]
+    },
+    {
+     "id": "silver-armor",
+     "name": "Silver Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/silver.webp",
+       "alt": "Silver Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "You take 8% less damage from attacks from undead and werebeasts."
+      },
+      {
+       "c": "note",
+       "t": "The pure and holy metal with inherit resistance to foul magic."
+      }
+     ]
+    },
+    {
+     "id": "vampire-armor",
+     "name": "Vampire Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/vampire.webp",
+       "alt": "Vampire Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Vampiric Drain is 20% stronger."
+      },
+      {
+       "c": "note",
+       "t": "Volkihar vampires infuse leather with vile blood magic to enhance their vampiric powers."
+      }
+     ]
+    },
+    {
+     "id": "vigilant-armor",
+     "name": "Vigilant Armor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/armor/vigilant.webp",
+       "alt": "Vigilant Armor, as worn"
+      },
+      {
+       "c": "text",
+       "t": "Daedra deal 12% less damage to you."
+      },
+      {
+       "c": "note",
+       "t": "Vigilant armor is blessed by an acolyte of Stendarr to protect the righteous from the abominations of Oblivion."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

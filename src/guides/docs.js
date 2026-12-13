@@ -21,7 +21,7 @@ export const GUIDES = [
       { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', noun: 'traits' },
       { id: 'perks', title: 'Perks', desc: 'Every skill tree and the Destiny tree: what each perk does and what it takes to unlock.', icon: 'tree', kind: 'game', noun: 'perks' },
       { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', noun: 'entries' },
-      { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield' },
+      { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', icon: 'shield', kind: 'cards', noun: 'armors' },
     ],
   },
   {

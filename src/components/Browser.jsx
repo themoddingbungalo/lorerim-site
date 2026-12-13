@@ -63,6 +63,8 @@ function Row({ row }) {
       );
     case 'img':
       return <img className="bcard__img" src={url(row.src)} alt={row.alt} loading="lazy" />;
+    case 'figure':
+      return <img className="bcard__figure" src={url(row.src)} alt={row.alt} loading="lazy" decoding="async" />;
     case 'kv':
       return (
         <dl className="bcard__kv">
