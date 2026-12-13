@@ -2029,3 +2029,345 @@
   font-size: 9.5px;
   letter-spacing: 0.04em;
 }
+
+/* ---- Supernatural: stages compared, stat tiles, the soul track ---- */
+.browser__grid--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* tags beside a small picture sit under the title (the racial bonuses) */
+.bcard:has(> .bcard__thumb) > .bcard__tags {
+  grid-column: 2;
+  align-self: start;
+}
+
+/* the vampire stages: one column each; it scrolls sideways on its own on a phone */
+.stages {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.stages:focus-visible {
+  outline: 1px solid var(--accent);
+}
+
+.stages table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.stages th,
+.stages td {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.stages thead th {
+  position: relative;
+  padding-bottom: 0.8rem;
+  border-bottom-color: var(--line-strong);
+  font-weight: 400;
+}
+
+.stages__name {
+  display: block;
+  color: var(--text);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stages__sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* hunger rising across the columns */
+.stages__hunger {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--red);
+  opacity: calc(0.2 + var(--step) * 0.8);
+}
+
+.stages tbody th {
+  width: 26%;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.stages td b {
+  display: block;
+  color: var(--text);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.stages__bar {
+  display: block;
+  height: 3px;
+  margin-top: 0.25rem;
+  background: linear-gradient(90deg, var(--stamina) var(--fill), rgb(255 255 255 / 0.06) var(--fill));
+}
+
+.stages tr.is-down th {
+  color: #f0b3b3;
+}
+
+.stages tr.is-down td b {
+  color: #f0c4c4;
+}
+
+.stages tr.is-down .stages__bar {
+  background: linear-gradient(90deg, var(--red) var(--fill), rgb(255 255 255 / 0.06) var(--fill));
+}
+
+.stages td.is-none {
+  color: var(--disabled);
+}
+
+.stages tbody tr:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+/* a curse's effects as tiles */
+.statgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statgrid li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--stamina);
+  border-radius: 2px;
+}
+
+.statgrid b {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.statgrid span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statgrid li.is-down {
+  border-left-color: var(--red);
+  background: rgb(238 93 93 / 0.04);
+}
+
+.statgrid li.is-down b {
+  color: #f0b3b3;
+}
+
+/* the phylactery: a 0–max meter of soul counts, then the powers in order */
+.souls__meter {
+  position: relative;
+  height: 2.6rem;
+  margin: 0.4rem 0.8rem 1.4rem;
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(90deg, rgb(255 204 153 / 0.02), rgb(255 204 153 / 0.12)) bottom / 100% 6px no-repeat;
+}
+
+.souls__mark {
+  position: absolute;
+  left: var(--at);
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.souls__mark span {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transform: rotate(-45deg) translateX(-50%);
+  transform-origin: left;
+}
+
+.souls__mark:hover span {
+  color: var(--gold);
+}
+
+.souls__list {
+  position: relative;
+  display: grid;
+  gap: 0;
+  max-width: 56rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.souls__list::before {
+  content: '';
+  position: absolute;
+  left: 2.6rem;
+  top: 1rem;
+  bottom: 1rem;
+  border-left: 1px solid var(--line-strong);
+}
+
+.souls__list > li {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  scroll-margin-top: 9rem;
+}
+
+.souls__list > li:target .souls__body h4 {
+  color: var(--gold);
+}
+
+.souls__n {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.souls__n b {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.2rem;
+  border: 1px solid rgb(255 204 153 / 0.55);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bcard:hover .souls__n b {
+  background: var(--lift);
+}
+
+.souls__body h4 {
+  margin: 0 0 0.2rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.souls__flavour {
+  margin: 0 0 0.35rem !important;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.souls__body ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.souls__body ul li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--text);
+}
+
+.souls__body ul li::before {
+  content: '';
+  position: absolute;
+  left: 0.1rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 600px) {
+  .souls__mark span {
+    display: none;
+  }
+
+  .souls__list::before {
+    left: 1.9rem;
+  }
+
+  .souls__list > li {
+    grid-template-columns: 3.8rem minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+/* the effect names stay in view while a phone scrolls the stages sideways */
+.stages tbody th,
+.stages thead td {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+
+.bcard:hover .stages tbody th,
+.bcard:hover .stages thead td {
+  background: var(--lift);
+}
+
+/* the soul count sits on the rail without the line running through it */
+.souls__n {
+  padding-bottom: 0.25rem;
+  background: var(--panel);
+}
+
+.bcard:hover .souls__n {
+  background: var(--lift);
+}
+
+@media (max-width: 600px) {
+  .stages table {
+    min-width: 520px;
+  }
+
+  .stages tbody th {
+    width: 7.5rem;
+  }
+}

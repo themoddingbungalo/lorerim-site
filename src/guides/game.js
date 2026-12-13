@@ -561,68 +561,227 @@ function perks(get) {
 
 // ---- Supernatural -----------------------------------------------------------------------
 
+/** One game effect as a short label and value: { k: 'Frost resistance', v: '+25%', down, n }. */
+function effectCell(e) {
+  if (e.type === 'flag') return FLAG_NAMES[e.stat] ? { k: FLAG_NAMES[e.stat], v: 'Yes', n: 1 } : null;
+  const k = STAT_NAMES[e.stat] || e.stat.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+  if (Math.abs(e.value) >= 1000) return { k, v: e.value > 0 ? 'Immune' : '—', n: Math.abs(e.value) };
+  return { k, v: `${e.value > 0 ? '+' : '−'}${Math.abs(e.value)}${e.isPercent ? '%' : ''}`, down: e.value < 0, n: Math.abs(e.value) };
+}
+
+/**
+ * The vampire stages side by side: a row per effect, a column per stage, and what every stage
+ * shares said once. Detail lines that differ only in a number ("…reduced by 75%") become a row too.
+ */
+function vampireStages(stages) {
+  const cols = stages.map((s) => ({ name: s.name, sub: safe(s.description.split(/\s+—\s+/)[0]), title: safe(s.description) }));
+  const rows = new Map(); // key -> { k, cells[], down }
+  const row = (key, k, down) => rows.get(key) ?? rows.set(key, { k, cells: stages.map(() => null), down }).get(key);
+  stages.forEach((s, i) =>
+    (s.effects || []).forEach((e) => {
+      const c = effectCell(e);
+      if (!c) return;
+      const r = row(`${e.type}:${e.stat}`, c.k, c.down);
+      r.cells[i] = c;
+      r.down ||= c.down;
+    })
+  );
+  // Detail lines: the same in every stage -> said once; differing by a number -> a row; in some only -> a row of ticks.
+  const template = (t) => t.replace(/[.\s]+$/, '').replace(/\d+(?:\.\d+)?%?/, '{n}');
+  const texts = new Map();
+  stages.forEach((s, i) => (s.bonusDetails || []).forEach((t) => texts.set(template(t), [...(texts.get(template(t)) || []), { i, t }])));
+  const always = [];
+  for (const [tpl, seen] of texts) {
+    if (seen.length === stages.length && seen.every((x) => x.t === seen[0].t)) {
+      always.push({ t: safe(seen[0].t.replace(/[.\s]+$/, '')) });
+      continue;
+    }
+    const by = tpl.match(/^(.*?)\s+(reduced|increased) by \{n\}$/i);
+    const r = row(`detail:${tpl}`, safe(by ? by[1] : tpl.replace(/\s*\{n\}\s*/, ' ')), true);
+    for (const { i, t } of seen) {
+      const n = t.match(/\d+(?:\.\d+)?%?/)?.[0];
+      r.cells[i] = by && n ? { v: `${/reduced/i.test(by[2]) ? '−' : '+'}${n}`, n: parseFloat(n), down: true } : { v: 'Yes', n: 1, down: true };
+    }
+  }
+  const list = [...rows.values()].map((r) => {
+    const max = Math.max(...r.cells.map((c) => c?.n || 0));
+    return { k: r.k, down: r.down, cells: r.cells.map((c) => c && { v: c.v, pct: max ? Math.round((c.n / max) * 100) : 0 }) };
+  });
+  return {
+    table: { c: 'stages', cols, rows: list, t: [...cols.map((c) => c.title), ...list.map((r) => r.k)].join(' ') },
+    always: always.length > 0 && { c: 'tradeoff', notes: [], gains: [], costs: always, costTitle: 'At every stage' },
+  };
+}
+
+/**
+ * Vampirism as Sacrilege runs it (supernatural.json's vampirism.framework 'sacrilege'): a table of
+ * the hunger stages, the blood power each unlocks, what every stage shares, and the ranks of age.
+ */
+function sacrilegeVampirism(v) {
+  const stages = real(v.stages);
+  const cols = stages.map((s) => ({ name: safe(s.name), sub: `Stage ${s.stage}`, title: safe(s.description) }));
+  const effectRow = (stat) => {
+    const cells = stages.map((s) => {
+      const e = (s.effects || []).find((x) => x.stat === stat);
+      return e ? effectCell(e) : null;
+    });
+    if (!cells.some(Boolean)) return null;
+    const max = Math.max(...cells.map((c) => c?.n || 0));
+    const k = cells.find(Boolean).k;
+    return { k, down: cells.some((c) => c?.down), cells: cells.map((c) => c && { v: c.v, pct: max ? Math.round((c.n / max) * 100) : 0 }) };
+  };
+  const sunMax = Math.max(...stages.map((s) => s.sunlight?.points || 0));
+  const rows = [
+    effectRow('frostResist'),
+    effectRow('fireResist'),
+    stages.some((s) => s.sunlight?.points) && {
+      k: 'Health, Magicka and Stamina in sunlight',
+      down: true,
+      cells: stages.map((s) => s.sunlight?.points && { v: `−${s.sunlight.points}`, pct: Math.round((s.sunlight.points / sunMax) * 100) }),
+    },
+  ].filter(Boolean);
+  const powers = stages.filter((s) => s.power?.name);
+  // The part of the sunlight text that every stage shares: "… do not recover while in Sunlight".
+  const sunAlways = stages.map((s) => s.sunlight?.text?.split(/\s+and are reduced/i)[0]).find(Boolean);
+
+  const always = v.always || [];
+  const stat = always
+    .flatMap((a) => a.effects || [])
+    .map((e) => (e.type === 'flag' && e.stat === 'diseaseImmunity' ? { k: 'Disease immunity', v: 'Yes' } : effectCell(e)))
+    .filter((c) => c && c.v !== '—');
+  const line = (a) => ({ t: `**${safe(a.name)}** — ${safe(a.text).replace(/[.\s]+$/, '')}${a.scalesWithRank ? ' *(changes with rank)*' : ''}` });
+  return [
+    {
+      id: 'vampirism-stages',
+      name: 'The stages',
+      rows: [
+        { c: 'stages', cols, rows, t: [...cols.map((c) => `${c.name} ${c.title}`), ...rows.map((r) => r.k)].join(' ') },
+        powers.length > 0 && {
+          c: 'ranks',
+          items: powers.map((s) => ({ k: safe(s.power.name), req: [`From ${safe(s.name)}`], t: safe(s.power.text) })),
+        },
+      ].filter(Boolean),
+    },
+    {
+      id: 'vampirism-always',
+      name: 'At every stage',
+      rows: [
+        stat.length > 0 && { c: 'statgrid', items: stat.map((c) => ({ k: c.k, v: c.v, down: c.down, t: `${c.k} ${c.v}` })) },
+        {
+          c: 'tradeoff',
+          notes: [],
+          gains: always.filter((a) => a.kind === 'gain').map(line),
+          costs: [...always.filter((a) => a.kind === 'cost').map(line), sunAlways && { t: safe(sunAlways) }].filter(Boolean),
+        },
+      ].filter(Boolean),
+    },
+    v.ranks?.length > 0 && {
+      id: 'vampirism-ranks',
+      name: 'Ranks',
+      rows: [
+        { c: 'desc', t: 'A vampire also grows stronger with age. In game, the stage effect shows the hours left until the next rank.' },
+        { c: 'ranks', items: v.ranks.map((r) => ({ k: safe(r.name), req: [`Rank ${r.rank}`], t: safe(r.text) })) },
+      ],
+    },
+  ].filter(Boolean);
+}
+
+/** A curse's effects as tiles, and its detail lines as benefits and costs. */
+function curseOverview(f, id) {
+  const tiles = (f.effects || []).map(effectCell).filter((c) => c && c.v !== 'Immune' && c.v !== '—');
+  const gains = [];
+  const costs = [];
+  for (const t of f.bonusDetails || []) {
+    const named = t.match(/^([^:.]{2,40}):\s+(.+)$/);
+    const text = named ? `**${safe(named[1])}** — ${safe(named[2])}` : safe(t);
+    const bad = CURSE_DETAILS.find((d) => d.re.test(t))?.bad || /forced into|cannot|no passive|do not heal/i.test(t);
+    (bad ? costs : gains).push({ t: text.replace(/[.\s]+$/, '') });
+  }
+  return {
+    id: `${id}-overview`,
+    name: f.name,
+    rows: [
+      filled(f.description) && { c: 'epigraph', items: [safe(f.description)] },
+      tiles.length > 0 && { c: 'statgrid', items: tiles.map((c) => ({ k: c.k, v: c.v, down: c.down, t: `${c.k} ${c.v}` })) },
+      filled(f.bonus) && { c: 'text', t: safe(f.bonus) },
+      (gains.length > 0 || costs.length > 0) && { c: 'tradeoff', notes: [], gains, costs },
+    ].filter(Boolean),
+  };
+}
+
+/**
+ * The phylactery's powers as a track of soul counts. A power's text is split into its flavour (the
+ * opening sentences that state no rule) and what it does, which its own detail lines give if it has any.
+ */
+function phylactery(ph) {
+  const rule = /\d|percent|you may now|you may call|\bgain\b|\bcast\b/i;
+  const items = ph.thresholds.map((t) => {
+    const sentences = safe(t.description).split(/(?<=[.!])\s+/);
+    const cut = sentences.findIndex((s) => rule.test(s));
+    const flavour = (cut < 0 ? sentences : sentences.slice(0, cut)).join(' ');
+    const said = cut < 0 ? [] : sentences.slice(cut);
+    const effects = t.bonusDetails?.length ? t.bonusDetails.map((d) => safe(d).replace(/[.\s]+$/, '')) : said.map((s) => s.replace(/[.\s]+$/, ''));
+    // A power whose text states no rule is all flavour: shown as its text.
+    return { id: slugify(t.name), n: t.souls, name: t.name, flavour: effects.length ? flavour : '', effects: effects.length ? effects : [flavour], t: `${t.name} ${t.description}` };
+  });
+  return { c: 'souls', max: ph.maxSouls, items, t: items.map((x) => x.t).join(' ') };
+}
+
 function supernatural(get) {
   const s = get('supernatural');
   const raceName = Object.fromEntries(get('races').races.map((r) => [r.id, r.name]));
-  const form = (f, badge) => ({
-    id: slugify(f.name),
-    name: f.name,
-    badge,
-    rows: [
-      filled(f.description) && { c: 'desc', t: safe(f.description) },
-      filled(f.bonus) && { c: 'text', t: safe(f.bonus) },
-      f.bonusDetails?.length > 0 && { c: 'fx', items: f.bonusDetails.map((b) => lead(safe(b))) },
-    ].filter(Boolean),
-  });
+  // A curse's racial bonuses: the bonus's name, its race as a tag.
   const racial = (bonuses, prefix) =>
     Object.entries(bonuses || {})
-      .map(([race, b]) => ({
-        id: slugify(`${prefix} ${raceName[race] || race}`),
-        name: raceName[race] || race,
-        badge: b.name,
-        rows: [{ c: 'text', t: safe(b.description) }, b.bonusDetails?.length > 0 && { c: 'fx', items: b.bonusDetails.map(safe) }].filter(Boolean),
-      }))
-      .sort(byName);
+      .map(([race, b]) => {
+        return {
+          id: slugify(`${prefix} ${raceName[race] || race}`),
+          name: b.name,
+          rows: [
+            { c: 'tags', items: [{ k: 'Race', t: raceName[race] || race }] },
+            { c: 'text', t: safe(b.description) },
+            b.bonusDetails?.length > 0 && { c: 'fx', items: b.bonusDetails.map(safe) },
+          ].filter(Boolean),
+        };
+      })
+      .sort((a, b) => a.rows[0].items[0].t.localeCompare(b.rows[0].items[0].t));
   const trees = Object.fromEntries(perkTrees(get, SUPERNATURAL_TREES).map((t) => [t.id, t]));
   const tree = (id, title, blurb) =>
     trees[id] && treeCategory(trees[id].tree, { title, blurb, skillName: trees[id].name, levelReqs: trees[id].levelReqs });
 
-  // Lycanthropy and lichdom are one form each: their effects are split into a card apiece, with the
-  // form's own text as the section's blurb.
-  // Card ids start with the section's id: some effects share a name with a perk ("Lycanthropic Speed").
-  const curse = (id, title, f) =>
-    f && {
-      id,
-      title,
-      blurb: [f.description, f.bonus].filter(filled).map(safe).join(' '),
-      items: [
-        ...curseStats(f.effects, id),
-        ...(f.bonusDetails || []).map((t) => {
-          const { name, text, badge } = curseDetail(t);
-          return { id: slugify(`${id} ${name}`), name, badge, rows: [{ c: 'text', t: safe(text) }] };
-        }),
-      ],
-    };
-
+  const sacrilege = s.vampirism?.framework === 'sacrilege';
+  const stages = real(s.vampirism?.stages);
+  const vamp = !sacrilege && stages.length > 0 && vampireStages(stages);
+  const curse = (id, title, f) => f && { id, title, full: true, items: [curseOverview(f, id)] };
   const ph = s.lichdom?.phylactery;
   const categories = [
-    { id: 'vampirism', title: 'Vampirism', blurb: 'The longer a vampire goes without feeding, the further the stages advance.', items: real(s.vampirism?.stages).map((f) => form(f)) },
-    { id: 'vampire-races', title: 'Vampire racial bonuses', items: racial(s.vampirism?.racialBonuses, 'vampire') },
+    sacrilege && {
+      id: 'vampirism',
+      title: 'Vampirism',
+      blurb:
+        'The longer a vampire goes without feeding, the hungrier and weaker it gets: less resistant to frost, more to fire, and harder hit by the sun. Each hungrier stage also unlocks a blood power, which feeds the hunger further. Feeding brings you back to Sated.',
+      full: true,
+      items: sacrilegeVampirism(s.vampirism),
+    },
+    vamp && {
+      id: 'vampirism',
+      title: 'Vampirism',
+      blurb: 'The longer a vampire goes without feeding, the further the stages advance.',
+      full: true,
+      items: [{ id: 'vampirism-stages', name: 'The stages compared', rows: [vamp.table, vamp.always].filter(Boolean) }],
+    },
+    { id: 'vampire-races', title: 'Vampire racial bonuses', wide: true, items: racial(s.vampirism?.racialBonuses, 'vampire') },
     tree('vampire', 'Vampire Lord perks'),
     curse('lycanthropy', 'Lycanthropy', real(s.lycanthropy?.forms)[0]),
-    { id: 'werewolf-races', title: 'Werewolf racial bonuses', items: racial(s.lycanthropy?.racialBonuses, 'werewolf') },
+    { id: 'werewolf-races', title: 'Werewolf racial bonuses', wide: true, items: racial(s.lycanthropy?.racialBonuses, 'werewolf') },
     tree('werewolf', 'Werewolf perks'),
     curse('lichdom', 'Lichdom', real(s.lichdom?.forms)[0]),
     ph?.thresholds?.length > 0 && {
       id: 'phylactery',
       title: 'Phylactery',
-      blurb: `A lich grows by feeding souls to the phylactery, up to **${ph.maxSouls}**. Each power below unlocks at the number of souls shown.`,
-      items: ph.thresholds.map((t) => ({
-        id: slugify(t.name),
-        name: t.name,
-        badge: `${t.souls} soul${t.souls === 1 ? '' : 's'}`,
-        rows: [{ c: 'text', t: safe(t.description) }, t.bonusDetails?.length > 0 && { c: 'fx', items: t.bonusDetails.map(safe) }].filter(Boolean),
-      })),
+      blurb: `A lich grows by feeding souls to the phylactery, up to **${ph.maxSouls}**. Each power unlocks at the number of souls shown and stays.`,
+      full: true,
+      items: [{ id: 'phylactery-powers', name: 'Souls and powers', rows: [phylactery(ph)] }],
     },
     tree('lich', 'Lich perks'),
   ].filter((c) => c && c.items.length);
@@ -663,21 +822,7 @@ const STAT_NAMES = {
 };
 const FLAG_NAMES = { waterbreathing: 'Waterbreathing', strongStomach: 'Strong stomach', rawFood: 'Can eat raw food' };
 
-/** A curse's numeric effects as one card. Immunities (1000%) are left to the card that says so. */
-function curseStats(effects = [], prefix) {
-  const lines = effects
-    .map((e) => {
-      if (e.type === 'flag') return FLAG_NAMES[e.stat];
-      if (Math.abs(e.value) >= 1000) return null;
-      const name = STAT_NAMES[e.stat] || e.stat.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
-      return `${name} **${e.value > 0 ? '+' : '−'}${Math.abs(e.value)}${e.isPercent ? '%' : ''}**`;
-    })
-    .filter(Boolean);
-  return lines.length ? [{ id: slugify(`${prefix} stats`), name: 'Stats', rows: [{ c: 'fx', items: lines }] }] : [];
-}
-
-// Names for a curse's detail lines that do not name themselves ("Name: what it does").
-// The first that matches wins; `bad` marks a drawback. A line that matches none is named by its first words.
+// Known curse detail lines; `bad` marks a drawback (curseOverview sorts them into benefits and costs).
 const CURSE_DETAILS = [
   { re: /immune to disease and poison/i, name: 'Disease & poison immunity' },
   { re: /immune to (all )?diseases?/i, name: 'Disease immunity' },
@@ -687,14 +832,6 @@ const CURSE_DETAILS = [
   { re: /healing spells and potions/i, name: 'No mortal healing', bad: true },
   { re: /resurrect/i, name: 'Phylactery resurrection' },
 ];
-
-function curseDetail(t) {
-  const named = t.match(/^([^:.]{2,40}):\s+(.+)$/);
-  if (named) return { name: named[1], text: named[2].replace(/^./, (c) => c.toUpperCase()) };
-  const known = CURSE_DETAILS.find((d) => d.re.test(t));
-  if (known) return { name: known.name, text: t, badge: known.bad ? 'Drawback' : null };
-  return { name: t.split(/\s+/).slice(0, 4).join(' ').replace(/[.,;:]$/, ''), text: t };
-}
 
 // ---- Food -------------------------------------------------------------------------------
 

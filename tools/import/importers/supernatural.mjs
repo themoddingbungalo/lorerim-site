@@ -7,6 +7,7 @@ import {
   detectLichFramework,
   mergePhylactery,
 } from "../lib/lich-framework.mjs";
+import { readSacrilegeVampirism } from "../lib/vampirism-sacrilege.mjs";
 
 const VAMPIRISM_STAGE_EDID_RE = /^REQ_Vampire_Stage(\d+)$/i;
 const LYCANTHROPY_FORM_EDIDS = [{ id: "werewolf", edid: "REQ_Werewolf_HumanForm" }];
@@ -263,7 +264,7 @@ function transformLichdom({ existing, spellByEdid, mesgRecords, plugins, avifMem
 export function transformSupernaturalRecords(
   spellRecords,
   supernaturalPath,
-  { mesgRecords = [], plugins = [], avifMembership = null } = {},
+  { mesgRecords = [], plugins = [], avifMembership = null, sacrilege = null } = {},
 ) {
   const existing = JSON.parse(readFileSync(supernaturalPath, "utf8"));
   const spellByEdid = new Map(spellRecords.map((record) => [record.edid, record]));
@@ -288,7 +289,17 @@ export function transformSupernaturalRecords(
   return {
     incompatibleTraitIds: existing.incompatibleTraitIds ?? ["silent-dovah"],
     vampirism: {
-      stages: vampirismStages,
+      // With Sacrilege running the vampire quest, its stages, abilities and ranks are the game's
+      // (lib/vampirism-sacrilege.mjs). Otherwise the Requiem stage spells, merged with the prior file.
+      ...(sacrilege
+        ? {
+            framework: "sacrilege",
+            source: sacrilege.source,
+            stages: [noneForm(priorStages.get("none")), ...sacrilege.stages],
+            always: sacrilege.always,
+            ranks: sacrilege.ranks,
+          }
+        : { stages: vampirismStages }),
       racialBonuses: mergeRacialBonuses(
         parseRacialBonuses(spellRecords, VAMPIRISM_RACIAL_PREFIX),
         existing.vampirism?.racialBonuses ?? {},
@@ -314,6 +325,8 @@ export async function importSupernatural(context) {
       mesgRecords: context.scan.mesgRecords ?? [],
       plugins: context.plugins ?? context.install?.plugins ?? [],
       avifMembership: context.derived?.avifMembership ?? null,
+      // The whole load order, as the game loads it (the scan's plugin list leaves some out).
+      sacrilege: readSacrilegeVampirism(context.install?.plugins ?? context.plugins ?? []),
     },
   );
 
@@ -323,6 +336,7 @@ export async function importSupernatural(context) {
     files: [["supernatural.json", supernatural]],
     summary: {
       vampirismStages: supernatural.vampirism.stages.length,
+      vampirismFramework: supernatural.vampirism.framework ?? "requiem",
       lycanthropyForms: supernatural.lycanthropy.forms.length,
       lichdomForms: supernatural.lichdom?.forms?.length ?? 0,
       phylacteryThresholds: supernatural.lichdom?.phylactery?.thresholds?.length ?? 0,

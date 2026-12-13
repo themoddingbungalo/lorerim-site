@@ -1,6 +1,6 @@
 # LoreRim data import
 
-Reads the plugins of a local LoreRim install and rewrites the game data in [`content/game/`](../../content/game/), which the Races, Blessings, Birthsigns, Traits, Perks, Supernatural and Food guides are built from.
+Reads the plugins of a local LoreRim install and rewrites the game data in [`content/game/`](../../content/game/), which the Races, Deities, Birthsigns, Traits, Perks, Destiny, Supernatural and Food guides are built from.
 
 This code comes from [Lorerim GigaPlanner Plus](https://github.com/watchis/Lorerim-GigaPlannerPlus) by Warren Atchison (MIT, see [`LICENSE`](LICENSE)), where it fed the build planner. It is used here unchanged apart from where it writes its output, plus a `food` domain written for this site. It is not part of the deployed site.
 
@@ -35,9 +35,15 @@ The install folder is the one that contains `ModOrganizer.exe`. A full load orde
 | Playable `RACE` records and their abilities | `races.json`, `race-effects.json` |
 | Big Tweaks birthsign abilities and messages | `birthsigns.json` |
 | Wintersun altar and worship text | `deities.json` |
-| Requiem vampire / werewolf abilities, Classical Lichdom messages | `supernatural.json` |
+| Sacrilege vampire stages, abilities and ranks; Requiem werewolf abilities; Classical Lichdom messages | `supernatural.json` |
 | Cooking recipes (`COBJ`) at a cooking pot, campfire, oven or butter churn, and the food items they make (`ALCH`) | `food.json` |
 | The installed Wabbajack list's version | `manifest.json` → `version` (shown in the site nav) |
+
+### Vampirism
+
+LoreRim's vampires are EnaiSiaion's **Sacrilege**, which runs the player's vampire quest (`PlayerVampireQuest`). When Sacrilege wins that quest, `lib/vampirism-sacrilege.mjs` reads the whole load order (as Food does) and writes `vampirism.framework: "sacrilege"` with, per hunger stage (Sated, Hungry, Famished, Blood Starved): frost resistance, fire weakness, the sunlight penalty and the blood power it unlocks; the abilities every stage has (`always`, each a gain or a cost); and the ranks of age. Sacrilege's records are found by their identity in its own plugin, because Requiem and Big Tweaks rename some (`REQ_Vampire_Weakness_Stage*`), and read from the winning override. Values written from Sacrilege's rank globals are the first rank's, and marked `scalesWithRank`.
+
+Requiem's own vampire stage spells (`REQ_Vampire_Strength0*`) are still in the files but nothing applies them. Without Sacrilege, the stages come from the Requiem stage spells merged with the existing file, as before.
 
 ### Food
 
@@ -58,7 +64,7 @@ Most of each file is rebuilt from the plugins on every run. A few things are car
 
 - Each perk's place in its tree diagram (`position`, `grid`) and its id. New perks get a place from the prerequisite graph.
 - Which perks cost no perk point (`costsPerkPoint: false`).
-- Hand-written wording in `supernatural.json`: stage and form descriptions, `bonusDetails`, and the names of racial bonuses.
+- Hand-written wording in `supernatural.json`: werewolf and lich form descriptions, `bonusDetails`, and the names of racial bonuses. (Vampire stages are rebuilt from Sacrilege, when it runs them.)
 - Deity shrine locations, which come from [`lib/deity-faith-blessing-reference.csv`](lib/deity-faith-blessing-reference.csv) and not from the game.
 - `skills.json` and `manifest.json` apart from `version` are never rewritten.
 - `food.json` keeps nothing: it is rebuilt from the plugins every time.

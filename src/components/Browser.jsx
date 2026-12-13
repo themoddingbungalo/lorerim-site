@@ -75,8 +75,8 @@ function Tradeoff({ row }) {
         </ul>
       </div>
     );
-  const gain = block('gain', 'Benefit', row.gains);
-  const cost = block('cost', 'Cost', row.costs);
+  const gain = block('gain', row.gainTitle || 'Benefit', row.gains);
+  const cost = block('cost', row.costTitle || 'Cost', row.costs);
   return (
     <div className="bcard__tradeoff">
       {row.notes.map((n) => (
@@ -85,6 +85,83 @@ function Tradeoff({ row }) {
         </p>
       ))}
       {row.costFirst ? [cost, gain] : [gain, cost]}
+    </div>
+  );
+}
+
+/** Several states side by side (the vampire stages): a column each, a row per effect, with a bar for its size. */
+function Stages({ row }) {
+  return (
+    <div className="stages" tabIndex={0} role="region" aria-label="Stages compared">
+      <table>
+        <thead>
+          <tr>
+            <td />
+            {row.cols.map((c, i) => (
+              <th scope="col" key={c.name} title={c.title} style={{ '--step': (i + 1) / row.cols.length }}>
+                <span className="stages__name">{c.name}</span>
+                <span className="stages__sub">{c.sub}</span>
+                <i className="stages__hunger" aria-hidden="true" />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {row.rows.map((r) => (
+            <tr key={r.k} className={r.down ? 'is-down' : undefined}>
+              <th scope="row">{r.k}</th>
+              {r.cells.map((c, i) =>
+                c ? (
+                  <td key={i}>
+                    <b>{c.v}</b>
+                    <i className="stages__bar" style={{ '--fill': `${c.pct}%` }} aria-hidden="true" />
+                  </td>
+                ) : (
+                  <td key={i} className="is-none">
+                    —
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** A track of soul counts (the phylactery): a meter with a mark at each power, then the powers in order. */
+function Souls({ row }) {
+  return (
+    <div className="souls">
+      <div className="souls__meter" aria-hidden="true">
+        {row.items.map((x) => (
+          <a key={x.id} href={`#${x.id}`} className="souls__mark" style={{ '--at': `${(x.n / row.max) * 100}%` }} title={`${x.name}: ${x.n}`} tabIndex={-1}>
+            <span>{x.n}</span>
+          </a>
+        ))}
+      </div>
+      <ol className="souls__list">
+        {row.items.map((x) => (
+          <li key={x.id} id={x.id}>
+            <span className="souls__n">
+              <b>{x.n}</b>
+              {x.n === 1 ? 'soul' : 'souls'}
+            </span>
+            <div className="souls__body">
+              <h4>{x.name}</h4>
+              {x.flavour && <p className="souls__flavour">{x.flavour}</p>}
+              <ul>
+                {x.effects.map((t) => (
+                  <li key={t}>
+                    <Inline>{t}</Inline>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -169,6 +246,21 @@ function Row({ row, picked }) {
               </div>
             </details>
           </li>
+        </ul>
+      );
+    case 'stages':
+      return <Stages row={row} />;
+    case 'souls':
+      return <Souls row={row} />;
+    case 'statgrid':
+      return (
+        <ul className="statgrid">
+          {row.items.map((x) => (
+            <li key={x.k} className={x.down ? 'is-down' : undefined}>
+              <b>{x.v}</b>
+              <span>{x.k}</span>
+            </li>
+          ))}
         </ul>
       );
     case 'thumb':
@@ -699,9 +791,11 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
         <section className="browser__cat" key={c.id}>
           <header>
             <h2 id={slugify(c.title)}>{c.title}</h2>
-            <span className="browser__count">
-              {c.shown.length} {noun}
-            </span>
+            {!c.full && (
+              <span className="browser__count">
+                {c.shown.length} {noun}
+              </span>
+            )}
           </header>
           {c.blurb && (
             <p className="browser__blurb">
@@ -729,7 +823,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
               }}
             />
           ) : (
-          <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''}`}>
+          <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''} ${c.full ? 'browser__grid--full' : ''}`}>
             {c.shown.map((item) => (
               <Card item={item} align={c.align} picked={picked} key={item.id || item.name} />
             ))}
