@@ -37,7 +37,7 @@ The install folder is the one that contains `ModOrganizer.exe`. A full load orde
 | Wintersun altar and worship text | `deities.json` |
 | Requiem vampire / werewolf abilities, Classical Lichdom messages | `supernatural.json` |
 | Cooking recipes (`COBJ`) at a cooking pot, campfire, oven or butter churn, and the food items they make (`ALCH`) | `food.json` |
-| The installed Wabbajack list's version | `manifest.json` → `version` (shown on each guide) |
+| The installed Wabbajack list's version | `manifest.json` → `version` (shown in the site nav) |
 
 ### Food
 

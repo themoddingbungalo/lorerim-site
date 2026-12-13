@@ -43,8 +43,9 @@ const lead = (t) => t.replace(/^([^:.]{2,40}):\s+/, '**$1** — ');
 const safe = (t) => String(t ?? '').replace(/\*/g, '∗');
 const byName = (a, b) => a.name.localeCompare(b.name);
 
-function legend(get, ...extra) {
-  return [{ k: 'h', t: `Data from LoreRim **${get('manifest').version}**` }, ...extra.map((t, i) => ({ k: 'sc'[i % 2], t }))];
+/** The key above a guide's cards: its counts and notes. (The list version is shown in the nav.) */
+function legend(...extra) {
+  return extra.map((t, i) => ({ k: 'hsc'[i % 3], t }));
 }
 
 // ---- Races ------------------------------------------------------------------------------
@@ -87,7 +88,7 @@ function races(get) {
     };
   });
   return {
-    legend: legend(get, plural(items.length, 'playable race')),
+    legend: legend(plural(items.length, 'playable race')),
     categories: [{ id: 'races', title: 'Playable races', wide: true, items }],
   };
 }
@@ -105,7 +106,7 @@ function birthsigns(get) {
     ].filter(Boolean),
   }));
   return {
-    legend: legend(get, plural(items.length, 'birthsign'), 'Chosen at character creation, and permanent'),
+    legend: legend(plural(items.length, 'birthsign'), 'Chosen at character creation, and permanent'),
     categories: [{ id: 'birthsigns', title: 'Birthsigns', items }],
   };
 }
@@ -124,7 +125,7 @@ function traits(get) {
       ].filter(Boolean),
     }));
   return {
-    legend: legend(get, plural(items.length, 'trait'), limit ? `Every character starts with **${limit}**` : null).filter((l) => l.t),
+    legend: legend(plural(items.length, 'trait'), limit ? `Every character starts with **${limit}**` : null).filter((l) => l.t),
     categories: [{ id: 'traits', title: 'All traits', items }],
   };
 }
@@ -178,7 +179,7 @@ function blessings(get) {
       ].filter(Boolean),
     }));
   return {
-    legend: legend(get, plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),
+    legend: legend(plural(items.length, 'deity').replace('deitys', 'deities'), 'Your race decides which you can start with'),
     categories: DEITY_GROUPS.map((g) => ({
       id: g.id,
       title: g.title,
@@ -285,7 +286,7 @@ function perks(get) {
   );
   const total = categories.reduce((n, c) => n + c.items.length, 0);
   return {
-    legend: legend(get, plural(total, 'perk'), plural(categories.length, 'tree')),
+    legend: legend(plural(total, 'perk'), plural(categories.length, 'tree')),
     categories,
   };
 }
@@ -367,7 +368,7 @@ function supernatural(get) {
   ]
     .map((p) => ({ ...p, categories: p.categories.filter((id) => has.has(id)) }))
     .filter((p) => p.categories.length);
-  return { legend: legend(get), paths, categories };
+  return { legend: legend(), paths, categories };
 }
 
 // What the effects of a curse are called on its stats card.
@@ -497,7 +498,7 @@ function food(get) {
   const sizes = [h.VerySmall, h.Small, h.Medium, h.Large].filter((n) => n != null).join(', ');
   return {
     legend: [
-      { k: 'v', t: `Data from LoreRim **${get('manifest').version}**, **${items.length}** dishes` },
+      { k: 'v', t: `**${items.length}** dishes` },
       { k: 'h', t: `**Hunger** restored: ${sizes}, depending on the dish` },
       { k: 's', t: '**Stamina** restored out of combat' },
       { k: 'c', t: '**Cold** restored; the second value is when heated' },

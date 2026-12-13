@@ -83,7 +83,7 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 
 ### Game data guides (`content/game/`)
 
-Seven guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. Each of those pages shows which LoreRim version its data is from.
+Seven guides are not written by hand: **Races, Blessings, Birthsigns, Traits, Perks, Supernatural** and **Food** are built from data read straight out of a LoreRim install, so they say what the game says. The LoreRim version that data comes from is shown next to the logo in the nav, on every page.
 
 The Supernatural page opens on three picture cards (Vampire Lord, Werewolf, Lich); choosing one shows its sections. Until a card has a picture it shows an icon. To add the pictures, save them as `public/img/guides/supernatural-vampire-lord.webp`, `supernatural-werewolf.webp` and `supernatural-lich.webp`, and add `img: 'img/guides/supernatural-<id>.webp'` to each card in the `paths` list in `src/guides/game.js`. `npm run check:content` reports a picture that is named there but missing.
 

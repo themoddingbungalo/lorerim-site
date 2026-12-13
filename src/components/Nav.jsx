@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import manifest from '../../content/game/manifest.json';
 import { LINKS, NAV, url } from '../config.js';
 import { onScroll } from '../lib/scroll.js';
 import Emblem from './Emblem.jsx';
 import Icon from './Icons.jsx';
 import NavMenu from './NavMenu.jsx';
 import NavSearch from './NavSearch.jsx';
+
+/** The list version the game data was imported from, shown beside the logo. */
+const { version } = manifest;
 
 /** solidAt(viewportHeight): scroll distance at which the bar turns solid (default 40px). */
 export default function Nav({ current, solidAt }) {
@@ -20,10 +24,15 @@ export default function Nav({ current, solidAt }) {
 
   return (
     <nav className={`nav ${solid || open ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`} aria-label="Main">
-      <a className="nav__brand" href={LINKS.home} aria-label="LoreRim home">
-        <Emblem core="lr" />
-        <img className="nav__wordmark" src={url('img/wordmark-sm.webp')} alt="" width="360" height="99" />
-      </a>
+      <div className="nav__id">
+        <a className="nav__brand" href={LINKS.home} aria-label="LoreRim home">
+          <Emblem core="lr" />
+          <img className="nav__wordmark" src={url('img/wordmark-sm.webp')} alt="" width="360" height="99" />
+        </a>
+        <span className="nav__version" title={`The guides show data from LoreRim ${version}`}>
+          v{version}
+        </span>
+      </div>
 
       <NavSearch onOpen={() => setOpen(false)} />
 
