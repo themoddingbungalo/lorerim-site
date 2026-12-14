@@ -24,7 +24,7 @@ export const NAV = [
 ];
 
 export const CREATOR_LINKS = [
-  { label: 'Discord', icon: 'chat', href: LINKS.discord },
+  { label: 'Nexus', icon: 'nexus', href: 'https://www.nexusmods.com/profile/biggieboss' },
   { label: 'Ko-fi', icon: 'cup', href: 'https://ko-fi.com/biggieboss' },
   { label: 'YouTube', icon: 'play', href: 'https://www.youtube.com/channel/UCStyV65Kru6pNQ4YhVDvoYQ' },
 ];

@@ -158,6 +158,35 @@ function Creator() {
           </Reveal>
         </div>
       </div>
+      <div className="wrap team">
+        <Reveal kind="fade" as="h3" className="kicker team__title">
+          {CREATOR.teamTitle}
+        </Reveal>
+        <ul className="team__list">
+          {CREATOR.team.map((person, i) => (
+            <Reveal as="li" delay={i * 90} className="team__person" key={person.name}>
+              <div className="team__head">
+                <div className="team__avatar">
+                  <img src={url(person.image)} alt="" width="96" height="96" loading="lazy" />
+                </div>
+                <div>
+                  <p className="team__name">{person.name}</p>
+                  <p className="team__role">{person.role}</p>
+                </div>
+              </div>
+              <p className="team__blurb">{person.blurb}</p>
+              <div className="team__links">
+                {person.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>
+                    <Icon name={link.icon} size={16} />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

@@ -187,6 +187,39 @@ export const CREATOR = {
     'Biggie Boss is a modder, YouTuber and streamer focused on Skyrim, best known for playing other Wabbajack modlists live on stream.',
     'After testing list after list, he set out to build the one he wanted to play. LoreRim launched in early 2024, and he has streamed the development of every version since.',
   ],
+  // The people listed under Biggie, in this order. `image` is in public/; link icons are in
+  // components/Icons.jsx.
+  teamTitle: 'The LoreRim team',
+  team: [
+    {
+      name: 'Shazdeh',
+      role: 'LoreRim Co-Developer',
+      image: 'img/team/shazdeh.webp',
+      blurb: 'Made Biggie Traits, and a good deal of the custom work that went into LoreRim.',
+      links: [
+        { label: 'Nexus', icon: 'nexus', href: 'https://www.nexusmods.com/profile/shazdeh2/mods' },
+        { label: 'GitHub', icon: 'github', href: 'https://github.com/shazdeh' },
+      ],
+    },
+    {
+      name: 'Patman',
+      role: 'LoreRim Co-Developer',
+      image: 'img/team/patman.webp',
+      blurb: "Builds the patches that let LoreRim run alongside other mods, from DB's Bestiary to Chanterelle.",
+      links: [{ label: 'Nexus', icon: 'nexus', href: 'https://www.nexusmods.com/profile/patman023' }],
+    },
+    {
+      name: 'WhisperDealer',
+      role: 'Website',
+      image: 'img/team/whisperdealer.webp',
+      blurb: 'Builds and maintains this site, its read me and its guides.',
+      links: [
+        { label: 'Nexus', icon: 'nexus', href: 'https://www.nexusmods.com/profile/whisperdealer' },
+        { label: 'Ko-fi', icon: 'cup', href: 'https://ko-fi.com/whisperdealer' },
+        { label: 'GitHub', icon: 'github', href: 'https://github.com/WhisperDealer' },
+      ],
+    },
+  ],
 };
 
 export const COMMUNITY = {
