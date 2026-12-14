@@ -130,7 +130,7 @@ function main() {
     console.log(`\n${set.name}`);
     if (set.npc) {
       const npc = stageNpc(set);
-      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -269,7 +269,8 @@ function main() {
     if (set.weapon) {
       const w = weapByEdid.get(set.weapon.toLowerCase());
       if (!w || !sub(w, "MODL")) console.log(`  ${set.weapon}: ${w ? "no model" : "no such weapon"}`);
-      else weapon = stageModel(`${w.edid} [${w.plugin}]`, normPath(`meshes\\${zstring(sub(w, "MODL"))}`));
+      // "weaponModel" shows another model for it (an earlier plugin's version, say).
+      else weapon = stageModel(`${w.edid} [${w.plugin}]`, normPath(set.weaponModel ?? `meshes\\${zstring(sub(w, "MODL"))}`));
       // A drawn bow or crossbow (animation type 7 or 9) is held on the left hand's SHIELD node.
       if (w && [7, 9].includes(sub(w, "DNAM")?.[0])) weaponNode = "SHIELD";
     }
@@ -307,10 +308,13 @@ function main() {
       anim = a?.out ?? null;
       animSkeleton = sk?.out ?? null;
     }
+    // Body parts from other animations: [{ "anim", "frame"?, "root": bone }].
+    const parts = (set.parts ?? []).map((p) => ({ ...p, anim: stageFile(normPath(p.anim))?.out ?? null })).filter((p) => p.anim);
+    for (const p of set.parts ?? []) console.log(`  ${p.root} -> ${p.anim}`);
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skeleton, weapon, weaponNode, sheathed, arrow, anim, animSkeleton, legs };
+    return { nifs, head, skinTint, skeleton, weapon, weaponNode, sheathed, arrow, anim, animSkeleton, legs, parts };
   }
 
   function stageFigure(figure) {

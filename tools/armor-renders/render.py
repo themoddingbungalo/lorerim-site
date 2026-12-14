@@ -429,10 +429,17 @@ if posed:
     master = poses.import_skeleton(armor["skeleton"])
     hk = poses.import_animation(armor["animSkeleton"], armor["anim"], armor.get("animFrame"))
     legs = armor.get("legs") and poses.import_animation(armor["animSkeleton"], armor["legs"], armor.get("legsFrame"))
-    poses.retarget(master, hk, legs, armor.get("spread") or 0)
+    parts = [(poses.import_animation(armor["animSkeleton"], p["anim"], p.get("frame")), p["root"]) for p in armor.get("parts") or []]
+    poses.retarget(master, hk, legs, armor.get("spread") or 0, parts)
+    planted = armor.get("plant") and poses.plant_staff(master, armor["plant"])
+    if armor.get("light") and armor["light"].get("at"):
+        poses.palm_up(master, armor["light"].get("hand", "L"), armor["light"]["at"])
     poses.copy_pose(master, armatures)
     held, arrow = [], []
-    if armor.get("weapon"):
+    if armor.get("weapon") and planted:
+        held = poses.hang_weapon(armor["weapon"], master, debug="--debug" in argv, node=planted)
+        poses.stand_on_floor(held)
+    elif armor.get("weapon"):
         held = poses.hang_weapon(armor["weapon"], master, debug="--debug" in argv,
                               node=poses.weapon_node(master, hk, armor.get("weaponNode") or "WEAPON"))
     if armor.get("arrow"):
@@ -442,6 +449,9 @@ if posed:
     for carried in armor.get("sheathed") or []:
         held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, carried["node"]))
+    if armor.get("light") and "--no-light" not in argv:
+        held += poses.hand_light(master, armor["light"].get("hand", "L"), tuple(armor["light"].get("colour", (1.0, 0.85, 0.5))),
+                                 radius=armor["light"].get("radius", 3.0))
     meshes.extend(held + arrow)
 for side in ([] if posed else ("L", "R")):
     for arma in armatures:

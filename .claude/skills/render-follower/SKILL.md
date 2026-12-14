@@ -7,7 +7,7 @@ description: Render a LoreRim follower (or any NPC) as they appear in game, in t
 
 Followers are rendered by the same tool as the armor pictures (`tools/armor-renders/`, Blender + PyNifly, from the list's own files): their FaceGen head, default outfit and skin, posed from a frame of one of the game's animations and holding their weapons as the game does. Read the render-armor skill's "Needs" section for Blender, PyNifly and Pillow; `tools/armor-renders/README.md` (Followers) for how the pose works. This skill is how to drive it.
 
-**Pose from the game, never by hand.** The user turned down a hand-built (IK, numbers-for-angles) samurai pose as stiff, and that code was removed. Every pose comes from an `.hkx` animation in the list, ideally the follower's own.
+**Pose from the game, by hand only where no animation can.** The user turned down a whole hand-built (IK, numbers-for-angles) samurai pose as stiff. Every pose starts from an `.hkx` animation in the list, ideally the follower's own; mix in parts of other animations (`parts`, `legs`) before placing anything by hand. Only what no animation in the list does is placed by hand, one limb at a time: Megara's staff planted on the floor (`plant`) and her palm turned up for a spell (`light.at`).
 
 ## 1. Find out who they are
 
@@ -29,7 +29,8 @@ It lists the folders that target this NPC (DAR `DynamicAnimationReplacer\<plugin
 | --- | --- | --- |
 | Auri | bow drawn, aiming | `DynamicAnimationReplacer/018Auri.esp/00000D63/bow_drawheavy.hkx` (last frame), legs from `.../female/mt_idle.hkx` frame 1 |
 | Katana | combat idle | `OpenAnimationReplacer/KatanaAnims/K 1hm/1hm_idle.hkx` frame 1 |
-| Megara, Shale | combat idle | `OpenAnimationReplacer/KatanaAnims/M/1hm_idle.hkx`, `.../S/1hm_idle.hkx` |
+| Shale | combat idle | `OpenAnimationReplacer/KatanaAnims/S/1hm_idle.hkx` |
+| Megara | wizard: staff planted, healing light in her palm | `female/mt_idle.hkx` (vanilla, in the BSA), left arm from `OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mlh_idle.hkx`, plus `plant` and `light` |
 
 A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. A draw's last frame is the full draw. With nothing of their own, vanilla ones are in the BSAs (`meshes\actors\character\animations\1hm_idle.hkx`, `female\mt_idle.hkx`).
 
@@ -51,6 +52,10 @@ A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. A dra
 | `legs`, `legsFrame`, `spread` | hips and legs from another animation, turned to face the same way; `spread` degrees each leg turns out at the hip |
 | `hairTint` | scales the hair colour baked into the head (default 1) |
 | `view` | direction to the camera, `[x, y, z]`: the figure faces +Y, its right is +X |
+| `parts` | `[{ "anim", "frame"?, "root": "NPC Clavicle.L" }]`: that bone and everything under it posed as in another animation, relative to its parent (Megara's left arm from a spell idle). Bone names are Blender's: `NPC Clavicle.L`, `NPC UpperArm.R` |
+| `plant` | `{ "at": [x, y], "grip": z, "swing"? }`: the held weapon stood upright as a staff, its foot on the floor: the right hand at `at` and height `grip`, the forearm level and the wrist straight (the forearm rolls until the grip stands up), the fingers closed round it. `swing` then turns the whole arm out from the shoulder that many degrees (staff further from the face, wrist unchanged). Megara: `[13, 20]`, 84, swing 8 |
+| `weaponModel` | another model for the held weapon (a Data path): to compare an earlier plugin's version. Megara's Staff of Adrana is the Staff of Magnus in `Katana.esp`, a plain staff in LoreRim's Katana patch, and the Dragon Priest staff in `Synthesis - Gameplay Overwrite.esp`, which wins; the user chose what the game shows |
+| `light` | `{ "hand": "L", "at"?: [x, y, z], "colour"?: [r, g, b], "radius"? }`: a ball of light above that palm (a spell: the game's own hand effects are particles PyNifly can't import). With `at`, the hand is put there palm up first. Megara: `[-15, 22, 82]`, gold `[1, 0.68, 0.22]` |
 | `add` | extra ARMO editor IDs worn over the outfit |
 
 ## 4. Look from every side before choosing
@@ -63,7 +68,7 @@ node tools/armor-renders/views.mjs auri --views "0.3,1,0.08 0.9,0.6,0.08"   # co
 
 A bow lying flat or a sword out of the hand is often only visible from the side or above (`--views "1,0,0.05 0.05,0.2,1"`). Add `-- --debug` for render.py's shape list (`WEAPONSHAPE`, `HAIRTINT`, `SIZE`, `STRING pulled`).
 
-Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana, Megara and Shale `[0.3, 1, 0.08]` (from the front, a little to their left).
+Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana and Shale `[0.3, 1, 0.08]` (from the front, a little to their left), Megara `[0, 1, 0.05]` (facing the camera, asked for).
 
 ## Known problems and fixes
 
@@ -80,6 +85,10 @@ Choosing the camera: the face, the outfit and the weapon should all read. What t
 | Hair too light (black hair grey-brown) | Studio light on the game's tint strength | `hairTint: 0.5` (Katana). Don't change `TINT_SCALE` for all: it would darken Auri's copper red. Check with `views.mjs --head` |
 | Weapon floats off the hand after `legs` | Weapon node placed in absolute space | Already handled: placed off the nearest hand (or its parent node) |
 | Two animations, one timeline | Each import moves the scene frame | Already handled: `import_animation` freezes the pose and drops the action |
+| A sharp bend at the wrist holding a staff | The hand set to the grip and the arm solved to reach it | Already handled: `plant_staff` keeps the wrist straight and rolls the forearm instead |
+| Fingers torn into spikes on a `parts` limb | The main animation's bone offsets applied to the part's bones | Already handled: part bones chain from their own parents only |
+| Palm faces down after `light.at` | The palm direction's sign for that hand | `palm_frame` in `pose.py` (fixed for the left hand; check the right with `--no-light` and a side view) |
+| The light washes the arm white, or looks like a solid cream ball | Halo too big or too strong; one colour for core and halo | Core nearly white, halo saturated and fading (`hand_light`); `--no-light` renders without it to judge the hand |
 
 ## 5. Render and put it on the page
 

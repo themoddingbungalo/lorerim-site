@@ -153,7 +153,7 @@ def lower_body(hk):
     return names
 
 
-def retarget(master, hk, legs=None, spread=0):
+def retarget(master, hk, legs=None, spread=0, parts=()):
     """Pose the master like the Havok armature: each shared bone turned as the Havok bone turned (in
     world space), placed where its parent's move puts it, except where the animation moves a bone
     off its parent (the COM, and the weapon node, which a bow draw carries into the left hand).
@@ -161,7 +161,10 @@ def retarget(master, hk, legs=None, spread=0):
     With legs (a second Havok armature, playing another animation), the hips and legs come from it
     instead, turned about the vertical so the hips face where the first animation's hips face: a
     draw's upper body on a standing pair of legs. "spread" turns each leg out at the hip by that many
-    degrees, the feet kept flat, for a little gap between them."""
+    degrees, the feet kept flat, for a little gap between them.
+
+    parts are (Havok armature, root bone name) pairs: that bone and everything under it posed as in
+    another animation, relative to its parent (a spell idle's left arm on a standing body)."""
     hb = {b.name.lower(): b for b in hk.pose.bones}
     h_now = lambda b: hk.matrix_world @ b.matrix
     h_rest = lambda b: hk.matrix_world @ hk.data.bones[b.name].matrix_local
@@ -192,6 +195,19 @@ def retarget(master, hk, legs=None, spread=0):
                         turn[b.name.lower()] = out @ turn[b.name.lower()]
         lc = lb["npc com"]
         com_now = h_rest(com).translation + spin @ (l_now(lc).translation - l_rest(lc).translation)
+    from_parts = set()
+    for part, root in parts:
+        pb = {b.name.lower(): b for b in part.pose.bones}
+        p_now = lambda b: part.matrix_world @ b.matrix
+        p_rest = lambda b: part.matrix_world @ part.data.bones[b.name].matrix_local
+        p_turn = lambda b: p_now(b).to_3x3() @ p_rest(b).to_3x3().inverted()
+        top = pb[root.lower()]
+        parent = top.parent.name.lower()
+        anchor = turn[parent] @ p_turn(top.parent).inverted()
+        for b in part.pose.bones:
+            if root.lower() in [c.name.lower() for c in [b] + list(b.parent_recursive)] and b.name.lower() in turn:
+                turn[b.name.lower()] = anchor @ p_turn(b)
+                from_parts.add(b.name.lower())
 
     new = {}
     for bone in sorted(master.data.bones, key=lambda b: len(b.parent_recursive)):
@@ -204,8 +220,8 @@ def retarget(master, hk, legs=None, spread=0):
         pos = (move @ r).translation
         if h is com:
             pos = r.translation + (com_now - h_rest(h).translation) * scale
-        elif legs and bone.name.lower() in lower_body(legs):
-            pass
+        elif (legs and bone.name.lower() in lower_body(legs)) or bone.name.lower() in from_parts:
+            pass  # posed from another animation: the main one's offsets don't apply
         elif h.parent and h.parent.name.lower() in {b.name.lower() for b in master.data.bones}:
             # Off its parent by more than the parent's turn explains: take the animation's offset.
             hp = h.parent
@@ -213,7 +229,8 @@ def retarget(master, hk, legs=None, spread=0):
             off_rest = turn[hp.name.lower()] @ (h_rest(h).translation - h_rest(hp).translation)
             if (off_now - off_rest).length > 0.5:
                 mp = next(b for b in master.data.bones if b.name.lower() == hp.name.lower())
-                pos = new[mp.name].translation + off_now * scale
+                if mp.name in new:  # (the nif may nest it above its Havok parent: then keep the chain)
+                    pos = new[mp.name].translation + off_now * scale
         m = turn[bone.name.lower()].to_4x4() @ r.to_3x3().to_4x4()
         m.translation = pos
         new[bone.name] = m
@@ -273,3 +290,236 @@ def draw_string(bow_meshes, arrow_meshes, bend=12, debug=False):
     bpy.context.view_layer.update()
     if debug:
         print("STRING pulled", [round(v, 1) for v in delta], "length", round(delta.length, 1))
+
+
+# --- Placed by hand: a staff planted on the floor --------------------------------------------------
+# No animation in the list stands a staff upright on the floor, so for that one thing the right arm
+# is solved onto the staff (a two-bone reach, then the fingers closed round the shaft). The rest of
+# the body still comes from animations.
+
+def set_world(arma, pb, m):
+    pb.matrix = arma.matrix_world.inverted() @ m
+    bpy.context.view_layer.update()
+
+
+def rotate_about(arma, pb, rot, pivot):
+    """Turn a bone (and so everything under it) by a world rotation about a world point."""
+    swing = Matrix.Translation(pivot) @ rot.to_4x4() @ Matrix.Translation(-pivot)
+    set_world(arma, pb, swing @ world(arma, pb))
+
+
+def point_bone(arma, pb, child, target):
+    """Rotate pb about its head so that child's head moves onto the line toward target."""
+    head = world(arma, pb).translation
+    now = world(arma, child).translation - head
+    want = Vector(target) - head
+    if now.length < 1e-6 or want.length < 1e-6:
+        return
+    rotate_about(arma, pb, now.rotation_difference(want).to_matrix(), head)
+
+
+def two_bone(arma, upper, lower, end, target, pole):
+    """Place end's head on target by bending upper and lower, the middle joint toward pole."""
+    s = world(arma, upper).translation
+    e = world(arma, lower).translation
+    w = world(arma, end).translation
+    a, b = (e - s).length, (w - e).length
+    to = Vector(target) - s
+    d = min(to.length, (a + b) * 0.999)
+    axis = to.normalized()
+    cos_a = max(-1.0, min(1.0, (a * a + d * d - b * b) / (2 * a * d)))
+    side = Vector(pole) - axis * axis.dot(Vector(pole))
+    side = side.normalized() if side.length > 1e-6 else axis.orthogonal().normalized()
+    elbow = s + a * (cos_a * axis + math.sqrt(1 - cos_a * cos_a) * side)
+    point_bone(arma, upper, lower, elbow)
+    point_bone(arma, lower, end, s + axis * d)
+
+
+def close_hand(master, side, grip, radius):
+    """Bend each finger joint (not the thumb) about the knuckle line until the next joint rests on
+    the grip: a cylinder of the given radius along the grip frame's Y axis."""
+    pb = master.pose.bones
+    origin, axis = grip.translation, (grip.to_3x3() @ Vector((0, 1, 0))).normalized()
+
+    def off_grip(p):
+        v = p - origin
+        return abs((v - axis * axis.dot(v)).length - radius)
+
+    knuckle = lambda f: pb.get(f"NPC Finger{f}0.{side}")
+    if not knuckle(1) or not knuckle(4):
+        return
+    for finger in (1, 2, 3, 4):
+        chain = [b for b in (pb.get(f"NPC Finger{finger}{k}.{side}") for k in range(3)) if b]
+        for i, bone in enumerate(chain):
+            lateral = (world(master, knuckle(1)).translation - world(master, knuckle(4)).translation).normalized()
+            head = world(master, bone).translation
+            if i + 1 < len(chain):
+                tip = world(master, chain[i + 1]).translation
+            else:
+                prev = world(master, chain[i - 1]).translation if i else head
+                tip = head + (head - prev) * 0.8
+            best, best_cost = 0, None
+            for deg in range(-100, 101, 5):
+                p = (Matrix.Rotation(math.radians(deg), 3, lateral) @ (tip - head)) + head
+                cost = off_grip(p) + abs(deg) * 0.002
+                if best_cost is None or cost < best_cost:
+                    best, best_cost = deg, cost
+            if best:
+                rotate_about(master, bone, Matrix.Rotation(math.radians(best), 3, lateral), head)
+
+
+def plant_staff(master, spec):
+    """Hold the weapon upright as a staff: the right hand at spec["at"] ([x, y], in front of the
+    figure) and height spec["grip"], the forearm level and the wrist straight (the hand carries on
+    from the forearm as at rest), the forearm rolled about its own axis until the grip stands upright,
+    then the arm swung out spec["swing"] degrees about the shoulder.
+    Returns the WEAPON node's frame, made exactly upright, to hang the staff on."""
+    pb = master.pose.bones
+    upper, fore, hand = pb["NPC UpperArm.R"], pb["NPC Forearm.R"], pb["NPC Hand.R"]
+    shoulder = world(master, upper).translation
+    a = (world(master, fore).translation - shoulder).length
+    b = (world(master, hand).translation - world(master, fore).translation).length
+    x, y = spec["at"]
+    target = Vector((x, y, spec.get("grip", 90)))
+    # The elbow level with the hand, behind it: E = target - b * u, u level, |E - shoulder| = a.
+    best = None
+    for deg in range(0, 360, 2):
+        u = Vector((math.sin(math.radians(deg)), math.cos(math.radians(deg)), 0))
+        if u.y < 0.2:  # the forearm points forward, not back past the body
+            continue
+        elbow = target - u * b
+        miss = abs((elbow - shoulder).length - a)
+        if best is None or miss < best[0]:
+            best = (miss, elbow)
+    elbow = best[1]
+    point_bone(master, upper, fore, elbow)
+    point_bone(master, fore, hand, target)
+    # A straight wrist: the hand turned with the forearm exactly as it is at rest.
+    rest = lambda bone: master.matrix_world @ master.data.bones[bone.name].matrix_local
+    straight = world(master, fore) @ rest(fore).inverted() @ rest(hand)
+    straight.translation = world(master, hand).translation
+    set_world(master, hand, straight)
+    # Roll the forearm about its axis until the grip (the WEAPON node's Y) is as upright as it gets.
+    axis = (world(master, hand).translation - world(master, fore).translation).normalized()
+    pivot = world(master, fore).translation
+    up = Vector((0, 0, 1))
+    tilt = lambda: (world(master, pb["WEAPON"]).to_3x3() @ Vector((0, 1, 0))).angle(up)
+    best = (tilt(), 0)
+    for deg in range(5, 360, 5):
+        rotate_about(master, fore, Matrix.Rotation(math.radians(5), 3, axis), pivot)
+        best = min(best, (tilt(), deg))
+    rotate_about(master, fore, Matrix.Rotation(math.radians(best[1] - 355), 3, axis), pivot)
+    # "swing": the whole arm turned out from the shoulder about the vertical, so the forearm stays
+    # level, the wrist straight and the staff upright, only further from the body.
+    if spec.get("swing"):
+        rotate_about(master, upper, Matrix.Rotation(math.radians(-spec["swing"]), 3, "Z"), shoulder)
+    node = world(master, pb["WEAPON"])
+    close_hand(master, "R", node, spec.get("radius", 1.6))
+    # The staff itself stands exactly upright through the grip.
+    yaxis = up
+    xaxis = (node.to_3x3() @ Vector((1, 0, 0)))
+    xaxis = (xaxis - yaxis * xaxis.dot(yaxis)).normalized()
+    upright = Matrix((xaxis, yaxis, xaxis.cross(yaxis))).transposed().to_4x4()
+    upright.translation = node.translation
+    return upright
+
+
+def stand_on_floor(meshes, floor=0.0):
+    """Slide a weapon's objects up or down so its lowest point is on the floor (a staff's foot)."""
+    deps = bpy.context.evaluated_depsgraph_get()
+    low = min((o.evaluated_get(deps).matrix_world @ v.co).z for o in meshes for v in o.evaluated_get(deps).data.vertices)
+    def root(o):
+        while o.parent:
+            o = o.parent
+        return o
+    roots = {root(o) for o in meshes}
+    for r in roots:
+        r.matrix_world = Matrix.Translation((0, 0, floor - low)) @ r.matrix_world
+    bpy.context.view_layer.update()
+
+
+# --- A spell in the hand: a ball of light ---------------------------------------------------------
+# The game draws a hand spell as particles, which PyNifly doesn't import: this is drawn instead, a
+# glowing core in a soft halo with a light of its colour, above the palm.
+
+def hand_light(master, side, colour=(1.0, 0.85, 0.5), radius=3.0, lift=6.0, energy=3000):
+    centre, normal, _ = palm_frame(master, side)
+    at = centre + normal * lift
+    out = []
+    core = tuple(0.45 * c + 0.55 for c in colour)  # the heart of the light, nearly white
+    for name, size, strength, soft, tint in (("orb", radius, 10.0, False, core), ("halo", radius * 2.3, 1.6, True, colour)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=size, location=at, segments=48, ring_count=24)
+        obj = bpy.context.active_object
+        obj.name = name
+        bpy.ops.object.shade_smooth()
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        nodes, links = mat.node_tree.nodes, mat.node_tree.links
+        nodes.clear()
+        emit = nodes.new("ShaderNodeEmission")
+        emit.inputs["Color"].default_value = (*tint, 1)
+        emit.inputs["Strength"].default_value = strength
+        result = nodes.new("ShaderNodeOutputMaterial")
+        if soft:
+            # Bright where the halo faces the camera, fading to nothing at its rim.
+            weight = nodes.new("ShaderNodeLayerWeight")
+            weight.inputs["Blend"].default_value = 0.5
+            fade = nodes.new("ShaderNodeMath")
+            fade.operation = "POWER"
+            invert = nodes.new("ShaderNodeMath")
+            invert.operation = "SUBTRACT"
+            invert.inputs[0].default_value = 1.0
+            links.new(weight.outputs["Facing"], invert.inputs[1])
+            links.new(invert.outputs[0], fade.inputs[0])
+            fade.inputs[1].default_value = 2.5
+            clear = nodes.new("ShaderNodeBsdfTransparent")
+            mix = nodes.new("ShaderNodeMixShader")
+            links.new(fade.outputs[0], mix.inputs["Fac"])
+            links.new(clear.outputs[0], mix.inputs[1])
+            links.new(emit.outputs[0], mix.inputs[2])
+            links.new(mix.outputs[0], result.inputs["Surface"])
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
+            else:
+                mat.blend_method = "BLEND"
+        else:
+            links.new(emit.outputs[0], result.inputs["Surface"])
+        obj.data.materials.append(mat)
+        out.append(obj)
+    light = bpy.data.lights.new("spell", "POINT")
+    light.color = colour
+    light.energy = energy
+    light.shadow_soft_size = radius
+    lamp = bpy.data.objects.new("spell", light)
+    lamp.location = at
+    bpy.context.scene.collection.objects.link(lamp)
+    return out
+
+
+def palm_frame(master, side):
+    """The hand's palm: its centre, the direction out of the palm (forward x index-to-little), and
+    the direction the fingers point."""
+    pb = master.pose.bones
+    hand = world(master, pb[f"NPC Hand.{side}"]).translation
+    knuckles = [world(master, pb[f"NPC Finger{f}0.{side}"]).translation for f in (1, 2, 3, 4) if pb.get(f"NPC Finger{f}0.{side}")]
+    mid = sum(knuckles, Vector()) / len(knuckles)
+    fingers = (mid - hand).normalized()
+    across = (knuckles[0] - knuckles[-1]).normalized()
+    out = fingers.cross(across).normalized()
+    if side == "R":
+        out = -out
+    return (hand + mid) / 2, out, fingers
+
+
+def palm_up(master, side, at, elbow=(-1, -0.3, -1), reach=(0.3, 1, 0)):
+    """Put a hand at a point, palm up, the fingers pointing along reach: a hand offering a spell."""
+    pb = master.pose.bones
+    hand = pb[f"NPC Hand.{side}"]
+    two_bone(master, pb[f"NPC UpperArm.{side}"], pb[f"NPC Forearm.{side}"], hand, Vector(at), elbow)
+    _, out, fingers = palm_frame(master, side)
+    want_out = Vector((0, 0, 1))
+    want_fingers = Vector(reach)
+    want_fingers = (want_fingers - want_out * want_fingers.dot(want_out)).normalized()
+    have = Matrix((fingers, out, fingers.cross(out))).transposed()
+    want = Matrix((want_fingers, want_out, want_fingers.cross(want_out))).transposed()
+    rotate_about(master, hand, want @ have.inverted(), world(master, hand).translation)
