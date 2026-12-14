@@ -148,7 +148,9 @@ def apply_hair_tint(obj):
         shader = getattr(mat, "pyn_shader", None) if mat else None
         if not mat or not mat.use_nodes or not shader or getattr(shader, "Shader_Type", "") != "Hair_Tint":
             continue
-        tint = [min(1.0, c * TINT_SCALE) for c in shader.hairTintColor]
+        # A set's "hairTint" scales it further, where the studio light shows a dark tint lighter than
+        # the game does (Katana's black hair comes out grey-brown at the game's strength).
+        tint = [min(1.0, c * TINT_SCALE * (armor.get("hairTint") or 1.0)) for c in shader.hairTintColor]
         if all(c >= 0.999 for c in tint):
             continue
         tree = mat.node_tree
