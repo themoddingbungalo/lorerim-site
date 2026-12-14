@@ -8,6 +8,9 @@ shapes textured as bare skin are hidden, and the camera is fitted to what is lef
 """
 import json
 import math
+import os
+
+import numpy as np
 import sys
 
 import addon_utils
@@ -21,6 +24,8 @@ with open(manifest_path, encoding="utf-8") as f:
 armor = next(s for s in manifest["sets"] if s["id"] == set_id)
 # An item rather than worn armor (a doll): rendered as modelled, no mannequin head.
 static = bool(armor.get("static"))
+# A character (stage.mjs "npc"): their own FaceGen head and real skin, not the mannequin.
+npc = bool(armor.get("npc"))
 
 addon_utils.enable("io_scene_nifly", default_set=True, persistent=False)
 
@@ -107,25 +112,266 @@ for obj in meshes:
     paths = texture_paths(obj)
     if not paths:
         obj.hide_render = True
-    elif any("\\actors\\character\\" in p for p in paths):
+    elif not npc and any("\\actors\\character\\" in p for p in paths):
         to_mannequin(obj)
 
 # The mannequin wears the vanilla male head, as in game: open helmets and crowns otherwise float
 # over an empty collar (Dark Seducer, Akaviri, Ancient Falmer). A piece in the Head slot (Dwarven's
 # face mask, Chitin's wrap) replaces the head in game, and the head would poke through it here.
 covers_head = (armor.get("coversHead") or [False] * len(armor["figures"]))[figure]
-if manifest.get("head") and not covers_head and not static:
+head_nif = armor.get("head") if npc else manifest.get("head")
+if head_nif and not covers_head and not static:
     before = set(scene.objects)
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = None
-    bpy.ops.import_scene.pynifly(filepath=manifest["head"], rotate_bones_pretty=True, import_collisions=False,
+    bpy.ops.import_scene.pynifly(filepath=head_nif, rotate_bones_pretty=True, import_collisions=False,
                                  import_tris=False, import_animations=False)
     for obj in set(scene.objects) - before:
         if obj.type == "MESH":
-            to_mannequin(obj)
+            if not npc:
+                to_mannequin(obj)
             meshes.append(obj)
         elif obj.type == "ARMATURE":
             armatures.append(obj)
+
+# Hair and brows are drawn from grey textures that the game tints with the character's hair colour,
+# baked into the FaceGen head as the shader's hairTintColor. PyNifly reads it but doesn't draw it, so
+# it's added here as the game does it: the tint, doubled, weighted by the vertex colour's green
+# (lerp(1, tint, green)), multiplied into the texture. The game works on gamma-space colours and
+# Blender in linear light, so the weighted tint is raised to the power 2.2 before it is applied.
+TINT_SCALE = 2.0
+
+
+def apply_hair_tint(obj):
+    for slot in obj.material_slots:
+        mat = slot.material
+        shader = getattr(mat, "pyn_shader", None) if mat else None
+        if not mat or not mat.use_nodes or not shader or getattr(shader, "Shader_Type", "") != "Hair_Tint":
+            continue
+        tint = [min(1.0, c * TINT_SCALE) for c in shader.hairTintColor]
+        if all(c >= 0.999 for c in tint):
+            continue
+        tree = mat.node_tree
+        link = next((l for l in tree.links if l.from_node.name == "Diffuse_Texture" and l.from_socket.name == "Color"
+                     and l.to_socket.name == "Diffuse"), None)
+        if not link:
+            continue
+        # lerp(white, tint, vertex green), in gamma space
+        weight = tree.nodes.new("ShaderNodeMix")
+        weight.data_type = "RGBA"
+        weight.inputs[6].default_value = (1, 1, 1, 1)
+        weight.inputs[7].default_value = (*tint, 1.0)
+        colours = obj.data.color_attributes
+        if len(colours):
+            vc = tree.nodes.new("ShaderNodeVertexColor")
+            vc.layer_name = colours[0].name
+            split = tree.nodes.new("ShaderNodeSeparateColor")
+            tree.links.new(vc.outputs["Color"], split.inputs["Color"])
+            tree.links.new(split.outputs["Green"], weight.inputs["Factor"])
+        else:
+            weight.inputs["Factor"].default_value = 1.0
+        linear = tree.nodes.new("ShaderNodeGamma")
+        linear.inputs["Gamma"].default_value = 2.2
+        tree.links.new(weight.outputs[2], linear.inputs["Color"])
+        mix = tree.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        to = link.to_socket
+        tree.links.remove(link)
+        tree.links.new(tree.nodes["Diffuse_Texture"].outputs["Color"], mix.inputs[6])
+        tree.links.new(linear.outputs["Color"], mix.inputs[7])
+        tree.links.new(mix.outputs[2], to)
+        if "--debug" in argv:
+            print("HAIRTINT", obj.name, [round(c, 3) for c in tint], "vertex colours" if len(colours) else "no vertex colours")
+
+
+# Skin colour. The face is tinted by its FaceGen tint map (the texture set's FacegenDetail slot, which
+# PyNifly doesn't wire), the body by the character's skin colour (passed from the NPC record). The
+# game blends both the same way, in gamma space: base * base + 2 * tint * base * (1 - base), so a
+# tint of 0.5 leaves the base as it is.
+def soft_light(mat, tint_texture=None, tint_colour=None, gain=None):
+    tree = mat.node_tree
+    link = next((l for l in tree.links if l.from_node.name == "Diffuse_Texture" and l.from_socket.name == "Color"
+                 and l.to_socket.name == "Diffuse"), None)
+    if not link:
+        return False
+    nodes, links = tree.nodes, tree.links
+    def node(kind, **inputs):
+        n = nodes.new(kind)
+        for k, v in inputs.items():
+            n.inputs[k].default_value = v
+        return n
+    def vmath(op, a, b):
+        n = nodes.new("ShaderNodeVectorMath")
+        n.operation = op
+        for i, x in enumerate((a, b)):
+            if isinstance(x, tuple):
+                n.inputs[i].default_value = x
+            else:
+                links.new(x, n.inputs[i])
+        return n.outputs[0]
+    to = link.to_socket
+    base_gamma = node("ShaderNodeGamma", Gamma=1 / 2.2)
+    links.new(tree.nodes["Diffuse_Texture"].outputs["Color"], base_gamma.inputs["Color"])
+    b = base_gamma.outputs["Color"]
+    if tint_texture:
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(tint_texture, check_existing=True)
+        tex.image.colorspace_settings.name = "Non-Color"  # the game reads it as is
+        uv = tree.nodes.get("UV_Converter")
+        if uv:
+            links.new(uv.outputs["Vector"], tex.inputs["Vector"])
+        t = tex.outputs["Color"]
+    else:
+        t = tuple(tint_colour)
+    bb = vmath("MULTIPLY", b, b)
+    tb = vmath("MULTIPLY", t, b)
+    rest = vmath("SUBTRACT", (1.0, 1.0, 1.0), b)
+    mix = vmath("MULTIPLY", vmath("MULTIPLY", tb, rest), (2.0, 2.0, 2.0))
+    out = vmath("ADD", bb, mix)
+    if gain:
+        out = vmath("MULTIPLY", out, tuple(gain))
+    linear = node("ShaderNodeGamma", Gamma=2.2)
+    links.new(out, linear.inputs["Color"])
+    links.remove(link)
+    links.new(linear.outputs["Color"], to)
+    return True
+
+
+def skin_materials(kind):
+    for obj in meshes:
+        for slot in obj.material_slots:
+            mat = slot.material
+            shader = getattr(mat, "pyn_shader", None) if mat else None
+            if shader and getattr(shader, "Shader_Type", "") == kind and mat.use_nodes and "Diffuse_Texture" in mat.node_tree.nodes:
+                yield mat
+
+
+def face_tint_path(mat):
+    path = mat.get("BSShaderTextureSet_FacegenDetail")
+    path = path and os.path.join(manifest["dataDir"], path.lower())
+    return path if path and os.path.exists(path) else None
+
+
+def image_array(image):
+    """An image's pixels as the file stores them (gamma space), rows from the bottom, like UVs."""
+    a = np.empty(len(image.pixels), dtype=np.float32)
+    image.pixels.foreach_get(a)
+    return a.reshape(image.size[1], image.size[0], 4)[:, :, :3]
+
+
+def sample(arr, uvs):
+    h, w = arr.shape[:2]
+    u = np.clip(((uvs[:, 0] % 1.0) * (w - 1)).astype(int), 0, w - 1)
+    v = np.clip(((uvs[:, 1] % 1.0) * (h - 1)).astype(int), 0, h - 1)
+    return arr[v, u]
+
+
+def seam_uvs(obj, keep):
+    """UVs of the vertices of obj whose world position passes keep(p)."""
+    mw = obj.matrix_world
+    verts = {i for i, v in enumerate(obj.data.vertices) if keep(mw @ v.co)}
+    layer = obj.data.uv_layers.active
+    if not layer or not verts:
+        return np.empty((0, 2))
+    return np.array([layer.data[l.index].uv[:] for l in obj.data.loops if l.vertex_index in verts])
+
+
+def soft(b, t):
+    return b * b + 2 * t * b * (1 - b)
+
+
+def body_tint():
+    """The body's tint and a gain that brings it to the face's colour where they meet. The game tints
+    the body with the NPC's skin colour (QNAM) and the head with its tint map, but the two textures
+    differ, so they met at a line at the neck. The colour is compared at the seam (the bottom ring of
+    the head and the body's skin at the same height) after tinting, and the body is scaled to match."""
+    tint = armor.get("skinTint")
+    face = next(((o, m) for o in meshes for m in [s.material for s in o.material_slots]
+                 if m in set(skin_materials("Face_Tint")) and face_tint_path(m)), None)
+    bodies = [(o, m) for o in meshes if not o.hide_render for m in [s.material for s in o.material_slots]
+              if m in set(skin_materials("Skin_Tint"))]
+    if not face or not bodies:
+        return tint, None
+    head, face_mat = face
+    tint_img = bpy.data.images.load(face_tint_path(face_mat), check_existing=True)
+    tint_img.colorspace_settings.name = "Non-Color"
+    pts = np.array([(head.matrix_world @ v.co)[:] for v in head.data.vertices])
+    bottom = pts[:, 2].min()
+    ring = pts[pts[:, 2] < bottom + 2.0]
+    (x0, y0), (x1, y1) = ring[:, :2].min(0) - 2.0, ring[:, :2].max(0) + 2.0
+    near = lambda p, lo, hi: lo <= p.z <= hi and x0 <= p.x <= x1 and y0 <= p.y <= y1
+    head_uv = seam_uvs(head, lambda p: near(p, bottom - 1.0, bottom + 2.5))
+    face_px = soft(sample(image_array(face_mat.node_tree.nodes["Diffuse_Texture"].image), head_uv),
+                   sample(image_array(tint_img), head_uv))
+    if not tint:
+        tint = list(np.median(sample(image_array(tint_img), head_uv), axis=0))
+    body_px = []
+    for obj, mat in bodies:
+        uv = seam_uvs(obj, lambda p: near(p, bottom - 4.0, bottom + 1.0))
+        if len(uv):
+            body_px.append(soft(sample(image_array(mat.node_tree.nodes["Diffuse_Texture"].image), uv), np.array(tint)))
+    if not len(face_px) or not body_px:
+        return tint, None
+    face_out = np.median(face_px, axis=0)
+    body_out = np.median(np.concatenate(body_px), axis=0)
+    gain = [float(f / max(b, 1e-4)) for f, b in zip(face_out, body_out)]
+    if "--debug" in argv:
+        print("SKINMATCH seam", len(face_px), len(body_px[0]), "face", np.round(face_out, 3), "body", np.round(body_out, 3), "gain", np.round(gain, 3))
+    return tint, gain
+
+
+def apply_skin_tint(obj, body, gain):
+    for slot in obj.material_slots:
+        mat = slot.material
+        shader = getattr(mat, "pyn_shader", None) if mat else None
+        if not mat or not mat.use_nodes or not shader:
+            continue
+        kind = getattr(shader, "Shader_Type", "")
+        if kind == "Face_Tint" and mat.get("BSShaderTextureSet_FacegenDetail"):
+            path = os.path.join(manifest["dataDir"], mat["BSShaderTextureSet_FacegenDetail"].lower())
+            if os.path.exists(path) and soft_light(mat, tint_texture=path) and "--debug" in argv:
+                print("FACETINT", obj.name, path)
+        elif kind == "Skin_Tint" and body:
+            if soft_light(mat, tint_colour=body, gain=gain) and "--debug" in argv:
+                print("SKINTINT", obj.name, [round(c, 3) for c in body])
+
+
+def shade_like_face():
+    """Draw bare skin with the face's shader group and its specular, so the body is lit like the head
+    (PyNifly gives the body its default group and a stronger specular, which drew the neck seam)."""
+    face = next((m for m in skin_materials("Face_Tint")), None)
+    group = face and next((n for n in face.node_tree.nodes if n.type == "GROUP" and n.node_tree.name.startswith("SkyrimShader:Face")), None)
+    if not group:
+        return
+    for mat in skin_materials("Skin_Tint"):
+        node = next((n for n in mat.node_tree.nodes if n.type == "GROUP" and n.node_tree.name.startswith("SkyrimShader:")), None)
+        if not node or node.node_tree == group.node_tree:
+            continue
+        links = [(l.from_socket, l.to_socket.name) for l in mat.node_tree.links if l.to_node == node]
+        outs = [(l.from_socket.name, l.to_socket) for l in mat.node_tree.links if l.from_node == node]
+        values = {i.name: i.default_value for i in node.inputs if hasattr(i, "default_value") and not i.is_linked}
+        node.node_tree = group.node_tree
+        for name in ("Specular Str", "Glossiness"):
+            if name in group.inputs and name in node.inputs:
+                node.inputs[name].default_value = group.inputs[name].default_value
+        for frm, name in links:
+            if name in node.inputs:
+                mat.node_tree.links.new(frm, node.inputs[name])
+        for name, to in outs:
+            if name in node.outputs:
+                mat.node_tree.links.new(node.outputs[name], to)
+        if "--debug" in argv:
+            print("FACESHADER", mat.name)
+
+
+if npc:
+    shade_like_face()
+    body, gain = body_tint()
+    for obj in meshes:
+        apply_hair_tint(obj)
+        apply_skin_tint(obj, body, gain)
 
 # A piece whose skinning doesn't agree with the armature PyNifly builds for it (Nightingale's boots
 # are drawn crossed) would be pulled out of place. Unposed, the skin must reproduce the mesh as
@@ -174,7 +420,25 @@ def find(arma, name):
 
 bpy.context.view_layer.update()
 swings = {}
-for side in ("L", "R"):
+posed = bool(npc and armor.get("anim") and armor.get("skeleton"))
+if posed:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pose as poses
+    master = poses.import_skeleton(armor["skeleton"])
+    hk = poses.import_animation(armor["animSkeleton"], armor["anim"], armor.get("animFrame"))
+    legs = armor.get("legs") and poses.import_animation(armor["animSkeleton"], armor["legs"], armor.get("legsFrame"))
+    poses.retarget(master, hk, legs)
+    poses.copy_pose(master, armatures)
+    held, arrow = [], []
+    if armor.get("weapon"):
+        held = poses.hang_weapon(armor["weapon"], master, debug="--debug" in argv,
+                              node=poses.weapon_node(master, hk, armor.get("weaponNode") or "WEAPON"))
+    if armor.get("arrow"):
+        arrow = poses.hang_weapon(armor["arrow"], master, debug="--debug" in argv,
+                                  node=poses.weapon_node(master, hk, "WEAPON"))
+        poses.draw_string(held, arrow, debug="--debug" in argv)
+    meshes.extend(held + arrow)
+for side in ([] if posed else ("L", "R")):
     for arma in armatures:
         upper, fore = find(arma, f"NPC UpperArm.{side}"), find(arma, f"NPC Forearm.{side}")
         if upper and fore:
@@ -222,6 +486,8 @@ size = hi - lo
 # Skyrim actors face +Y. A three-quarter view from the front left; an item may look down on itself
 # instead ("view": the direction to the camera), as a plate of food is best seen from above.
 view = Vector(armor.get("view") or (-0.45, 1.0, 0.08)).normalized()
+if "--view" in argv:  # a debugging camera: --view x,y,z
+    view = Vector([float(v) for v in argv[argv.index("--view") + 1].split(",")]).normalized()
 cam_data = bpy.data.cameras.new("cam")
 cam_data.lens = 85
 cam = bpy.data.objects.new("cam", cam_data)

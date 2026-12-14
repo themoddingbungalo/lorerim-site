@@ -36,7 +36,7 @@ Step through a magical mirror into a cursed frozen realm. Explore labyrinths, so
 
 ## Auri
 
-![Auri](/img/guides/followers-5.webp)
+![Auri](/img/guides/followers/auri.webp "figure")
 
 Auri is a female Bosmer archer with over 1,000 lines of dialogue, featuring interactions, scenes, and banter with other followers. Auri also has an approval system, allowing her to open up about herself and her past as you build your relationship.
 

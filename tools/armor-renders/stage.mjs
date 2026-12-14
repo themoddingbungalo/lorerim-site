@@ -9,6 +9,11 @@
  * --sets names another list (default sets.json). Its entries may be objects instead of armor:
  * `{ "id", "name", "item": "<MISC/ALCH/INGR editor ID>", "rotate"?, "view"? }` stages that item's
  * world model, rendered as is (see render.py for rotate and view).
+ * `{ "id", "name", "npc": "<NPC_ editor ID>", "add"?: [ARMO editor IDs] }` stages a character as they
+ * appear in game: their face (the FaceGen head the list ships for them), their default outfit on
+ * their race and sex, and `add` (gear from their inventory, or chosen for them) on top. With
+ * `"anim"` (a .hkx under Data, `"frame"`?), `"weapon"` (WEAP), `"arrow"` (AMMO) and `"view"`, they
+ * are posed as in that animation, holding the weapon (see README.md, Followers).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -87,11 +92,15 @@ function main() {
   console.log(`Install: ${install.installDir} (profile ${install.profile}, ${install.plugins.length} plugins)`);
 
   let t = Date.now();
-  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", ...ITEM_TYPES]);
+  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", "NPC_", "OTFT", "RACE", "WEAP", "AMMO", "PROJ", ...ITEM_TYPES]);
   console.log(`Read ${records.size} ARMO/ARMA/item records in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   const armoByEdid = new Map();
   const itemByEdid = new Map();
+  const npcByEdid = new Map();
+  const weapByEdid = new Map();
   for (const r of records.values()) {
+    if (r.type === "NPC_" && r.edid) npcByEdid.set(r.edid.toLowerCase(), r);
+    if ((r.type === "WEAP" || r.type === "AMMO") && r.edid) weapByEdid.set(r.edid.toLowerCase(), r);
     if (r.type === "ARMO" && r.edid) armoByEdid.set(r.edid.toLowerCase(), r);
     if (ITEM_TYPES.includes(r.type) && r.edid) itemByEdid.set(r.edid.toLowerCase(), r);
   }
@@ -119,6 +128,11 @@ function main() {
   t = Date.now();
   for (const set of sets) {
     console.log(`\n${set.name}`);
+    if (set.npc) {
+      const npc = stageNpc(set);
+      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      continue;
+    }
     if (set.item) {
       const nifs = stageItem(set.item);
       manifest.sets.push({ id: set.id, name: set.name, static: true, rotate: set.rotate ?? null, view: set.view ?? null, same: set.same ?? null, figures: nifs.length ? [nifs] : [] });
@@ -152,6 +166,138 @@ function main() {
     const missing = nifTextures(nif.bytes).filter((tex) => !stageFile(tex));
     if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
     return [nif.out];
+  }
+
+  /** A worn model and its textures; null if it isn't there. */
+  function stageModel(label, model) {
+    const nif = stageFile(model);
+    if (!nif) {
+      console.log(`  ${label}: ${model} not found`);
+      return null;
+    }
+    console.log(`  ${label} -> ${model}\n      from ${nif.source}`);
+    const missing = nifTextures(nif.bytes).filter((tex) => !stageFile(tex));
+    if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
+    return nif.out;
+  }
+
+  /**
+   * A character: FaceGen head, then each piece of the default outfit (and `add`) on their race and
+   * sex, then the race's skin for any body part the outfit leaves bare.
+   */
+  function stageNpc(set) {
+    const npc = npcByEdid.get(set.npc.toLowerCase());
+    if (!npc) {
+      console.log(`  ${set.npc}: no such NPC`);
+      return null;
+    }
+    const get = (r, type) => (sub(r, type) ? records.get(refIdentity(r, sub(r, type).readUInt32LE(0))) : null);
+    const female = ((sub(npc, "ACBS")?.readUInt32LE(0) ?? 0) & 1) === 1;
+    const race = get(npc, "RNAM");
+    const heavy = (sub(npc, "NAM7")?.readFloatLE(0) ?? 50) >= 50;
+    console.log(`  ${npc.edid} [${npc.plugin}]: ${female ? "female" : "male"} ${race?.edid}`);
+    // The worn model for this race (or one it may borrow: the default race) and sex.
+    const addonFor = (armo) => {
+      const addons = subsOf(armo, "MODL").filter((d) => d.length === 4).map((d) => records.get(refIdentity(armo, d.readUInt32LE(0)))).filter(Boolean);
+      const races = (a) => [
+        ...(sub(a, "RNAM") ? [refIdentity(a, sub(a, "RNAM").readUInt32LE(0))] : []),
+        ...subsOf(a, "MODL").filter((d) => d.length === 4).map((d) => refIdentity(a, d.readUInt32LE(0))),
+      ];
+      const model = (a) => sub(a, female ? "MOD3" : "MOD2") ?? sub(a, "MOD2");
+      return (addons.find((a) => races(a).includes(race?.identity) && model(a)) ??
+        addons.find((a) => races(a).some((x) => HUMAN_RACES.has(x)) && model(a))) && {
+        arma: addons.find((a) => races(a).includes(race?.identity) && model(a)) ?? addons.find((a) => races(a).some((x) => HUMAN_RACES.has(x)) && model(a)),
+        model,
+      };
+    };
+    const nifs = [];
+    let slots = 0;
+    const wear = (armo) => {
+      const found = addonFor(armo);
+      if (!found) {
+        console.log(`  ${armo.edid}: no worn model for this race`);
+        return;
+      }
+      const path = normPath(`meshes\\${zstring(found.model(found.arma))}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif");
+      const out = stageModel(`${armo.edid} [${armo.plugin}]`, path);
+      if (out) {
+        nifs.push(out);
+        slots |= sub(armo, "BOD2")?.readUInt32LE(0) ?? 0;
+      }
+    };
+    const outfit = get(npc, "DOFT");
+    const pieces = outfit ? subsOf(outfit, "INAM").flatMap((d) => Array.from({ length: d.length / 4 }, (_, i) => records.get(refIdentity(outfit, d.readUInt32LE(i * 4))))) : [];
+    for (const extra of set.add ?? []) pieces.push(armoByEdid.get(extra.toLowerCase()) ?? console.log(`  ${extra}: no such armor`));
+    for (const armo of pieces) if (armo?.type === "ARMO") wear(armo);
+    // Skin (the NPC's own, else the race's) for the body, hands and feet the outfit doesn't cover.
+    const skin = get(npc, "WNAM") ?? (race && get(race, "WNAM"));
+    if (skin) {
+      for (const d of subsOf(skin, "MODL").filter((x) => x.length === 4)) {
+        const arma = records.get(refIdentity(skin, d.readUInt32LE(0)));
+        const covers = sub(arma, "BOD2")?.readUInt32LE(0) ?? 0;
+        const races = [...(sub(arma, "RNAM") ? [refIdentity(arma, sub(arma, "RNAM").readUInt32LE(0))] : [])];
+        if (!arma || covers & slots || !races.includes(race?.identity)) continue;
+        const m = sub(arma, female ? "MOD3" : "MOD2");
+        if (!m) continue;
+        const out = stageModel(`skin ${arma.edid}`, normPath(`meshes\\${zstring(m)}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif"));
+        if (out) nifs.push(out);
+        slots |= covers;
+      }
+    }
+    // The head as the game shows it: FaceGen geometry baked by the creation kit, under the plugin that defines the NPC.
+    const [plugin, hex] = npc.identity.split("|");
+    const head = stageModel("face", normPath(`meshes\\actors\\character\\facegendata\\facegeom\\${plugin}\\${hex.padStart(8, "0").toUpperCase()}.nif`));
+    stageFile(normPath(`textures\\actors\\character\\facegendata\\facetint\\${plugin}\\${hex.padStart(8, "0").toUpperCase()}.dds`));
+    // Skin colour (QNAM, 0-1 RGB): the game tints the body's skin with it.
+    const q = sub(npc, "QNAM");
+    const skinTint = q ? [0, 4, 8].map((o) => q.readFloatLE(o)) : null;
+    // For a pose: the race's skeleton for this sex (ANAM after MNAM or FNAM), and the weapon's model.
+    let skeleton = null;
+    if (set.anim && race) {
+      let mode = null;
+      for (const x of race.subs) {
+        if (x.type === "MNAM") mode = "male";
+        else if (x.type === "FNAM") mode = "female";
+        else if (x.type === "ANAM" && mode === (female ? "female" : "male")) {
+          skeleton = stageModel("skeleton", normPath(`meshes\\${zstring(x.data)}`));
+          break;
+        }
+      }
+    }
+    let weapon = null;
+    let weaponNode = "WEAPON";
+    if (set.weapon) {
+      const w = weapByEdid.get(set.weapon.toLowerCase());
+      if (!w || !sub(w, "MODL")) console.log(`  ${set.weapon}: ${w ? "no model" : "no such weapon"}`);
+      else weapon = stageModel(`${w.edid} [${w.plugin}]`, normPath(`meshes\\${zstring(sub(w, "MODL"))}`));
+      // A drawn bow or crossbow (animation type 7 or 9) is held on the left hand's SHIELD node.
+      if (w && [7, 9].includes(sub(w, "DNAM")?.[0])) weaponNode = "SHIELD";
+    }
+    // An arrow (AMMO editor ID) on the WEAPON node, where a bow draw carries it. The nocked arrow is
+    // the projectile's model (the AMMO's own model is the quiver).
+    let arrow = null;
+    if (set.arrow) {
+      const a = weapByEdid.get(set.arrow.toLowerCase());
+      const proj = a && sub(a, "DATA") && records.get(refIdentity(a, sub(a, "DATA").readUInt32LE(0)));
+      if (!proj || !sub(proj, "MODL")) console.log(`  ${set.arrow}: ${a ? "no projectile model" : "no such ammo"}`);
+      else arrow = stageModel(`${a.edid} [${a.plugin}] projectile`, normPath(`meshes\\${zstring(sub(proj, "MODL"))}`));
+    }
+    // For an animated pose: the game's animation file and the Havok skeleton it is keyed to (one per
+    // sex, shared by the humanoid races).
+    let anim = null;
+    let animSkeleton = null;
+    if (set.anim) {
+      const a = stageFile(normPath(set.anim));
+      const sk = stageFile(normPath(`meshes\\actors\\character\\character assets${female ? " female\\skeleton_female" : "\\skeleton"}.hkx`));
+      console.log(`  animation -> ${set.anim}${a ? `\n      from ${a.source}` : " not found"}`);
+      if (!sk) console.log("  Havok skeleton not found");
+      anim = a?.out ?? null;
+      animSkeleton = sk?.out ?? null;
+    }
+    // Legs from another animation (standing under a draw, say).
+    const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
+    if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
+    return { nifs, head, skinTint, skeleton, weapon, weaponNode, arrow, anim, animSkeleton, legs };
   }
 
   function stageFigure(figure) {

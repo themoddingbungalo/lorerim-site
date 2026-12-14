@@ -35,7 +35,27 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/arm
 
 Many dishes share a model (the meads, the sweet rolls, the dumplings). Items whose nif files are identical get one picture: the first is rendered, the rest are skipped and their old pictures deleted, and `--aliases` writes which picture each of them uses. `game.js` reads that file. `--dedupe-only` redoes just this from the last staging. Dishes whose models are different files that render the same (LoreRim patcher copies of one stew bowl) are listed by hand in `SAME` in `food-list.mjs`; to find more, compare the pictures (a mean difference near 0 at 64×64).
 
- To find a new item's orientation, render it with `--rotate x,y,z` added after the Blender arguments.
+To find a new item's orientation, render it with `--rotate x,y,z` added after the Blender arguments.
+
+## Followers
+
+`followers.json` lists characters by NPC editor ID (`npc`), rendered as they appear in game: the FaceGen head the list ships for them, their default outfit on their race and sex (the `_0`/`_1` mesh picked from their weight), and their race's skin where the outfit leaves it bare. `add` puts other armor on them (gear from their inventory, or chosen for a follower who has no outfit).
+
+```bash
+npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/armor-renders/followers.json --out followers
+```
+
+A follower can strike a pose from one of the game's own animations instead of standing with arms down:
+
+- `anim` is the animation, a `.hkx` path under Data (a follower's own animations are often in a DAR/OAR folder named after their plugin and form ID, as Auri's are in Axarien's Animations). `frame` picks the frame (default the last: the end of a draw).
+- `legs` (another `.hkx`, `legsFrame` default the last) takes the hips and legs from a second animation, turned so the hips face the same way: a combat draw crouches wide and spreads the outfit, so Auri draws on the legs of her standing idle (`female/mt_idle.hkx`, frame 1).
+- `weapon` (a WEAP editor ID) is held where the game holds it: the WEAPON node, or the left hand's SHIELD node for a drawn bow or crossbow.
+- `arrow` (an AMMO editor ID) puts its projectile model on the WEAPON node, where a bow draw carries it, and pulls the bowstring back to its nock (the limbs bend a little too).
+- `view` is the direction to the camera, `[x, y, z]` (the character faces +Y, their right is +X). `--view x,y,z` after the Blender arguments tries another one.
+
+`pose.py` does this. PyNifly (30.4 or later reads Skyrim SE `.hkx`) plays the animation on the game's Havok skeleton (`skeleton_female.hkx` or `skeleton.hkx`), and each bone's turn is copied onto the race's nif skeleton by name. The animation isn't played on the nif skeleton directly: XPMSE's nif has extra nodes the animation's keys don't know about (between COM and pelvis, for one), and the pelvis lands on the floor. The weapon node is taken from the Havok skeleton, turned onto the nif node's own axes.
+
+PyNifly imports the colours a character's look is made of but doesn't draw them, so `render.py` adds them the way the game's shader does, in gamma space: the hair tint baked into the head (hair, brows, beard), the face tint map (`facetint/<plugin>/<id>.dds`), and on bare skin the face's own material, its colour matched to the face where the two meet so there is no line at the neck.
 
 ## How it works
 

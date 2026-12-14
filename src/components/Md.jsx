@@ -85,8 +85,10 @@ const components = {
       </a>
     );
   },
-  img({ src = '', alt = '' }) {
-    return <img src={local(src)} alt={alt} loading="lazy" />;
+  // A picture titled "figure" (`![Auri](/img/... "figure")`) is a render on a transparent
+  // background: shown whole and unframed rather than cropped to fill the width.
+  img({ src = '', alt = '', title }) {
+    return <img src={local(src)} alt={alt} loading="lazy" className={title === 'figure' ? 'md-figure' : undefined} />;
   },
   // A paragraph that is nothing but a YouTube link becomes an embedded video;
   // one that is nothing but two or more pictures becomes a gallery.

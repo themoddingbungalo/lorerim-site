@@ -298,6 +298,13 @@
   object-fit: cover;
 }
 
+/* A render on a transparent background ("figure" in Markdown): whole, centred, unframed. */
+.md img.md-figure {
+  height: 460px;
+  object-fit: contain;
+  border: 0;
+}
+
 /* ---- Open entries (traits, birthsigns) ---- */
 .entries {
   display: grid;
