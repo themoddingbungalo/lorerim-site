@@ -791,7 +791,7 @@ function supernatural(get) {
   const paths = [
     { id: 'vampire-lord', title: 'Vampire Lord', icon: 'drop', img: 'img/guides/supernatural-vampire-lord.webp', desc: 'Vampirism stages, racial bonuses and the Vampire Lord perk tree.', categories: ['vampirism', 'vampire-races', 'vampire'] },
     { id: 'werewolf', title: 'Werewolf', icon: 'moon', img: 'img/guides/supernatural-werewolf.webp', desc: 'The curse of lycanthropy, racial bonuses and the werewolf perk tree.', categories: ['lycanthropy', 'werewolf-races', 'werewolf'] },
-    { id: 'lich', title: 'Lich', icon: 'skull', desc: 'Lichdom, the powers of the phylactery and the lich perk tree.', categories: ['lichdom', 'phylactery', 'lich'] },
+    { id: 'lich', title: 'Lich', icon: 'skull', img: 'img/guides/supernatural-lich.webp', desc: 'Lichdom, the powers of the phylactery and the lich perk tree.', categories: ['lichdom', 'phylactery', 'lich'] },
   ]
     .map((p) => ({ ...p, categories: p.categories.filter((id) => has.has(id)) }))
     .filter((p) => p.categories.length);
