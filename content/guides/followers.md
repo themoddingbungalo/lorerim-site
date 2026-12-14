@@ -4,11 +4,29 @@ LoreRim has many custom followers added to accompany you on your adventures. And
 
 ## Katana
 
-![Katana](/img/guides/followers-1.webp)
+![Katana](/img/guides/followers/katana.webp "figure")
 
 This mod includes 8k+ dialogue lines, dynamic combat, and 3 human-voiced companions: Katana, a rogue shrouded in mystery; Megara, a healer with a radiant spirit; and Shale, a spellsword ready to fight by your side. Join them on quests to unlock new features and take your adventures to new heights!
 
-**Where to find them:** Head over to the Winking Skeever. Katana's upstairs, probably eating
+Katana fights with her sword, Koroshi, and carries an ebony bow on her back.
+
+**Where to find her:** Head over to the Winking Skeever in Solitude. Katana's upstairs, probably eating.
+
+## Megara
+
+![Megara](/img/guides/followers/megara.webp "figure")
+
+Megara is the healer of Katana's company: a Nord with a radiant spirit, who fights with the Staff of Adrana. Like Katana, she's human-voiced.
+
+**Where to find her:** The Drunken Huntsman in Whiterun.
+
+## Shale
+
+![Shale](/img/guides/followers/shale.webp "figure")
+
+Shale is the spellsword of Katana's company: a Redguard who fights with his sword, Tsukikage, and his spells.
+
+**Where to find him:** He isn't in the world when you start. He joins through Katana's quests.
 
 ## Inigo
 
