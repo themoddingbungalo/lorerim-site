@@ -87,6 +87,12 @@ function addJson(route, file) {
           if ((r.c === 'img' || r.c === 'figure') && !existsSync(at('public', r.src ?? ''))) {
             err(rel(file), `picture not found for "${it.name}": public/${r.src}`);
           }
+          // photos rows (Player Homes): each picture and its -sm.webp thumbnail
+          for (const p of r.c === 'photos' ? r.items ?? [] : []) {
+            for (const src of [p.src ?? '', (p.src ?? '').replace(/\.webp$/, '-sm.webp')]) {
+              if (!existsSync(at('public', src))) err(rel(file), `picture not found for "${it.name}": public/${src}`);
+            }
+          }
         }
       });
   }

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { url } from '../config.js';
 import Icon from './Icons.jsx';
 import PerkTree from './PerkTree.jsx';
+import Gallery from './Gallery.jsx';
 import { slugify } from './Md.jsx';
 
 /** **bold** and *italic* inside a data string. */
@@ -476,6 +477,9 @@ function Row({ row, picked }) {
           ))}
         </ul>
       );
+    case 'photos':
+      // A home's pictures: the first one large, the rest small beneath it; all open in the lightbox.
+      return <Gallery className="gallery--card" images={row.items.map((x) => ({ src: url(x.src), alt: x.alt }))} />;
     case 'img':
       return <img className="bcard__img" src={url(row.src)} alt={row.alt} loading="lazy" />;
     case 'figure':

@@ -9,7 +9,7 @@ const thumb = (src) => src.replace(/\.webp$/, '-sm.webp');
  * view (a modal <dialog>) that loads the large picture only when it is opened.
  * `images` is [{ src, alt }] with src already resolved through url().
  */
-export default function Gallery({ images }) {
+export default function Gallery({ images, className = '' }) {
   const [at, setAt] = useState(-1);
   const dialog = useRef(null);
   const open = at >= 0;
@@ -24,7 +24,7 @@ export default function Gallery({ images }) {
   const step = (by) => setAt((i) => (i + by + images.length) % images.length);
 
   return (
-    <div className="gallery">
+    <div className={`gallery ${className}`.trim()}>
       {images.map((im, i) => (
         <button className="gallery__item" key={im.src} onClick={() => setAt(i)} aria-label={`View ${im.alt || 'picture'} larger`}>
           <img

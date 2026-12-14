@@ -1,0 +1,1616 @@
+{
+ "intro": "There are 33 homes you can get in LoreRim, listed here by hold: some are bought, some are built and some come from quests.",
+ "legend": [
+  {
+   "k": "gold",
+   "t": "**Gold tag**: how you get it: buy it, build it, earn it in a quest, or just take it"
+  },
+  {
+   "k": "dim",
+   "t": "**Grey tag**: where it comes from: the base game (Vanilla, Hearthfire), the Creation Club, new in LoreRim, or a base-game place modded into a home"
+  }
+ ],
+ "categories": [
+  {
+   "id": "whiterun",
+   "title": "Whiterun Hold",
+   "wide": true,
+   "items": [
+    {
+     "id": "breezehome",
+     "name": "Breezehome",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/breezehome-1.webp",
+         "alt": "Breezehome, picture 1"
+        },
+        {
+         "src": "img/guides/homes/breezehome-2.webp",
+         "alt": "Breezehome, picture 2"
+        },
+        {
+         "src": "img/guides/homes/breezehome-3.webp",
+         "alt": "Breezehome, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Whiterun"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Proventus Avenicci in Dragonsreach."
+      },
+      {
+       "c": "gate",
+       "t": "Finish *Bleak Falls Barrow*"
+      }
+     ]
+    },
+    {
+     "id": "tundra-homestead",
+     "name": "Tundra Homestead",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/tundra-homestead-1.webp",
+         "alt": "Tundra Homestead, picture 1"
+        },
+        {
+         "src": "img/guides/homes/tundra-homestead-2.webp",
+         "alt": "Tundra Homestead, picture 2"
+        },
+        {
+         "src": "img/guides/homes/tundra-homestead-3.webp",
+         "alt": "Tundra Homestead, picture 3"
+        },
+        {
+         "src": "img/guides/homes/tundra-homestead-4.webp",
+         "alt": "Tundra Homestead, picture 4"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "East of Whiterun"
+      },
+      {
+       "c": "text",
+       "t": "Buy the deed from the steward in Dragonsreach."
+      }
+     ]
+    },
+    {
+     "id": "goldenhills-plantation",
+     "name": "Goldenhills Plantation",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/goldenhills-plantation-1.webp",
+         "alt": "Goldenhills Plantation, picture 1"
+        },
+        {
+         "src": "img/guides/homes/goldenhills-plantation-2.webp",
+         "alt": "Goldenhills Plantation, picture 2"
+        },
+        {
+         "src": "img/guides/homes/goldenhills-plantation-3.webp",
+         "alt": "Goldenhills Plantation, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Near Rorikstead"
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Unquiet Dead*. Start it by asking an innkeeper \"Are there any problems around town that need handling?\""
+      }
+     ]
+    },
+    {
+     "id": "bluesky-hall",
+     "name": "Bluesky Hall",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/bluesky-hall-1.webp",
+         "alt": "Bluesky Hall, picture 1"
+        },
+        {
+         "src": "img/guides/homes/bluesky-hall-2.webp",
+         "alt": "Bluesky Hall, picture 2"
+        },
+        {
+         "src": "img/guides/homes/bluesky-hall-3.webp",
+         "alt": "Bluesky Hall, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Whiterun"
+      },
+      {
+       "c": "text",
+       "t": "Buy the deed from Quintus at the market."
+      }
+     ]
+    },
+    {
+     "id": "drelas-cottage",
+     "name": "Drelas' Cottage",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/drelas-cottage-1.webp",
+         "alt": "Drelas' Cottage, picture 1"
+        },
+        {
+         "src": "img/guides/homes/drelas-cottage-2.webp",
+         "alt": "Drelas' Cottage, picture 2"
+        },
+        {
+         "src": "img/guides/homes/drelas-cottage-3.webp",
+         "alt": "Drelas' Cottage, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Free"
+        },
+        {
+         "k": "From",
+         "t": "Modded"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Whiterun Hold"
+      },
+      {
+       "c": "text",
+       "t": "Walk in and kill the n'wah. The house is yours."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "falkreath",
+   "title": "Falkreath Hold",
+   "wide": true,
+   "items": [
+    {
+     "id": "lakeview-manor",
+     "name": "Lakeview Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/lakeview-manor-1.webp",
+         "alt": "Lakeview Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/lakeview-manor-2.webp",
+         "alt": "Lakeview Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/lakeview-manor-3.webp",
+         "alt": "Lakeview Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Build"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Falkreath Hold"
+      },
+      {
+       "c": "text",
+       "t": "Buy the land from Falkreath's steward. A courier brings a letter once you've helped the Jarl."
+      },
+      {
+       "c": "gate",
+       "t": "Help the Jarl of Falkreath"
+      }
+     ]
+    },
+    {
+     "id": "crossway-cottage",
+     "name": "Crossway Cottage",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/crossway-cottage-1.webp",
+         "alt": "Crossway Cottage, picture 1"
+        },
+        {
+         "src": "img/guides/homes/crossway-cottage-2.webp",
+         "alt": "Crossway Cottage, picture 2"
+        },
+        {
+         "src": "img/guides/homes/crossway-cottage-3.webp",
+         "alt": "Crossway Cottage, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Granite Hill"
+      },
+      {
+       "c": "text",
+       "t": "Yours once you solve the mystery plaguing the town."
+      },
+      {
+       "c": "gate",
+       "t": "Start the main quest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reach",
+   "title": "The Reach",
+   "wide": true,
+   "items": [
+    {
+     "id": "vlindrel-hall",
+     "name": "Vlindrel Hall",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/vlindrel-hall-1.webp",
+         "alt": "Vlindrel Hall, picture 1"
+        },
+        {
+         "src": "img/guides/homes/vlindrel-hall-2.webp",
+         "alt": "Vlindrel Hall, picture 2"
+        },
+        {
+         "src": "img/guides/homes/vlindrel-hall-3.webp",
+         "alt": "Vlindrel Hall, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Markarth"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Raerek or Reburrus Quintilius in Understone Keep."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of the Reach"
+      }
+     ]
+    },
+    {
+     "id": "hendraheim",
+     "name": "Hendraheim",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/hendraheim-1.webp",
+         "alt": "Hendraheim, picture 1"
+        },
+        {
+         "src": "img/guides/homes/hendraheim-2.webp",
+         "alt": "Hendraheim, picture 2"
+        },
+        {
+         "src": "img/guides/homes/hendraheim-3.webp",
+         "alt": "Hendraheim, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The Reach"
+      },
+      {
+       "c": "text",
+       "t": "Finish the quest *Hendraheim*. A letter starts it once you have finished *The Silver Hand*."
+      },
+      {
+       "c": "gate",
+       "t": "Finish *The Silver Hand*"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haafingar",
+   "title": "Haafingar",
+   "wide": true,
+   "items": [
+    {
+     "id": "proudspire-manor",
+     "name": "Proudspire Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/proudspire-manor-1.webp",
+         "alt": "Proudspire Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/proudspire-manor-2.webp",
+         "alt": "Proudspire Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/proudspire-manor-3.webp",
+         "alt": "Proudspire Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Solitude"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Falk Firebeard in the Blue Palace."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of Haafingar"
+      }
+     ]
+    },
+    {
+     "id": "dead-mans-dread",
+     "name": "Dead Man's Dread",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/dead-mans-dread-1.webp",
+         "alt": "Dead Man's Dread, picture 1"
+        },
+        {
+         "src": "img/guides/homes/dead-mans-dread-2.webp",
+         "alt": "Dead Man's Dread, picture 2"
+        },
+        {
+         "src": "img/guides/homes/dead-mans-dread-3.webp",
+         "alt": "Dead Man's Dread, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Blackbone Isle Grotto"
+      },
+      {
+       "c": "text",
+       "t": "Finish the quest *Dead Man's Dread* to claim the ship as a home."
+      }
+     ]
+    },
+    {
+     "id": "solitude-loft",
+     "name": "Solitude Loft",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/solitude-loft-1.webp",
+         "alt": "Solitude Loft, picture 1"
+        },
+        {
+         "src": "img/guides/homes/solitude-loft-2.webp",
+         "alt": "Solitude Loft, picture 2"
+        },
+        {
+         "src": "img/guides/homes/solitude-loft-3.webp",
+         "alt": "Solitude Loft, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Solitude"
+      },
+      {
+       "c": "text",
+       "t": "Bought from the innkeeper of the Winking Skeever."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hjaalmarch",
+   "title": "Hjaalmarch",
+   "wide": true,
+   "items": [
+    {
+     "id": "windstad-manor",
+     "name": "Windstad Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/windstad-manor-1.webp",
+         "alt": "Windstad Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/windstad-manor-2.webp",
+         "alt": "Windstad Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/windstad-manor-3.webp",
+         "alt": "Windstad Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Build"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Hjaalmarch"
+      },
+      {
+       "c": "text",
+       "t": "Buy the land from Morthal's steward."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of Hjaalmarch"
+      }
+     ]
+    },
+    {
+     "id": "myrwatch",
+     "name": "Myrwatch",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/myrwatch-1.webp",
+         "alt": "Myrwatch, picture 1"
+        },
+        {
+         "src": "img/guides/homes/myrwatch-2.webp",
+         "alt": "Myrwatch, picture 2"
+        },
+        {
+         "src": "img/guides/homes/myrwatch-3.webp",
+         "alt": "Myrwatch, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Hjaalmarch"
+      },
+      {
+       "c": "text",
+       "t": "Finish its quest, which starts when you discover the place."
+      }
+     ]
+    },
+    {
+     "id": "new-moon-cottage",
+     "name": "New Moon Cottage",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/new-moon-cottage-1.webp",
+         "alt": "New Moon Cottage, picture 1"
+        },
+        {
+         "src": "img/guides/homes/new-moon-cottage-2.webp",
+         "alt": "New Moon Cottage, picture 2"
+        },
+        {
+         "src": "img/guides/homes/new-moon-cottage-3.webp",
+         "alt": "New Moon Cottage, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Free"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Morthal"
+      },
+      {
+       "c": "text",
+       "t": "The key is in a satchel in Movarth's Lair."
+      }
+     ]
+    },
+    {
+     "id": "cliffside-manor",
+     "name": "Cliffside Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/cliffside-manor-1.webp",
+         "alt": "Cliffside Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/cliffside-manor-2.webp",
+         "alt": "Cliffside Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/cliffside-manor-3.webp",
+         "alt": "Cliffside Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Amber Guard"
+      },
+      {
+       "c": "text",
+       "t": "Buy it through the sign next to the house. Amber Guard is on the road from Dragon Bridge to Robber's Gorge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pale",
+   "title": "The Pale",
+   "wide": true,
+   "items": [
+    {
+     "id": "heljarchen-hall",
+     "name": "Heljarchen Hall",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/heljarchen-hall-1.webp",
+         "alt": "Heljarchen Hall, picture 1"
+        },
+        {
+         "src": "img/guides/homes/heljarchen-hall-2.webp",
+         "alt": "Heljarchen Hall, picture 2"
+        },
+        {
+         "src": "img/guides/homes/heljarchen-hall-3.webp",
+         "alt": "Heljarchen Hall, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Build"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The Pale"
+      },
+      {
+       "c": "text",
+       "t": "Buy the land from Dawnstar's steward."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of the Pale"
+      }
+     ]
+    },
+    {
+     "id": "bloodchill-manor",
+     "name": "Bloodchill Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/bloodchill-manor-1.webp",
+         "alt": "Bloodchill Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/bloodchill-manor-2.webp",
+         "alt": "Bloodchill Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/bloodchill-manor-3.webp",
+         "alt": "Bloodchill Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Bloodchill Cavern"
+      },
+      {
+       "c": "text",
+       "t": "Finish *Guests for Dinner*. The invitation arrives after *Bloodline*."
+      },
+      {
+       "c": "gate",
+       "t": "Finish *Bloodline*"
+      }
+     ]
+    },
+    {
+     "id": "breaking-dawn-cottage",
+     "name": "Breaking Dawn Cottage",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/breaking-dawn-cottage-1.webp",
+         "alt": "Breaking Dawn Cottage, picture 1"
+        },
+        {
+         "src": "img/guides/homes/breaking-dawn-cottage-2.webp",
+         "alt": "Breaking Dawn Cottage, picture 2"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Free"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Dawnstar"
+      },
+      {
+       "c": "text",
+       "t": "The key is in a satchel in the dorms of the Nightcaller Temple."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winterhold",
+   "title": "Winterhold",
+   "wide": true,
+   "items": [
+    {
+     "id": "frostview-hall",
+     "name": "Frostview Hall",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/frostview-hall-1.webp",
+         "alt": "Frostview Hall, picture 1"
+        },
+        {
+         "src": "img/guides/homes/frostview-hall-2.webp",
+         "alt": "Frostview Hall, picture 2"
+        },
+        {
+         "src": "img/guides/homes/frostview-hall-3.webp",
+         "alt": "Frostview Hall, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Winterhold"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Winterhold's steward."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of Winterhold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eastmarch",
+   "title": "Eastmarch",
+   "wide": true,
+   "items": [
+    {
+     "id": "hjerim",
+     "name": "Hjerim",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/hjerim-1.webp",
+         "alt": "Hjerim, picture 1"
+        },
+        {
+         "src": "img/guides/homes/hjerim-2.webp",
+         "alt": "Hjerim, picture 2"
+        },
+        {
+         "src": "img/guides/homes/hjerim-3.webp",
+         "alt": "Hjerim, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Windhelm"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Jorleif in the Palace of the Kings."
+      },
+      {
+       "c": "gate",
+       "t": "Finish *Blood on the Ice* and become Thane of Eastmarch"
+      }
+     ]
+    },
+    {
+     "id": "gallows-hall",
+     "name": "Gallows Hall",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/gallows-hall-1.webp",
+         "alt": "Gallows Hall, picture 1"
+        },
+        {
+         "src": "img/guides/homes/gallows-hall-2.webp",
+         "alt": "Gallows Hall, picture 2"
+        },
+        {
+         "src": "img/guides/homes/gallows-hall-3.webp",
+         "alt": "Gallows Hall, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "North shore of Mara's Eye Pond"
+      },
+      {
+       "c": "text",
+       "t": "Stays locked until you finish the Conjuration ritual spell quest."
+      },
+      {
+       "c": "gate",
+       "t": "Finish the Conjuration ritual spell quest"
+      }
+     ]
+    },
+    {
+     "id": "graystone-lodge",
+     "name": "Graystone Lodge",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/graystone-lodge-1.webp",
+         "alt": "Graystone Lodge, picture 1"
+        },
+        {
+         "src": "img/guides/homes/graystone-lodge-2.webp",
+         "alt": "Graystone Lodge, picture 2"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Windhelm"
+      },
+      {
+       "c": "text",
+       "t": "Buy the deed from Sadri at Sadri's Used Wares for **1,000 septims**."
+      }
+     ]
+    },
+    {
+     "id": "kynesby",
+     "name": "Kynesby",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/kynesby-1.webp",
+         "alt": "Kynesby, picture 1"
+        },
+        {
+         "src": "img/guides/homes/kynesby-2.webp",
+         "alt": "Kynesby, picture 2"
+        },
+        {
+         "src": "img/guides/homes/kynesby-3.webp",
+         "alt": "Kynesby, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Kynesgrove"
+      },
+      {
+       "c": "text",
+       "t": "Bought from an NPC nearby."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rift",
+   "title": "The Rift",
+   "wide": true,
+   "items": [
+    {
+     "id": "honeyside",
+     "name": "Honeyside",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/honeyside-1.webp",
+         "alt": "Honeyside, picture 1"
+        },
+        {
+         "src": "img/guides/homes/honeyside-2.webp",
+         "alt": "Honeyside, picture 2"
+        },
+        {
+         "src": "img/guides/homes/honeyside-3.webp",
+         "alt": "Honeyside, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Riften"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Anuriel in Mistveil Keep."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of the Rift"
+      }
+     ]
+    },
+    {
+     "id": "shadowfoot-sanctum",
+     "name": "Shadowfoot Sanctum",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/shadowfoot-sanctum-1.webp",
+         "alt": "Shadowfoot Sanctum, picture 1"
+        },
+        {
+         "src": "img/guides/homes/shadowfoot-sanctum-2.webp",
+         "alt": "Shadowfoot Sanctum, picture 2"
+        },
+        {
+         "src": "img/guides/homes/shadowfoot-sanctum-3.webp",
+         "alt": "Shadowfoot Sanctum, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The Ratway, Riften"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Vekel the Man in the Ragged Flagon."
+      }
+     ]
+    },
+    {
+     "id": "nchuanthumz",
+     "name": "Nchuanthumz",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/nchuanthumz-1.webp",
+         "alt": "Nchuanthumz, picture 1"
+        },
+        {
+         "src": "img/guides/homes/nchuanthumz-2.webp",
+         "alt": "Nchuanthumz, picture 2"
+        },
+        {
+         "src": "img/guides/homes/nchuanthumz-3.webp",
+         "alt": "Nchuanthumz, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The Rift"
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Sanctuary and the Manufactory*, which starts when you read Seeks-Ancient-Artifacts' journal in the Frozen Hearth."
+      }
+     ]
+    },
+    {
+     "id": "riftweald-manor",
+     "name": "Riftweald Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/riftweald-manor-1.webp",
+         "alt": "Riftweald Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/riftweald-manor-2.webp",
+         "alt": "Riftweald Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/riftweald-manor-3.webp",
+         "alt": "Riftweald Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Modded"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Riften"
+      },
+      {
+       "c": "text",
+       "t": "Yours once you become Guild Master of the Thieves Guild."
+      },
+      {
+       "c": "gate",
+       "t": "Guild Master of the Thieves Guild"
+      }
+     ]
+    },
+    {
+     "id": "black-briar-lodge",
+     "name": "Black Briar Lodge",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/black-briar-lodge-1.webp",
+         "alt": "Black Briar Lodge, picture 1"
+        },
+        {
+         "src": "img/guides/homes/black-briar-lodge-2.webp",
+         "alt": "Black Briar Lodge, picture 2"
+        },
+        {
+         "src": "img/guides/homes/black-briar-lodge-3.webp",
+         "alt": "Black Briar Lodge, picture 3"
+        },
+        {
+         "src": "img/guides/homes/black-briar-lodge-4.webp",
+         "alt": "Black Briar Lodge, picture 4"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "Modded"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The Rift, east of Riften"
+      },
+      {
+       "c": "text",
+       "t": "Bought from Maven Black-Briar."
+      },
+      {
+       "c": "gate",
+       "t": "Thane of the Rift and *Promises to Keep*"
+      }
+     ]
+    },
+    {
+     "id": "the-ebony-keep",
+     "name": "The Ebony Keep",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/the-ebony-keep-1.webp",
+         "alt": "The Ebony Keep, picture 1"
+        },
+        {
+         "src": "img/guides/homes/the-ebony-keep-2.webp",
+         "alt": "The Ebony Keep, picture 2"
+        },
+        {
+         "src": "img/guides/homes/the-ebony-keep-3.webp",
+         "alt": "The Ebony Keep, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Last Vigil, The Rift"
+      },
+      {
+       "c": "text",
+       "t": "Defeat the Ebony Warrior."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solstheim",
+   "title": "Solstheim",
+   "wide": true,
+   "items": [
+    {
+     "id": "severin-manor",
+     "name": "Severin Manor",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/severin-manor-1.webp",
+         "alt": "Severin Manor, picture 1"
+        },
+        {
+         "src": "img/guides/homes/severin-manor-2.webp",
+         "alt": "Severin Manor, picture 2"
+        },
+        {
+         "src": "img/guides/homes/severin-manor-3.webp",
+         "alt": "Severin Manor, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Quest"
+        },
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Raven Rock, Solstheim"
+      },
+      {
+       "c": "text",
+       "t": "Given to you as the reward for *Served Cold* (Dragonborn)."
+      },
+      {
+       "c": "gate",
+       "t": "Finish *Served Cold*"
+      }
+     ]
+    },
+    {
+     "id": "vintrhus",
+     "name": "Vintrhus",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/vintrhus-1.webp",
+         "alt": "Vintrhus, picture 1"
+        },
+        {
+         "src": "img/guides/homes/vintrhus-2.webp",
+         "alt": "Vintrhus, picture 2"
+        },
+        {
+         "src": "img/guides/homes/vintrhus-3.webp",
+         "alt": "Vintrhus, picture 3"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Free"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Skaal Village, Solstheim"
+      },
+      {
+       "c": "text",
+       "t": "The key is in a knapsack at the Snowclad Ruins, by the altar with the dead animals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wyrmstooth",
+   "title": "Wyrmstooth",
+   "wide": true,
+   "items": [
+    {
+     "id": "fort-valus",
+     "name": "Fort Valus",
+     "rows": [
+      {
+       "c": "photos",
+       "items": [
+        {
+         "src": "img/guides/homes/fort-valus-1.webp",
+         "alt": "Fort Valus, picture 1"
+        },
+        {
+         "src": "img/guides/homes/fort-valus-2.webp",
+         "alt": "Fort Valus, picture 2"
+        },
+        {
+         "src": "img/guides/homes/fort-valus-3.webp",
+         "alt": "Fort Valus, picture 3"
+        },
+        {
+         "src": "img/guides/homes/fort-valus-4.webp",
+         "alt": "Fort Valus, picture 4"
+        }
+       ]
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Get",
+         "t": "Buy"
+        },
+        {
+         "k": "From",
+         "t": "New"
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Wyrmstooth"
+      },
+      {
+       "c": "text",
+       "t": "Buy the abandoned Imperial fort from Lurius Liore."
+      },
+      {
+       "c": "gate",
+       "t": "Finish Wyrmstooth's main quest"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

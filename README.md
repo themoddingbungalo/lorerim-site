@@ -11,7 +11,7 @@ You do not need to know React to change what the site says.
 | The ReadMe / install guide    | `content/readme.md`    | Markdown         |
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Guides                        | `content/guides/*.md`  | Markdown         |
-| Dolls, Standing Stones and Armor guides | `content/guides/dolls.json`, `standing-stones.json`, `armor.json` | JSON |
+| Dolls, Standing Stones, Armor and Player Homes guides | `content/guides/dolls.json`, `standing-stones.json`, `armor.json`, `player-homes.json` | JSON |
 | Races, Deities, Birthsigns, Traits, Perks, Destiny, Supernatural, Food | `content/game/` | Imported from the list; not edited by hand |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
@@ -40,7 +40,7 @@ This is ordinary Markdown. Edit it on GitHub or in any editor, commit, and the s
 
 - Tables, **bold**, `code` and links work as usual.
 - A link or image path that starts with `/` points inside this site, e.g. `[FAQs](/support/faqs/)` or `![Steam menu](/img/support/steam-manage.webp)` (a file in `public/img/support/`).
-- Two or more pictures on one line, with nothing else on it, become a **gallery**: a row of thumbnails that open full screen when clicked (Player Homes uses these). Each picture needs a small thumbnail next to it, `name-sm.webp`; `webp.py --gallery` makes both (see the add-guide skill), and `check:content` reports a missing one.
+- Two or more pictures on one line, with nothing else on it, become a **gallery**: a row of thumbnails that open full screen when clicked. Each picture needs a small thumbnail next to it, `name-sm.webp`; `webp.py --gallery` makes both (see the add-guide skill), and `check:content` reports a missing one.
 
   ```markdown
   ![Breezehome, picture 1](/img/guides/homes/breezehome-1.webp) ![Breezehome, picture 2](/img/guides/homes/breezehome-2.webp)
@@ -80,6 +80,8 @@ A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google 
 ```bash
 npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blender and the PyNifly add-on
 ```
+
+**Player Homes** is a card browser too, from `content/guides/player-homes.json`. Each home has a `photos` row (its pictures: the first is shown large, and all open full screen; each needs its `-sm.webp` thumbnail, from `webp.py --gallery`), a `tags` row (`Get`: Buy, Build, Quest or Free, in gold; `From`: Vanilla, Hearthfire, Creation Club, New, or Modded for a base-game place a mod turned into a home), a `where` row, a `text` row (how to get it) and, if something is needed first, a `gate` row. The sections are the holds, from Whiterun to Solstheim and Wyrmstooth; to move a home, move its card to another section.
 
 ### Game data guides (`content/game/`)
 
