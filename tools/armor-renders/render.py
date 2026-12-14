@@ -427,7 +427,7 @@ if posed:
     master = poses.import_skeleton(armor["skeleton"])
     hk = poses.import_animation(armor["animSkeleton"], armor["anim"], armor.get("animFrame"))
     legs = armor.get("legs") and poses.import_animation(armor["animSkeleton"], armor["legs"], armor.get("legsFrame"))
-    poses.retarget(master, hk, legs)
+    poses.retarget(master, hk, legs, armor.get("spread") or 0)
     poses.copy_pose(master, armatures)
     held, arrow = [], []
     if armor.get("weapon"):

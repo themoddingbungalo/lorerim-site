@@ -1,3 +1,3 @@
 [
-  {"id": "auri", "name": "Auri", "npc": "018Auri", "weapon": "REQ_Weapon_Bone_Bow", "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/bow_drawheavy.hkx", "arrow": "018BoneArrow", "view": [0.9, 0.4, 0.08], "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/female/mt_idle.hkx", "legsFrame": 1}
+  {"id": "auri", "name": "Auri", "npc": "018Auri", "weapon": "REQ_Weapon_Bone_Bow", "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/bow_drawheavy.hkx", "arrow": "018BoneArrow", "view": [0.9, 0.4, 0.08], "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/female/mt_idle.hkx", "legsFrame": 1, "spread": 6}
 ]

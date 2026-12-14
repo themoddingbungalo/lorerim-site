@@ -150,14 +150,15 @@ def lower_body(hk):
     return names
 
 
-def retarget(master, hk, legs=None):
+def retarget(master, hk, legs=None, spread=0):
     """Pose the master like the Havok armature: each shared bone turned as the Havok bone turned (in
     world space), placed where its parent's move puts it, except where the animation moves a bone
     off its parent (the COM, and the weapon node, which a bow draw carries into the left hand).
 
     With legs (a second Havok armature, playing another animation), the hips and legs come from it
     instead, turned about the vertical so the hips face where the first animation's hips face: a
-    draw's upper body on a standing pair of legs."""
+    draw's upper body on a standing pair of legs. "spread" turns each leg out at the hip by that many
+    degrees, the feet kept flat, for a little gap between them."""
     hb = {b.name.lower(): b for b in hk.pose.bones}
     h_now = lambda b: hk.matrix_world @ b.matrix
     h_rest = lambda b: hk.matrix_world @ hk.data.bones[b.name].matrix_local
@@ -177,6 +178,15 @@ def retarget(master, hk, legs=None):
         for k in lower_body(legs):
             if k in turn:
                 turn[k] = spin @ l_turn[k]
+        if spread:
+            fwd3 = turn["npc pelvis"] @ Vector((0, 1, 0))
+            fwd3 = Vector((fwd3.x, fwd3.y, 0)).normalized()
+            for side, sign in (("l", 1), ("r", -1)):
+                out = Matrix.Rotation(math.radians(sign * spread), 3, fwd3)
+                for b in legs.pose.bones:
+                    chain = [c.name.lower() for c in [b] + list(b.parent_recursive)]
+                    if f"npc thigh.{side}" in chain and f"npc foot.{side}" not in chain and b.name.lower() in turn:
+                        turn[b.name.lower()] = out @ turn[b.name.lower()]
         lc = lb["npc com"]
         com_now = h_rest(com).translation + spin @ (l_now(lc).translation - l_rest(lc).translation)
 

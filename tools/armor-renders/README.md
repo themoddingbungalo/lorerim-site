@@ -48,7 +48,7 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/arm
 A follower can strike a pose from one of the game's own animations instead of standing with arms down:
 
 - `anim` is the animation, a `.hkx` path under Data (a follower's own animations are often in a DAR/OAR folder named after their plugin and form ID, as Auri's are in Axarien's Animations). `frame` picks the frame (default the last: the end of a draw).
-- `legs` (another `.hkx`, `legsFrame` default the last) takes the hips and legs from a second animation, turned so the hips face the same way: a combat draw crouches wide and spreads the outfit, so Auri draws on the legs of her standing idle (`female/mt_idle.hkx`, frame 1).
+- `legs` (another `.hkx`, `legsFrame` default the last) takes the hips and legs from a second animation, turned so the hips face the same way: a combat draw crouches wide and spreads the outfit, so Auri draws on the legs of her standing idle (`female/mt_idle.hkx`, frame 1). `spread` turns each of those legs out at the hip by that many degrees, feet kept flat (Auri: 6, a small gap between her legs).
 - `weapon` (a WEAP editor ID) is held where the game holds it: the WEAPON node, or the left hand's SHIELD node for a drawn bow or crossbow.
 - `arrow` (an AMMO editor ID) puts its projectile model on the WEAPON node, where a bow draw carries it, and pulls the bowstring back to its nock (the limbs bend a little too).
 - `view` is the direction to the camera, `[x, y, z]` (the character faces +Y, their right is +X). `--view x,y,z` after the Blender arguments tries another one.
