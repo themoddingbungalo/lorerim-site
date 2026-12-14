@@ -55,6 +55,8 @@ A follower can strike a pose from one of the game's own animations instead of st
 - `hairTint` scales the hair colour baked into the head (default 1). Katana's black hair renders grey-brown under the studio light at the game's strength, so hers is 0.5.
 - `view` is the direction to the camera, `[x, y, z]` (the character faces +Y, their right is +X). `--view x,y,z` after the Blender arguments tries another one.
 
+Two helpers: `node tools/armor-renders/find-anims.mjs <NPC editor ID>` lists the animations the list gives that NPC (DAR folders, OAR configs naming them), and `node tools/armor-renders/views.mjs <id> [--head]` renders the last staging from five sides (and the faces) into one sheet, to choose `view` and check a pose. The render-follower skill walks through it all.
+
 `pose.py` does this. PyNifly (30.4 or later reads Skyrim SE `.hkx`) plays the animation on the game's Havok skeleton (`skeleton_female.hkx` or `skeleton.hkx`), and each bone's turn is copied onto the race's nif skeleton by name. The animation isn't played on the nif skeleton directly: XPMSE's nif has extra nodes the animation's keys don't know about (between COM and pelvis, for one), and the pelvis lands on the floor. The weapon node is taken from the Havok skeleton, turned onto the nif node's own axes.
 
 PyNifly imports the colours a character's look is made of but doesn't draw them, so `render.py` adds them the way the game's shader does, in gamma space: the hair tint baked into the head (hair, brows, beard), the face tint map (`facetint/<plugin>/<id>.dds`), and on bare skin the face's own material, its colour matched to the face where the two meet so there is no line at the neck.

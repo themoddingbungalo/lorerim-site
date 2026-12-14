@@ -16,6 +16,7 @@ node tools/query/find.mjs --type WEAP,MISC <pattern> --json  # other record type
 node tools/query/find.mjs --all <pattern>                    # include non-playable and REQ_Ench_/Ench* copies
 node tools/query/unique-armor.mjs [--json <out>] [--clothing] [--jewelry]   # every unique armor, as sets + singles
 node tools/query/winner.mjs <data path> [...] [--copy <dir>] # which mod/BSA a file comes from; copy it out
+node tools/query/npc.mjs <EDID or name> [--places]           # an NPC: race, outfit, weapons/ammo carried, FaceGen head; --places: the cells they're placed in
 ```
 
 In Git Bash, prefix commands whose arguments start with `/` with `MSYS_NO_PATHCONV=1`. Data paths are relative to `Data`, e.g. `meshes/armor/ebony/m/cuirass_1.nif`.
