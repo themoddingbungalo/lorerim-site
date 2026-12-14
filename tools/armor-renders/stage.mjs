@@ -130,7 +130,7 @@ function main() {
     console.log(`\n${set.name}`);
     if (set.npc) {
       const npc = stageNpc(set);
-      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -273,6 +273,19 @@ function main() {
       // A drawn bow or crossbow (animation type 7 or 9) is held on the left hand's SHIELD node.
       if (w && [7, 9].includes(sub(w, "DNAM")?.[0])) weaponNode = "SHIELD";
     }
+    // Weapons carried, not held (WEAP editor IDs): each on the node the game sheathes its kind on.
+    const SHEATH = { 1: "WeaponSword", 2: "WeaponDagger", 3: "WeaponAxe", 4: "WeaponMace", 5: "WeaponBack", 6: "WeaponBack", 7: "WeaponBow", 9: "WeaponBow" };
+    const sheathed = [];
+    for (const id of set.sheathed ?? []) {
+      const w = weapByEdid.get(id.toLowerCase());
+      const node = w && SHEATH[sub(w, "DNAM")?.[0]];
+      if (!w || !sub(w, "MODL") || !node) {
+        console.log(`  ${id}: ${w ? "no model or no sheath for its kind" : "no such weapon"}`);
+        continue;
+      }
+      const model = stageModel(`${w.edid} [${w.plugin}] on ${node}`, normPath(`meshes\\${zstring(sub(w, "MODL"))}`));
+      if (model) sheathed.push({ model, node });
+    }
     // An arrow (AMMO editor ID) on the WEAPON node, where a bow draw carries it. The nocked arrow is
     // the projectile's model (the AMMO's own model is the quiver).
     let arrow = null;
@@ -297,7 +310,7 @@ function main() {
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skeleton, weapon, weaponNode, arrow, anim, animSkeleton, legs };
+    return { nifs, head, skinTint, skeleton, weapon, weaponNode, sheathed, arrow, anim, animSkeleton, legs };
   }
 
   function stageFigure(figure) {

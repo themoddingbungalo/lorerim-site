@@ -71,10 +71,13 @@ def weapon_node(master, hk=None, name="WEAPON"):
     com = next(b for b in hk.pose.bones if b.name.lower() == "npc com")
     scale = (master.matrix_world @ master.data.bones["NPC COM"].matrix_local).translation.z / \
         (hk.matrix_world @ hk.data.bones[com.name].matrix_local).translation.z
-    # Placed off the nearer hand by the animation's offset, so it stays in the hand however the
+    # Placed off the nearer hand (or its parent) by the animation's offset, so it stays in the hand however the
     # body below was posed (see retarget's legs).
     at = (hk.matrix_world @ b.matrix).translation
+    # (A sheathed weapon's node is nearer its own parent, the spine or pelvis, than either hand.)
     hands = [x for x in hk.pose.bones if x.name.lower() in ("npc hand.l", "npc hand.r")]
+    if b.parent and b.parent.name in master.pose.bones:
+        hands.append(b.parent)
     hand = min(hands, key=lambda x: ((hk.matrix_world @ x.matrix).translation - at).length)
     m.translation = world(master, master.pose.bones[hand.name]).translation + \
         (at - (hk.matrix_world @ hand.matrix).translation) * scale

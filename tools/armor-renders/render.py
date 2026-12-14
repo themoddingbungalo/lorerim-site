@@ -439,6 +439,9 @@ if posed:
         arrow = poses.hang_weapon(armor["arrow"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, "WEAPON"))
         poses.draw_string(held, arrow, debug="--debug" in argv)
+    for carried in armor.get("sheathed") or []:
+        held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv,
+                                  node=poses.weapon_node(master, hk, carried["node"]))
     meshes.extend(held + arrow)
 for side in ([] if posed else ("L", "R")):
     for arma in armatures:

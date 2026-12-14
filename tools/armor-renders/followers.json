@@ -1,4 +1,4 @@
 [
-  {"id": "katana", "name": "Katana", "npc": "AK69Katana", "weapon": "AK69Koroshi", "anim": "meshes/actors/character/animations/OpenAnimationReplacer/KatanaAnims/K 1hm/1hm_idle.hkx", "frame": 1, "hairTint": 0.5, "view": [0.3, 1, 0.08]},
+  {"id": "katana", "name": "Katana", "npc": "AK69Katana", "weapon": "AK69Koroshi", "anim": "meshes/actors/character/animations/OpenAnimationReplacer/KatanaAnims/K 1hm/1hm_idle.hkx", "frame": 1, "hairTint": 0.5, "view": [0.3, 1, 0.08], "sheathed": ["AK69EbonyBow"]},
   {"id": "auri", "name": "Auri", "npc": "018Auri", "weapon": "REQ_Weapon_Bone_Bow", "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/bow_drawheavy.hkx", "arrow": "018BoneArrow", "view": [0.9, 0.4, 0.08], "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/018Auri.esp/00000D63/female/mt_idle.hkx", "legsFrame": 1, "spread": 6}
 ]
