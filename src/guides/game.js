@@ -789,8 +789,8 @@ function supernatural(get) {
   // The page opens on these three picture cards; choosing one shows its sections.
   // `img` is a picture under public/ (img/guides/supernatural-<id>.webp); without one, the card shows its icon.
   const paths = [
-    { id: 'vampire-lord', title: 'Vampire Lord', icon: 'drop', desc: 'Vampirism stages, racial bonuses and the Vampire Lord perk tree.', categories: ['vampirism', 'vampire-races', 'vampire'] },
-    { id: 'werewolf', title: 'Werewolf', icon: 'moon', desc: 'The curse of lycanthropy, racial bonuses and the werewolf perk tree.', categories: ['lycanthropy', 'werewolf-races', 'werewolf'] },
+    { id: 'vampire-lord', title: 'Vampire Lord', icon: 'drop', img: 'img/guides/supernatural-vampire-lord.webp', desc: 'Vampirism stages, racial bonuses and the Vampire Lord perk tree.', categories: ['vampirism', 'vampire-races', 'vampire'] },
+    { id: 'werewolf', title: 'Werewolf', icon: 'moon', img: 'img/guides/supernatural-werewolf.webp', desc: 'The curse of lycanthropy, racial bonuses and the werewolf perk tree.', categories: ['lycanthropy', 'werewolf-races', 'werewolf'] },
     { id: 'lich', title: 'Lich', icon: 'skull', desc: 'Lichdom, the powers of the phylactery and the lich perk tree.', categories: ['lichdom', 'phylactery', 'lich'] },
   ]
     .map((p) => ({ ...p, categories: p.categories.filter((id) => has.has(id)) }))
