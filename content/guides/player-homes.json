@@ -10,6 +10,39 @@
    "t": "**Grey tag**: where it comes from: the base game (Vanilla, Hearthfire), the Creation Club, new in LoreRim, or a base-game place modded into a home"
   }
  ],
+ "maps": [
+  {
+   "id": "skyrim",
+   "title": "Skyrim",
+   "src": "img/guides/maps/skyrim.webp",
+   "small": "img/guides/maps/skyrim-sm.webp",
+   "w": 2400,
+   "h": 1697,
+   "credit": "Map: *Skyrim Paper Map*, drawn by Caro Tuts and released by Caites, the world map LoreRim uses in game (Flat World Map Framework). Pins are placed from each home’s front door in the game; Dead Man’s Dread is pinned where you sail for Blackbone Isle.",
+   "alt": "Map of Skyrim with the player homes marked"
+  },
+  {
+   "id": "solstheim",
+   "title": "Solstheim",
+   "src": "img/guides/maps/solstheim.webp",
+   "small": "img/guides/maps/solstheim-sm.webp",
+   "w": 1950,
+   "h": 2450,
+   "alt": "Map of Solstheim with the player homes marked",
+   "credit": "Map: *Solstheim and Baan Malur Paper Map for FWMF*, drawn by Limon and released by Caites, the Solstheim map LoreRim uses in game."
+  },
+  {
+   "id": "wyrmstooth",
+   "title": "Wyrmstooth",
+   "src": "img/guides/maps/wyrmstooth.webp",
+   "small": "img/guides/maps/wyrmstooth-sm.webp",
+   "w": 2400,
+   "h": 2400,
+   "alt": "Map of Wyrmstooth with the player homes marked",
+   "credit": "Map: *Wyrmstooth Paper Map for FWMF*, drawn by Limon and released by Caites, the Wyrmstooth map LoreRim uses in game."
+  }
+ ],
+ "mapHint": "Choose a home on the map to see it.",
  "categories": [
   {
    "id": "whiterun",
@@ -62,6 +95,10 @@
        "c": "gate",
        "t": "Finish *Bleak Falls Barrow*"
       }
+     ],
+     "at": [
+      53.74,
+      55
      ]
     },
     {
@@ -110,6 +147,10 @@
        "c": "text",
        "t": "Buy the deed from the steward in Dragonsreach."
       }
+     ],
+     "at": [
+      57.67,
+      52.44
      ]
     },
     {
@@ -154,6 +195,10 @@
        "c": "text",
        "t": "Finish *The Unquiet Dead*. Start it by asking an innkeeper \"Are there any problems around town that need handling?\""
       }
+     ],
+     "at": [
+      32.17,
+      52.11
      ]
     },
     {
@@ -198,6 +243,10 @@
        "c": "text",
        "t": "Buy the deed from Quintus at the market."
       }
+     ],
+     "at": [
+      54.29,
+      51.87
      ]
     },
     {
@@ -242,6 +291,10 @@
        "c": "text",
        "t": "Walk in and kill the n'wah. The house is yours."
       }
+     ],
+     "at": [
+      41.88,
+      43.81
      ]
     }
    ]
@@ -297,6 +350,10 @@
        "c": "gate",
        "t": "Help the Jarl of Falkreath"
       }
+     ],
+     "at": [
+      46.59,
+      75
      ]
     },
     {
@@ -345,6 +402,10 @@
        "c": "gate",
        "t": "Start the main quest"
       }
+     ],
+     "at": [
+      37.11,
+      62.8
      ]
     }
    ]
@@ -400,6 +461,10 @@
        "c": "gate",
        "t": "Thane of the Reach"
       }
+     ],
+     "at": [
+      9.2,
+      50.06
      ]
     },
     {
@@ -448,6 +513,10 @@
        "c": "gate",
        "t": "Finish *The Silver Hand*"
       }
+     ],
+     "at": [
+      30.57,
+      62.47
      ]
     }
    ]
@@ -503,6 +572,10 @@
        "c": "gate",
        "t": "Thane of Haafingar"
       }
+     ],
+     "at": [
+      36.2,
+      18.52
      ]
     },
     {
@@ -547,6 +620,10 @@
        "c": "text",
        "t": "Finish the quest *Dead Man's Dread* to claim the ship as a home."
       }
+     ],
+     "at": [
+      21.92,
+      10.29
      ]
     },
     {
@@ -591,6 +668,10 @@
        "c": "text",
        "t": "Bought from the innkeeper of the Winking Skeever."
       }
+     ],
+     "at": [
+      34.18,
+      18.67
      ]
     }
    ]
@@ -646,6 +727,10 @@
        "c": "gate",
        "t": "Thane of Hjaalmarch"
       }
+     ],
+     "at": [
+      43.57,
+      20.4
      ]
     },
     {
@@ -690,6 +775,10 @@
        "c": "text",
        "t": "Finish its quest, which starts when you discover the place."
       }
+     ],
+     "at": [
+      43.32,
+      32.33
      ]
     },
     {
@@ -734,6 +823,10 @@
        "c": "text",
        "t": "The key is in a satchel in Movarth's Lair."
       }
+     ],
+     "at": [
+      40.78,
+      30.85
      ]
     },
     {
@@ -778,6 +871,10 @@
        "c": "text",
        "t": "Buy it through the sign next to the house. Amber Guard is on the road from Dragon Bridge to Robber's Gorge."
       }
+     ],
+     "at": [
+      29.27,
+      33.36
      ]
     }
    ]
@@ -833,6 +930,10 @@
        "c": "gate",
        "t": "Thane of the Pale"
       }
+     ],
+     "at": [
+      56.04,
+      39.94
      ]
     },
     {
@@ -881,6 +982,10 @@
        "c": "gate",
        "t": "Finish *Bloodline*"
       }
+     ],
+     "at": [
+      63.04,
+      31.17
      ]
     },
     {
@@ -921,6 +1026,10 @@
        "c": "text",
        "t": "The key is in a satchel in the dorms of the Nightcaller Temple."
       }
+     ],
+     "at": [
+      55.51,
+      17.6
      ]
     }
    ]
@@ -976,6 +1085,10 @@
        "c": "gate",
        "t": "Thane of Winterhold"
       }
+     ],
+     "at": [
+      73.98,
+      18.43
      ]
     }
    ]
@@ -1031,6 +1144,10 @@
        "c": "gate",
        "t": "Finish *Blood on the Ice* and become Thane of Eastmarch"
       }
+     ],
+     "at": [
+      78.31,
+      39.14
      ]
     },
     {
@@ -1079,6 +1196,10 @@
        "c": "gate",
        "t": "Finish the Conjuration ritual spell quest"
       }
+     ],
+     "at": [
+      73.46,
+      48.79
      ]
     },
     {
@@ -1119,6 +1240,10 @@
        "c": "text",
        "t": "Buy the deed from Sadri at Sadri's Used Wares for **1,000 septims**."
       }
+     ],
+     "at": [
+      79.98,
+      39.6
      ]
     },
     {
@@ -1163,6 +1288,10 @@
        "c": "text",
        "t": "Bought from an NPC nearby."
       }
+     ],
+     "at": [
+      77.8,
+      47.99
      ]
     }
    ]
@@ -1218,6 +1347,10 @@
        "c": "gate",
        "t": "Thane of the Rift"
       }
+     ],
+     "at": [
+      87.63,
+      82.35
      ]
     },
     {
@@ -1262,6 +1395,10 @@
        "c": "text",
        "t": "Bought from Vekel the Man in the Ragged Flagon."
       }
+     ],
+     "at": [
+      87.6,
+      83.42
      ]
     },
     {
@@ -1306,6 +1443,10 @@
        "c": "text",
        "t": "Finish *The Sanctuary and the Manufactory*, which starts when you read Seeks-Ancient-Artifacts' journal in the Frozen Hearth."
       }
+     ],
+     "at": [
+      92.28,
+      60.31
      ]
     },
     {
@@ -1354,6 +1495,10 @@
        "c": "gate",
        "t": "Guild Master of the Thieves Guild"
       }
+     ],
+     "at": [
+      88.62,
+      83.13
      ]
     },
     {
@@ -1406,6 +1551,10 @@
        "c": "gate",
        "t": "Thane of the Rift and *Promises to Keep*"
       }
+     ],
+     "at": [
+      93.76,
+      83.01
      ]
     },
     {
@@ -1450,6 +1599,10 @@
        "c": "text",
        "t": "Defeat the Ebony Warrior."
       }
+     ],
+     "at": [
+      93.06,
+      76.34
      ]
     }
    ]
@@ -1505,7 +1658,12 @@
        "c": "gate",
        "t": "Finish *Served Cold*"
       }
-     ]
+     ],
+     "at": [
+      19.13,
+      69.49
+     ],
+     "map": "solstheim"
     },
     {
      "id": "vintrhus",
@@ -1549,7 +1707,12 @@
        "c": "text",
        "t": "The key is in a knapsack at the Snowclad Ruins, by the altar with the dead animals."
       }
-     ]
+     ],
+     "at": [
+      71.39,
+      38.33
+     ],
+     "map": "solstheim"
     }
    ]
   },
@@ -1608,7 +1771,12 @@
        "c": "gate",
        "t": "Finish Wyrmstooth's main quest"
       }
-     ]
+     ],
+     "at": [
+      29.87,
+      66.41
+     ],
+     "map": "wyrmstooth"
     }
    ]
   }

@@ -4,6 +4,7 @@ import { url } from '../config.js';
 import Icon from './Icons.jsx';
 import PerkTree from './PerkTree.jsx';
 import Gallery from './Gallery.jsx';
+import MapView from './MapView.jsx';
 import { slugify } from './Md.jsx';
 
 /** **bold** and *italic* inside a data string. */
@@ -555,8 +556,14 @@ const visible = (data, path) => {
   return p ? data.categories.filter((c) => p.categories.includes(c.id)) : [];
 };
 
-/** Table-of-contents entries for a data file's categories. */
-export const browserToc = (data, path) => {
+/**
+ * Table-of-contents entries for a data file's categories. On the map (`mv` from useMapView) the map has
+ * no sections: the entries are the maps to choose between instead (none when there is only one).
+ */
+export const browserToc = (data, path, mv) => {
+  if (mv?.view === 'map') {
+    return data.maps.length > 1 ? data.maps.map((m) => ({ level: 2, text: m.title, id: `map-${m.id}`, current: m.id === mv.mapId })) : [];
+  }
   // With tabs, every section is listed and the one on show is marked `current`.
   if (data.tabs) {
     const on = new Set(visible(data, path).map((c) => c.id));
@@ -717,6 +724,74 @@ function Picker({ data, picker, picked, pick, noun }) {
   );
 }
 
+const VIEW_KEY = 'lorerim-view-';
+/** The map an address points at: #map-<id>, or the #id of an item pinned on it. */
+function mapOfHash(data) {
+  const id = hashId();
+  const named = data.maps.find((m) => id === `map-${m.id}`);
+  if (named) return named.id;
+  const item = data.categories.flatMap((c) => c.items).find((it) => it.id === id && it.at);
+  return item ? (item.map ?? data.maps[0].id) : null;
+}
+
+/**
+ * Map or cards, for a browser whose data has `maps`: the map on desktop and the cards on phones, until
+ * the reader chooses (remembered per guide); and which map is shown, kept in step with the address (#map-<id>, the
+ * contents bar's links). An address pointing at a section heading brings the cards back, since the
+ * map has no sections. Returns { view, setView, mapId, setMapId }; used by the page, which lists the
+ * maps or the sections in its contents bar to match.
+ */
+export function useMapView(data, noun) {
+  const key = VIEW_KEY + noun;
+  const [view, set] = useState(() => {
+    if (!data.maps) return 'cards';
+    // Arriving on a section heading's address: the cards, which have it.
+    if (data.categories.some((c) => slugify(c.title) === hashId())) return 'cards';
+    // Unless the reader chose before: the map on desktop, the cards on phones (where the map is small).
+    const fallback = matchMedia('(max-width: 900px)').matches ? 'cards' : 'map';
+    try {
+      const v = localStorage.getItem(key);
+      return v === 'cards' || v === 'map' ? v : fallback;
+    } catch {
+      return fallback;
+    }
+  });
+  const setView = (v) => {
+    set(v);
+    try {
+      localStorage.setItem(key, v);
+    } catch {
+      /* private mode: just don't remember */
+    }
+  };
+  const [mapId, setMapId] = useState(() => (data.maps ? (mapOfHash(data) ?? data.maps[0].id) : null));
+  useEffect(() => {
+    if (!data.maps) return;
+    const follow = () => {
+      const id = hashId();
+      const m = mapOfHash(data);
+      if (m && id === `map-${m}`) {
+        // A map chosen in the contents bar: show it, and bring it up if it was scrolled away.
+        flushSync(() => {
+          setView('map');
+          setMapId(m);
+        });
+        const el = document.querySelector('.mapview');
+        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: motion() });
+        return;
+      }
+      if (m && view === 'map') return setMapId(m);
+      if (view === 'map' && data.categories.some((c) => slugify(c.title) === id)) {
+        flushSync(() => setView('cards'));
+        document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+      }
+    };
+    addEventListener('hashchange', follow);
+    return () => removeEventListener('hashchange', follow);
+  });
+  return { view, setView, mapId, setMapId };
+}
+
 /**
  * One card. With `align` (a number of rows), the card's title and its first `align` rows sit on the
  * grid's own row tracks (a subgrid), so they line up with the cards beside it whatever the length
@@ -763,10 +838,14 @@ function Card({ item, align, picked }) {
  * picture cards the page opens on, each showing only its categories. `path` and `choose` come from
  * usePath(). A search with no path chosen looks through every category. `picker` ({ label, options })
  * shows a race picker over the cards; each item's `pick` ({ can, start, other }) says how it fits
- * the chosen race, and the card is faded or marked to match (Deities).
+ * the chosen race, and the card is faded or marked to match (Deities). `maps` (see MapView.jsx) opens the
+ * guide on a map, with a switch to the cards; items with `at: [x%, y%]` are pinned on it (Standing
+ * Stones, Player Homes). `mapHint` is the line shown until a pin is chosen. `mv` is the page's
+ * useMapView(), which holds the map / cards choice so the contents bar can follow it.
  */
-export default function Browser({ data, query = '', noun = 'entries', path = null, choose }) {
+export default function Browser({ data, query = '', noun = 'entries', path = null, choose, mv }) {
   const [picked, pick] = usePicked(data.picker);
+  const { view, setView, mapId, setMapId } = mv ?? { view: 'cards' };
   const q = query.trim().toLowerCase();
   const cats = (q && !path ? data.categories : visible(data, path))
     .map((c) => ({ ...c, shown: q ? c.items.filter((item) => text(item).includes(q)) : c.items }))
@@ -791,7 +870,33 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
 
       {data.paths && !data.tabs && <Paths paths={data.paths} path={path} choose={choose} />}
 
-      {cats.map((c) => (
+      {data.maps && (
+        <div className="viewswitch" role="group" aria-label="Show as">
+          {[
+            ['map', 'Map', 'pin'],
+            ['cards', 'Cards', 'grid'],
+          ].map(([v, t, icon]) => (
+            <button type="button" key={v} aria-pressed={view === v} onClick={() => setView(v)}>
+              <Icon name={icon} size={15} />
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {view === 'map' && (
+        <MapView
+          maps={data.maps}
+          mapId={mapId}
+          setMapId={setMapId}
+          hint={data.mapHint}
+          categories={data.categories}
+          match={(item) => !q || text(item).includes(q)}
+          card={(item) => <Card item={item} picked={picked} />}
+        />
+      )}
+
+      {view === 'cards' && cats.map((c) => (
         <section className="browser__cat" key={c.id}>
           <header>
             <h2 id={slugify(c.title)}>{c.title}</h2>
@@ -836,7 +941,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
         </section>
       ))}
 
-      {q && cats.length === 0 && <p className="md__empty">Nothing matches “{query.trim()}”.</p>}
+      {view === 'cards' && q && cats.length === 0 && <p className="md__empty">Nothing matches “{query.trim()}”.</p>}
     </div>
   );
 }

@@ -14,6 +14,19 @@
    "t": "Find all 13 to gain a power that swaps between them anywhere"
   }
  ],
+ "maps": [
+  {
+   "id": "skyrim",
+   "title": "Skyrim",
+   "src": "img/guides/maps/skyrim.webp",
+   "small": "img/guides/maps/skyrim-sm.webp",
+   "w": 2400,
+   "h": 1697,
+   "credit": "Map: *Skyrim Paper Map*, drawn by Caro Tuts and released by Caites, the world map LoreRim uses in game (Flat World Map Framework). Pins are placed from each stone’s position in the game.",
+   "alt": "Map of Skyrim with the thirteen standing stones marked"
+  }
+ ],
+ "mapHint": "Choose a stone on the map to read its blessing.",
  "categories": [
   {
    "id": "guardians",
@@ -37,6 +50,10 @@
        "c": "where",
        "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
       }
+     ],
+     "at": [
+      49.34,
+      71.38
      ]
     },
     {
@@ -56,6 +73,10 @@
        "c": "where",
        "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
       }
+     ],
+     "at": [
+      49.35,
+      71.49
      ]
     },
     {
@@ -75,6 +96,10 @@
        "c": "where",
        "t": "Falkreath Hold — the Guardian Stones, between Helgen and Riverwood"
       }
+     ],
+     "at": [
+      49.43,
+      71.49
      ]
     }
    ]
@@ -101,6 +126,10 @@
        "c": "where",
        "t": "Falkreath Hold — on an island in Lake Ilinalta"
       }
+     ],
+     "at": [
+      41.45,
+      70.18
      ]
     },
     {
@@ -120,6 +149,10 @@
        "c": "where",
        "t": "Haafingar"
       }
+     ],
+     "at": [
+      27,
+      15.49
      ]
     },
     {
@@ -139,6 +172,10 @@
        "c": "where",
        "t": "The Pale"
       }
+     ],
+     "at": [
+      50.03,
+      34.41
      ]
     }
    ]
@@ -165,6 +202,10 @@
        "c": "where",
        "t": "Hjaalmarch — in the marshes near Morthal"
       }
+     ],
+     "at": [
+      36.17,
+      26.92
      ]
     },
     {
@@ -184,6 +225,10 @@
        "c": "where",
        "t": "Eastmarch"
       }
+     ],
+     "at": [
+      78.47,
+      61.62
      ]
     },
     {
@@ -203,6 +248,10 @@
        "c": "where",
        "t": "Whiterun Hold"
       }
+     ],
+     "at": [
+      60.29,
+      54.15
      ]
     }
    ]
@@ -229,6 +278,10 @@
        "c": "where",
        "t": "The Reach"
       }
+     ],
+     "at": [
+      14.79,
+      45.97
      ]
     },
     {
@@ -248,6 +301,10 @@
        "c": "where",
        "t": "The Rift"
       }
+     ],
+     "at": [
+      87.51,
+      87.73
      ]
     },
     {
@@ -267,6 +324,10 @@
        "c": "where",
        "t": "Winterhold"
       }
+     ],
+     "at": [
+      65.02,
+      18.5
      ]
     }
    ]
@@ -293,6 +354,10 @@
        "c": "where",
        "t": "Winterhold — on an island in the Sea of Ghosts"
       }
+     ],
+     "at": [
+      83.1,
+      15.24
      ]
     }
    ]
