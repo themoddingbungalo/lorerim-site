@@ -495,6 +495,12 @@ ul {
   text-transform: uppercase;
 }
 
+/* the phone menu's fold-out rows: not on the desktop panel */
+.gmenu__fold,
+.gmenu__hub {
+  display: none;
+}
+
 .nav__toggle {
   display: none;
   padding: 8px;
@@ -564,6 +570,62 @@ ul {
   .gmenu .gmenu__all {
     justify-content: center;
     gap: 0.6rem;
+  }
+
+  /* each group is a row that folds out its guides */
+  .gmenu {
+    gap: 0.4rem;
+  }
+
+  .gmenu .gmenu__head,
+  .gmenu__group:not(.is-open) ul {
+    display: none;
+  }
+
+  .gmenu__hub {
+    display: block;
+  }
+
+  .gmenu__fold {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.7rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: none;
+    color: var(--accent);
+    filter: brightness(1.25);
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .gmenu__fold .icon {
+    transition: transform 0.25s var(--ease);
+  }
+
+  .gmenu__group.is-open .gmenu__fold {
+    border-color: var(--line-strong);
+    background: var(--lift);
+  }
+
+  .gmenu__group.is-open .gmenu__fold .icon {
+    transform: rotate(180deg);
+  }
+
+  .gmenu__group ul {
+    padding: 0.3rem 0 0.4rem;
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .gmenu__fold .icon {
+    transition: none;
   }
 }
 

@@ -14,7 +14,8 @@ const hoverable = () => matchMedia('(hover: hover) and (min-width: 821px)').matc
 
 /**
  * The nav's Guides entry: a button that opens a panel of every guide, by group, with the guides hub
- * at the top. On small screens it unfolds inside the mobile menu instead.
+ * at the top. On small screens it unfolds inside the mobile menu instead, and each group is a row
+ * that folds out its guides (one at a time; the group of the page being read starts open).
  */
 export default function NavMenu({ label, href, current }) {
   const [open, setOpen] = useState(false);
@@ -23,6 +24,7 @@ export default function NavMenu({ label, href, current }) {
   const leave = useRef(0);
   const id = useId();
   const here = typeof location === 'undefined' ? '' : location.pathname;
+  const [group, setGroup] = useState(() => GROUPS.find((g) => here.startsWith(new URL(g.href, location.href).pathname))?.title ?? null);
 
   // Close on a click elsewhere or on Escape (handing focus back to the button).
   useEffect(() => {
@@ -85,16 +87,25 @@ export default function NavMenu({ label, href, current }) {
             <Icon name="arrow" size={16} />
           </>
         ), 'gmenu__all')}
-        {GROUPS.map((g) => (
-          <div className="gmenu__group" key={g.title}>
-            {link(g.href, g.title, 'gmenu__head')}
-            <ul>
-              {g.items.map((item) => (
-                <li key={item.href}>{link(item.href, item.label)}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {GROUPS.map((g) => {
+          const on = group === g.title;
+          return (
+            <div className={`gmenu__group${on ? ' is-open' : ''}`} key={g.title}>
+              {link(g.href, g.title, 'gmenu__head')}
+              {/* phones: the group's row, which folds its guides out */}
+              <button type="button" className="gmenu__fold" aria-expanded={on} onClick={() => setGroup(on ? null : g.title)}>
+                {g.title}
+                <Icon name="down" size={16} />
+              </button>
+              <ul>
+                <li className="gmenu__hub">{link(g.href, `All ${g.title} guides`)}</li>
+                {g.items.map((item) => (
+                  <li key={item.href}>{link(item.href, item.label)}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </li>
   );
