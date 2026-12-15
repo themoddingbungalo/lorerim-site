@@ -11,7 +11,7 @@ You do not need to know React to change what the site says.
 | The ReadMe / install guide    | `content/readme.md`    | Markdown         |
 | Support pages (FAQs etc.)     | `content/support/*.md` | Markdown         |
 | Guides                        | `content/guides/*.md`  | Markdown         |
-| Dolls, Standing Stones, Armor and Player Homes guides | `content/guides/dolls.json`, `standing-stones.json`, `armor.json`, `player-homes.json` | JSON |
+| Dolls, Standing Stones, Armor, Player Homes and Followers guides | `content/guides/dolls.json`, `standing-stones.json`, `armor.json`, `player-homes.json`, `followers.json` | JSON |
 | Races, Deities, Birthsigns, Traits, Perks, Destiny, Supernatural, Food | `content/game/` | Imported from the list; not edited by hand |
 | Home page text                | `src/content/home.js`  | Plain text in JS |
 | Links (Discord, nav, socials) | `src/config.js`        | JS               |
@@ -85,6 +85,18 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 ```
 
 **Player Homes** is a card browser too, from `content/guides/player-homes.json`. Each home has a `photos` row (its pictures: the first is shown large, and all open full screen; each needs its `-sm.webp` thumbnail, from `webp.py --gallery`), a `tags` row (`Get`: Buy, Build, Quest or Free, in gold; `From`: Vanilla, Hearthfire, Creation Club, New, or Modded for a base-game place a mod turned into a home), a `where` row, a `text` row (how to get it) and, if something is needed first, a `gate` row. The sections are the holds, from Whiterun to Solstheim and Wyrmstooth; to move a home, move its card to another section.
+
+**Followers** is a card browser too, from `content/guides/followers.json`, but its sections have `"profile": true`: one card per row, the follower's picture down the left and everything else beside it (on phones, the picture on top). A follower's card has, in this order:
+
+- a `figure` row (their render, from `tools/armor-renders/`; see the render-follower skill), or an `img` row (a screenshot) until they have one;
+- a `tags` row: `Role` in gold (Archer, Healer), then anything worth a glance (Human-voiced, Romance);
+- a `text` row (who they are) and a `where` row (where to find them, or how they're unlocked);
+- a `figures` row: short stats side by side (Level, Armor, Essential);
+- a `kv` row: longer facts, one per line (Weapons, Spells, Best skills, Birthsign);
+- an `fx` row: what they do for you, one line each;
+- a `traits` row: their quests, each a fold-out (`name` and `t`), in the order you play them.
+
+Leave out any row that has nothing in it. A section's `blurb` holds what is true of all its followers (Katana's company). Stats come from the game data (`node tools/query/npc.mjs`), not the mods' pages.
 
 ### Game data guides (`content/game/`)
 

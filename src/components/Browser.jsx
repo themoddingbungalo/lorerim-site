@@ -798,7 +798,7 @@ export function useMapView(data, noun) {
  * of their text; the rest of the card goes in one last track, so a fold-out opening there does not
  * stretch its neighbours.
  */
-function Card({ item, align, picked }) {
+function Card({ item, align, picked, profile }) {
   const fit = pickFit(item, picked);
   const head = (
     <header>
@@ -811,6 +811,19 @@ function Card({ item, align, picked }) {
   );
   const rows = (list) => list.map((row, i) => <Row row={row} picked={picked} key={i} />);
   const cls = `bcard${align ? ' bcard--aligned' : ''}${fit ? ` bcard--${fit}` : ''}`;
+  if (profile) {
+    // A profile (Followers): the picture down the left, everything else beside it.
+    const pic = item.rows.find((r) => r.c === 'figure' || r.c === 'img');
+    return (
+      <article className={`${cls} bcard--profile${pic ? '' : ' bcard--nopic'}`} id={item.id}>
+        {pic && <div className="bcard__pic">{rows([pic])}</div>}
+        <div className="bcard__body">
+          {head}
+          {rows(item.rows.filter((r) => r !== pic))}
+        </div>
+      </article>
+    );
+  }
   if (!align) {
     return (
       <article className={cls} id={item.id}>
@@ -833,7 +846,7 @@ function Card({ item, align, picked }) {
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
  * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
- * `wide` on a category for roomier cards; `tree`, a perk tree drawn instead of the cards: a perk
+ * `wide` on a category for roomier cards; `profile`, one card per row with its picture down the left (Followers); `tree`, a perk tree drawn instead of the cards: a perk
  * is read by selecting it in the tree; and `paths` ([{ id, title, desc, icon, img, categories }]):
  * picture cards the page opens on, each showing only its categories. `path` and `choose` come from
  * usePath(). A search with no path chosen looks through every category. `picker` ({ label, options })
@@ -902,7 +915,7 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
             <h2 id={slugify(c.title)}>{c.title}</h2>
             {!c.full && (
               <span className="browser__count">
-                {c.shown.length} {noun}
+                {c.shown.length} {c.shown.length === 1 ? noun.replace(/ies$/, 'y').replace(/s$/, '') : noun}
               </span>
             )}
           </header>
@@ -932,9 +945,9 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
               }}
             />
           ) : (
-          <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''} ${c.full ? 'browser__grid--full' : ''}`}>
+          <div className={`browser__grid ${c.wide ? 'browser__grid--wide' : ''} ${c.full || c.profile ? 'browser__grid--full' : ''}`}>
             {c.shown.map((item) => (
-              <Card item={item} align={c.align} picked={picked} key={item.id || item.name} />
+              <Card item={item} align={c.align} picked={picked} profile={c.profile} key={item.id || item.name} />
             ))}
           </div>
           )}

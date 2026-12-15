@@ -31,7 +31,7 @@ export const GUIDES = [
     desc: 'A delevelled world with new locations, expanded cities and far-off lands.',
     items: [
       { id: 'player-homes', title: 'Player Homes', desc: 'Every home you can buy, build or earn, and how to get it.', image: true, kind: 'cards', noun: 'homes' },
-      { id: 'followers', title: 'Followers', desc: 'The custom followers in the list and where to find them.', image: true },
+      { id: 'followers', title: 'Followers', desc: 'The custom followers in the list: where to find them, their stats and their quests.', image: true, kind: 'cards', noun: 'followers' },
       { id: 'food', title: 'Food', desc: 'Every cooking recipe: ingredients, hunger, stamina and buffs.', image: true, icon: 'bowl', kind: 'game', noun: 'recipes' },
       { id: 'standing-stones', title: 'Standing Stones', desc: 'The thirteen standing stones in the world, the blessing each grants and the hold it stands in.', image: true, kind: 'cards', noun: 'stones' },
       { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', image: true, icon: 'doll', kind: 'cards', noun: 'dolls' },

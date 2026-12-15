@@ -1,0 +1,638 @@
+{
+ "intro": "LoreRim adds many custom followers to accompany you on your adventures. Many of them have quests of their own, which dive into their backstory and let your characters bond over the course of your journey. Vanilla followers have been expanded too.",
+ "categories": [
+  {
+   "id": "katana",
+   "title": "Katana's Company",
+   "profile": true,
+   "blurb": "*Katana - Journey in the Shadows* adds three human-voiced companions, with 8k+ lines of dialogue and dynamic combat. They join you one after another through Katana's quests, which unlock new features as you go. All three ride their own horses when you ride, cook for you, react to what you do (stealing, murder, shouts, buying a house) and comment on Skyrim's own quests. They have an affinity system, which you can turn off in dialogue. If you'd rather have all three straight away, their dialogue has options to skip the quests and unlock most features.",
+   "items": [
+    {
+     "id": "katana",
+     "name": "Katana",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/katana.webp",
+       "alt": "Katana, in their own gear"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Bounty hunter"
+        },
+        {
+         "k": "Voice",
+         "t": "Human-voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Story quests"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A rogue shrouded in mystery: quick with a blade, at home in the shadows and handy with a bow. She carries a shade, an otherworldly being bound to her, and her quests are about where it came from."
+      },
+      {
+       "c": "where",
+       "t": "The Winking Skeever in Solitude. Katana's upstairs, probably eating."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "50"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Koroshi (a silver sword), Katana's Bow (an enchanted ebony bow) and steel arrows"
+        },
+        {
+         "k": "Best skills",
+         "t": "One-Handed, Two-Handed and Sneak, then Block, Light Armor, Lockpicking and Pickpocket"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Picks locks for you",
+        "Takes on bounty hunts (Katana's Bounty Hunts)"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "1. Meeting Katana",
+         "t": "Recruit her at the Winking Skeever."
+        },
+        {
+         "name": "2. Chasing the Current",
+         "t": "After a while, Katana asks for your help. A trail of bounties takes you around Skyrim's inns, with Megara passing on each lead, until you face the thief behind it all: River. **Megara joins you at the end.**"
+        },
+        {
+         "name": "3. The Ravens' Lament",
+         "t": "River isn't done. Talk to Katana about going to the Bee and Barb in Riften. The hunt leads through Vilemyr Inn and Fallowstone Cave. **It ends with you rescuing Shale, who joins you.**"
+        },
+        {
+         "name": "4. Serenata",
+         "t": "With Katana and Shale along, talk to Megara in a city during the day. Katana and Megara have a big day to plan."
+        },
+        {
+         "name": "5. Honey Nuts and the Chin of Fate",
+         "t": "After Serenata, a light-hearted trip with Katana and Megara to Solitude, Honningbrew Meadery, Riften and Riverwood."
+        },
+        {
+         "name": "Side quest: The Khat's Eye",
+         "t": "With Katana and Megara: a few nights at Moorside Inn in Morthal, a lost pair of spectacles near Movarth's Lair, and some Thalmor spies."
+        },
+        {
+         "name": "Side quest: Sugar and Spice",
+         "t": "With Katana: a trip to Kilerth's Rest, then to the coast by Katla's Farm."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "megara",
+     "name": "Megara",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/megara.webp",
+       "alt": "Megara, in their own gear"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Healer"
+        },
+        {
+         "k": "Voice",
+         "t": "Human-voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Unlocked by a quest"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "The healer of Katana's company: a Nord with a radiant spirit, who fights with the Staff of Adrana."
+      },
+      {
+       "c": "where",
+       "t": "The Drunken Huntsman in Whiterun, but she's unlocked through Katana's first quest, Chasing the Current, and joins you at the end of it."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "40"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "The Staff of Adrana (an enchanted Dragon Priest staff) and a Steel Dagger of Draining"
+        },
+        {
+         "k": "Spells",
+         "t": "Healing, Fast Healing, Grand Healing, Close Wounds and Heal Other, wards up to Superior Ward, and Heal Undead"
+        },
+        {
+         "k": "Best skills",
+         "t": "Restoration (up to Master) and Alchemy, then Alteration, Illusion, Enchanting, Speech and One-Handed"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Heals you when you ask, and can stay out of the fight while she does",
+        "Buffs you with potions",
+        "Hands out bounties on bandit leaders, and pays you when they're dead (Megara's Radiant Quests)"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Side quest: The Sweetest Carrot",
+         "t": "Megara has her eye on a very special carrot at Chillfurrow Farm, and she needs your help to steal it."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shale",
+     "name": "Shale",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/shale.webp",
+       "alt": "Shale, in their own gear"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Voice",
+         "t": "Human-voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Unlocked by a quest"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "The spellsword of Katana's company: a Redguard who fights with his sword, Tsukikage, and lightning in his other hand."
+      },
+      {
+       "c": "where",
+       "t": "He isn't in the world when you start. Shale is unlocked through Katana's second quest, The Ravens' Lament, and joins you at the end of it."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "40"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Tsukikage (an enchanted silver sword)"
+        },
+        {
+         "k": "Spells",
+         "t": "Lightning Bolt and Greater Ward. His perks make the most of shock magic."
+        },
+        {
+         "k": "Best skills",
+         "t": "One-Handed and Block, then Light Armor, Destruction, Alteration, Sneak and Speech"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom",
+   "title": "Custom Followers",
+   "profile": true,
+   "items": [
+    {
+     "id": "auri",
+     "name": "Auri",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/auri.webp",
+       "alt": "Auri, in their own gear"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quest"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Bosmer archer with over 1,000 lines of dialogue, featuring interactions, scenes and banter with other followers. She has an approval system, and opens up about herself and her past as you build your relationship."
+      },
+      {
+       "c": "where",
+       "t": "In Falkreath Hold. Look for Auri's Pod on your map."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 20–81"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Auri's Bow with bone arrows, and two iron daggers"
+        },
+        {
+         "k": "Best skills",
+         "t": "Archery and Light Armor, then Sneak, One-Handed, Block and Lockpicking"
+        },
+        {
+         "k": "Birthsign",
+         "t": "The Lover"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Rides her own mount, Thistlefoot",
+        "Sings as you travel (you can ask her to stop)",
+        "Reacts to the music you play",
+        "Has banter with Inigo, Aela, Brelyna, Jenassa and Mjoll",
+        "Has extra dialogue for Wintersun (if you follow a deity) and for the VIGILANT quests"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Song of the Green",
+         "t": "Auri is homesick. Cheer her up by taking her to the most beautiful places in Skyrim: Moss Mother Cavern, Eldergleam Sanctuary, Ancestor Glade, Bloated Man's Grotto and Shadowgreen Cavern. She opens up about why she came to Skyrim."
+        },
+        {
+         "name": "Romance",
+         "t": "Auri can be romanced, and the romance takes you both to Evergreen Grove."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "inigo",
+     "name": "Inigo",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-2.webp",
+       "alt": "Inigo"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Khajiit and a fan favourite, with over a million unique downloads. He excels in archery and sneak, which makes him a good companion for any class. Inigo is known for his extensive dialogue, his interactions with other followers, and his commentary on your choices and achievements."
+      },
+      {
+       "c": "where",
+       "t": "Riften Jail, in the first cell on your left."
+      }
+     ]
+    },
+    {
+     "id": "lucien",
+     "name": "Lucien",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-3.webp",
+       "alt": "Lucien"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Scholar"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A fully voiced Imperial with over 5,000 lines of lore-friendly dialogue. He arrives in Skyrim as a cowardly scholar, and grows in strength and confidence by your side until he becomes a hero in his own right."
+      },
+      {
+       "c": "where",
+       "t": "Dead Man's Drink in Falkreath."
+      }
+     ]
+    },
+    {
+     "id": "othriel",
+     "name": "Othriel",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-4.webp",
+       "alt": "Othriel"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Snow Elf warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse."
+      },
+      {
+       "c": "where",
+       "t": "Buy the Snow Elf Mirror (Labyrinthian Passages) from Belethor's General Goods and read the back of it in your inventory. Use the Slow Time shout, then equip the mirror from the inventory menu, and you're taken to the Labyrinthian Passages. Shout Fire Breath at the door to open it."
+      }
+     ]
+    },
+    {
+     "id": "remiel",
+     "name": "Remiel",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-6.webp",
+       "alt": "Remiel"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Dwemer scholar"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Remi is a Breton suited to long playthroughs, with over 4,500 lines of dialogue. She has a strong interest in the Dwemer, a rich backstory and clear goals."
+      },
+      {
+       "c": "where",
+       "t": "The Silver-Blood Inn in Markarth, where she's looking to investigate a nearby Dwemer ruin."
+      }
+     ]
+    },
+    {
+     "id": "gore",
+     "name": "Gore",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-7.webp",
+       "alt": "Gore"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Standalone"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A fully voiced, lore-friendly standalone follower with 4,300+ lines, recorded on studio equipment. With lines for every faction, the main quest and the DLC."
+      },
+      {
+       "c": "where",
+       "t": "Peak's Shade Tower."
+      }
+     ]
+    },
+    {
+     "id": "taliesin",
+     "name": "Taliesin",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-8.webp",
+       "alt": "Taliesin"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Former Thalmor"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A custom-voiced Thalmor follower (voiced by Pat Mahoney). A former member of the Thalmor wants a clean start, and only you can save him from his past."
+      },
+      {
+       "c": "where",
+       "t": "A hidden statue of Talos near Lake Illinalta."
+      }
+     ]
+    },
+    {
+     "id": "the-welkynar-knight",
+     "name": "The Welkynar Knight",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-9.webp",
+       "alt": "The Welkynar Knight"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Elven knight"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Both a follower and a quest: aid an elven knight in a battle against the Thalmor. Your choices have consequences."
+      },
+      {
+       "c": "where",
+       "t": "The quest begins on its own, with a letter from a courier."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pets",
+   "title": "Pets",
+   "profile": true,
+   "items": [
+    {
+     "id": "zeus",
+     "name": "ZEUS",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-10.webp",
+       "alt": "ZEUS"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Pet"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "The ultimate pet."
+      },
+      {
+       "c": "where",
+       "t": "Dragonsreach, where he's waiting to be adopted, given a home and petted."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanilla",
+   "title": "Vanilla Followers",
+   "profile": true,
+   "blurb": "LoreRim doesn't just add new followers. Many of the game's own have been expanded with quest commentary and new dialogue: the housecarls, the mercenaries for hire, and the followers whose loyalty you earn through their quests or by joining their faction.",
+   "items": [
+    {
+     "id": "serana",
+     "name": "Serana",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Vampire mage"
+        },
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

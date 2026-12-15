@@ -96,7 +96,7 @@ Choosing the camera: the face, the outfit and the weapon should all read. What t
 npm run render:armor -- --install "C:/modding/modlists/LoreRim" --sets tools/armor-renders/followers.json --out followers --only auri
 ```
 
-Output: `public/img/guides/followers/<id>.webp`, 678px tall, trimmed. In `content/guides/followers.md`, the follower's picture line becomes `![Auri](/img/guides/followers/auri.webp "figure")`: the `"figure"` title shows a transparent render whole and unframed (instead of cropped to 460px like a screenshot). `git rm` the old promo picture it replaces. A new follower is a `## Name` section (picture, a short description from their records and the mod's own words, `**Where to find her:**` from `npc.mjs --places`); don't state what the evidence doesn't show, and tell the user which lines are inferred.
+Output: `public/img/guides/followers/<id>.webp`, 678px tall, trimmed. The Followers page is a card browser, `content/guides/followers.json` (profile cards; README.md, "Followers", lists the rows). Make the follower's first row `{ "c": "figure", "src": "img/guides/followers/<id>.webp", "alt": "<Name>, in their own gear" }` in place of their `img` screenshot row, and `git rm` the old promo picture. Fill in the rest of their card the way Katana's and Auri's are: stats, weapons, spells and skills from the records (the NPC's ACBS level, class skill weights, PRKR perks, SPLO spells), quests from the mod's QUST journal text and objectives, where to find them from `npc.mjs --places`. Don't state what the evidence doesn't show, and tell the user which lines are inferred.
 
 ## Finish
 
