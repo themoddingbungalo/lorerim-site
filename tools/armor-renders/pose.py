@@ -34,7 +34,10 @@ def import_skeleton(path):
     return master
 
 
-OFF_SKELETON = 20.0  # game units: a piece's bone this far from the skeleton's isn't in its rest pose
+# Game units: a piece's bone this far from the skeleton's is drawn on the skeleton's, as the game does
+# (it skins on the skeleton's bones, not the piece's own). Inigo's FaceGen head is 20+ units off;
+# Jordis's gauntlets' hand bones 4.5, which spread the fingers off the grip.
+OFF_SKELETON = 1.0
 
 # A piece's own physics bones (an SMP skirt's "Skirt 3_00", a cape's): the game hangs them by cloth
 # physics, so they fall straight down whatever the hips do.

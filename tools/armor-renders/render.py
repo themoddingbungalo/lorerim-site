@@ -429,6 +429,13 @@ def body_tint():
         uv = seam_uvs(obj, lambda p: near(p, bottom - 4.0, bottom + 1.0))
         if len(uv):
             body_px.append(soft(sample(image_array(mat.node_tree.nodes["Diffuse_Texture"].image), uv), np.array(tint)))
+    if not body_px:
+        # No bare skin at the neck (Calder's armor covers it): match all the skin that shows, his
+        # hands, or they stay the grey of the untinted texture.
+        for obj, mat in bodies:
+            uv = seam_uvs(obj, lambda p: True)
+            if len(uv):
+                body_px.append(soft(sample(image_array(mat.node_tree.nodes["Diffuse_Texture"].image), uv), np.array(tint)))
     if not len(face_px) or not body_px:
         return tint, None
     face_out = np.median(face_px, axis=0)
@@ -512,9 +519,10 @@ for obj in meshes:
     if error > (armor.get("skinTolerance") or SKIN_TOLERANCE * (2.5 if creature else 1)):
         arms = [g.name for g in obj.vertex_groups if any(k in g.name.lower() for k in ARM)]
         # Posed, a piece on the arms drawn as modelled stays where the arms were at rest (Jordis's
-        # and Iona's gauntlets floated beside them): a few units of skin error are far less wrong.
+        # and Iona's gauntlets floated beside them). Its bones being off the skeleton's is what moves
+        # it at rest; posing puts them on the skeleton's (pose.OFF_SKELETON), as the game does.
         if npc and arms and error < POSED_ARM_TOLERANCE:
-            print(f"KEPTSKIN {obj.name}: skin moves it {error:.1f} units at rest, kept to follow the arms")
+            print(f"KEPTSKIN {obj.name}: skin moves it {error:.1f} units at rest; posed on the skeleton's bones")
             continue
         print(f"UNSKINNED {obj.name}: skin moves it {error:.1f} units at rest"
               + (f" (it has arm bones {arms[:3]}: it won't follow the arms)" if arms else ""))
