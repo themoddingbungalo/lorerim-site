@@ -122,6 +122,7 @@ The race picks the skeleton (`ANAM`) and the behavior project (`Actors\Canine\Do
 | A long grey cone from the arrow | The projectile's flight trail (`Flow`, `trailShort`) | Already hidden in `hang_weapon` |
 | Bowstring straight, or a wide wedge at the top | String bones not pulled, or the tie loop dragged | Already handled by `draw_string` (pulls Bow_StringBone1/2, keeps the tie on the limb, bends limbs 12°) |
 | Lower half of the string through the chest | The draw puts the hand there | Standing `legs` moved the hips and freed it for Auri |
+| A beast race's body a different colour and pattern from the face | The body, hands and feet are the human meshes, naming the human textures; the game swaps in the race's skin texture set (the skin addon's `NAM0`/`NAM1`) | Already handled: stage.mjs reads the skin addons' texture sets (`skinTextures`: body, hands, feet), render.py puts them on every skin-shaded shape (`SKINTEXTURE` in `--debug`). Derkeethus |
 | Hair a flat, neon orange shell with no strands | A bright hair texture (Salt and Wind) times a strong tint saturates (Calder) | `hairTint` 0.3-0.4 brings back the strands and the record's colour |
 | Hair too light (black hair grey-brown) | Studio light on the game's tint strength | `hairTint: 0.5` (Katana). Don't change `TINT_SCALE` for all: it would darken Auri's copper red. Check with `views.mjs --head` |
 | Weapon floats off the hand after `legs` | Weapon node placed in absolute space | Already handled: placed off the nearest hand (or its parent node) |

@@ -136,7 +136,7 @@ function main() {
     if (set.npc) {
       const npc = stageNpc(set);
       if (npc?.creature) manifest.sets.push({ id: set.id, name: set.name, npc: true, creature: true, skeleton: npc.skeleton, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, textureSets: npc.textureSets, skinTolerance: set.skinTolerance ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
-      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, weaponLeft: npc.weaponLeft, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skinTextures: npc.skinTextures, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, weaponLeft: npc.weaponLeft, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -288,6 +288,10 @@ function main() {
     for (const armo of pieces) if (armo?.type === "ARMO" && !drop.has(armo.edid?.toLowerCase())) wear(armo);
     // Skin (the NPC's own, else the race's) for the body, hands and feet the outfit doesn't cover.
     const skin = get(npc, "WNAM") ?? (race && get(race, "WNAM"));
+    // The race's skin textures (each skin addon's NAM0 male / NAM1 female texture set), by body part:
+    // the game draws every skin-shaded shape with them, the bare hands in a gauntlet too. Argonian and
+    // Khajiit bodies share the human meshes, which name the human textures.
+    const skinTextures = {};
     if (skin) {
       for (const d of subsOf(skin, "MODL").filter((x) => x.length === 4)) {
         const arma = records.get(refIdentity(skin, d.readUInt32LE(0)));
@@ -298,6 +302,16 @@ function main() {
         // with Imperial, Nord and the rest added.
         const races = [sub(arma, "RNAM"), ...subsOf(arma, "MODL").filter((x) => x.length === 4)]
           .filter(Boolean).map((d) => refIdentity(arma, d.readUInt32LE(0)));
+        const txst = races.includes(race?.identity) && get(arma, female ? "NAM1" : "NAM0");
+        if (txst) {
+          const textures = Array(8).fill(null);
+          for (const t of txst.subs ?? []) {
+            const m = /^TX0(\d)$/.exec(t.type);
+            if (m && stageFile(normPath(`textures\\${zstring(t.data)}`))) textures[+m[1]] = normPath(`textures\\${zstring(t.data)}`);
+          }
+          const part = covers & (1 << 3) ? "hands" : covers & (1 << 7) ? "feet" : covers & (1 << 2) ? "body" : null;
+          if (part && textures[0]) skinTextures[part] = textures;
+        }
         if (!covers || covers & slots || !races.includes(race?.identity)) continue;
         const m = sub(arma, female ? "MOD3" : "MOD2");
         if (!m) continue;
@@ -380,7 +394,7 @@ function main() {
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skeleton, weapon, weaponNode, weaponLeft, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
+    return { nifs, head, skinTint, skinTextures, skeleton, weapon, weaponNode, weaponLeft, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
   }
 
   /**

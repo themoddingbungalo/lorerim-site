@@ -97,6 +97,34 @@ for obj in meshes:
                     if "--debug" in argv:
                         print("TEXTURESET", obj.name, key, new)
 
+# A character's race skin (stage.mjs "skinTextures": body part -> texture paths by slot): the game
+# draws every skin-shaded shape with its race's skin textures, not those its nif names (Derkeethus's
+# body and hands are the human meshes, naming the human textures).
+skin_sets = armor.get("skinTextures") or {}
+for obj in meshes if skin_sets else []:
+    for slot in obj.material_slots:
+        mat = slot.material
+        shader = getattr(mat, "pyn_shader", None) if mat else None
+        if not shader or getattr(shader, "Shader_Type", "") != "Skin_Tint" or not mat.use_nodes:
+            continue
+        diffuse = mat.get("BSShaderTextureSet_Diffuse", "").lower()
+        part = "hands" if "hand" in diffuse else "feet" if ("feet" in diffuse or "foot" in diffuse) else "body"
+        textures = skin_sets.get(part) or skin_sets.get("body")
+        for key in [k for k in mat.keys() if k.startswith("BSShaderTextureSet_")] if textures else []:
+            index = SLOTS.get(key[len("BSShaderTextureSet_"):])
+            new = index is not None and textures[index]
+            if not new or not mat[key]:
+                continue
+            old = mat[key].lower().replace("/", "\\")
+            old = old if old.startswith("textures\\") else "textures\\" + old
+            for node in mat.node_tree.nodes:
+                if node.type == "TEX_IMAGE" and node.image and node.image.filepath.lower().replace("/", "\\").endswith(old):
+                    image = bpy.data.images.load(os.path.join(manifest["dataDir"], new), check_existing=True)
+                    image.colorspace_settings.name = node.image.colorspace_settings.name
+                    node.image = image
+                    if "--debug" in argv:
+                        print("SKINTEXTURE", obj.name, key, new)
+
 # PyNifly loads a texture once and sets its alpha by the first shape that uses it: where an opaque
 # shape comes first (the skeever's body), the alpha-tested one sharing it (its whiskers) draws the
 # texture's black, as flaps. A creature's alpha-tested shapes get their own copy, with alpha.
