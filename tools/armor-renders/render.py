@@ -115,6 +115,29 @@ for obj in meshes:
     elif not npc and any("\\actors\\character\\" in p for p in paths):
         to_mannequin(obj)
 
+STRAY = 60.0  # game units from the middle of the head: a head is about 25 across
+
+
+def drop_stray_vertices(parts):
+    """Gore's FaceGen lashes and eye pieces carry vertices about 235 units above the head. They don't
+    show in game, but here they stretch the frame and shrink the figure. Drop every vertex further than
+    STRAY from the middle of all the head's parts (most of them are the head and hair)."""
+    import bmesh
+    world = lambda o: np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices]).reshape(-1, 3)
+    mid = np.median(np.concatenate([world(o) for o in parts]), axis=0)
+    for obj in parts:
+        far = set(np.nonzero(((world(obj) - mid) ** 2).sum(axis=1) > STRAY * STRAY)[0].tolist())
+        if not far:
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in far], context="VERTS")
+        bm.to_mesh(obj.data)
+        bm.free()
+        if "--debug" in argv:
+            print("STRAY", obj.name, len(far))
+
+
 # The mannequin wears the vanilla male head, as in game: open helmets and crowns otherwise float
 # over an empty collar (Dark Seducer, Akaviri, Ancient Falmer). A piece in the Head slot (Dwarven's
 # face mask, Chitin's wrap) replaces the head in game, and the head would poke through it here.
@@ -133,6 +156,8 @@ if head_nif and not covers_head and not static:
             meshes.append(obj)
         elif obj.type == "ARMATURE":
             armatures.append(obj)
+    if npc:
+        drop_stray_vertices([o for o in set(scene.objects) - before if o.type == "MESH"])
 
 # Hair and brows are drawn from grey textures that the game tints with the character's hair colour,
 # baked into the FaceGen head as the shader's hairTintColor. PyNifly reads it but doesn't draw it, so
@@ -508,7 +533,7 @@ if "--debug" in argv:
         pts = [ev.matrix_world @ v.co for v in ev.to_mesh().vertices]
         ev.to_mesh_clear()
         if pts:
-            print("SIZE", obj.name, obj.hide_render, [round(max(p[k] for p in pts) - min(p[k] for p in pts)) for k in range(3)])
+            print("SIZE", obj.name, obj.hide_render, [round(max(p[k] for p in pts) - min(p[k] for p in pts)) for k in range(3)], "at", [round(min(p[k] for p in pts)) for k in range(3)])
 center = (lo + hi) / 2
 size = hi - lo
 

@@ -657,26 +657,112 @@
      "name": "Gore",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-7.webp",
-       "alt": "Gore"
+       "c": "figure",
+       "src": "img/guides/followers/gore.webp",
+       "alt": "Gore, in his own armor, his greatsword on his shoulder"
       },
       {
        "c": "tags",
        "items": [
         {
          "k": "Role",
-         "t": "Standalone"
+         "t": "Greatsword warrior"
+        },
+        {
+         "k": "Voice",
+         "t": "Fully voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A fully voiced, lore-friendly standalone follower with 4,300+ lines, recorded on studio equipment. With lines for every faction, the main quest and the DLC."
+       "t": "A lore-friendly Nord fighter on the run from the Thalmor, with over 3,800 voiced lines. He has things to say about the main quest, the factions and the DLC, and a story of his own that unfolds as you travel together."
       },
       {
        "c": "where",
-       "t": "Peak's Shade Tower."
+       "t": "Peak’s Shade Tower, outside Falkreath. Imperial patrols are searching the area, and you find him with his leg caught in a trap."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 1–60"
+        },
+        {
+         "k": "Armor",
+         "t": "Heavy"
+        },
+        {
+         "k": "Essential",
+         "t": "No"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Gore’s Greatsword"
+        },
+        {
+         "k": "Armor",
+         "t": "Gore’s Armor, Gauntlets and Boots; camp clothes when you make camp"
+        },
+        {
+         "k": "Spells",
+         "t": "Summon Count Fleet, his horse"
+        },
+        {
+         "k": "Best skills",
+         "t": "Two-Handed, Heavy Armor and Block, then Archery and One-Handed"
+        },
+        {
+         "k": "Perks",
+         "t": "Longweapon, Warhammer and Hafted Blade Focus, Great Weapon Mastery, Barbaric Might, Devastating Strike, Devastating Charge and Hyper Armor; Conditioning, Combat Training, Combat Meditation, Relentless Onslaught, Fortitude and Juggernaut; Improved and Experienced Blocking, Strong Grip, Elemental Protection, Powerful and Overpowering Bashes; Ranged Combat Training, Eagle Eye, Precise Aim and Piercing Shot; Weapon Mastery, Penetrating Strikes and Flurry; Light Steps"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Gets his own horse, Count Fleet, from the Whiterun Stables (“Count Fleet”), and can summon him",
+        "Has his armor remade by Taarie at Radiant Raiment in Solitude (“A New Coat”)",
+        "Takes you to the Drunken Huntsman to relax and talk (“The Drunken Hunted”), to a spot near Ivarstead (“Where We Stand”) and to a waterfall, where you’re ambushed (“Nest Left Empty”)",
+        "Investigates a suspicious house in Markarth for a Vigilant of Stendarr (“Fear and Loathing”)",
+        "Can be romanced: he takes you to Lake Illinalta and a shrine outside Helgen",
+        "Has banter with Auri and Remiel"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Raven’s Flight and Wanted",
+         "t": "Free the Nord from the trap at Peak’s Shade Tower and get him back on his feet. The Thalmor hunting him catch up with you: talk to their envoy or defeat them, then take Gore to an inn, far from his pursuers, to find out more about him. **His name, in particular: he’s stand-offish about it.**"
+        },
+        {
+         "name": "Blood Ties",
+         "t": "Get to know Gore, then head to Dawnstar with him, where you find Pate, and then Pate’s family. **Talk to Gore before he does anything crazy, or intervene.**"
+        },
+        {
+         "name": "To Free a Raven and Come, the Crows",
+         "t": "Gore turns himself in to the guards. Wait a while, pay for his release and take him to the Windpeak Inn; later, head with him to an inn far from Dawnstar."
+        },
+        {
+         "name": "The Apple from the Tree",
+         "t": "Talk to Gore about everything that has happened. **He may leave you, and if you won’t let him go, it ends with you killing him.**"
+        }
+       ]
       }
      ]
     },
