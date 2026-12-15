@@ -1051,6 +1051,72 @@
    ]
   },
   {
+   "id": "dlc",
+   "title": "Dawnguard and Dragonborn",
+   "align": 1,
+   "items": [
+    {
+     "id": "serana",
+     "name": "Serana",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Vampire mage"
+        },
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
+      },
+      {
+       "c": "where",
+       "t": "Dimhollow Crypt."
+      }
+     ]
+    },
+    {
+     "id": "frea",
+     "name": "Frea",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Shaman"
+        },
+        {
+         "k": "From",
+         "t": "Dragonborn"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Follows you through the Dragonborn story, and after it if you ask."
+      },
+      {
+       "c": "where",
+       "t": "Solstheim: the Skaal Village."
+      }
+     ]
+    }
+   ],
+   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. This section and the Housecarls, Mercenaries and Earn Their Loyalty sections below list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on)."
+  },
+  {
    "id": "pets",
    "title": "Pets",
    "items": [
@@ -1079,6 +1145,202 @@
       {
        "c": "where",
        "t": "Dragonsreach, where he's waiting to be adopted, given a home and petted."
+      }
+     ]
+    },
+    {
+     "id": "meeko",
+     "name": "Meeko",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/meeko.webp",
+       "alt": "Meeko"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A dog whose owner has died. Talk to him."
+      },
+      {
+       "c": "where",
+       "t": "Meeko's Shack, west of Morthal."
+      }
+     ]
+    },
+    {
+     "id": "vigilance",
+     "name": "Vigilance",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vigilance.webp",
+       "alt": "Vigilance"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A war dog. Buy him."
+      },
+      {
+       "c": "where",
+       "t": "Markarth Stables."
+      }
+     ]
+    },
+    {
+     "id": "stray-dog",
+     "name": "Stray Dog",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/stray-dog.webp",
+       "alt": "Stray Dog"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Vanilla"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Help it fight off the wolves attacking it, and it follows you."
+      },
+      {
+       "c": "where",
+       "t": "A chance meeting in the wild."
+      }
+     ]
+    },
+    {
+     "id": "bran",
+     "name": "Bran",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/bran.webp",
+       "alt": "Bran"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "An armored husky. Join the Dawnguard, then ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard."
+      }
+     ]
+    },
+    {
+     "id": "sceolang",
+     "name": "Sceolang",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/sceolang.webp",
+       "alt": "Sceolang"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "An armored husky, Bran's kennel-mate. Join the Dawnguard, then ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard."
+      }
+     ]
+    },
+    {
+     "id": "garmr",
+     "name": "Garmr",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/garmr.webp",
+       "alt": "Garmr"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A death hound. Join the Volkihar vampires, then ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Castle Volkihar."
+      }
+     ]
+    },
+    {
+     "id": "cu-sith",
+     "name": "Cu Sith",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/cu-sith.webp",
+       "alt": "Cu Sith"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A death hound. Join the Volkihar vampires, then ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Castle Volkihar."
       }
      ]
     },
@@ -1453,7 +1715,7 @@
   {
    "id": "vanilla",
    "title": "Housecarls",
-   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These are the base game's and the DLCs' followers who don't belong to a faction (the Companions, the College and so on). First, the housecarls: become Thane of a hold and its Jarl gives you one, who waits in your house there. With *Housecarls Pre-Thaneship*, you'll see each of them about town before that, though they won't follow you yet.",
+   "blurb": "Become Thane of a hold and its Jarl gives you a housecarl, who waits in your house there. With *Housecarls Pre-Thaneship*, you'll see each of them about town before that, though they won't follow you yet.",
    "align": 1,
    "items": [
     {
@@ -2390,98 +2652,6 @@
      ]
     },
     {
-     "id": "uthgerd-the-unbroken",
-     "name": "Uthgerd the Unbroken",
-     "rows": [
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Beat her in a brawl."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: the Bannered Mare."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "dlc",
-   "title": "Dawnguard and Dragonborn",
-   "align": 1,
-   "items": [
-    {
-     "id": "serana",
-     "name": "Serana",
-     "rows": [
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Vampire mage"
-        },
-        {
-         "k": "From",
-         "t": "Dawnguard"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
-      },
-      {
-       "c": "where",
-       "t": "Dimhollow Crypt."
-      }
-     ]
-    },
-    {
-     "id": "frea",
-     "name": "Frea",
-     "rows": [
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Shaman"
-        },
-        {
-         "k": "From",
-         "t": "Dragonborn"
-        },
-        {
-         "k": "Essential",
-         "t": "Essential"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Follows you through the Dragonborn story, and after it if you ask."
-      },
-      {
-       "c": "where",
-       "t": "Solstheim: the Skaal Village."
-      }
-     ]
-    },
-    {
      "id": "talvas-fathryon",
      "name": "Talvas Fathryon",
      "rows": [
@@ -2507,81 +2677,31 @@
        "t": "Solstheim: Tel Mithryn."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "animals",
-   "title": "Animal Companions",
-   "blurb": "The dogs of the base game. The Dawnguard huskies and the Volkihar death hounds only follow members of those factions.",
-   "align": 1,
-   "items": [
-    {
-     "id": "meeko",
-     "name": "Meeko",
-     "rows": [
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Dog"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "His owner is dead. Talk to him."
-      },
-      {
-       "c": "where",
-       "t": "Meeko's Shack, west of Morthal."
-      }
-     ]
     },
     {
-     "id": "vigilance",
-     "name": "Vigilance",
+     "id": "uthgerd-the-unbroken",
+     "name": "Uthgerd the Unbroken",
      "rows": [
       {
        "c": "tags",
        "items": [
         {
          "k": "Role",
-         "t": "War dog"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Buy him."
-      },
-      {
-       "c": "where",
-       "t": "Markarth Stables."
-      }
-     ]
-    },
-    {
-     "id": "stray-dog",
-     "name": "Stray Dog",
-     "rows": [
-      {
-       "c": "tags",
-       "items": [
+         "t": "Warrior"
+        },
         {
-         "k": "Role",
-         "t": "Dog"
+         "k": "Marriage",
+         "t": "Can marry"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Help it fight off the wolves attacking it, and it follows you."
+       "t": "Beat her in a brawl."
       },
       {
        "c": "where",
-       "t": "A chance meeting in the wild."
+       "t": "Whiterun: the Bannered Mare."
       }
      ]
     }

@@ -168,5 +168,89 @@
       1,
       0.3
     ]
+  },
+  {
+    "id": "meeko",
+    "name": "Meeko",
+    "npc": "dunPOITundraMarshDog",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "vigilance",
+    "name": "Vigilance",
+    "npc": "TrainedDog",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "stray-dog",
+    "name": "Stray Dog",
+    "npc": "WEFollowerDog",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "bran",
+    "name": "Bran",
+    "npc": "DLC1HireableHunterDog1",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "sceolang",
+    "name": "Sceolang",
+    "npc": "DLC1HireableHunterDog2",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "garmr",
+    "name": "Garmr",
+    "npc": "DLC1HireableVampireDeathhound1",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "cu-sith",
+    "name": "Cu Sith",
+    "npc": "DLC1HireableVampireDeathhound2",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.6,
+      1,
+      0.3
+    ]
   }
 ]
