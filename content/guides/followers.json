@@ -210,6 +210,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -220,6 +224,15 @@
       {
        "c": "where",
        "t": "Whiterun: Dragonsreach, then Breezehome."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 300 new lines",
+         "t": "Loyal and pious. A mercenary overshadowed by the Companions, she escorted Erandur to Dawnstar, took Mara's teachings to heart, then swore herself to Balgruuf's service, and now to you. She can't stand mead. She comments on the main quest, the DLC stories and the Companions, and on Mjoll and Jordis; she banters with Erik, has a rivalry with Jenassa, and has new lines if you marry her."
+        }
+       ]
       }
      ]
     },
@@ -242,6 +255,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -252,6 +269,15 @@
       {
        "c": "where",
        "t": "Solitude: Proudspire Manor."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 191 new lines",
+         "t": "A cheerful joker from Dragon Bridge. Her parents sent her to the Bards College to find a rich husband; she had no gift for verse, so she joined the Solitude guard instead. She comments on the main quest, the DLC stories, the Dark Brotherhood and a few side quests, and has new lines if you marry her."
+        }
+       ]
       }
      ]
     },
@@ -374,6 +400,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -384,6 +414,15 @@
       {
        "c": "where",
        "t": "Falkreath: the Jarl's Longhouse (Hakkvild's High Hall)."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 740 new lines",
+         "t": "A Redguard haunted by the war against the Thalmor in the Alik'r, and by what her comrades became after it. Her story opens up as her approval of you rises. She talks about Redguard culture, comments on the main quest, the DLC stories, every guild, *In My Time of Need* and Ansilvund, banters with Erik, reacts to Aela and Lydia, and has new lines if you marry her."
+        }
+       ]
       }
      ]
     },
@@ -514,6 +553,14 @@
         {
          "k": "Role",
          "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -524,6 +571,15 @@
       {
        "c": "where",
        "t": "Rorikstead: the Frostfruit Inn."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 222 new lines",
+         "t": "A Rorikstead farm boy who dreams of being a famous adventurer, and of seeing Hammerfell one day. Once his father lets him go, he fights beside you to learn, and he can join the Companions. He comments on the main quest and the DLC stories, and he can now be married."
+        }
+       ]
       }
      ]
     },
@@ -546,16 +602,29 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A Dunmer with an elven sword and dagger. Follower Dialogue Expansion gives her more to say, and banter with Inigo and Auri."
+       "t": "A Dunmer with an elven sword and dagger."
       },
       {
        "c": "where",
        "t": "Whiterun: the Drunken Huntsman."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 2,071 new lines",
+         "t": "A cold, cynical mercenary shaped by loss: driven from her village by the An-Xileel, she lost the artist she loved to Windhelm's prejudice, and was freed from prison only to kill for Imperial oligarchs. Her story opens up as her approval rises, and she has a romance quest. She comments on every guild, the main quest, the DLC stories, the Daedric quests and many side quests, banters with Inigo, Auri and Lydia, and talks with your children."
+        }
+       ]
       }
      ]
     },
@@ -578,6 +647,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -588,6 +661,15 @@
       {
        "c": "where",
        "t": "Riften: the Bee and Barb."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 210 new lines",
+         "t": "An arrogant, rebellious wizard with a dark sense of humour: the second son of a Cyrodiilic noble, made to join the Synod, who walked out to be his own man. Approval system and romance. He comments on the College, the Dark Brotherhood, the main quest and the DLC stories, and has lines for family life. More to Say gives him new idles and banter too."
+        }
+       ]
       }
      ]
     },
@@ -674,16 +756,29 @@
         {
          "k": "From",
          "t": "Dragonborn"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A Dunmer spellsword, in Ashlander robes in LoreRim. Extended Dialogue Overhaul gives him more to say. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
+       "t": "A Dunmer spellsword, in Ashlander robes in LoreRim. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
       },
       {
        "c": "where",
        "t": "Solstheim, Raven Rock: the Retching Netch."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Extended Dialogue Overhaul: 770 new lines",
+         "t": "A womanising, sarcastic sellsword with a high opinion of himself. Idle comments on places, the weather and the enemy at hand, whispered lines when you sneak, taunts by race, faction and weapon, and quest commentary, mostly for Dragonborn. Bandits and Reavers taunt him back; he has scenes with old acquaintances in Windhelm and banter with Frea."
+        }
+       ]
       }
      ]
     }
@@ -714,6 +809,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -724,6 +823,15 @@
       {
        "c": "where",
        "t": "Mor Khazgur: Larak's Longhouse."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 206 new lines",
+         "t": "A young Orc of Mor Khazgur, devoted to Malacath, who wants more than the marriage her clan arranged for her. She tells you about Orc customs and faith, comments on the main quest, the DLC stories, the Dark Brotherhood and the Companions, banters with Illia, and has new lines if you marry her. A sword-and-shield tank in heavy armour."
+        }
+       ]
       }
      ]
     },
@@ -848,7 +956,7 @@
   {
    "id": "daedric",
    "title": "Daedric Quest",
-   "blurb": "Followers who join through a Daedric quest: Azura's, Vaermina's or Namira's.",
+   "blurb": "Followers who join through a Daedric quest: Azura's, Vaermina's, Namira's or Sanguine's.",
    "align": 2,
    "items": [
     {
@@ -870,6 +978,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -880,6 +992,15 @@
       {
        "c": "where",
        "t": "The Shrine of Azura, south of Winterhold."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 345 new lines",
+         "t": "A priestess who lives only to fulfil Azura's prophecies, kept alive by her goddess since the Third Era. At first she follows you only as Azura's Chosen; you can earn her loyalty for yourself. Romance and marriage. She comments on the main quest, the DLC stories and every guild, and banters with Brelyna and Erandur."
+        }
+       ]
       }
      ]
     },
@@ -930,6 +1051,10 @@
         {
          "k": "Role",
          "t": "Nightblade"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -940,6 +1065,55 @@
       {
        "c": "where",
        "t": "Markarth: the Hall of the Dead. She lives in Reachcliff Cave."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 233 new lines",
+         "t": "A zealot of Namira who believes the strong will always feed on the weak, and that anyone can be corrupted. She comments on the Companions, the Thieves Guild, the Dark Brotherhood, the main quest and the DLC stories, on places and the weather, and has new lines if you marry her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "moira",
+     "name": "Moira",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Hagraven"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*A Night to Remember*: at Witchmist Grove, offer to clear Morvunskar with her instead of just asking for the ring back. Sam turns out to be Sanguine, who marries the two of you, and you still get Sanguine's Rose."
+      },
+      {
+       "c": "where",
+       "t": "Witchmist Grove."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Moira Follower Mod",
+         "t": "The hagraven you were engaged to on a drunken night, now a follower with AI-voiced lines. She has her own follower system, so she doesn't count against your other followers. Move into Witchmist Grove with her, a simple home with a bed, chest, alchemy lab, tanning rack and grindstone, or send her elsewhere. Hagravens are slow, so she gives you a spell to call her to you. She comments on the holds, dungeons and most of the main quest."
+        }
+       ]
       }
      ]
     }
@@ -1118,6 +1292,10 @@
         {
          "k": "Role",
          "t": "Archer"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -1128,6 +1306,15 @@
       {
        "c": "where",
        "t": "Riverwood: Faendal's House."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 240 new lines",
+         "t": "A sarcastic Bosmer huntsman whose parents fled the Thalmor. He knew Camilla Valerius back in Cyrodiil and still carries a torch for her: marry her yourself and he has words for you. He comments on the Thieves Guild, the Dark Brotherhood, the Companions, the main quest and the DLC stories."
+        }
+       ]
       }
      ]
     },
@@ -1206,6 +1393,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -1216,6 +1407,15 @@
       {
        "c": "where",
        "t": "Darklight Tower, the Rift."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 918 new lines",
+         "t": "A good witch seeking to make amends for her mother's sins. She grew up among the hagravens of Darklight Tower and knows little of the world outside. Approval system: her gratitude can grow into friendship or romance. She comments on the main quest, the DLC stories and every guild (the College most of all), and banters with Inigo and Borgakh. A frost mage who heals."
+        }
+       ]
       }
      ]
     },
@@ -1270,6 +1470,10 @@
         {
          "k": "Essential",
          "t": "Essential"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -1280,6 +1484,15 @@
       {
        "c": "where",
        "t": "Riften: Aerin's House."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 451 new lines",
+         "t": "A selfless heroine who stayed in Riften to stand against Maven Black-Briar. A personal quest, a romance arc, an approval system and wake-up calls. She comments on the main quest, the DLC stories and side quests, and on the Thieves Guild if you join it, and banters with Auri and Remiel. More to Say gives her new idles and banter too."
+        }
+       ]
       }
      ]
     },
@@ -1302,6 +1515,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -1312,6 +1529,15 @@
       {
        "c": "where",
        "t": "Kynesgrove: Steamscorch Mine."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 212 new lines",
+         "t": "A cheerful Nord who loves mead and good company, and will get you drunk until you've a story worth telling; he takes it personally when the Thieves Guild spoils good mead. He comments on the main quest, the DLC stories, the Companions, the Thieves Guild and the Dark Brotherhood, and has new lines if you marry him."
+        }
+       ]
       }
      ]
     },
@@ -1366,6 +1592,10 @@
         {
          "k": "Marriage",
          "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
         }
        ]
       },
@@ -1376,6 +1606,219 @@
       {
        "c": "where",
        "t": "Whiterun: the Bannered Mare."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 233 new lines",
+         "t": "Bullied as a sickly child in Whiterun, she trained under Vignar Gray-Mane until no one could touch her, then killed her opponent by accident in her Companions trial and has hated them since. Banter with Aela may let her make peace with that. She comments on the Dark Brotherhood, the Companions, the main quest and the DLC stories, and has new lines if you marry her."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "townsfolk",
+   "title": "New Followers",
+   "blurb": "People who never followed you in the base game. Follower Dialogue Expansion makes each of them a follower, with a story of their own told in new AI-voiced lines; each joins once you've done something for them.",
+   "align": 2,
+   "items": [
+    {
+     "id": "ysolda",
+     "name": "Ysolda",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Merchant"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Bring her a mammoth tusk, find out about her Sleeping Tree Sap trade, then talk her into coming with you."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Ysolda's House, and the market by day."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 180 new lines",
+         "t": "A young businesswoman with a dark secret: she deals Sleeping Tree Sap. A childhood of hunger, after her father died in a Skooma cartel's feud, taught her to value gold above all. She haggles for you, so prices are better while she's with you, and fights with daggers and a bow. She comments on the Dark Brotherhood, the College, the Thieves Guild, the main quest and the DLC stories, and has new lines if you marry her."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "camilla-valerius",
+     "name": "Camilla Valerius",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Merchant"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Golden Claw*, settle the love triangle between Faendal and Sven, reach level 10, then persuade her brother Lucan to let her go with you."
+      },
+      {
+       "c": "where",
+       "t": "Riverwood: the Riverwood Trader."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 581 new lines",
+         "t": "A merchant's daughter, bored of Riverwood, who came north from Cyrodiil with Lucan after their parents were killed in a robbery. Plenty of married life and romance, and lines with your children. She does her best in a fight, but isn't much of a fighter. She comments on the Dark Brotherhood, the main quest and the DLC stories."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "saadia",
+     "name": "Saadia",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Barmaid"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*In My Time of Need*: take her side against the Alik'r warriors. Learn her past and she goes by her real name, Iman."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: the Bannered Mare."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 231 new lines",
+         "t": "A barmaid hiding her true story. At first she's a damsel in distress, with talents she only shows once she trusts you; after a point in her story she becomes a fighter worth having. Approval system; romance and marriage, or friendship. She comments on the Thieves Guild, the Dark Brotherhood, the main quest and the DLC stories."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "olfina-gray-mane",
+     "name": "Olfina Gray-Mane",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Missing in Action*: help her see through Jon Battle-Born's sweet nothings. She follows only if you've joined the Companions or the Stormcloaks, and leaves you if you join the Legion."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: House Gray-Mane."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 398 new lines",
+         "t": "A young woman kept in her brothers' shadow, who wants to prove she's a warrior worthy of the Gray-Manes. A new path through *Missing in Action*, an approval system, and romance and marriage, with a way to reconcile her with Jon or end it. She fights one-handed. She comments on every guild, the main quest and the DLC stories."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "elisif-the-fair",
+     "name": "Elisif the Fair",
+     "rows": [
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Queen"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish the Civil War for the Legion and *Elisif's Tribute*, her quest for Torygg's war horn (after *The Wolf Queen Awakened*). She never follows a Dark Brotherhood assassin."
+      },
+      {
+       "c": "where",
+       "t": "Solitude: the Blue Palace."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 423 new lines",
+         "t": "Become the young queen's guardian and mentor, protect her from the schemers at court, and shape her into a compassionate or a ruthless ruler. Train her as a mage, healer, fighter, archer or spellsword. Approval system. She comments on the Thieves Guild, the Companions, the main quest and the DLC stories. The mod's romance with her is turned off in LoreRim."
+        }
+       ]
       }
      ]
     }
@@ -3038,7 +3481,8 @@
     "mercenaries",
     "orcs",
     "daedric",
-    "earned"
+    "earned",
+    "townsfolk"
    ]
   },
   {
