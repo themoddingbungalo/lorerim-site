@@ -5,7 +5,7 @@
  * stage.mjs (or render:armor) for the set first.
  *
  *   node tools/armor-renders/views.mjs <set id> [--views "x,y,z x,y,z ..."] [--figure N] [--head]
- *                                      [--out <sheet.png>] [--blender <exe>] [-- <render.py flags>]
+ *                                      [--out <sheet.png>] [--blender <exe>] [--stage <dir>] [-- <render.py flags>]
  *
  * Default views: front-left (the armor default), front, front-right, right side, back. A view is
  * the direction from the figure to the camera (the figure faces +Y, its right is +X). --head adds
@@ -14,7 +14,7 @@
  */
 import { execFile, execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -23,13 +23,13 @@ const dash = all.indexOf("--");
 const argv = dash === -1 ? all : all.slice(0, dash);
 const extra = dash === -1 ? [] : all.slice(dash + 1);
 const opt = (n) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : null);
-const id = argv.find((a, i) => !a.startsWith("--") && !["--views", "--figure", "--out", "--blender"].includes(argv[i - 1]));
+const id = argv.find((a, i) => !a.startsWith("--") && !["--views", "--figure", "--out", "--blender", "--stage"].includes(argv[i - 1]));
 if (!id) {
   console.error('usage: node tools/armor-renders/views.mjs <set id> [--views "x,y,z ..."] [--head] [--out sheet.png]');
   process.exit(1);
 }
 const blender = opt("--blender") ?? ["C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"].find(existsSync) ?? "blender";
-const stage = join(here, ".stage");
+const stage = opt("--stage") ? resolve(opt("--stage")) : join(here, ".stage");
 const manifest = join(stage, "manifest.json");
 if (!existsSync(manifest)) throw new Error("No staging: run stage.mjs (or npm run render:armor) for the set first");
 const outDir = join(stage, "out", "views");

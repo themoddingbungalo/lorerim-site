@@ -136,7 +136,7 @@ function main() {
     if (set.npc) {
       const npc = stageNpc(set);
       if (npc?.creature) manifest.sets.push({ id: set.id, name: set.name, npc: true, creature: true, skeleton: npc.skeleton, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, textureSets: npc.textureSets, skinTolerance: set.skinTolerance ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
-      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, weaponLeft: npc.weaponLeft, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -223,6 +223,14 @@ function main() {
     const female = ((sub(npc, "ACBS")?.readUInt32LE(0) ?? 0) & 1) === 1;
     const race = get(npc, "RNAM");
     const heavy = (sub(npc, "NAM7")?.readFloatLE(0) ?? 50) >= 50;
+    // A worn model at the NPC's weight (_0 or _1): the other weight if only that one ships
+    // (Derkeethus's tail, only malebigtailargonian_1.nif).
+    const weighted = (path) => {
+      const [want, other] = heavy ? ["_1.nif", "_0.nif"] : ["_0.nif", "_1.nif"];
+      const w = path.replace(/_[01]\.nif$/, want);
+      const o = path.replace(/_[01]\.nif$/, other);
+      return w !== o && !vfs.locate(w) && vfs.locate(o) ? o : w;
+    };
     // The race's skeleton for this sex (ANAM after MNAM or FNAM).
     let skeletonModel = null;
     let mode = null;
@@ -261,7 +269,7 @@ function main() {
         console.log(`  ${armo.edid}: no worn model for this race`);
         return;
       }
-      const path = normPath(`meshes\\${zstring(found.model(found.arma))}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif");
+      const path = weighted(normPath(`meshes\\${zstring(found.model(found.arma))}`));
       const out = stageModel(`${armo.edid} [${armo.plugin}]`, path, alternateTextures(found.arma, female));
       if (out) {
         // A shield (slot 39) isn't skinned: the game hangs it on the SHIELD node, on the left forearm.
@@ -291,7 +299,7 @@ function main() {
         if (!covers || covers & slots || !races.includes(race?.identity)) continue;
         const m = sub(arma, female ? "MOD3" : "MOD2");
         if (!m) continue;
-        const out = stageModel(`skin ${arma.edid}`, normPath(`meshes\\${zstring(m)}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif"));
+        const out = stageModel(`skin ${arma.edid}`, weighted(normPath(`meshes\\${zstring(m)}`)));
         if (out) nifs.push(out);
         slots |= covers;
       }
@@ -314,6 +322,14 @@ function main() {
       else weapon = stageModel(`${w.edid} [${w.plugin}]`, normPath(set.weaponModel ?? `meshes\\${zstring(sub(w, "MODL"))}`));
       // A drawn bow or crossbow (animation type 7 or 9) is held on the left hand's SHIELD node.
       if (w && [7, 9].includes(sub(w, "DNAM")?.[0])) weaponNode = "SHIELD";
+    }
+    // "weaponLeft": a second one-handed weapon, in the left hand (dual wielding: Frea's two axes). The
+    // game hangs it on the SHIELD node, as it does a shield.
+    let weaponLeft = null;
+    if (set.weaponLeft) {
+      const w = weapByEdid.get(set.weaponLeft.toLowerCase());
+      if (!w || !sub(w, "MODL")) console.log(`  ${set.weaponLeft}: ${w ? "no model" : "no such weapon"}`);
+      else weaponLeft = stageModel(`${w.edid} [${w.plugin}]`, normPath(`meshes\\${zstring(sub(w, "MODL"))}`));
     }
     // Weapons carried, not held (WEAP editor IDs): each on the node the game sheathes its kind on.
     const SHEATH = { 1: "WeaponSword", 2: "WeaponDagger", 3: "WeaponAxe", 4: "WeaponMace", 5: "WeaponBack", 6: "WeaponBack", 7: "WeaponBow", 9: "WeaponBow" };
@@ -362,7 +378,7 @@ function main() {
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skeleton, weapon, weaponNode, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
+    return { nifs, head, skinTint, skeleton, weapon, weaponNode, weaponLeft, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
   }
 
   /**

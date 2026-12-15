@@ -4,7 +4,8 @@
  *   npm run render:armor -- --install "<LoreRim>" [--only id,id] [--blender <blender.exe>]
  *   npm run render:armor -- --install "<LoreRim>" --sets tools/armor-renders/dolls.json --out dolls
  *
- * --sets picks another list (see stage.mjs); --out the folder under public/img/guides (default armor).
+ * --sets picks another list (see stage.mjs); --out the folder under public/img/guides (default armor);
+ * --stage a staging folder other than .stage/, to run two renders at once.
  *
  * Items whose models are the same file (byte for byte, so the same textures too) share one picture:
  * the first is rendered, the others are left out and their pictures deleted. --aliases <file.js>
@@ -33,7 +34,8 @@ const blender =
   opt("--blender") ??
   ["C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"].find(existsSync) ??
   "blender";
-const stage = join(here, ".stage");
+// --stage <dir>: stage elsewhere than .stage/ (so two renders can run at once); stage.mjs reads it too.
+const stage = opt("--stage") ? resolve(opt("--stage")) : join(here, ".stage");
 const pngDir = join(stage, "out");
 const outDir = join(root, "public", "img", "guides", opt("--out") ?? "armor");
 mkdirSync(pngDir, { recursive: true });

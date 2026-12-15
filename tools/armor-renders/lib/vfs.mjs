@@ -7,7 +7,7 @@
  *   archives ("<plugin>.bsa", "<plugin> - Textures.bsa" ...) in load order.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { basename, dirname, extname, join } from "node:path";
+import { basename, extname, join } from "node:path";
 import { Bsa, normPath } from "./bsa.mjs";
 
 const STOCK_ARCHIVES = [
@@ -48,17 +48,21 @@ export class Vfs {
     // ("Cleaned Skyrim SE Textures"), not in Stock Game.
     const archives = STOCK_ARCHIVES.map((n) => this.looseRoots.map((root) => join(root, n)).find(existsSync)).filter(Boolean);
     const seen = new Set(archives.map((a) => a.toLowerCase()));
-    const listings = new Map();
-    for (const plugin of plugins) {
-      const dir = dirname(plugin.path);
-      const stem = basename(plugin.path, extname(plugin.path)).toLowerCase();
-      if (!listings.has(dir)) listings.set(dir, readdirSync(dir));
-      for (const name of listings.get(dir)) {
+    // Every archive in the merged Data folder, by file name: the winning copy (highest-priority root).
+    // A plugin's archives needn't sit beside the winning copy of the plugin: an xEdit output mod can
+    // override "Armors of the Velothi Pt2.esl" while its BSAs stay in the original mod's folder.
+    const bsas = new Map();
+    for (const root of this.looseRoots) {
+      for (const name of readdirSync(root)) {
         const lower = name.toLowerCase();
-        if (!lower.endsWith(".bsa")) continue;
+        if (lower.endsWith(".bsa") && !bsas.has(lower)) bsas.set(lower, join(root, name));
+      }
+    }
+    for (const plugin of plugins) {
+      const stem = basename(plugin.path, extname(plugin.path)).toLowerCase();
+      for (const [lower, full] of bsas) {
         const base = lower.slice(0, -4);
         if (base !== stem && !base.startsWith(`${stem} - `)) continue;
-        const full = join(dir, name);
         if (seen.has(full.toLowerCase())) continue;
         seen.add(full.toLowerCase());
         archives.push(full);

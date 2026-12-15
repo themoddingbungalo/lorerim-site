@@ -11,6 +11,7 @@ World space here is the game's: the character faces +Y, +X is their right, +Z is
 (a woman is about 125 tall).
 """
 import math
+import re
 
 import bpy
 from mathutils import Matrix, Vector
@@ -35,6 +36,24 @@ def import_skeleton(path):
 
 OFF_SKELETON = 20.0  # game units: a piece's bone this far from the skeleton's isn't in its rest pose
 
+# A piece's own physics bones (an SMP skirt's "Skirt 3_00", a cape's): the game hangs them by cloth
+# physics, so they fall straight down whatever the hips do.
+HANGING = re.compile(r"skirt|cape|cloak|robe|cloth", re.I)
+
+
+def hang_upright(arma, b):
+    """Carry a physics chain's first bone with its parent's move (Serana's skirt with her pelvis), but
+    only the parent's turn about the vertical: a cocked hip would otherwise swing the skirt out
+    sideways, as one rigid piece. Its children follow it as they are."""
+    p = b.parent
+    move = world(arma, p) @ (arma.matrix_world @ p.bone.matrix_local).inverted()
+    rest = arma.matrix_world @ b.bone.matrix_local
+    f = move.to_3x3() @ Vector((0, 1, 0))
+    yaw = Matrix.Rotation(math.atan2(-f.x, f.y), 4, "Z")
+    m = yaw @ rest.to_3x3().to_4x4()
+    m.translation = move @ rest.translation
+    b.matrix = arma.matrix_world.inverted() @ m
+
 
 def copy_pose(master, armatures):
     """Give each armature's bones the master's move for the bone of the same name, parents first."""
@@ -50,6 +69,11 @@ def copy_pose(master, armatures):
         depth = None
         for b in bones:
             if b.name not in moves:
+                if HANGING.search(b.name) and b.parent and b.parent.name in moves:
+                    if depth is not None and len(b.parent_recursive) != depth:
+                        bpy.context.view_layer.update()
+                    depth = len(b.parent_recursive)
+                    hang_upright(arma, b)
                 continue
             if depth is not None and len(b.parent_recursive) != depth:
                 bpy.context.view_layer.update()
@@ -114,7 +138,10 @@ def hang_weapon(path, master, debug=False, node=None, sheathed=False):
             continue
         # Scabbard, blood decals and effects, bounds, and an arrow projectile's flight trail.
         hidden = ("edgeblood", "bloodfx", "bloodlight", "bsbound", "flow", "trail") + (() if sheathed else ("scb",))
-        if o.name.lower().startswith(hidden):
+        # Blood decals go by many names (ElvenSwordEdge, BloodEffects): also known by their texture.
+        bloody = any("\\blood\\" in str(m.get("BSShaderTextureSet_Diffuse", "")).lower().replace("/", "\\")
+                     for m in o.data.materials if m)
+        if o.name.lower().startswith(hidden) or bloody:
             o.hide_render = True
         else:
             meshes.append(o)
@@ -628,14 +655,36 @@ def hang_tail(meshes, master, droop=110.0, debug=False):
     then bent down evenly along its length, `droop` degrees in all, about its base."""
     tails = [o for o in meshes if o.type == "MESH" and "tail" in o.name.lower()
              and not any(m.type == "ARMATURE" for m in o.modifiers)]
-    if not tails:
+    # A tail still skinned to its tail bones (Derkeethus's) sticks out too: no animation moves those
+    # bones. Bake its posed shape, then treat it like the others, from the pelvis's rest frame.
+    def tail_weight(o, v):
+        names = {g.index: g.name.lower() for g in o.vertex_groups}
+        return sum(e.weight for e in v.groups if "tailbone" in names.get(e.group, ""))
+    skinned = [o for o in meshes if o.type == "MESH" and any(m.type == "ARMATURE" for m in o.modifiers)
+               and any("tailbone" in g.name.lower() for g in o.vertex_groups)]
+    if not tails and not skinned:
         return
     pelvis = next((b for b in master.pose.bones if "pelvis" in b.name.lower()), None)
     carry = Matrix()
     if pelvis:
         rest = master.matrix_world @ master.data.bones[pelvis.name].matrix_local
         carry = world(master, pelvis) @ rest.inverted()
-    pts = [o.matrix_world @ v.co for o in tails for v in o.data.vertices]
+    if skinned:
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in skinned:
+            posed = [v.co.copy() for v in o.evaluated_get(dg).data.vertices]
+            if len(posed) != len(o.data.vertices):
+                continue
+            for m in [m for m in o.modifiers if m.type == "ARMATURE"]:
+                o.modifiers.remove(m)
+            mw, inv = o.matrix_world, o.matrix_world.inverted()
+            for v, c in zip(o.data.vertices, posed):
+                v.co = inv @ (carry.inverted() @ (mw @ c))
+            tails.append(o)
+    # The base and length from the tail itself (a skinned shape may also hold vertices on the body).
+    pts = [o.matrix_world @ v.co for o in tails for v in o.data.vertices
+           if o not in skinned or tail_weight(o, v) > 0.5]
     front = max(p.y for p in pts)
     near = [p for p in pts if p.y > front - 2.0]
     base = sum(near, Vector()) / len(near)

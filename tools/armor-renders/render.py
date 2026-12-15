@@ -9,6 +9,7 @@ shapes textured as bare skin are hidden, and the camera is fitted to what is lef
 import json
 import math
 import os
+import re
 
 import numpy as np
 import sys
@@ -57,6 +58,17 @@ for mat in bpy.data.materials:
             glow, colour = node.inputs.get("Glow Map"), node.inputs.get("Emission Color")
             if glow and colour and not glow.is_linked:
                 glow.default_value = colour.default_value
+            # A soft-lighting map that is only the placeholder textures\gray.dds (the female vampire
+            # boots and gloves) is mixed into the base colour and scattered by PyNifly: a near-black
+            # boot came out pale grey. In game it is a faint rim light; leave it out.
+            sss = mat.node_tree.nodes.get("Subsurface_Texture")
+            if sss and sss.image and os.path.basename(sss.image.filepath.replace("\\", "/")).lower() == "gray.dds":
+                for name in ("Subsurface", "Subsurface Str"):
+                    socket = node.inputs.get(name)
+                    for link in [l for l in mat.node_tree.links if socket and l.to_socket == socket]:
+                        mat.node_tree.links.remove(link)
+                    if socket:
+                        socket.default_value = (0.0, 0.0, 0.0, 1.0)
 meshes = [o for o in scene.objects if o.type == "MESH"]
 
 # A creature's coat from its addon's alternate texture sets (stage.mjs "textureSets": shape name ->
@@ -203,6 +215,18 @@ if head_nif and not covers_head and not static:
     if npc:
         drop_stray_vertices([o for o in set(scene.objects) - before if o.type == "MESH"])
 
+# PyNifly's face shader (also used for bare skin, below) mixes 10% of the skin's subsurface map into
+# its base colour. In linear light that lifts a dark skin to pale grey and hides face paint (Rayya,
+# a Redguard, came out grey-green); light skin barely changes. In game the map only tints the
+# scattered light, so leave it out of the base colour.
+for group in bpy.data.node_groups:
+    if group.name.startswith("SkyrimShader:Face"):
+        for link in group.links:
+            n = link.to_node
+            if (link.from_node.type == "GROUP_INPUT" and link.from_socket.name == "Subsurface"
+                    and n.type == "MIX" and n.blend_type == "MIX" and not n.inputs["Factor"].is_linked):
+                n.inputs["Factor"].default_value = 0.0
+
 # Hair and brows are drawn from grey textures that the game tints with the character's hair colour,
 # baked into the FaceGen head as the shader's hairTintColor. PyNifly reads it but doesn't draw it, so
 # it's added here as the game does it: the tint, doubled, weighted by the vertex colour's green
@@ -320,9 +344,23 @@ def skin_materials(kind):
 
 
 def face_tint_path(mat):
+    """The head's tint map: the path the nif names, read as the game does (a leading "data\" dropped;
+    some Easy NPC heads name one), else the tint at the standard FaceGen path for the head (a face
+    mod's nif may name its own plugin's tint, which isn't shipped: Lydia DF)."""
     path = mat.get("BSShaderTextureSet_FacegenDetail")
-    path = path and os.path.join(manifest["dataDir"], path.lower())
-    return path if path and os.path.exists(path) else None
+    if path:
+        path = path.lower().replace("/", "\\")
+        if path.startswith("data\\"):
+            path = path[5:]
+        path = os.path.join(manifest["dataDir"], path)
+        if os.path.exists(path):
+            return path
+    head = armor.get("head")
+    if head and "\\facegeom\\" in head.lower():
+        std = re.sub(r"\\facegeom\\", r"\\facetint\\", head, flags=re.I)[:-4] + ".dds"
+        if os.path.exists(std):
+            return std
+    return None
 
 
 def image_array(image):
@@ -409,8 +447,8 @@ def apply_skin_tint(obj, body, gain):
             continue
         kind = getattr(shader, "Shader_Type", "")
         if kind == "Face_Tint" and mat.get("BSShaderTextureSet_FacegenDetail"):
-            path = os.path.join(manifest["dataDir"], mat["BSShaderTextureSet_FacegenDetail"].lower())
-            if os.path.exists(path) and soft_light(mat, tint_texture=path) and "--debug" in argv:
+            path = face_tint_path(mat)
+            if path and soft_light(mat, tint_texture=path) and "--debug" in argv:
                 print("FACETINT", obj.name, path)
         elif kind == "Skin_Tint" and body:
             if soft_light(mat, tint_colour=body, gain=gain) and "--debug" in argv:
@@ -525,6 +563,9 @@ elif posed:
         arrow = poses.hang_weapon(armor["arrow"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, "WEAPON"))
         poses.draw_string(held, arrow, debug="--debug" in argv)
+    if armor.get("weaponLeft"):  # a second weapon, dual wielded: on the SHIELD node like a shield
+        held += poses.hang_weapon(armor["weaponLeft"], master, debug="--debug" in argv,
+                                  node=poses.weapon_node(master, hk, "SHIELD"))
     if armor.get("shield"):  # a shield from the outfit, on the left forearm
         held += poses.hang_weapon(armor["shield"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, "SHIELD"))

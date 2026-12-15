@@ -1053,12 +1053,16 @@
   {
    "id": "dlc",
    "title": "Dawnguard and Dragonborn",
-   "align": 1,
    "items": [
     {
      "id": "serana",
      "name": "Serana",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/serana.webp",
+       "alt": "Serana, in her vampire royal armor, arms folded"
+      },
       {
        "c": "tags",
        "items": [
@@ -1069,16 +1073,93 @@
         {
          "k": "From",
          "t": "Dawnguard"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
+       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
       },
       {
        "c": "where",
        "t": "Dimhollow Crypt."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "50"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "An Ebony Tanto"
+        },
+        {
+         "k": "Spells",
+         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
+        },
+        {
+         "k": "Best skills",
+         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
+        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
+        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
+        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
+        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "From Arena to Oblivion",
+         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
+        },
+        {
+         "name": "Romance: The Bleeding Flower",
+         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
+        },
+        {
+         "name": "Romance: Solitude in Company",
+         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
+        },
+        {
+         "name": "Romance: At the Tempo of our Heartbeats",
+         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
+        },
+        {
+         "name": "Romance: Mirrors of Youth",
+         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
+        },
+        {
+         "name": "Romance: Ambivalence",
+         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
+        }
+       ]
       }
      ]
     },
@@ -1087,34 +1168,70 @@
      "name": "Frea",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/frea.webp",
+       "alt": "Frea, in Nordic Carved armor, her two axes Regnving and Snaerving drawn"
+      },
+      {
        "c": "tags",
        "items": [
         {
          "k": "Role",
-         "t": "Shaman"
+         "t": "Warrior shaman"
         },
         {
          "k": "From",
          "t": "Dragonborn"
-        },
-        {
-         "k": "Essential",
-         "t": "Essential"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Follows you through the Dragonborn story, and after it if you ask."
+       "t": "Storn Crag-Strider’s daughter: a Skaal warrior who fights with two named war axes, Regnving and Snaerving, enchanted by the All-Maker with the storm and the winter (from Royal Armory - New Artifacts), and heals with Restoration. She follows you through the Dragonborn story, and after it if you ask. LoreRim gives her a new look, but no dialogue expansion: she has a few lines with Serana."
       },
       {
        "c": "where",
-       "t": "Solstheim: the Skaal Village."
+       "t": "Solstheim: the Shaman’s Hut in the Skaal Village."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "32"
+        },
+        {
+         "k": "Armor",
+         "t": "Heavy"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Regnving and Snaerving, dual-wielded, and a Nordic Heavy Bow with Quicksilver arrows"
+        },
+        {
+         "k": "Spells",
+         "t": "Heal Other, Fast Healing, Close Wounds, Stoneflesh and Ebonyflesh"
+        },
+        {
+         "k": "Best skills",
+         "t": "One-Handed and Alteration, then Heavy Armor, Restoration and Archery"
+        }
+       ]
       }
      ]
     }
    ],
-   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. This section and the Housecarls, Mercenaries and Earn Their Loyalty sections below list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on)."
+   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. This section and the Housecarls, Mercenaries and Earn Their Loyalty sections below list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on).",
+   "profile": true
   },
   {
    "id": "pets",
@@ -1716,12 +1833,17 @@
    "id": "vanilla",
    "title": "Housecarls",
    "blurb": "Become Thane of a hold and its Jarl gives you a housecarl, who waits in your house there. With *Housecarls Pre-Thaneship*, you'll see each of them about town before that, though they won't follow you yet.",
-   "align": 1,
+   "align": 2,
    "items": [
     {
      "id": "lydia",
      "name": "Lydia",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/lydia.webp",
+       "alt": "Lydia, in fur-lined steel armor, steel sword held low"
+      },
       {
        "c": "tags",
        "items": [
@@ -1750,6 +1872,11 @@
      "name": "Jordis the Sword-Maiden",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/jordis-the-sword-maiden.webp",
+       "alt": "Jordis the Sword-Maiden, in Haafingar guard armor, sword raised behind her shield"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1776,6 +1903,11 @@
      "id": "iona",
      "name": "Iona",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/iona.webp",
+       "alt": "Iona, in Rift guard armor and helmet, war axe low behind her kite shield"
+      },
       {
        "c": "tags",
        "items": [
@@ -1804,6 +1936,11 @@
      "name": "Argis the Bulwark",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/argis-the-bulwark.webp",
+       "alt": "Argis the Bulwark, in Reach guard armor and masked helmet, sword raised behind his shield"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1831,6 +1968,11 @@
      "name": "Calder",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/calder.webp",
+       "alt": "Calder, in white fur-lined steel armor, war axe held low"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1857,6 +1999,11 @@
      "id": "rayya",
      "name": "Rayya",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/rayya.webp",
+       "alt": "Rayya, in Alik’r armor, scimitar drawn"
+      },
       {
        "c": "tags",
        "items": [
@@ -1889,6 +2036,11 @@
      "name": "Valdimar",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/valdimar.webp",
+       "alt": "Valdimar, in Hjaalmarch guard armor and helmet, crouched behind his shield with a steel mace"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1919,6 +2071,11 @@
      "id": "gregor",
      "name": "Gregor",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/gregor.webp",
+       "alt": "Gregor, in fur-lined steel armor, steel sword held low"
+      },
       {
        "c": "tags",
        "items": [
@@ -1952,12 +2109,17 @@
    "id": "mercenaries",
    "title": "Mercenaries for Hire",
    "blurb": "Pay them and they follow you. LoreRim's price isn't vanilla's 500 gold: *Dynamic Mercenary Fees* asks 1500 gold, less 15 for every point of Speech, and 250 less again if they're your race or you've finished the main quest, the Companions or the College. That's about 1275 gold at Speech 15, and never less than 50. A mercenary you dismiss comes back for free for a while.",
-   "align": 1,
+   "align": 2,
    "items": [
     {
      "id": "belrand",
      "name": "Belrand",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/belrand.webp",
+       "alt": "Belrand, war axe in one hand and frost in the other"
+      },
       {
        "c": "tags",
        "items": [
@@ -1973,7 +2135,7 @@
       },
       {
        "c": "text",
-       "t": "A sword and Destruction magic."
+       "t": "A war axe and frost magic."
       },
       {
        "c": "where",
@@ -1985,6 +2147,11 @@
      "id": "erik-the-slayer",
      "name": "Erik the Slayer",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/erik-the-slayer.webp",
+       "alt": "Erik the Slayer, in light Nord iron armor, sword drawn"
+      },
       {
        "c": "tags",
        "items": [
@@ -2009,6 +2176,11 @@
      "name": "Jenassa",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/jenassa.webp",
+       "alt": "Jenassa, in Camonna Tong armor, elven sword drawn"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2023,7 +2195,7 @@
       },
       {
        "c": "text",
-       "t": "A Dunmer with a bow and two daggers. Follower Dialogue Expansion gives her more to say, and banter with Inigo and Auri."
+       "t": "A Dunmer with an elven sword and dagger. Follower Dialogue Expansion gives her more to say, and banter with Inigo and Auri."
       },
       {
        "c": "where",
@@ -2035,6 +2207,11 @@
      "id": "marcurio",
      "name": "Marcurio",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/marcurio.webp",
+       "alt": "Marcurio, in battlemage robes, lightning in his hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2063,6 +2240,11 @@
      "name": "Stenvar",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/stenvar.webp",
+       "alt": "Stenvar, in Ancient Nord armor, greatsword raised"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2089,6 +2271,11 @@
      "id": "vorstag",
      "name": "Vorstag",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vorstag.webp",
+       "alt": "Vorstag, in dwarven adventurer gear, war axe in hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2117,6 +2304,11 @@
      "name": "Teldryn Sero",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/teldryn-sero.webp",
+       "alt": "Teldryn Sero, in Ashlander spellsword robes, sword and fire in hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2131,7 +2323,7 @@
       },
       {
        "c": "text",
-       "t": "A Dunmer in chitin armor. Extended Dialogue Overhaul gives him more to say. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
+       "t": "A Dunmer spellsword, in Ashlander robes in LoreRim. Extended Dialogue Overhaul gives him more to say. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
       },
       {
        "c": "where",
@@ -2145,12 +2337,17 @@
    "id": "earned",
    "title": "Earn Their Loyalty",
    "blurb": "Free followers who join once you do something for them: a favour, a brawl, or their quest.",
-   "align": 1,
+   "align": 2,
    "items": [
     {
      "id": "ahtar",
      "name": "Ahtar",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ahtar.webp",
+       "alt": "Ahtar, in executioner’s leathers, orcish sword in hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2175,6 +2372,11 @@
      "name": "Annekke Crag-Jumper",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/annekke-crag-jumper.webp",
+       "alt": "Annekke Crag-Jumper, in miner’s clothes, bow in hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2197,6 +2399,11 @@
      "id": "aranea-ienith",
      "name": "Aranea Ienith",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/aranea-ienith.webp",
+       "alt": "Aranea Ienith, in Azura monk robes, staff in one hand and frost in the other"
+      },
       {
        "c": "tags",
        "items": [
@@ -2225,6 +2432,11 @@
      "name": "Benor",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/benor.webp",
+       "alt": "Benor, in sleeved iron armor and a fur collar, battleaxe ready"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2251,6 +2463,11 @@
      "id": "borgakh-the-steel-heart",
      "name": "Borgakh the Steel Heart",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/borgakh-the-steel-heart.webp",
+       "alt": "Borgakh the Steel Heart, in orcish armor, sword and shield raised"
+      },
       {
        "c": "tags",
        "items": [
@@ -2279,6 +2496,11 @@
      "name": "Cosnach",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/cosnach.webp",
+       "alt": "Cosnach, in drifter’s armor, iron mace in hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2305,6 +2527,11 @@
      "id": "derkeethus",
      "name": "Derkeethus",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/derkeethus.webp",
+       "alt": "Derkeethus, bare-chested in Saxhleel leathers, bow in hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2333,6 +2560,11 @@
      "name": "Eola",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/eola.webp",
+       "alt": "Eola, in dark moonstone leathers, steel sword low and fire in her hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2355,6 +2587,11 @@
      "id": "erandur",
      "name": "Erandur",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/erandur.webp",
+       "alt": "Erandur, in the robes of a priest of Mara, mace low and a healing light in his palm"
+      },
       {
        "c": "tags",
        "items": [
@@ -2383,6 +2620,11 @@
      "name": "Faendal",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/faendal.webp",
+       "alt": "Faendal, in Hinterland ranger leathers, bow in hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2406,6 +2648,11 @@
      "name": "Sven",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/sven.webp",
+       "alt": "Sven, in a bard’s doublet, dagger drawn"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2428,6 +2675,11 @@
      "id": "ghorbash-the-iron-hand",
      "name": "Ghorbash the Iron Hand",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ghorbash-the-iron-hand.webp",
+       "alt": "Ghorbash the Iron Hand, in Orcish war armor, an Imperial mace in his hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2456,6 +2708,11 @@
      "name": "Golldir",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/golldir.webp",
+       "alt": "Golldir, in iron armor, an iron war axe and shield ready"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2478,6 +2735,11 @@
      "id": "illia",
      "name": "Illia",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/illia.webp",
+       "alt": "Illia, in blue robes, frost in her hand"
+      },
       {
        "c": "tags",
        "items": [
@@ -2506,6 +2768,11 @@
      "name": "Kharjo",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/kharjo.webp",
+       "alt": "Kharjo, in dark Lunar Guard armor, a Khajiiti cudgel in his hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2528,6 +2795,11 @@
      "id": "lob",
      "name": "Lob",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/lob.webp",
+       "alt": "Lob, in Orcish berserker armor and sabre cat helm, a hunting bow held low"
+      },
       {
        "c": "tags",
        "items": [
@@ -2552,6 +2824,11 @@
      "name": "Ogol",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/ogol.webp",
+       "alt": "Ogol, in Orcish barbarian armor, a steel war axe in his hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2575,6 +2852,11 @@
      "name": "Ugor",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/ugor.webp",
+       "alt": "Ugor, in Orcish warchief armor, a steel sword in her hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2597,6 +2879,11 @@
      "id": "mjoll-the-lioness",
      "name": "Mjoll the Lioness",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/mjoll-the-lioness.webp",
+       "alt": "Mjoll the Lioness, in Nordic armor, a steel warhammer on her shoulder"
+      },
       {
        "c": "tags",
        "items": [
@@ -2629,6 +2916,11 @@
      "name": "Roggi Knot-Beard",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/roggi-knot-beard.webp",
+       "alt": "Roggi Knot-Beard, in common clothes, a steel dagger in his hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2656,6 +2948,11 @@
      "name": "Talvas Fathryon",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/talvas-fathryon.webp",
+       "alt": "Talvas Fathryon, in Telvanni apprentice robes, a conjuration spell in his hand"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -2682,6 +2979,11 @@
      "id": "uthgerd-the-unbroken",
      "name": "Uthgerd the Unbroken",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/uthgerd-the-unbroken.webp",
+       "alt": "Uthgerd the Unbroken, in steel plate armor, a steel warhammer on her shoulder"
+      },
       {
        "c": "tags",
        "items": [
