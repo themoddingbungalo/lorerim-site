@@ -98,7 +98,9 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 
 Leave out any row that has nothing in it. A section's `blurb` holds what is true of all its followers (Katana's company).
 
-The **Pets** section has no `"profile"`: it is an ordinary grid of small cards (`"align": 2` lines up their pictures and tags). A pet's card has just a `figure` row (its render: see "Creatures / pets" in the render-follower skill), a `tags` row (`From`: Creation Club or the mod), a `text` row and a `where` row (where to find it, and its price if you buy it). Stats come from the game data (`node tools/query/npc.mjs`), not the mods' pages.
+The **Pets** section has no `"profile"`: it is an ordinary grid of small cards (`"align": 2` lines up their pictures and tags). A pet's card has just a `figure` row (its render: see "Creatures / pets" in the render-follower skill), a `tags` row (`From`: Creation Club or the mod), a `text` row and a `where` row (where to find it, and its price if you buy it).
+
+The vanilla followers (base game and DLCs; faction members such as the Companions are left out) are grouped by how you get them: Housecarls, Mercenaries for Hire, Earn Their Loyalty, Dawnguard and Dragonborn, and Animal Companions. They are small cards too, with no picture (`"align": 1`): a `tags` row (`Role` in gold, then `From` for a DLC, `Can marry`, `Essential`), a `text` row (how to recruit them) and a `where` row. Stats come from the game data (`node tools/query/npc.mjs`), not the mods' pages.
 
 ### Game data guides (`content/game/`)
 
