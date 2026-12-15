@@ -458,7 +458,7 @@
         },
         {
          "k": "Perks",
-         "t": "Expert in all five schools of magic, with Improved Wards, Improved Mage Armor, Domination and Sanctuary; Sword & Spear Focus and Weapon Mastery; training in light and heavy armor, blocking and archery"
+         "t": "None to start with. Train him and he can gain them: up to Expert in all five schools of magic (with Improved Wards, Improved Mage Armor, Domination and Sanctuary), Sword & Spear Focus and Weapon Mastery, light and heavy armor, blocking and archery. How he fights is up to you."
         }
        ]
       },
@@ -467,7 +467,7 @@
        "items": [
         "Comments on the main quest as you play it, from Bleak Falls Barrow to Alduin, and on the College of Winterhold, the Companions, the Dark Brotherhood, the Bards College and Daedric quests",
         "Asks to study what you find: the Dragonstone, Sky Haven Temple, an Elder Scroll",
-        "Asks you to train him",
+        "Asks you to train him, and grows into the fighter you train him to be",
         "Leaves you if you tell him you'll kill Paarthurnax",
         "Rides his own horse, Clive, once you've played Intruders",
         "Has banter with Inigo, Auri, Aela and Brelyna"
