@@ -489,6 +489,7 @@ wearer = list(meshes)  # tinted after posing (below): the weapons hung then aren
 # are drawn crossed) would be pulled out of place. Unposed, the skin must reproduce the mesh as
 # modelled; where it doesn't, the piece is shown as modelled instead.
 SKIN_TOLERANCE = 1.0  # game units
+POSED_ARM_TOLERANCE = 10.0  # a posed character's gauntlets and sleeves keep their skin up to this
 ARM = ("upperarm", "forearm", "hand", "finger")  # bone names of the arm chain
 
 
@@ -510,6 +511,11 @@ for obj in meshes:
     error = max_skin_error(obj)
     if error > (armor.get("skinTolerance") or SKIN_TOLERANCE * (2.5 if creature else 1)):
         arms = [g.name for g in obj.vertex_groups if any(k in g.name.lower() for k in ARM)]
+        # Posed, a piece on the arms drawn as modelled stays where the arms were at rest (Jordis's
+        # and Iona's gauntlets floated beside them): a few units of skin error are far less wrong.
+        if npc and arms and error < POSED_ARM_TOLERANCE:
+            print(f"KEPTSKIN {obj.name}: skin moves it {error:.1f} units at rest, kept to follow the arms")
+            continue
         print(f"UNSKINNED {obj.name}: skin moves it {error:.1f} units at rest"
               + (f" (it has arm bones {arms[:3]}: it won't follow the arms)" if arms else ""))
         for m in skins:

@@ -283,7 +283,9 @@ function main() {
     const outfit = set.outfit ? otftByEdid.get(set.outfit.toLowerCase()) ?? console.log(`  ${set.outfit}: no such outfit`) : get(npc, "DOFT");
     const pieces = outfit ? subsOf(outfit, "INAM").flatMap((d) => Array.from({ length: d.length / 4 }, (_, i) => records.get(refIdentity(outfit, d.readUInt32LE(i * 4))))) : [];
     for (const extra of set.add ?? []) pieces.push(armoByEdid.get(extra.toLowerCase()) ?? console.log(`  ${extra}: no such armor`));
-    for (const armo of pieces) if (armo?.type === "ARMO") wear(armo);
+    // `drop`: outfit pieces left off (ARMO editor IDs): a helmet that hides the face, say.
+    const drop = new Set((set.drop ?? []).map((d) => d.toLowerCase()));
+    for (const armo of pieces) if (armo?.type === "ARMO" && !drop.has(armo.edid?.toLowerCase())) wear(armo);
     // Skin (the NPC's own, else the race's) for the body, hands and feet the outfit doesn't cover.
     const skin = get(npc, "WNAM") ?? (race && get(race, "WNAM"));
     if (skin) {
