@@ -31,6 +31,7 @@ It lists the folders that target this NPC (DAR `DynamicAnimationReplacer\<plugin
 | Katana | combat idle | `OpenAnimationReplacer/KatanaAnims/K 1hm/1hm_idle.hkx` frame 1 |
 | Shale | spellsword: sword back, lightning raised in his left hand | `OpenAnimationReplacer/KatanaAnims/S 1hm spell idle/mlh_idle.hkx` at `frame` 0.5, plus a lightning `light` |
 | Megara | wizard: staff planted, healing light in her palm | `female/mt_idle.hkx` (vanilla, in the BSA), left arm from `OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mlh_idle.hkx`, plus `plant` and `light` |
+| Lucien | scholar: fist to his chin, sword at his hip | his own idle `DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx` frame 1, both arms and the neck from Arm Movement Animations' "thinker study" (`OpenAnimationReplacer/AMA/90studyO/_variants_offsetarmscrossed/Mstudy.hkx`, frame 0.35) as `parts` |
 
 A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. **Check that the files differ** (`md5sum`): Katana's mod uses one `1hm_idle` for all three companions and every "special", "looking" and "weapon check" idle, so they all render the same stance. Other stances for any follower: the list's movesets (`SpellSword Moveset`, `Smooth Moveset - OAR`, `LoreRim - MCO Animations`), found by name with `find . -iname 1hm_idle.hkx` under the mods folder; render a sheet of candidates (temporary entries in `followers.json`) and let the user pick. A draw's last frame is the full draw. With nothing of their own, vanilla ones are in the BSAs (`meshes\actors\character\animations\1hm_idle.hkx`, `female\mt_idle.hkx`).
 
@@ -48,7 +49,7 @@ A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. **Che
 | `anim`, `frame` | the pose: a `.hkx` under Data, and its frame: a number, a fraction (0.5 = halfway, for long idles that move), default the last |
 | `weapon` | WEAP held: on the WEAPON node, or the SHIELD node (left hand) for a bow or crossbow |
 | `arrow` | AMMO nocked: its projectile model on the WEAPON node, the bowstring pulled to its nock |
-| `sheathed` | WEAP list carried: each on its kind's sheath node (`WeaponBow` across the back, `WeaponSword` at the hip...) |
+| `sheathed` | WEAP list carried: each on its kind's sheath node (`WeaponBow` across the back, `WeaponSword` at the hip...), placed off the body, never a hand; a `<model>Sheath.nif` next to the model (New Legion's Imperial Sword) is its scabbard, hung on the same node |
 | `legs`, `legsFrame`, `spread` | hips and legs from another animation, turned to face the same way; `spread` degrees each leg turns out at the hip |
 | `hairTint` | scales the hair colour baked into the head (default 1) |
 | `view` | direction to the camera, `[x, y, z]`: the figure faces +Y, its right is +X |
@@ -68,7 +69,9 @@ node tools/armor-renders/views.mjs auri --views "0.3,1,0.08 0.9,0.6,0.08"   # co
 
 A bow lying flat or a sword out of the hand is often only visible from the side or above (`--views "1,0,0.05 0.05,0.2,1"`). Add `-- --debug` for render.py's shape list (`WEAPONSHAPE`, `HAIRTINT`, `SIZE`, `STRING pulled`).
 
-Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana `[0.3, 1, 0.08]` (from the front, a little to her left), Shale `[-0.85, 0.8, 0.08]` (from his left: his face, and his broad blade seen slimmer; from his right the blade is edge-on but his face turns away), Megara `[0, 1, 0.05]` (facing the camera, asked for).
+Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana `[0.3, 1, 0.08]` (from the front, a little to her left), Shale `[-0.85, 0.8, 0.08]` (from his left: his face, and his broad blade seen slimmer; from his right the blade is edge-on but his face turns away), Megara `[0, 1, 0.05]` (facing the camera, asked for), Lucien `[-0.45, 1, 0.08]` (from his left: the fist at his chin and the sword at his hip).
+
+Gestures and moods: Arm Movement Animations (`OpenAnimationReplacer/AMA/`) has dozens, one folder each with a `config.json` name ("thinker study", "priest or noble", "arms crossed on chest"). They are offset layers for the arms: played whole, the body leans forward with the legs behind. Take only the arms (`NPC Clavicle.L`, `NPC Clavicle.R`) and the head (`NPC Neck`) as `parts` on a standing idle. `parts` roots are Blender bone names, without the `[Tag]`.
 
 ## Known problems and fixes
 
@@ -87,6 +90,10 @@ Choosing the camera: the face, the outfit and the weapon should all read. What t
 | Two animations, one timeline | Each import moves the scene frame | Already handled: `import_animation` freezes the pose and drops the action |
 | A sharp bend at the wrist holding a staff | The hand set to the grip and the arm solved to reach it | Already handled: `plant_staff` keeps the wrist straight and rolls the forearm instead |
 | Fingers torn into spikes on a `parts` limb | The main animation's bone offsets applied to the part's bones | Already handled: part bones chain from their own parents only |
+| Upper body leaning forward, legs trailing behind | An arms-only offset idle (Arm Movement Animations) played as the whole pose | A standing idle as `anim`, the offset idle's arms and neck as `parts` |
+| No hands, sleeves ending in empty cuffs | The race's naked hands weren't added | Already handled: the skin step reads `BODT` as well as `BOD2`, and an addon's additional races |
+| A bare blade at the hip, or the sword out of its scabbard | Scabbard shapes hidden, or the `Sheath.nif` used alone | Already handled: sheathed weapons keep `Scb` shapes, and `<model>Sheath.nif` hangs with the weapon |
+| A sheathed sword up by the face | The hip node placed off a hand that rests on the hilt in the idle, then raised by a `part` | Already handled: sheathed nodes are placed off their parent only |
 | Palm faces down after `light.at` | The palm direction's sign for that hand | `palm_frame` in `pose.py` (fixed for the left hand; check the right with `--no-light` and a side view) |
 | The light washes the arm white, or looks like a solid cream ball | Halo too big or too strong; one colour for core and halo | Core nearly white, halo saturated and fading (`hand_light`); `--no-light` renders without it to judge the hand |
 

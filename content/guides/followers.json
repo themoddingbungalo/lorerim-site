@@ -403,9 +403,9 @@
      "name": "Lucien",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-3.webp",
-       "alt": "Lucien"
+       "c": "figure",
+       "src": "img/guides/followers/lucien.webp",
+       "alt": "Lucien, in their own gear"
       },
       {
        "c": "tags",
@@ -413,16 +413,78 @@
         {
          "k": "Role",
          "t": "Scholar"
+        },
+        {
+         "k": "Voice",
+         "t": "Fully voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A fully voiced Imperial with over 5,000 lines of lore-friendly dialogue. He arrives in Skyrim as a cowardly scholar, and grows in strength and confidence by your side until he becomes a hero in his own right."
+       "t": "An Imperial scholar with over 5,000 lines of lore-friendly dialogue. He arrives in Skyrim a cowardly bookworm, and grows in strength and confidence by your side until he becomes a hero in his own right. He's curious about everything you find, and has plenty to say about it."
       },
       {
        "c": "where",
        "t": "Dead Man's Drink in Falkreath."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "10"
+        },
+        {
+         "k": "Armor",
+         "t": "Clothes"
+        },
+        {
+         "k": "Essential",
+         "t": "Protected"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "An Imperial Sword, worn at his hip"
+        },
+        {
+         "k": "Perks",
+         "t": "Expert in all five schools of magic, with Improved Wards, Improved Mage Armor, Domination and Sanctuary; Sword & Spear Focus and Weapon Mastery; training in light and heavy armor, blocking and archery"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Comments on the main quest as you play it, from Bleak Falls Barrow to Alduin, and on the College of Winterhold, the Companions, the Dark Brotherhood, the Bards College and Daedric quests",
+        "Asks to study what you find: the Dragonstone, Sky Haven Temple, an Elder Scroll",
+        "Asks you to train him",
+        "Leaves you if you tell him you'll kill Paarthurnax",
+        "Rides his own horse, Clive, once you've played Intruders",
+        "Has banter with Inigo, Auri, Aela and Brelyna"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "1. The Oblivion Engine",
+         "t": "Lucien gets a letter from his father, with the key to Dumzbthar, a Dwemer ruin on Solstheim. Inside, a Daedric intelligence seals you in and tries to kill you: turn the valves, reach its core, and hold it off while Lucien shuts it down. **Afterwards he sets up a laboratory there**, and travels with you again whenever you ask."
+        },
+        {
+         "name": "2. Intruders",
+         "t": "Lucien's resonant sphere warns that Dumzbthar is under attack. Back at his laboratory you find Dumzbthar reactivated, and Daedra pouring through an Oblivion Gate. **Defeat them and you meet Clive, a strange horse who travels with you from then on.**"
+        }
+       ]
       }
      ]
     },

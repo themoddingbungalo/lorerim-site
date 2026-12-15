@@ -234,9 +234,14 @@ function main() {
     if (skin) {
       for (const d of subsOf(skin, "MODL").filter((x) => x.length === 4)) {
         const arma = records.get(refIdentity(skin, d.readUInt32LE(0)));
-        const covers = sub(arma, "BOD2")?.readUInt32LE(0) ?? 0;
-        const races = [...(sub(arma, "RNAM") ? [refIdentity(arma, sub(arma, "RNAM").readUInt32LE(0))] : [])];
-        if (!arma || covers & slots || !races.includes(race?.identity)) continue;
+        if (!arma) continue;
+        // Slots from BOD2, or the older BODT (vanilla's naked addons), whose first word is the same mask.
+        const covers = (sub(arma, "BOD2") ?? sub(arma, "BODT"))?.readUInt32LE(0) ?? 0;
+        // The addon's race, and its additional races (MODL form IDs): the human hands are DefaultRace's,
+        // with Imperial, Nord and the rest added.
+        const races = [sub(arma, "RNAM"), ...subsOf(arma, "MODL").filter((x) => x.length === 4)]
+          .filter(Boolean).map((d) => refIdentity(arma, d.readUInt32LE(0)));
+        if (!covers || covers & slots || !races.includes(race?.identity)) continue;
         const m = sub(arma, female ? "MOD3" : "MOD2");
         if (!m) continue;
         const out = stageModel(`skin ${arma.edid}`, normPath(`meshes\\${zstring(m)}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif"));
@@ -284,8 +289,15 @@ function main() {
         console.log(`  ${id}: ${w ? "no model or no sheath for its kind" : "no such weapon"}`);
         continue;
       }
-      const model = stageModel(`${w.edid} [${w.plugin}] on ${node}`, normPath(`meshes\\${zstring(sub(w, "MODL"))}`));
+      const label = `${w.edid} [${w.plugin}] on ${node}`;
+      const bare = normPath(`meshes\\${zstring(sub(w, "MODL"))}`);
+      const model = stageModel(label, bare);
       if (model) sheathed.push({ model, node });
+      // A weapon mod may ship `<model>Sheath.nif`: the scabbard alone, which the game (XP32's sheath
+      // convention) draws round the weapon while it is sheathed. Both hang on the same node.
+      const scabbard = bare.replace(/\.nif$/, "sheath.nif");
+      const sheath = stageFile(scabbard) && stageModel(`${label}, its scabbard`, scabbard);
+      if (sheath) sheathed.push({ model: sheath, node });
     }
     // An arrow (AMMO editor ID) on the WEAPON node, where a bow draw carries it. The nocked arrow is
     // the projectile's model (the AMMO's own model is the quiver).

@@ -447,8 +447,8 @@ if posed:
                                   node=poses.weapon_node(master, hk, "WEAPON"))
         poses.draw_string(held, arrow, debug="--debug" in argv)
     for carried in armor.get("sheathed") or []:
-        held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv,
-                                  node=poses.weapon_node(master, hk, carried["node"]))
+        held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv, sheathed=True,
+                                  node=poses.weapon_node(master, hk, carried["node"], sheathed=True))
     if armor.get("light") and "--no-light" not in argv:
         held += poses.hand_light(master, armor["light"].get("hand", "L"), tuple(armor["light"].get("colour", (1.0, 0.85, 0.5))),
                                  radius=armor["light"].get("radius", 3.0), arcs=armor["light"].get("arcs", 0),

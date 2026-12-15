@@ -55,10 +55,11 @@ def copy_pose(master, armatures):
         bpy.context.view_layer.update()
 
 
-def weapon_node(master, hk=None, name="WEAPON"):
+def weapon_node(master, hk=None, name="WEAPON", sheathed=False):
     """Where the game puts a held weapon: the posed WEAPON node (SHIELD for a drawn bow). With an
     animation, the Havok skeleton's own bone (the game drives the node from it), scaled to the
-    master's size."""
+    master's size. A sheathed weapon's node is placed off its parent only, never a hand: an idle with a
+    hand resting on the hilt would otherwise carry the sword along when the arm comes from a part."""
     if not hk:
         return world(master, master.pose.bones[name])
     b = next(b for b in hk.pose.bones if b.name.lower() == name.lower())
@@ -75,18 +76,19 @@ def weapon_node(master, hk=None, name="WEAPON"):
     # body below was posed (see retarget's legs).
     at = (hk.matrix_world @ b.matrix).translation
     # (A sheathed weapon's node is nearer its own parent, the spine or pelvis, than either hand.)
-    hands = [x for x in hk.pose.bones if x.name.lower() in ("npc hand.l", "npc hand.r")]
+    hands = [] if sheathed else [x for x in hk.pose.bones if x.name.lower() in ("npc hand.l", "npc hand.r")]
     if b.parent and b.parent.name in master.pose.bones:
         hands.append(b.parent)
+    hands = hands or [x for x in hk.pose.bones if x.name.lower() in ("npc hand.l", "npc hand.r")]
     hand = min(hands, key=lambda x: ((hk.matrix_world @ x.matrix).translation - at).length)
     m.translation = world(master, master.pose.bones[hand.name]).translation + \
         (at - (hk.matrix_world @ hand.matrix).translation) * scale
     return m
 
 
-def hang_weapon(path, master, debug=False, node=None):
-    """Import the weapon and put its root on the node (default the master's posed WEAPON node). Its scabbard and blood
-    decals are hidden. Returns the weapon's visible meshes."""
+def hang_weapon(path, master, debug=False, node=None, sheathed=False):
+    """Import the weapon and put its root on the node (default the master's posed WEAPON node). Its blood decals are
+    hidden, and its scabbard unless it is `sheathed` (carried at the hip or on the back). Returns the visible meshes."""
     before = set(bpy.context.scene.objects)
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = None
@@ -101,7 +103,8 @@ def hang_weapon(path, master, debug=False, node=None):
         if o.type != "MESH":
             continue
         # Scabbard, blood decals, bounds, and an arrow projectile's flight trail.
-        if o.name.lower().startswith(("scb", "edgeblood", "bsbound", "flow", "trail")):
+        hidden = ("edgeblood", "bsbound", "flow", "trail") + (() if sheathed else ("scb",))
+        if o.name.lower().startswith(hidden):
             o.hide_render = True
         else:
             meshes.append(o)
