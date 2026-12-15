@@ -651,8 +651,9 @@
   gap: 0.65rem;
 }
 
-/* where to find them, and the fold-out under it, sit at the foot of the card, level across a row */
-.bcard__rest > .bcard__where {
+/* where to find them is the card's last track (Card in Browser.jsx); a fold-out just above it sits at
+   the foot of the rest, so both line up across a row */
+.bcard--aligned:has(> .bcard__where) > .bcard__rest > .bcard__traits:last-child {
   margin-top: auto;
 }
 

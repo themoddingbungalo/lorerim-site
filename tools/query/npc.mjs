@@ -46,6 +46,11 @@ for (const npc of npcs) {
   const female = ((sub(npc, "ACBS")?.readUInt32LE(0) ?? 0) & 1) === 1;
   console.log(`\n${label(npc)}  form ${plugin}|${form}`);
   console.log(`  ${female ? "female" : "male"} ${get(npc, "RNAM")?.edid ?? "?"}, class ${get(npc, "CNAM")?.edid ?? "?"}`);
+  // ACBS: flag 0x80 means the level follows the player's (the value is the multiplier x1000), within min and max (0: no max)
+  const acbs = sub(npc, "ACBS");
+  const lvl = acbs.readUInt16LE(8), min = acbs.readUInt16LE(10), max = acbs.readUInt16LE(12);
+  const templated = acbs.readUInt16LE(20) & 1 && sub(npc, "TPLT") ? `, stats from template ${all.get(ref(npc, sub(npc, "TPLT")))?.edid ?? "?"}` : "";
+  console.log(`  level ${acbs.readUInt32LE(0) & 0x80 ? `with the player x${lvl / 1000}, ${min} to ${max || "no max"}` : lvl}${templated}`);
   console.log(`  face: meshes\\actors\\character\\facegendata\\facegeom\\${plugin}\\${form}.nif`);
 
   const outfit = get(npc, "DOFT");

@@ -835,12 +835,16 @@ function Card({ item, align, picked, profile }) {
       </article>
     );
   }
-  const rest = item.rows.slice(align);
+  // A last `where` row (Followers) gets a track of its own, so the pins and the row above them both
+  // line up across the row however many lines a place takes.
+  const foot = align < item.rows.length - 1 && item.rows.at(-1).c === 'where' ? item.rows.at(-1) : null;
+  const rest = item.rows.slice(align, foot ? -1 : undefined);
   return (
-    <article className={cls} id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) }}>
+    <article className={cls} id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) + !!foot }}>
       {head}
       {rows(item.rows.slice(0, align))}
       {rest.length > 0 && <div className="bcard__rest">{rows(rest)}</div>}
+      {foot && rows([foot])}
     </article>
   );
 }
