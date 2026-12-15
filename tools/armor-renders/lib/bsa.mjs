@@ -12,8 +12,11 @@ const COMPRESSED_BY_DEFAULT = 0x4;
 const EMBED_FILE_NAMES = 0x100;
 const SIZE_COMPRESSION_TOGGLE = 0x40000000;
 
-/** A normalised data path: lower case, backslashes, no leading slash. */
-export const normPath = (p) => p.replace(/\//g, "\\").replace(/^\\+/, "").toLowerCase();
+/** A normalised data path: lower case, backslashes, no leading slash. A record's model path is under
+ * meshes\, but some already start with it (Taliesin's dagger, "Meshes\actors\..."): the game reads
+ * those once, so a doubled meshes\ or textures\ is dropped. */
+export const normPath = (p) =>
+  p.replace(/\//g, "\\").replace(/^\\+/, "").toLowerCase().replace(/^(meshes|textures)\\\1\\/, "$1\\");
 
 function readAt(fd, position, length) {
   const buf = Buffer.alloc(length);

@@ -871,9 +871,9 @@
      "name": "Taliesin",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-8.webp",
-       "alt": "Taliesin"
+       "c": "figure",
+       "src": "img/guides/followers/taliesin.webp",
+       "alt": "Taliesin, in his own robes, hands clasped"
       },
       {
        "c": "tags",
@@ -881,16 +881,76 @@
         {
          "k": "Role",
          "t": "Former Thalmor"
+        },
+        {
+         "k": "Voice",
+         "t": "Custom voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quest"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A custom-voiced Thalmor follower (voiced by Pat Mahoney). A former member of the Thalmor wants a clean start, and only you can save him from his past."
+       "t": "A custom-voiced High Elf follower (voiced by Pat Mahoney), with over 1,900 voiced lines. A former member of the Thalmor wants a clean start, and only you can save him from his past. He’s vain, theatrical and fond of cats, and has a remark for most of Skyrim’s people and places."
       },
       {
        "c": "where",
        "t": "A hidden statue of Talos near Lake Illinalta."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 10–80"
+        },
+        {
+         "k": "Armor",
+         "t": "Clothes"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Berwhale the Avenger, his dagger"
+        },
+        {
+         "k": "Armor",
+         "t": "Taliesin’s Robes, Gloves and Boots"
+        },
+        {
+         "k": "Spells",
+         "t": "Ice Spike and Icy Spear; Fast Healing and Close Wounds; Oakflesh and Stoneflesh; Repel Undead"
+        },
+        {
+         "k": "Best skills",
+         "t": "Destruction, Lockpicking and Sneak, then Alteration, Restoration and Illusion"
+        },
+        {
+         "k": "Perks",
+         "t": "Sword & Spear Focus, Powerful Strike, Penetrating Strikes, Flurry and Storm of Steel; Strong Grip, Defensive Stance and Elemental Protection; Stealth, Muffled Movement, Light Steps and Acrobatics; Dexterity; Adept Restoration; Cheap Tricks and Advanced Lockpicking"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Rides his own horse, Naomi",
+        "Comes when called with the Summon Taliesin spell",
+        "Comments on the main quest, the holds’ politics, the shrines and temples, and the Thalmor wherever you meet them",
+        "Has lines for the Companions, the Dark Brotherhood and the Bards College, with armor of his own for the first two (Wolf Armor, and a black Dark Brotherhood set)",
+        "Has scenes with Lydia and Cicero"
+       ]
       }
      ]
     },
