@@ -26,6 +26,8 @@ armor = next(s for s in manifest["sets"] if s["id"] == set_id)
 static = bool(armor.get("static"))
 # A character (stage.mjs "npc"): their own FaceGen head and real skin, not the mannequin.
 npc = bool(armor.get("npc"))
+# A creature (a pet dog, a mudcrab): its own body and skeleton, no head, no skin tints.
+creature = bool(armor.get("creature"))
 
 addon_utils.enable("io_scene_nifly", default_set=True, persistent=False)
 
@@ -56,6 +58,48 @@ for mat in bpy.data.materials:
             if glow and colour and not glow.is_linked:
                 glow.default_value = colour.default_value
 meshes = [o for o in scene.objects if o.type == "MESH"]
+
+# A creature's coat from its addon's alternate texture sets (stage.mjs "textureSets": shape name ->
+# texture paths by slot): each image the nif names for that slot is swapped for the set's.
+SLOTS = {"Diffuse": 0, "Normal": 1, "Glow": 2, "RimLighting": 2, "SoftLighting": 2, "HeightMap": 3, "Greyscale": 3,
+         "EnvMap": 4, "EnvMask": 5, "FacegenDetail": 6, "InnerLayer": 6, "Specular": 7}
+for obj in meshes:
+    sets = armor.get("textureSets") or {}
+    textures = sets.get(obj.name) or sets.get(obj.name.rsplit(".", 1)[0])  # (Blender's ".001" on a repeated name)
+    for slot in obj.material_slots if textures else []:
+        mat = slot.material
+        if not mat or not mat.use_nodes:
+            continue
+        for key in [k for k in mat.keys() if k.startswith("BSShaderTextureSet_")]:
+            index = SLOTS.get(key[len("BSShaderTextureSet_"):])
+            new = index is not None and textures[index]
+            if not new:
+                continue
+            old = mat[key].lower().replace("/", "\\")
+            old = old if old.startswith("textures\\") else "textures\\" + old
+            for node in mat.node_tree.nodes:
+                if node.type == "TEX_IMAGE" and node.image and node.image.filepath.lower().replace("/", "\\").endswith(old):
+                    image = bpy.data.images.load(os.path.join(manifest["dataDir"], new), check_existing=True)
+                    image.colorspace_settings.name = node.image.colorspace_settings.name
+                    node.image = image
+                    if "--debug" in argv:
+                        print("TEXTURESET", obj.name, key, new)
+
+# PyNifly loads a texture once and sets its alpha by the first shape that uses it: where an opaque
+# shape comes first (the skeever's body), the alpha-tested one sharing it (its whiskers) draws the
+# texture's black, as flaps. A creature's alpha-tested shapes get their own copy, with alpha.
+for obj in meshes if creature else []:
+    for slot in obj.material_slots:
+        mat = slot.material
+        node = mat and mat.use_nodes and mat.node_tree.nodes.get("Diffuse_Texture")
+        if node and node.image and node.image.alpha_mode == "NONE" and \
+                any(l.from_node == node and l.from_socket.name == "Alpha" for l in mat.node_tree.links):
+            image = bpy.data.images.load(node.image.filepath, check_existing=False)
+            image.alpha_mode = "STRAIGHT"
+            image.colorspace_settings.name = node.image.colorspace_settings.name
+            node.image = image
+            if "--debug" in argv:
+                print("ALPHA", obj.name, image.filepath)
 
 # An item may be modelled lying down (the Hearthfire dolls lie on their backs): "rotate" turns it
 # upright, in degrees about X, Y, Z, so it faces the camera like a figure. --rotate x,y,z overrides it.
@@ -426,7 +470,7 @@ for obj in meshes:
     if obj.hide_render or not skins:
         continue
     error = max_skin_error(obj)
-    if error > SKIN_TOLERANCE:
+    if error > (armor.get("skinTolerance") or SKIN_TOLERANCE * (2.5 if creature else 1)):
         arms = [g.name for g in obj.vertex_groups if any(k in g.name.lower() for k in ARM)]
         print(f"UNSKINNED {obj.name}: skin moves it {error:.1f} units at rest"
               + (f" (it has arm bones {arms[:3]}: it won't follow the arms)" if arms else ""))
@@ -451,7 +495,13 @@ def find(arma, name):
 bpy.context.view_layer.update()
 swings = {}
 posed = bool(npc and armor.get("anim") and armor.get("skeleton"))
-if posed:
+if posed and creature:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pose as poses
+    master = poses.import_skeleton(armor["skeleton"])
+    poses.retarget_creature(master, poses.import_animation(armor["animSkeleton"], armor["anim"], armor.get("animFrame")))
+    poses.copy_pose(master, armatures)
+elif posed:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import pose as poses
     master = poses.import_skeleton(armor["skeleton"])
@@ -488,7 +538,7 @@ if posed:
     meshes.extend(held + arrow)
 # Skin and hair colour, matched at the neck as drawn: posing puts a FaceGen head whose bones aren't
 # in their rest pose (Remiel's, Inigo's) on the neck, where the seam is compared.
-if npc:
+if npc and not creature:
     bpy.context.view_layer.update()
     shade_like_face()
     body, gain = body_tint()
@@ -550,7 +600,8 @@ cam_data.lens = 85
 cam = bpy.data.objects.new("cam", cam_data)
 scene.collection.objects.link(cam)
 scene.camera = cam
-res_x, res_y = (1200, 1200) if static else (900, 1400)
+# A creature is long and low: a landscape frame.
+res_x, res_y = (1200, 1200) if static else (1400, 1000) if creature else (900, 1400)
 scene.render.resolution_x, scene.render.resolution_y = res_x, res_y
 scene.render.resolution_percentage = 100
 cam_data.sensor_fit = "VERTICAL"
@@ -575,7 +626,8 @@ def area(name, direction, energy, size_):
     obj.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
 
 
-h = max(size) if static else size.z  # a flat item still needs light for its width
+# A flat item still needs light for its width; a creature as much as a figure its frame would fit.
+h = max(size) if static else radius / 0.54 if creature else size.z
 area("key", (-1.0, 1.0, 0.9), 3.0e6 * (h / 128) ** 2, h * 0.8)
 area("fill", (1.0, 0.8, 0.2), 1.2e6 * (h / 128) ** 2, h * 1.2)
 area("rim", (0.6, -1.0, 0.6), 3.5e6 * (h / 128) ** 2, h * 0.6)

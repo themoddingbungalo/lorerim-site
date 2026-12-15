@@ -13,7 +13,8 @@
  * appear in game: their face (the FaceGen head the list ships for them), their default outfit on
  * their race and sex, and `add` (gear from their inventory, or chosen for them) on top. With
  * `"anim"` (a .hkx under Data, `"frame"`?), `"weapon"` (WEAP), `"arrow"` (AMMO) and `"view"`, they
- * are posed as in that animation, holding the weapon (see README.md, Followers).
+ * are posed as in that animation, holding the weapon (see README.md, Followers). An NPC whose race
+ * has its own skeleton (a dog, a mudcrab) is staged as a creature instead: see stageCreature.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -134,7 +135,8 @@ function main() {
     console.log(`\n${set.name}`);
     if (set.npc) {
       const npc = stageNpc(set);
-      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      if (npc?.creature) manifest.sets.push({ id: set.id, name: set.name, npc: true, creature: true, skeleton: npc.skeleton, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, textureSets: npc.textureSets, skinTolerance: set.skinTolerance ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -221,6 +223,20 @@ function main() {
     const female = ((sub(npc, "ACBS")?.readUInt32LE(0) ?? 0) & 1) === 1;
     const race = get(npc, "RNAM");
     const heavy = (sub(npc, "NAM7")?.readFloatLE(0) ?? 50) >= 50;
+    // The race's skeleton for this sex (ANAM after MNAM or FNAM).
+    let skeletonModel = null;
+    let mode = null;
+    for (const x of race?.subs ?? []) {
+      if (x.type === "MNAM") mode = "male";
+      else if (x.type === "FNAM") mode = "female";
+      else if (x.type === "ANAM" && mode === (female ? "female" : "male")) {
+        skeletonModel = normPath(`meshes\\${zstring(x.data)}`);
+        break;
+      }
+    }
+    // A creature (a dog, a mudcrab): a skeleton of its own, outside actors\character.
+    const creature = Boolean(skeletonModel && !skeletonModel.startsWith("meshes\\actors\\character\\"));
+    if (creature) return stageCreature(set, npc, race, female, skeletonModel);
     console.log(`  ${npc.edid} [${npc.plugin}]: ${female ? "female" : "male"} ${race?.edid}`);
     // The worn model for this race (or one it may borrow: the default race) and sex.
     const addonFor = (armo) => {
@@ -288,18 +304,7 @@ function main() {
     const q = sub(npc, "QNAM");
     const skinTint = q ? [0, 4, 8].map((o) => q.readFloatLE(o)) : null;
     // For a pose: the race's skeleton for this sex (ANAM after MNAM or FNAM), and the weapon's model.
-    let skeleton = null;
-    if (set.anim && race) {
-      let mode = null;
-      for (const x of race.subs) {
-        if (x.type === "MNAM") mode = "male";
-        else if (x.type === "FNAM") mode = "female";
-        else if (x.type === "ANAM" && mode === (female ? "female" : "male")) {
-          skeleton = stageModel("skeleton", normPath(`meshes\\${zstring(x.data)}`));
-          break;
-        }
-      }
-    }
+    const skeleton = set.anim && skeletonModel ? stageModel("skeleton", skeletonModel) : null;
     let weapon = null;
     let weaponNode = "WEAPON";
     if (set.weapon) {
@@ -358,6 +363,101 @@ function main() {
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
     return { nifs, head, skinTint, skeleton, weapon, weaponNode, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
+  }
+
+  /**
+   * A creature (a pet dog, a mudcrab): no FaceGen head, just its body, the skin's worn models (the
+   * NPC's own skin, else the race's: WNAM ARMO -> ARMA) and its outfit, on the race's skeleton, posed
+   * from the Havok skeleton beside it (skeleton.hkx next to skeleton.nif, else the animation's own). An addon's
+   * alternate texture sets (MO2S) are the creature's coat (Pets of Skyrim's rabbit and spider), so
+   * they replace the nif's textures on the shapes they name (`textureSets`), not just missing ones.
+   */
+  function stageCreature(set, npc, race, female, skeletonModel) {
+    const get = (r, type) => (sub(r, type) ? records.get(refIdentity(r, sub(r, type).readUInt32LE(0))) : null);
+    console.log(`  ${npc.edid} [${npc.plugin}]: creature, ${race.edid}, skeleton ${skeletonModel}`);
+    const skin = get(npc, "WNAM") ?? get(race, "WNAM");
+    const armorRace = get(race, "RNAM"); // the race whose worn models it borrows
+    const addons = (skin ? subsOf(skin, "MODL") : []).filter((d) => d.length === 4).map((d) => records.get(refIdentity(skin, d.readUInt32LE(0)))).filter(Boolean);
+    const model = (a) => sub(a, female ? "MOD3" : "MOD2") ?? sub(a, "MOD2");
+    const racesOf = (a) => [sub(a, "RNAM"), ...subsOf(a, "MODL").filter((x) => x.length === 4)].filter(Boolean).map((d) => refIdentity(a, d.readUInt32LE(0)));
+    const ours = addons.filter((a) => model(a) && racesOf(a).some((r) => r === race.identity || r === armorRace?.identity));
+    const nifs = [];
+    const textureSets = {};
+    const stageAddon = (label, arma) => {
+      const sets = textureSetsOf(arma, female);
+      const out = stageModel(`${label} ${arma.edid} [${arma.plugin}]`, normPath(`meshes\\${zstring(model(arma))}`), Object.values(sets).flat().filter(Boolean));
+      if (!out) return;
+      if (!nifs.includes(out)) nifs.push(out);
+      for (const [shape, textures] of Object.entries(sets)) {
+        textureSets[shape] = textures.map((t) => (t && stageFile(t) ? t : null));
+        console.log(`      textures of ${shape}: ${textures.filter(Boolean).join(", ")}`);
+      }
+    };
+    const slotsOf = (r) => (sub(r, "BOD2") ?? sub(r, "BODT"))?.readUInt32LE(0) ?? 0;
+    // Worn over the body: the default outfit (the Elytra nymph pets' pet body), unless `"outfit": false`
+    // (Arachnia's is a spit effect), and `add`. Each ARMO's addon for this race, with its coat textures.
+    // As in game, the skin's addons are drawn only on the slots nothing worn covers.
+    const outfit = set.outfit === false ? null : set.outfit ? otftByEdid.get(set.outfit.toLowerCase()) : get(npc, "DOFT");
+    const worn = outfit ? subsOf(outfit, "INAM").flatMap((d) => Array.from({ length: d.length / 4 }, (_, i) => records.get(refIdentity(outfit, d.readUInt32LE(i * 4))))) : [];
+    for (const extra of set.add ?? []) worn.push(armoByEdid.get(extra.toLowerCase()) ?? console.log(`  ${extra}: no such armor`));
+    const wornAddons = [];
+    let covered = 0;
+    for (const armo of worn) {
+      if (armo?.type !== "ARMO") continue;
+      const armas = subsOf(armo, "MODL").filter((d) => d.length === 4).map((d) => records.get(refIdentity(armo, d.readUInt32LE(0)))).filter((a) => a && model(a));
+      const arma = armas.find((a) => racesOf(a).some((r) => r === race.identity || r === armorRace?.identity)) ?? armas[0];
+      if (!arma) {
+        console.log(`  ${armo.edid}: no worn model`);
+        continue;
+      }
+      wornAddons.push([armo.edid, arma]);
+      covered |= slotsOf(armo);
+    }
+    for (const arma of ours.length ? ours : addons.filter(model)) {
+      if (slotsOf(arma) & covered) console.log(`  skin ${arma.edid}: covered by the outfit`);
+      else stageAddon(`skin ${skin.edid}`, arma);
+    }
+    for (const [label, arma] of wornAddons) stageAddon(label, arma);
+    if (!nifs.length) console.log(`  ${npc.edid}: no body model (skin ${skin?.edid ?? "none"})`);
+    const skeleton = set.anim ? stageModel("skeleton", skeletonModel) : null;
+    let anim = null;
+    let animSkeleton = null;
+    if (set.anim) {
+      const a = stageFile(normPath(set.anim));
+      // The Havok skeleton beside the nif; a mod's own skeleton (Mihail's house cat, the shroom
+      // beetles) has none, and plays the base creature's animations: then theirs, from the animation's
+      // folder (meshes\actors\skeever\animations\ -> meshes\actors\skeever\character assets\skeleton.hkx).
+      const beside = skeletonModel.replace(/\.nif$/, ".hkx");
+      const fromAnim = normPath(set.anim).replace(/\\animations\\.*$/, "\\character assets\\skeleton.hkx");
+      const hkx = normPath(set.animSkeleton ?? (vfs.locate(beside) ? beside : fromAnim));
+      const sk = stageFile(hkx);
+      console.log(`  animation -> ${set.anim}${a ? `\n      from ${a.source}` : " not found"}\n  Havok skeleton -> ${hkx}${sk ? "" : " not found"}`);
+      anim = a?.out ?? null;
+      animSkeleton = sk?.out ?? null;
+    }
+    return { creature: true, nifs, skeleton, anim, animSkeleton, textureSets };
+  }
+
+  /** An addon's alternate texture sets (MO2S male, MO3S female) by shape name: TX00-TX07 paths, null where unset. */
+  function textureSetsOf(arma, female) {
+    const data = sub(arma, female ? "MO3S" : "MO2S") ?? sub(arma, "MO2S");
+    const out = {};
+    if (!data) return out;
+    let at = 4;
+    for (let i = 0, n = data.readUInt32LE(0); i < n && at < data.length; i++) {
+      const len = data.readUInt32LE(at);
+      const shape = data.toString("latin1", at + 4, at + 4 + len).replace(/\0+$/, "");
+      at += 4 + len;
+      const txst = records.get(refIdentity(arma, data.readUInt32LE(at)));
+      at += 8;
+      const textures = Array(8).fill(null);
+      for (const t of txst?.subs ?? []) {
+        const m = /^TX0(\d)$/.exec(t.type);
+        if (m) textures[+m[1]] = normPath(`textures\\${zstring(t.data)}`);
+      }
+      out[shape] = textures;
+    }
+    return out;
   }
 
   function stageFigure(figure) {

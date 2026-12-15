@@ -1,0 +1,172 @@
+[
+  {
+    "id": "dwarven-armored-mudcrab",
+    "name": "Dwarven Armored Mudcrab",
+    "npc": "ccBGSSSE010_PetDwarvenMudcrab",
+    "anim": "meshes/actors/mudcrab/animations/mainidle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "nix-hound",
+    "name": "Nix-Hound",
+    "npc": "ccBGSSSE035_PetNixHound",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "bone-wolf",
+    "name": "Bone Wolf",
+    "npc": "ccBGSSSE036_EncBoneWolf",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "hilda",
+    "name": "Hilda",
+    "npc": "ccVSVSSE002_Goat",
+    "anim": "meshes/actors/goat/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "thistle",
+    "name": "Thistle",
+    "npc": "ccVSVSSE002_Rabbit",
+    "anim": "meshes/actors/ambient/hare/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "sweet-roll",
+    "name": "Sweet Roll",
+    "npc": "ccVSVSSE002_Fox",
+    "anim": "meshes/actors/canine/animations/mt_idle_wolf.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "arachnia",
+    "name": "Arachnia",
+    "npc": "ccVSVSSE002_Spider",
+    "outfit": false,
+    "anim": "meshes/actors/frostbitespider/animations/mainidle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "skritch",
+    "name": "Skritch",
+    "npc": "ccVSVSSE002_Skeever",
+    "anim": "meshes/actors/skeever/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "zeus",
+    "name": "Zeus",
+    "npc": "ZeusTheCat",
+    "anim": "meshes/actors/skeever/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -1,
+      0.45,
+      0.2
+    ]
+  },
+  {
+    "id": "pelagius",
+    "name": "Pelagius",
+    "npc": "EC_SS_ElytraNymphMania_PET",
+    "anim": "meshes/actors/frostbitespider/animations/mainidle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "potema",
+    "name": "Potema",
+    "npc": "EC_SS_ElytraNymphDementia_PET",
+    "anim": "meshes/actors/frostbitespider/animations/mainidle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "shroom-beetle",
+    "name": "Shroom Beetle",
+    "npc": "EncShroomBeetleRedPet",
+    "anim": "meshes/actors/frostbitespider/animations/mainidle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ],
+    "skinTolerance": 6
+  },
+  {
+    "id": "faelor",
+    "name": "Faelor",
+    "npc": "WTFaelor",
+    "anim": "meshes/actors/canine/animations/mt_idle_wolf.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  },
+  {
+    "id": "al",
+    "name": "Al",
+    "npc": "zzzCHHoundCompanion",
+    "anim": "meshes/actors/canine/animations/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.6,
+      1,
+      0.3
+    ]
+  }
+]

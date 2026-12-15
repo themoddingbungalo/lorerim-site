@@ -73,6 +73,18 @@ Two helpers: `node tools/armor-renders/find-anims.mjs <NPC editor ID>` lists the
 
 PyNifly imports the colours a character's look is made of but doesn't draw them, so `render.py` adds them the way the game's shader does, in gamma space: the hair tint baked into the head (hair, brows, beard), the face tint map (`facetint/<plugin>/<id>.dds`), and on bare skin the face's own material, its colour matched to the face where the two meet so there is no line at the neck.
 
+## Creatures (pets)
+
+`pets.json` lists creature pets the same way, by NPC editor ID, rendered into the followers folder:
+
+```bash
+npm run render:armor -- --install "C:\modding\modlists\LoreRim" --sets tools/armor-renders/pets.json --out followers
+```
+
+An NPC whose race's skeleton isn't under `actors\character\` is a creature (stage.mjs `stageCreature`). It gets no FaceGen head and no skin tints. Its body is the skin's worn models (the NPC's own skin, else the race's: `WNAM` ARMO → ARMA, for its race or the race's armor race) plus its default outfit (`"outfit": false` leaves it out, as for Arachnia's spit effect; `add` puts more on); as in game, a skin addon on a slot the outfit covers isn't drawn (the Elytra nymph pets' pet body replaces their wild one). An addon's alternate texture sets (`MO2S`) replace the nif's textures on the shapes they name: that is the coat (Thistle's, Arachnia's, Potema's `ElytraDementia.dds`). It is posed on the race's skeleton (`ANAM`) from the Havok skeleton beside it (`skeleton.hkx` next to `skeleton.nif`); a mod skeleton without one (Mihail's house cat, the shroom beetles) uses the one of the animation's creature (`meshes\actors\skeever\animations\...` → `meshes\actors\skeever\character assets\skeleton.hkx`), or `animSkeleton` names it. The two share bone names and size, so each bone simply takes the animation's place and turn (`pose.retarget_creature`). `anim` is one of the creature's own idles under `meshes\actors\<creature>\animations\` (most are in `Skyrim - Animations.bsa`: `mt_idle.hkx`, `mainidle.hkx`), `frame` 1 for the standing pose; `view` as for followers (pets use `[-0.6, 1, 0.3]`, from the front left and a little above). The frame is landscape, so a wide pet is capped at 900px wide instead of 640px tall. `add` puts ARMO on it.
+
+Two creature fixes in `render.py`: a texture that an opaque shape and an alpha-tested shape share loses its alpha in PyNifly (the skeever's whiskers drew as black flaps), so alpha-tested shapes get their own copy; and the skin check allows 2.5 units (fur shells over a hare's bind pose are 1.7 off); `skinTolerance` raises it for one pet (the shroom beetle's mesh is 4.2 off its skeleton at rest and poses cleanly at 6).
+
 ## How it works
 
 1. `stage.mjs` reads every ARMO and ARMA record in the load order (the importer's reader), follows each piece to its male worn model, and copies that nif and every texture it names into `.stage/Data`. A file is taken from where the game would load it: loose files in MO2 mod priority (the top of `modlist.txt` wins), then BSAs in load order (`lib/bsa.mjs`, `lib/vfs.mjs`).

@@ -1053,37 +1053,402 @@
   {
    "id": "pets",
    "title": "Pets",
-   "profile": true,
    "items": [
     {
      "id": "zeus",
-     "name": "ZEUS",
+     "name": "Zeus",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-10.webp",
-       "alt": "ZEUS"
+       "c": "figure",
+       "src": "img/guides/followers/zeus.webp",
+       "alt": "Zeus"
       },
       {
        "c": "tags",
        "items": [
         {
-         "k": "Role",
-         "t": "Pet"
+         "k": "From",
+         "t": "LoreRim"
         }
        ]
       },
       {
        "c": "text",
-       "t": "The ultimate pet."
+       "t": "The ultimate pet. A house cat made for LoreRim, who follows you, carries things and meows at you."
       },
       {
        "c": "where",
        "t": "Dragonsreach, where he's waiting to be adopted, given a home and petted."
       }
      ]
+    },
+    {
+     "id": "dwarven-armored-mudcrab",
+     "name": "Dwarven Armored Mudcrab",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/dwarven-armored-mudcrab.webp",
+       "alt": "Dwarven Armored Mudcrab"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A mudcrab fitted with Dwemer plating by Calcelmo."
+      },
+      {
+       "c": "where",
+       "t": "A letter from Calcelmo offers it for sale. Buy it from him in his laboratory in Understone Keep, Markarth."
+      }
+     ]
+    },
+    {
+     "id": "nix-hound",
+     "name": "Nix-Hound",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/nix-hound.webp",
+       "alt": "Nix-Hound"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A tamed nix-hound from Solstheim that sniffs out items for you."
+      },
+      {
+       "c": "where",
+       "t": "A letter offers it for sale. Buy it for 400 gold from Revus Sarvani at Raven Rock's silt strider dock (from Geldis Sadri at the Retching Netch if Revus is dead)."
+      }
+     ]
+    },
+    {
+     "id": "bone-wolf",
+     "name": "Bone Wolf",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/bone-wolf.webp",
+       "alt": "Bone Wolf"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "An undead wolf, freed from a necromancer. Quest: *Let Sleeping Wolves Lie*."
+      },
+      {
+       "c": "where",
+       "t": "A letter from Bolgeir Bearclaw sends you to the northern coast east of Solitude, west of Folgunthur. Kill the necromancer, take his totem and bring it to the caged wolf."
+      }
+     ]
+    },
+    {
+     "id": "hilda",
+     "name": "Hilda",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/hilda.webp",
+       "alt": "Hilda"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Pets of Skyrim"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A goat. Buying her starts *Pets of Skyrim*: Halvar's journal tells you of the four pets below."
+      },
+      {
+       "c": "where",
+       "t": "A For Sale notice at the Bannered Mare in Whiterun. Buy her for 200 gold from Halvar in Rorikstead."
+      }
+     ]
+    },
+    {
+     "id": "thistle",
+     "name": "Thistle",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/thistle.webp",
+       "alt": "Thistle"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Pets of Skyrim"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A rabbit."
+      },
+      {
+       "c": "where",
+       "t": "Outside the Alchemist's Shack in the Rift. Feed it a carrot."
+      }
+     ]
+    },
+    {
+     "id": "sweet-roll",
+     "name": "Sweet Roll",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/sweet-roll.webp",
+       "alt": "Sweet Roll"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Pets of Skyrim"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A fox, beside the body of the Bosmer thief who kept it."
+      },
+      {
+       "c": "where",
+       "t": "The pine forest between Half-Moon Mill and Bannermist Tower, in Falkreath Hold. Feed it a sweet roll."
+      }
+     ]
+    },
+    {
+     "id": "arachnia",
+     "name": "Arachnia",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/arachnia.webp",
+       "alt": "Arachnia"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Pets of Skyrim"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A frostbite spider, kept in a cage by a vampire naturalist."
+      },
+      {
+       "c": "where",
+       "t": "Cronvangr Hall. Find the cage key and free her."
+      }
+     ]
+    },
+    {
+     "id": "skritch",
+     "name": "Skritch",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/skritch.webp",
+       "alt": "Skritch"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Pets of Skyrim"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A skeever."
+      },
+      {
+       "c": "where",
+       "t": "In a cage in the Ratway, Riften. Find the key and free it."
+      }
+     ]
+    },
+    {
+     "id": "pelagius",
+     "name": "Pelagius",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/pelagius.webp",
+       "alt": "Pelagius"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Saints & Seducers"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A manic elytra nymph, caged. Free it and ask it to be your pet."
+      },
+      {
+       "c": "where",
+       "t": "Sees-the-Moon's Shack in the Shivering Isles (Extended Cut moves it there)."
+      }
+     ]
+    },
+    {
+     "id": "potema",
+     "name": "Potema",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/potema.webp",
+       "alt": "Potema"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Creation Club: Saints & Seducers"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A demented elytra nymph, caged beside Pelagius. Free it and ask it to be your pet."
+      },
+      {
+       "c": "where",
+       "t": "Sees-the-Moon's Shack in the Shivering Isles."
+      }
+     ]
+    },
+    {
+     "id": "faelor",
+     "name": "Faelor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/faelor.webp",
+       "alt": "Faelor"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Wyrmstooth"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Dunyick's rust-coloured wolf, chased off by bandits. Quest: *A Howl Load of Trouble*."
+      },
+      {
+       "c": "where",
+       "t": "Wyrmstooth: a note from the tracker Dunyick. Find her in the mountains near the mining settlement and deal with the bandits."
+      }
+     ]
+    },
+    {
+     "id": "al",
+     "name": "Al",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/al.webp",
+       "alt": "Al"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Vigilant"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Varla hound you meet late in Vigilant. You can dress him in a white wolf pelt."
+      },
+      {
+       "c": "where",
+       "t": "The Chapel of Arkay Cemetery, in Vigilant's fourth act. Tell him \"Let's go.\""
+      }
+     ]
+    },
+    {
+     "id": "shroom-beetle",
+     "name": "Shroom Beetles",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/shroom-beetle.webp",
+       "alt": "Shroom Beetles"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "From",
+         "t": "Shroom Beetles"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Friendly mushroom-capped beetles from Vvardenfell: red, yellow and blue, and a glowing one in Blackreach."
+      },
+      {
+       "c": "where",
+       "t": "Three around Raven Rock's silt strider on Solstheim; one in the Farm Overseer's House, Blackreach. Talk to them to recruit."
+      }
+     ]
     }
-   ]
+   ],
+   "align": 2,
+   "blurb": "Animal companions. A pet takes the animal follower's place, not a person's, so one can come along with your follower. Beyond these, the Wayfarer perk *Animal Taming* (from Fury) lets you tame almost any wild animal: subdue it, then feed it."
   },
   {
    "id": "vanilla",

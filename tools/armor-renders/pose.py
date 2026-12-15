@@ -263,6 +263,42 @@ def retarget(master, hk, legs=None, spread=0, parts=()):
     bpy.context.view_layer.update()
 
 
+def retarget_creature(master, hk):
+    """A creature's pose (a dog, a mudcrab): its nif skeleton and the Havok one beside it share bone
+    names and rest pose, with no extra nodes in between, so each shared bone simply takes the Havok
+    bone's posed place and turn (on the nif bone's own axes); bones the Havok skeleton lacks (the
+    nif's root, magic effect nodes) follow their parent."""
+    hb = {b.name.lower(): b for b in hk.pose.bones}
+    h_now = lambda b: hk.matrix_world @ b.matrix
+    h_rest = lambda b: hk.matrix_world @ hk.data.bones[b.name].matrix_local
+    rest = lambda b: master.matrix_world @ b.matrix_local
+    # Size: rest distances from the root, nif over Havok (1 for the vanilla creatures).
+    shared = [(b, hb[b.name.lower()]) for b in master.data.bones if b.name.lower() in hb]
+    ratios = sorted(rest(b).translation.length / h_rest(h).translation.length
+                    for b, h in shared if h_rest(h).translation.length > 1.0)
+    scale = ratios[len(ratios) // 2] if ratios else 1.0
+    new = {}
+    for bone in sorted(master.data.bones, key=lambda b: len(b.parent_recursive)):
+        r = rest(bone)
+        h = hb.get(bone.name.lower())
+        if not h:
+            move = new[bone.parent.name] @ rest(bone.parent).inverted() if bone.parent else Matrix.Identity(4)
+            new[bone.name] = move @ r
+            continue
+        turn = h_now(h).to_3x3() @ h_rest(h).to_3x3().inverted()
+        m = (turn @ r.to_3x3()).to_4x4()
+        m.translation = h_now(h).translation * scale
+        new[bone.name] = m
+    depth = None
+    for pb in sorted(master.pose.bones, key=lambda b: len(b.parent_recursive)):
+        d = len(pb.parent_recursive)
+        if depth is not None and d != depth:
+            bpy.context.view_layer.update()
+        depth = d
+        pb.matrix = master.matrix_world.inverted() @ new[pb.name]
+    bpy.context.view_layer.update()
+
+
 def draw_string(bow_meshes, arrow_meshes, bend=12, debug=False):
     """Pull a bow's string back to the arrow's nock. A skinned bow's string is a V whose ends ride
     the limb tips and whose middle hangs on Bow_StringBone1 and 2: moving both bones by the same

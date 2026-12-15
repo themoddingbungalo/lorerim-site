@@ -88,6 +88,25 @@ Choosing the camera: the face, the outfit and the weapon should all read. What t
 
 Gestures and moods: Arm Movement Animations (`OpenAnimationReplacer/AMA/`) has dozens, one folder each with a `config.json` name ("thinker study", "priest or noble", "arms crossed on chest"). They are offset layers for the arms: played whole, the body leans forward with the legs behind. Take only the arms (`NPC Clavicle.L`, `NPC Clavicle.R`) and the head (`NPC Neck`) as `parts` on a standing idle. `parts` roots are Blender bone names, without the `[Tag]`.
 
+## Creatures / pets
+
+Non-humanoid pets (dogs, wolves, a mudcrab, a spider) go in `tools/armor-renders/pets.json`, rendered with `--sets tools/armor-renders/pets.json --out followers`. An entry is `{ "id", "name", "npc", "anim", "frame": 1, "view": [-0.6, 1, 0.3] }`; optional `"outfit": false` (leave out the default outfit: Arachnia's is a spit effect), `add`, `animSkeleton` and `skinTolerance` (README, Creatures). stage.mjs sees a creature by its race's skeleton (not under `actors\character\`) and stages its skin's body models and its outfit (with the addons' `MO2S` coat textures; skin on slots the outfit covers is left out, as in game), its skeleton and the Havok `skeleton.hkx` beside it (else the animation's creature's); no head or weapon. A creature's animations are under `meshes\actors\<creature>\animations\` (the folder of its skeleton; `find-anims.mjs` is for humanoid NPCs): the base game's are in `Skyrim - Animations.bsa` (idles are named `mt_idle`, `mainidle`, `idle_*`), loose replacers are found with `find "C:/modding/modlists/LoreRim/mods" -ipath "*actors/<creature>/animations*" -iname "*idle*.hkx"`, and `node tools/query/winner.mjs <path>` says which copy wins. What worked (all frame 1):
+
+| Pet | NPC | `anim` |
+| --- | --- | --- |
+| Armored Mudcrab | `ccBGSSSE010_PetDwarvenMudcrab` | `meshes/actors/mudcrab/animations/mainidle.hkx` |
+| Nix-Hound, Bone Wolf (dog skeleton) | `ccBGSSSE035_PetNixHound`, `ccBGSSSE036_EncBoneWolf` | `meshes/actors/canine/animations/mt_idle.hkx` |
+| Sweet Roll (fox, wolf skeleton) | `ccVSVSSE002_Fox` | `meshes/actors/canine/animations/mt_idle_wolf.hkx` |
+| Hilda (goat), Thistle (hare), Skritch (skeever) | `ccVSVSSE002_Goat`, `_Rabbit`, `_Skeever` | `meshes/actors/<goat, ambient/hare, skeever>/animations/mt_idle.hkx` |
+| Arachnia (frostbite spider, `outfit` false) | `ccVSVSSE002_Spider` | `meshes/actors/frostbitespider/animations/mainidle.hkx` |
+| Pelagius, Potema (Elytra nymphs, spider skeleton; their outfit is the pet body) | `EC_SS_ElytraNymphMania_PET`, `EC_SS_ElytraNymphDementia_PET` | same spider `mainidle.hkx` |
+| Shroom Beetle (red, Skinwalker's skeleton, `skinTolerance` 6) | `EncShroomBeetleRedPet` | same spider `mainidle.hkx` |
+| Zeus (Mihail's house cat, skeever behavior; `view` [-1, 0.45, 0.2]: from the front his body hides behind his chest) | `ZeusTheCat` | `meshes/actors/skeever/animations/mt_idle.hkx` |
+| Faelor (Wyrmstooth wolf), Al (VIGILANT's Varla hound) | `WTFaelor`, `zzzCHHoundCompanion` | `mt_idle_wolf.hkx`, `mt_idle.hkx` (canine) |
+| Snippy (Viriya's mudcrab, the small one) | `ccBGSSSE001_MudcrabViriyaPetSmall` | mudcrab `mainidle.hkx` |
+
+The race picks the skeleton (`ANAM`) and the behavior project (`Actors\Canine\DogProject.hkx` or `WolfProject.hkx`); look at it before picking a canine idle. Sweet Roll is white because the list's fox replacer (The Sweetest Roll) paints it so, not a missing texture. Black flaps at a snout are alpha-tested whiskers drawn opaque (already handled for creatures in `render.py`); an `UNSKINNED` creature shape is left in its rest pose.
+
 ## Known problems and fixes
 
 | You see | Cause | Fix |
