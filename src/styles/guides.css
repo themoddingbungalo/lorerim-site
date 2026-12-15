@@ -651,6 +651,11 @@
   gap: 0.65rem;
 }
 
+/* where to find them, and the fold-out under it, sit at the foot of the card, level across a row */
+.bcard__rest > .bcard__where {
+  margin-top: auto;
+}
+
 .bcard:target {
   border-color: var(--gold);
 }

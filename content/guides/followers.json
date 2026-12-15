@@ -1082,6 +1082,11 @@
      "name": "Moira",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/moira.webp",
+       "alt": "Moira, a hagraven"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1631,6 +1636,11 @@
      "name": "Ysolda",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/ysolda.webp",
+       "alt": "Ysolda, in merchant clothes, hands on her hips"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1670,6 +1680,11 @@
      "id": "camilla-valerius",
      "name": "Camilla Valerius",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/camilla-valerius.webp",
+       "alt": "Camilla Valerius, in merchant clothes, hand to her chin"
+      },
       {
        "c": "tags",
        "items": [
@@ -1711,6 +1726,11 @@
      "name": "Saadia",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/saadia.webp",
+       "alt": "Saadia, in barmaid clothes, steel dagger drawn"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1751,6 +1771,11 @@
      "name": "Olfina Gray-Mane",
      "rows": [
       {
+       "c": "figure",
+       "src": "img/guides/followers/olfina-gray-mane.webp",
+       "alt": "Olfina Gray-Mane, in barmaid clothes, Skyforge steel dagger drawn"
+      },
+      {
        "c": "tags",
        "items": [
         {
@@ -1790,6 +1815,11 @@
      "id": "elisif-the-fair",
      "name": "Elisif the Fair",
      "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/elisif-the-fair.webp",
+       "alt": "Elisif the Fair, in her gown, hands folded"
+      },
       {
        "c": "tags",
        "items": [

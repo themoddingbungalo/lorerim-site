@@ -252,5 +252,17 @@
       1,
       0.3
     ]
+  },
+  {
+    "id": "moira",
+    "name": "Moira",
+    "npc": "DA14Hagraven",
+    "anim": "meshes/actors/hagraven/animations/idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.15
+    ]
   }
 ]
