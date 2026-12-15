@@ -451,7 +451,8 @@ if posed:
                                   node=poses.weapon_node(master, hk, carried["node"]))
     if armor.get("light") and "--no-light" not in argv:
         held += poses.hand_light(master, armor["light"].get("hand", "L"), tuple(armor["light"].get("colour", (1.0, 0.85, 0.5))),
-                                 radius=armor["light"].get("radius", 3.0))
+                                 radius=armor["light"].get("radius", 3.0), arcs=armor["light"].get("arcs", 0),
+                                 lift=armor["light"].get("lift", 6.0))
     meshes.extend(held + arrow)
 for side in ([] if posed else ("L", "R")):
     for arma in armatures:

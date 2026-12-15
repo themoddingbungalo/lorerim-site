@@ -29,10 +29,10 @@ It lists the folders that target this NPC (DAR `DynamicAnimationReplacer\<plugin
 | --- | --- | --- |
 | Auri | bow drawn, aiming | `DynamicAnimationReplacer/018Auri.esp/00000D63/bow_drawheavy.hkx` (last frame), legs from `.../female/mt_idle.hkx` frame 1 |
 | Katana | combat idle | `OpenAnimationReplacer/KatanaAnims/K 1hm/1hm_idle.hkx` frame 1 |
-| Shale | combat idle | `OpenAnimationReplacer/KatanaAnims/S/1hm_idle.hkx` |
+| Shale | spellsword: sword back, lightning raised in his left hand | `OpenAnimationReplacer/KatanaAnims/S 1hm spell idle/mlh_idle.hkx` at `frame` 0.5, plus a lightning `light` |
 | Megara | wizard: staff planted, healing light in her palm | `female/mt_idle.hkx` (vanilla, in the BSA), left arm from `OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mlh_idle.hkx`, plus `plant` and `light` |
 
-A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. A draw's last frame is the full draw. With nothing of their own, vanilla ones are in the BSAs (`meshes\actors\character\animations\1hm_idle.hkx`, `female\mt_idle.hkx`).
+A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. **Check that the files differ** (`md5sum`): Katana's mod uses one `1hm_idle` for all three companions and every "special", "looking" and "weapon check" idle, so they all render the same stance. Other stances for any follower: the list's movesets (`SpellSword Moveset`, `Smooth Moveset - OAR`, `LoreRim - MCO Animations`), found by name with `find . -iname 1hm_idle.hkx` under the mods folder; render a sheet of candidates (temporary entries in `followers.json`) and let the user pick. A draw's last frame is the full draw. With nothing of their own, vanilla ones are in the BSAs (`meshes\actors\character\animations\1hm_idle.hkx`, `female\mt_idle.hkx`).
 
 ## 3. Add them to `tools/armor-renders/followers.json`
 
@@ -45,7 +45,7 @@ A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. A dra
 | Field | What it does |
 | --- | --- |
 | `npc` | NPC editor ID |
-| `anim`, `frame` | the pose: a `.hkx` under Data, and its frame (default the last) |
+| `anim`, `frame` | the pose: a `.hkx` under Data, and its frame: a number, a fraction (0.5 = halfway, for long idles that move), default the last |
 | `weapon` | WEAP held: on the WEAPON node, or the SHIELD node (left hand) for a bow or crossbow |
 | `arrow` | AMMO nocked: its projectile model on the WEAPON node, the bowstring pulled to its nock |
 | `sheathed` | WEAP list carried: each on its kind's sheath node (`WeaponBow` across the back, `WeaponSword` at the hip...) |
@@ -55,7 +55,7 @@ A combat idle (`1hm_idle`) is a natural standing pose with the weapon out. A dra
 | `parts` | `[{ "anim", "frame"?, "root": "NPC Clavicle.L" }]`: that bone and everything under it posed as in another animation, relative to its parent (Megara's left arm from a spell idle). Bone names are Blender's: `NPC Clavicle.L`, `NPC UpperArm.R` |
 | `plant` | `{ "at": [x, y], "grip": z, "swing"? }`: the held weapon stood upright as a staff, its foot on the floor: the right hand at `at` and height `grip`, the forearm level and the wrist straight (the forearm rolls until the grip stands up), the fingers closed round it. `swing` then turns the whole arm out from the shoulder that many degrees (staff further from the face, wrist unchanged). Megara: `[13, 20]`, 84, swing 8 |
 | `weaponModel` | another model for the held weapon (a Data path): to compare an earlier plugin's version. Megara's Staff of Adrana is the Staff of Magnus in `Katana.esp`, a plain staff in LoreRim's Katana patch, and the Dragon Priest staff in `Synthesis - Gameplay Overwrite.esp`, which wins; the user chose what the game shows |
-| `light` | `{ "hand": "L", "at"?: [x, y, z], "colour"?: [r, g, b], "radius"? }`: a ball of light above that palm (a spell: the game's own hand effects are particles PyNifly can't import). With `at`, the hand is put there palm up first. Megara: `[-15, 22, 82]`, gold `[1, 0.68, 0.22]` |
+| `light` | `{ "hand": "L", "at"?: [x, y, z], "colour"?: [r, g, b], "radius"? }`: a ball of light above that palm (a spell: the game's own hand effects are particles PyNifly can't import). With `at`, the hand is put there palm up first. `lift`: how far above the palm (default 6); `arcs`: that many jagged threads of lightning around it. Megara: `at [-15, 22, 82]`, gold `[1, 0.68, 0.22]`. Shale: his own hand, `lift` 9, blue `[0.45, 0.7, 1]`, `arcs` 10 |
 | `add` | extra ARMO editor IDs worn over the outfit |
 
 ## 4. Look from every side before choosing
@@ -68,7 +68,7 @@ node tools/armor-renders/views.mjs auri --views "0.3,1,0.08 0.9,0.6,0.08"   # co
 
 A bow lying flat or a sword out of the hand is often only visible from the side or above (`--views "1,0,0.05 0.05,0.2,1"`). Add `-- --debug` for render.py's shape list (`WEAPONSHAPE`, `HAIRTINT`, `SIZE`, `STRING pulled`).
 
-Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana and Shale `[0.3, 1, 0.08]` (from the front, a little to their left), Megara `[0, 1, 0.05]` (facing the camera, asked for).
+Choosing the camera: the face, the outfit and the weapon should all read. What the user picked: Auri `[0.9, 0.4, 0.08]` (side-on archer, outfit front-on, face in profile along the arrow), Katana `[0.3, 1, 0.08]` (from the front, a little to her left), Shale `[-0.85, 0.8, 0.08]` (from his left: his face, and his broad blade seen slimmer; from his right the blade is edge-on but his face turns away), Megara `[0, 1, 0.05]` (facing the camera, asked for).
 
 ## Known problems and fixes
 

@@ -130,7 +130,12 @@ def import_animation(skeleton_hkx, anim_hkx, frame=None):
     bpy.context.view_layer.objects.active = hk
     hk.select_set(True)
     bpy.ops.import_scene.pynifly_hkx(filepath=anim_hkx)
-    scene.frame_set(scene.frame_end if frame is None else int(frame))
+    # frame: a frame number, or a fraction of the animation (0.5: halfway); default the last.
+    if frame is None:
+        frame = scene.frame_end
+    elif 0 < float(frame) < 1:
+        frame = max(1, round(scene.frame_end * float(frame)))
+    scene.frame_set(int(frame))
     # Freeze the pose and drop the animation: another animation imported later moves the timeline.
     basis = {pb.name: pb.matrix_basis.copy() for pb in hk.pose.bones}
     hk.animation_data_clear()
@@ -442,7 +447,9 @@ def stand_on_floor(meshes, floor=0.0):
 # The game draws a hand spell as particles, which PyNifly doesn't import: this is drawn instead, a
 # glowing core in a soft halo with a light of its colour, above the palm.
 
-def hand_light(master, side, colour=(1.0, 0.85, 0.5), radius=3.0, lift=6.0, energy=3000):
+def hand_light(master, side, colour=(1.0, 0.85, 0.5), radius=3.0, lift=6.0, energy=3000, arcs=0):
+    """A ball of light above a palm: a nearly white core in a halo of the colour. arcs > 0 adds that
+    many jagged threads of light around it (lightning), the same every render."""
     centre, normal, _ = palm_frame(master, side)
     at = centre + normal * lift
     out = []
@@ -486,6 +493,8 @@ def hand_light(master, side, colour=(1.0, 0.85, 0.5), radius=3.0, lift=6.0, ener
             links.new(emit.outputs[0], result.inputs["Surface"])
         obj.data.materials.append(mat)
         out.append(obj)
+    if arcs:
+        out += lightning_arcs(at, radius, colour, arcs)
     light = bpy.data.lights.new("spell", "POINT")
     light.color = colour
     light.energy = energy
@@ -523,3 +532,42 @@ def palm_up(master, side, at, elbow=(-1, -0.3, -1), reach=(0.3, 1, 0)):
     have = Matrix((fingers, out, fingers.cross(out))).transposed()
     want = Matrix((want_fingers, want_out, want_fingers.cross(want_out))).transposed()
     rotate_about(master, hand, want @ have.inverted(), world(master, hand).translation)
+
+
+def lightning_arcs(at, radius, colour, count, seed=7):
+    """Thin jagged threads of light from the core outward, each a few kinked segments."""
+    import random
+    rnd = random.Random(seed)
+    curve = bpy.data.curves.new("arcs", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = radius * 0.03
+    curve.bevel_resolution = 2
+    for _ in range(count):
+        direction = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized()
+        side = direction.orthogonal().normalized()
+        steps = 7
+        reach = radius * rnd.uniform(2.4, 3.6)
+        points = []
+        for k in range(steps + 1):
+            t = k / steps
+            jitter = side * rnd.uniform(-1, 1) * radius * 0.35 * math.sin(math.pi * t) + \
+                direction.cross(side) * rnd.uniform(-1, 1) * radius * 0.35 * math.sin(math.pi * t)
+            points.append(at + direction * (radius * 0.6 + reach * t) + jitter)
+        spline = curve.splines.new("POLY")
+        spline.points.add(len(points) - 1)
+        for point, co in zip(spline.points, points):
+            point.co = (*co, 1)
+    obj = bpy.data.objects.new("arcs", curve)
+    bpy.context.scene.collection.objects.link(obj)
+    mat = bpy.data.materials.new("arcs")
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    nodes.clear()
+    emit = nodes.new("ShaderNodeEmission")
+    emit.inputs["Color"].default_value = (*(0.75 * c + 0.25 for c in colour), 1)
+    emit.inputs["Strength"].default_value = 8.0
+    result = nodes.new("ShaderNodeOutputMaterial")
+    mat.node_tree.links.new(emit.outputs[0], result.inputs["Surface"])
+    curve.materials.append(mat)
+    bpy.context.view_layer.update()
+    return [obj]
