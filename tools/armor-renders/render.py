@@ -270,10 +270,18 @@ def sample(arr, uvs):
     return arr[v, u]
 
 
+def posed_points(obj):
+    """World positions of obj's vertices as drawn: through its skin, posed."""
+    ev = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = ev.to_mesh()
+    pts = [ev.matrix_world @ v.co for v in mesh.vertices]
+    ev.to_mesh_clear()
+    return pts
+
+
 def seam_uvs(obj, keep):
-    """UVs of the vertices of obj whose world position passes keep(p)."""
-    mw = obj.matrix_world
-    verts = {i for i, v in enumerate(obj.data.vertices) if keep(mw @ v.co)}
+    """UVs of the vertices of obj whose world position (as drawn) passes keep(p)."""
+    verts = {i for i, p in enumerate(posed_points(obj)) if keep(p)}
     layer = obj.data.uv_layers.active
     if not layer or not verts:
         return np.empty((0, 2))
@@ -299,7 +307,7 @@ def body_tint():
     head, face_mat = face
     tint_img = bpy.data.images.load(face_tint_path(face_mat), check_existing=True)
     tint_img.colorspace_settings.name = "Non-Color"
-    pts = np.array([(head.matrix_world @ v.co)[:] for v in head.data.vertices])
+    pts = np.array([p[:] for p in posed_points(head)])
     bottom = pts[:, 2].min()
     ring = pts[pts[:, 2] < bottom + 2.0]
     (x0, y0), (x1, y1) = ring[:, :2].min(0) - 2.0, ring[:, :2].max(0) + 2.0
@@ -368,12 +376,7 @@ def shade_like_face():
             print("FACESHADER", mat.name)
 
 
-if npc:
-    shade_like_face()
-    body, gain = body_tint()
-    for obj in meshes:
-        apply_hair_tint(obj)
-        apply_skin_tint(obj, body, gain)
+wearer = list(meshes)  # tinted after posing (below): the weapons hung then aren't skin
 
 # A piece whose skinning doesn't agree with the armature PyNifly builds for it (Nightingale's boots
 # are drawn crossed) would be pulled out of place. Unposed, the skin must reproduce the mesh as
@@ -435,6 +438,7 @@ if posed:
     if armor.get("light") and armor["light"].get("at"):
         poses.palm_up(master, armor["light"].get("hand", "L"), armor["light"]["at"])
     poses.copy_pose(master, armatures)
+    poses.hang_tail(meshes, master, armor.get("tailDroop") or 65.0, debug="--debug" in argv)
     held, arrow = [], []
     if armor.get("weapon") and planted:
         held = poses.hang_weapon(armor["weapon"], master, debug="--debug" in argv, node=planted)
@@ -454,6 +458,15 @@ if posed:
                                  radius=armor["light"].get("radius", 3.0), arcs=armor["light"].get("arcs", 0),
                                  lift=armor["light"].get("lift", 6.0))
     meshes.extend(held + arrow)
+# Skin and hair colour, matched at the neck as drawn: posing puts a FaceGen head whose bones aren't
+# in their rest pose (Remiel's, Inigo's) on the neck, where the seam is compared.
+if npc:
+    bpy.context.view_layer.update()
+    shade_like_face()
+    body, gain = body_tint()
+    for obj in wearer:
+        apply_hair_tint(obj)
+        apply_skin_tint(obj, body, gain)
 for side in ([] if posed else ("L", "R")):
     for arma in armatures:
         upper, fore = find(arma, f"NPC UpperArm.{side}"), find(arma, f"NPC Forearm.{side}")

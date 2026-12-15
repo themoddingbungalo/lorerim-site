@@ -92,7 +92,7 @@ function main() {
   console.log(`Install: ${install.installDir} (profile ${install.profile}, ${install.plugins.length} plugins)`);
 
   let t = Date.now();
-  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", "NPC_", "OTFT", "RACE", "WEAP", "AMMO", "PROJ", ...ITEM_TYPES]);
+  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", "NPC_", "OTFT", "RACE", "WEAP", "AMMO", "PROJ", "TXST", ...ITEM_TYPES]);
   console.log(`Read ${records.size} ARMO/ARMA/item records in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   const armoByEdid = new Map();
   const itemByEdid = new Map();
@@ -108,14 +108,15 @@ function main() {
   const vfs = new Vfs(install);
   const dataDir = join(opts.stage, "Data");
   const staged = new Map(); // path -> source
-  const stageFile = (path) => {
-    if (staged.has(path)) return staged.get(path);
-    const hit = vfs.locate(path);
+  // `from`: the file to read, when it is staged under another path (an alternate texture).
+  const stageFile = (path, from = path) => {
+    if (staged.has(path) && (staged.get(path) || from === path)) return staged.get(path);
+    const hit = vfs.locate(from);
     if (!hit) {
       staged.set(path, null);
       return null;
     }
-    const bytes = hit.kind === "loose" ? readFileSync(hit.source) : hit.bsa.read(path);
+    const bytes = hit.kind === "loose" ? readFileSync(hit.source) : hit.bsa.read(from);
     const out = join(dataDir, path);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, bytes);
@@ -130,7 +131,7 @@ function main() {
     console.log(`\n${set.name}`);
     if (set.npc) {
       const npc = stageNpc(set);
-      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -168,17 +169,39 @@ function main() {
     return [nif.out];
   }
 
-  /** A worn model and its textures; null if it isn't there. */
-  function stageModel(label, model) {
+  /**
+   * A worn model and its textures; null if it isn't there. `alternates`: the texture paths of the
+   * addon's alternate texture sets (MO2S/MO3S). A texture the nif names that isn't in the list is
+   * read from the alternate of the same file name (Remi's backpack names textures\clothes\
+   * leatherbackpack\, its texture set points to textures\clothes\hlioremi.esp\leatherbackpack\).
+   */
+  function stageModel(label, model, alternates = []) {
     const nif = stageFile(model);
     if (!nif) {
       console.log(`  ${label}: ${model} not found`);
       return null;
     }
     console.log(`  ${label} -> ${model}\n      from ${nif.source}`);
-    const missing = nifTextures(nif.bytes).filter((tex) => !stageFile(tex));
+    const base = (x) => x.slice(x.lastIndexOf("\\") + 1);
+    const swap = (tex) => alternates.find((a) => base(a) === base(tex) && a !== tex);
+    const missing = nifTextures(nif.bytes).filter((tex) => !stageFile(tex) && !(swap(tex) && stageFile(tex, swap(tex))));
     if (missing.length) console.log(`      missing textures: ${missing.join(", ")}`);
     return nif.out;
+  }
+
+  /** Texture paths of an addon's alternate texture sets for one sex (MO2S male, MO3S female). */
+  function alternateTextures(arma, female) {
+    const data = sub(arma, female ? "MO3S" : "MO2S") ?? sub(arma, "MO2S");
+    if (!data) return [];
+    const paths = [];
+    let at = 4;
+    for (let i = 0, n = data.readUInt32LE(0); i < n && at < data.length; i++) {
+      at += 4 + data.readUInt32LE(at); // the shape's name
+      const txst = records.get(refIdentity(arma, data.readUInt32LE(at)));
+      at += 8; // texture set, then the shape's index
+      for (const t of txst?.subs ?? []) if (/^TX0\d$/.test(t.type)) paths.push(normPath(`textures\\${zstring(t.data)}`));
+    }
+    return paths;
   }
 
   /**
@@ -219,7 +242,7 @@ function main() {
         return;
       }
       const path = normPath(`meshes\\${zstring(found.model(found.arma))}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif");
-      const out = stageModel(`${armo.edid} [${armo.plugin}]`, path);
+      const out = stageModel(`${armo.edid} [${armo.plugin}]`, path, alternateTextures(found.arma, female));
       if (out) {
         nifs.push(out);
         slots |= sub(armo, "BOD2")?.readUInt32LE(0) ?? 0;

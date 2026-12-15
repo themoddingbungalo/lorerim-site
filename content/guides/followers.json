@@ -375,9 +375,9 @@
      "name": "Inigo",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-2.webp",
-       "alt": "Inigo"
+       "c": "figure",
+       "src": "img/guides/followers/inigo.webp",
+       "alt": "Inigo, in Leather Scout armor with his Ebony bow"
       },
       {
        "c": "tags",
@@ -385,16 +385,78 @@
         {
          "k": "Role",
          "t": "Archer"
+        },
+        {
+         "k": "Voice",
+         "t": "Fully voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quest"
         }
        ]
       },
       {
        "c": "text",
-       "t": "A Khajiit and a fan favourite, with over a million unique downloads. He excels in archery and sneak, which makes him a good companion for any class. Inigo is known for his extensive dialogue, his interactions with other followers, and his commentary on your choices and achievements."
+       "t": "A Khajiit and a fan favourite, with over a million unique downloads and more than 6,000 voiced lines. He excels in archery and sneak, which makes him a good companion for any class. Inigo is known for his extensive dialogue, his interactions with other followers, and his commentary on your choices and achievements."
       },
       {
        "c": "where",
        "t": "Riften Jail, in the first cell on your left."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 1–60"
+        },
+        {
+         "k": "Armor",
+         "t": "Any"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Inigo’s Ebony Bow, with Ebony arrows"
+        },
+        {
+         "k": "Armor",
+         "t": "None of his own: he wears what you give him (pictured in Leather Scout armor)"
+        },
+        {
+         "k": "Perks",
+         "t": "Ranger for archery; Sword & Spear Focus, Powerful Strike, Penetrating Strikes and Storm of Steel; Strong Grip, Defensive Stance and Elemental Protection for blocking; Stealth, Muffled Movement, Light Steps and Acrobatics; Dexterity; Cheap Tricks and Advanced Lockpicking"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Comments on the main quest and the Companions as you play them",
+        "Marks himself on your map, so you can always find him",
+        "Has scenes with Lydia, Kharjo, Mjoll, J’zargo, Erik, Derkeethus, Erandur and Jenassa",
+        "Has banter with Auri, Lucien, Aela, Brelyna, Illia and Jenassa",
+        "Orders himself a drink at inns, prays at temple shrines, and talks to children and beggars",
+        "Reacts to the music you play"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Bad Vibrations",
+         "t": "Inigo suffers strange, painful visions. Follow them to Snowpoint Beacon and find the wooden posts he saw, which lead to the cabin of Langley. Gather six Snow Thrush eggs for him while he talks with Inigo. **Afterwards Langley can give you the Summon Inigo spell**, to call Inigo to your side."
+        }
+       ]
       }
      ]
     },
@@ -489,41 +551,13 @@
      ]
     },
     {
-     "id": "othriel",
-     "name": "Othriel",
-     "rows": [
-      {
-       "c": "img",
-       "src": "img/guides/followers-4.webp",
-       "alt": "Othriel"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Snow Elf warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse."
-      },
-      {
-       "c": "where",
-       "t": "Buy the Snow Elf Mirror (Labyrinthian Passages) from Belethor's General Goods and read the back of it in your inventory. Use the Slow Time shout, then equip the mirror from the inventory menu, and you're taken to the Labyrinthian Passages. Shout Fire Breath at the door to open it."
-      }
-     ]
-    },
-    {
      "id": "remiel",
      "name": "Remiel",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-6.webp",
-       "alt": "Remiel"
+       "c": "figure",
+       "src": "img/guides/followers/remiel.webp",
+       "alt": "Remiel, in her own clothes and backpack"
       },
       {
        "c": "tags",
@@ -531,16 +565,90 @@
         {
          "k": "Role",
          "t": "Dwemer scholar"
+        },
+        {
+         "k": "Voice",
+         "t": "Fully voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Remi is a Breton suited to long playthroughs, with over 4,500 lines of dialogue. She has a strong interest in the Dwemer, a rich backstory and clear goals."
+       "t": "Remi is a Breton suited to long playthroughs, with over 5,000 voiced lines. She has a strong interest in the Dwemer, a rich backstory and clear goals, and tinkers her way through Skyrim with a Dwemer spider at her side."
       },
       {
        "c": "where",
-       "t": "The Silver-Blood Inn in Markarth, where she's looking to investigate a nearby Dwemer ruin."
+       "t": "The Silver-Blood Inn in Markarth, where she’s looking to investigate a nearby Dwemer ruin."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 5–60"
+        },
+        {
+         "k": "Armor",
+         "t": "Clothes"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "A Dwarven Dagger"
+        },
+        {
+         "k": "Spells",
+         "t": "Fast Healing and Heal Other"
+        },
+        {
+         "k": "Best skills",
+         "t": "Lockpicking, Sneak, Pickpocket, Alchemy and Speech, then Restoration, One-Handed and Light Armor"
+        },
+        {
+         "k": "Perks",
+         "t": "Short Blade Focus, Flurry and Weapon Mastery; Stealth, Deft Strike and Anatomical Lore; Ranger, Power Shot, Quick Shot and Stunning Precision; Agility and Vexing Flanker; Sophisticated Lockpicking and Nimble Fingers"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Fixes up a Dwemer spider, Scrap, who fights beside her and grows stronger as you take her to more Dwemer ruins",
+        "Builds her own inventions: a tension wrench that makes lockpicking easier, an Aetherium lantern, a Dwemer crossbow, and a tuning fork that shuts down automatons",
+        "Cooks: Chaurus Pie at Candlehearth Hall, and Tamriel’s Tastiest Stew",
+        "Marks herself on your map, so you can always find her",
+        "Can be romanced, and married with an Amulet of Mara",
+        "Has banter with Gore, Auri, Serana, Teldryn, Aela and Mjoll"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Arkngchal",
+         "t": "Remi tells you of her family’s fall from grace. Cheer her up with jewelry, dwarven oil for Scrap and a sweet roll, and she asks you to take her to Arkngchal, a Dwemer ruin near the border of High Rock. **Inside, pull the levers in the right order, power the ruin back up, and brew a lubricant for a stuck door from her unreadable notes.**"
+        },
+        {
+         "name": "Reunion of the Fallen",
+         "t": "An assassin attacks you, with a letter ordering Remi’s death. The trail leads to a ship in Solitude’s harbour, then to a smuggler in Riften: she was marked by her ex-fiancé, Morvic. Remi strikes back by framing him to the Order of the Hour, and **Morvic comes to Skyrim to hunt her down, all the way to Arkngchal.**"
+        }
+       ]
       }
      ]
     },
@@ -569,6 +677,34 @@
       {
        "c": "where",
        "t": "Peak's Shade Tower."
+      }
+     ]
+    },
+    {
+     "id": "othriel",
+     "name": "Othriel",
+     "rows": [
+      {
+       "c": "img",
+       "src": "img/guides/followers-4.webp",
+       "alt": "Othriel"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Snow Elf warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse."
+      },
+      {
+       "c": "where",
+       "t": "Buy the Snow Elf Mirror (Labyrinthian Passages) from Belethor's General Goods and read the back of it in your inventory. Use the Slow Time shout, then equip the mirror from the inventory menu, and you're taken to the Labyrinthian Passages. Shout Fire Breath at the door to open it."
       }
      ]
     },

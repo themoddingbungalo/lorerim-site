@@ -33,12 +33,16 @@ def import_skeleton(path):
     return master
 
 
+OFF_SKELETON = 20.0  # game units: a piece's bone this far from the skeleton's isn't in its rest pose
+
+
 def copy_pose(master, armatures):
     """Give each armature's bones the master's move for the bone of the same name, parents first."""
-    moves = {}
+    moves, rests = {}, {}
     for b in master.pose.bones:
         rest = master.matrix_world @ master.data.bones[b.name].matrix_local
         moves[b.name] = world(master, b) @ rest.inverted()
+        rests[b.name] = rest
     for arma in armatures:
         if arma is master:
             continue
@@ -51,6 +55,12 @@ def copy_pose(master, armatures):
                 bpy.context.view_layer.update()
             depth = len(b.parent_recursive)
             rest = arma.matrix_world @ arma.data.bones[b.name].matrix_local
+            # A piece whose bone is far from the skeleton's (Inigo's FaceGen head has NPC Head at
+            # the origin, the mesh offset to match) is drawn by the game on the skeleton's bone:
+            # moved there, its own orientation kept.
+            off = rests[b.name].translation - rest.translation
+            if off.length > OFF_SKELETON:
+                rest = Matrix.Translation(off) @ rest
             b.matrix = arma.matrix_world.inverted() @ (moves[b.name] @ rest)
         bpy.context.view_layer.update()
 
@@ -574,3 +584,38 @@ def lightning_arcs(at, radius, colour, count, seed=7):
     curve.materials.append(mat)
     bpy.context.view_layer.update()
     return [obj]
+
+
+def hang_tail(meshes, master, droop=110.0, debug=False):
+    """A beast tail whose skin was dropped (its physics bones don't reproduce it at rest) stays as
+    modelled, sticking straight out behind. In game, physics lets it hang: carried with the pelvis,
+    then bent down evenly along its length, `droop` degrees in all, about its base."""
+    tails = [o for o in meshes if o.type == "MESH" and "tail" in o.name.lower()
+             and not any(m.type == "ARMATURE" for m in o.modifiers)]
+    if not tails:
+        return
+    pelvis = next((b for b in master.pose.bones if "pelvis" in b.name.lower()), None)
+    carry = Matrix()
+    if pelvis:
+        rest = master.matrix_world @ master.data.bones[pelvis.name].matrix_local
+        carry = world(master, pelvis) @ rest.inverted()
+    pts = [o.matrix_world @ v.co for o in tails for v in o.data.vertices]
+    front = max(p.y for p in pts)
+    near = [p for p in pts if p.y > front - 2.0]
+    base = sum(near, Vector()) / len(near)
+    length = max(base.y - p.y for p in pts)
+    k = math.radians(droop) / length  # curvature: radians per unit along the tail
+    for o in tails:
+        mw, inv = o.matrix_world, o.matrix_world.inverted()
+        for v in o.data.vertices:
+            p = mw @ v.co
+            s = max(0.0, base.y - p.y)
+            a = k * s
+            # Straight centre line at s is base - s*Y; bent, it follows an arc down and back.
+            centre = base + (Vector((0, -math.sin(a) / k, -(1 - math.cos(a)) / k)) if a else Vector())
+            offset = p - (base + Vector((0, -s, 0)))
+            bent = centre + Matrix.Rotation(a, 3, "X") @ offset
+            v.co = inv @ (carry @ bent)
+        o.data.update()
+    if debug:
+        print(f"TAIL {len(tails)} shapes, base {tuple(round(x, 1) for x in base)}, length {length:.0f}, droop {droop}")
