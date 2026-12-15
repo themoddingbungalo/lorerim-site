@@ -46,6 +46,7 @@ const HEAD_SLOT = 0x1;
 
 /** Races a worn model may be made for: the default and Nord. */
 const HUMAN_RACES = new Set(["skyrim.esm|19", "skyrim.esm|13746"]);
+const SHIELD_SLOT = 1 << 9; // body slot 39, the shield
 
 const sub = (r, type) => r.subs.find((s) => s.type === type)?.data;
 const subsOf = (r, type) => r.subs.filter((s) => s.type === type).map((s) => s.data);
@@ -133,7 +134,7 @@ function main() {
     console.log(`\n${set.name}`);
     if (set.npc) {
       const npc = stageNpc(set);
-      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -236,6 +237,7 @@ function main() {
       };
     };
     const nifs = [];
+    let shield = null;
     let slots = 0;
     const wear = (armo) => {
       const found = addonFor(armo);
@@ -246,6 +248,8 @@ function main() {
       const path = normPath(`meshes\\${zstring(found.model(found.arma))}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif");
       const out = stageModel(`${armo.edid} [${armo.plugin}]`, path, alternateTextures(found.arma, female));
       if (out) {
+        // A shield (slot 39) isn't skinned: the game hangs it on the SHIELD node, on the left forearm.
+        if ((sub(armo, "BOD2")?.readUInt32LE(0) ?? 0) & SHIELD_SLOT) { shield = out; return; }
         // Othriel's greaves, gauntlets and pauldrons are one nif: load it once.
         if (!nifs.includes(out)) nifs.push(out);
         slots |= sub(armo, "BOD2")?.readUInt32LE(0) ?? 0;
@@ -353,7 +357,7 @@ function main() {
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skeleton, weapon, weaponNode, sheathed, arrow, anim, animSkeleton, legs, parts };
+    return { nifs, head, skinTint, skeleton, weapon, weaponNode, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
   }
 
   function stageFigure(figure) {

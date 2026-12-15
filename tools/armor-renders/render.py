@@ -475,6 +475,9 @@ if posed:
         arrow = poses.hang_weapon(armor["arrow"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, "WEAPON"))
         poses.draw_string(held, arrow, debug="--debug" in argv)
+    if armor.get("shield"):  # a shield from the outfit, on the left forearm
+        held += poses.hang_weapon(armor["shield"], master, debug="--debug" in argv,
+                                  node=poses.weapon_node(master, hk, "SHIELD"))
     for carried in armor.get("sheathed") or []:
         held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv, sheathed=True,
                                   node=poses.weapon_node(master, hk, carried["node"], sheathed=True))

@@ -959,9 +959,9 @@
      "name": "The Welkynar Knight",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-9.webp",
-       "alt": "The Welkynar Knight"
+       "c": "figure",
+       "src": "img/guides/followers/the-welkynar-knight.webp",
+       "alt": "Nirenoore, the Welkynar Knight, in her Welkynar Hussar armor, shield raised"
       },
       {
        "c": "tags",
@@ -969,16 +969,82 @@
         {
          "k": "Role",
          "t": "Elven knight"
+        },
+        {
+         "k": "Voice",
+         "t": "Voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Both a follower and a quest: aid an elven knight in a battle against the Thalmor. Your choices have consequences."
+       "t": "Both a follower and a quest: aid an elven knight in a battle against the Thalmor. Your choices have consequences. Nirenoore is a High Elf and a Welkynar Knight, who fights with hammer and shield."
       },
       {
        "c": "where",
        "t": "The quest begins on its own, with a letter from a courier."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "Yours, 20 and up"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "The Welkynar Hussar Hammer"
+        },
+        {
+         "k": "Armor",
+         "t": "Travel Robes and Hood at first; the Welkynar Hussar Armor, Pauldrons, Bracers, Boots, Circlet, Cape and Shield once her things are recovered"
+        },
+        {
+         "k": "Best skills",
+         "t": "Illusion, One-Handed and Light Armor, then Block, Alteration, Conjuration, Destruction and Restoration"
+        },
+        {
+         "k": "Perks",
+         "t": "Mace, War Axe and Sword & Spear Focus, Powerful Strike, Powerful Charge and Penetrating Strikes; Strong Grip, Elemental Protection, Disarming, Powerful and Overpowering Bashes; Conditioning; Improved Healing; Pyromancy"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Sends you after ancient Welkynar artifacts in Skyrim’s dungeons: the Ancient Welkynar Armor, Helmet, Cape, Wings and Shield, the Iron Fist and the Saber of Siralys",
+        "Drinks with you: buy wine from the innkeeper and share it (“Drinking with Nirenoore”)"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "The Welkynar Knight",
+         "t": "A mysterious note brings you to the Bannered Mare in Whiterun, where Nirenoore asks your help stealing a painting from the Thalmor Headquarters in Solitude. You can report her to the Thalmor instead. Celebrate the theft and the mead turns out to be drugged: **you wake in a Thalmor cell, and must escape and rescue her before she’s taken across the border.** Then help her get her stolen things back from bandits."
+        },
+        {
+         "name": "A Welkynar Legend",
+         "t": "Nirenoore tells you of Siralys Featherwing, a Welkynar Knight who explored Skyrim in the Second Era. Buy a book about her from Urag gro-Shub at the College of Winterhold, and give it to Nirenoore."
+        }
+       ]
       }
      ]
     }
