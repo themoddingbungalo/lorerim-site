@@ -2648,6 +2648,8 @@
   max-height: 560px;
   min-height: 440px;
   margin: 0;
+  /* a card taller than the render keeps it in the middle of the column, not at the top */
+  align-self: center;
   padding: 1.5rem 0.75rem;
   background: none;
   border: 0;
