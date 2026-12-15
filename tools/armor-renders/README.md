@@ -55,6 +55,7 @@ A follower can strike a pose from one of the game's own animations instead of st
 - A beast tail with physics bones (HDT) is drawn unskinned; `hang_tail` carries it with the pelvis and bends it down `tailDroop` degrees along its length (default 65).
 - Skin and hair colour are applied after posing: the body is matched to the face where they meet at the neck, as drawn.
 - A FaceGen head's vertices more than 60 units from the middle of the head are dropped: Gore's lashes and eye pieces carry some about 235 units above it, which don't show in game but would shrink the figure in the frame.
+- `outfit` renders a follower in another of their outfits; pieces that share one nif (Othriel's greaves, gauntlets and pauldrons) load it once. A weapon's blood effect shapes (`BloodFX`, `BloodLight`) are hidden with its blood decals.
 - An addon's alternate texture sets (MO2S/MO3S) are read: a texture the nif names but the list doesn't have is staged from the alternate of the same file name (Remi's backpack).
 - `arrow` (an AMMO editor ID) puts its projectile model on the WEAPON node, where a bow draw carries it, and pulls the bowstring back to its nock (the limbs bend a little too).
 - `frame` may be a fraction (0.5: halfway), for long idles that move.

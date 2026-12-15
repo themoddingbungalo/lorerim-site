@@ -771,26 +771,98 @@
      "name": "Othriel",
      "rows": [
       {
-       "c": "img",
-       "src": "img/guides/followers-4.webp",
-       "alt": "Othriel"
+       "c": "figure",
+       "src": "img/guides/followers/othriel.webp",
+       "alt": "Othriel, in her Rimeweld armor, frost in her hand"
       },
       {
        "c": "tags",
        "items": [
         {
          "k": "Role",
-         "t": "Snow Elf warrior"
+         "t": "Snow Elf spellsword"
+        },
+        {
+         "k": "Voice",
+         "t": "Voiced"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
         }
        ]
       },
       {
        "c": "text",
-       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse."
+       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse. Othriel fights with sword and frost magic, and after the quest she follows you back to Skyrim."
       },
       {
        "c": "where",
        "t": "Buy the Snow Elf Mirror (Labyrinthian Passages) from Belethor's General Goods and read the back of it in your inventory. Use the Slow Time shout, then equip the mirror from the inventory menu, and you're taken to the Labyrinthian Passages. Shout Fire Breath at the door to open it."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "50"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        },
+        {
+         "k": "Essential",
+         "t": "Protected"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "The Rimeweld Sword"
+        },
+        {
+         "k": "Armor",
+         "t": "Red Robes at first; the Rimeweld Cuirass, Pauldrons, Gauntlets, Greaves and Circlet from Frostskarn Vault"
+        },
+        {
+         "k": "Spells",
+         "t": "Frostbite, Ice Spike and Icy Spear"
+        },
+        {
+         "k": "Best skills",
+         "t": "Destruction and Sneak, then Alteration and One-Handed"
+        },
+        {
+         "k": "Perks",
+         "t": "Sword & Spear Focus and Penetrating Strikes; Apprentice Destruction, Cryomancy, Deep Freeze, Pyromancy and Electromancy; Magic Resistance and Improved Mage Armor; Improved Healing and Mental Acuity; Defensive Stance, Strong Grip, Elemental Protection, Powerful and Overpowering Bashes; Combat Training, Combat Meditation, Fortitude and Power of the Combatant"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Approves and disapproves of what you do",
+        "Lives at her cabin in the Crag Spire Wastes, or wherever you ask her to",
+        "Cooks for you, and shares loot she finds on your adventures",
+        "Reforge the shattered Snow Elf Mirror for the Gallery of Mirrors, a way station with portals to all the major cities of Skyrim (“Seeking Out Shards”)"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "The Frozen Heart",
+         "t": "Othriel’s heart was frozen by a shout, and her brother cut it out to save her: it now lies imprisoned in the Whispering Walls Catacombs, at the heart of a maze. Retrieve the arms and armor from Frostskarn Vault, find your way through the labyrinth and defeat the curse. **Lifting it takes the Thu’um: Slow Time to unwind it, and Fire Breath to melt the ice.** You can also keep her heart, and her fate, for yourself."
+        },
+        {
+         "name": "A Book for Othriel and Another Book for Othriel",
+         "t": "Bring her “Feyfolken III”, then “The Armorer’s Challenge”. Having studied it, she asks for 5 Stalhrim Ores, and **crafts you a set of Rimeweld Armor, with the plans to make more.**"
+        }
+       ]
       }
      ]
     },

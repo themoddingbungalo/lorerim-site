@@ -98,7 +98,9 @@ function main() {
   const itemByEdid = new Map();
   const npcByEdid = new Map();
   const weapByEdid = new Map();
+  const otftByEdid = new Map();
   for (const r of records.values()) {
+    if (r.type === "OTFT" && r.edid) otftByEdid.set(r.edid.toLowerCase(), r);
     if (r.type === "NPC_" && r.edid) npcByEdid.set(r.edid.toLowerCase(), r);
     if ((r.type === "WEAP" || r.type === "AMMO") && r.edid) weapByEdid.set(r.edid.toLowerCase(), r);
     if (r.type === "ARMO" && r.edid) armoByEdid.set(r.edid.toLowerCase(), r);
@@ -244,11 +246,13 @@ function main() {
       const path = normPath(`meshes\\${zstring(found.model(found.arma))}`).replace(/_[01]\.nif$/, heavy ? "_1.nif" : "_0.nif");
       const out = stageModel(`${armo.edid} [${armo.plugin}]`, path, alternateTextures(found.arma, female));
       if (out) {
-        nifs.push(out);
+        // Othriel's greaves, gauntlets and pauldrons are one nif: load it once.
+        if (!nifs.includes(out)) nifs.push(out);
         slots |= sub(armo, "BOD2")?.readUInt32LE(0) ?? 0;
       }
     };
-    const outfit = get(npc, "DOFT");
+    // `outfit`: another of their outfits in place of the default (Othriel starts in robes, then wears her armor).
+    const outfit = set.outfit ? otftByEdid.get(set.outfit.toLowerCase()) ?? console.log(`  ${set.outfit}: no such outfit`) : get(npc, "DOFT");
     const pieces = outfit ? subsOf(outfit, "INAM").flatMap((d) => Array.from({ length: d.length / 4 }, (_, i) => records.get(refIdentity(outfit, d.readUInt32LE(i * 4))))) : [];
     for (const extra of set.add ?? []) pieces.push(armoByEdid.get(extra.toLowerCase()) ?? console.log(`  ${extra}: no such armor`));
     for (const armo of pieces) if (armo?.type === "ARMO") wear(armo);

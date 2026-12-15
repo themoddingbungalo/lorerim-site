@@ -112,8 +112,8 @@ def hang_weapon(path, master, debug=False, node=None, sheathed=False):
     for o in new:
         if o.type != "MESH":
             continue
-        # Scabbard, blood decals, bounds, and an arrow projectile's flight trail.
-        hidden = ("edgeblood", "bsbound", "flow", "trail") + (() if sheathed else ("scb",))
+        # Scabbard, blood decals and effects, bounds, and an arrow projectile's flight trail.
+        hidden = ("edgeblood", "bloodfx", "bloodlight", "bsbound", "flow", "trail") + (() if sheathed else ("scb",))
         if o.name.lower().startswith(hidden):
             o.hide_render = True
         else:
