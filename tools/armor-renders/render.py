@@ -589,6 +589,8 @@ elif posed:
     legs = armor.get("legs") and poses.import_animation(armor["animSkeleton"], armor["legs"], armor.get("legsFrame"))
     parts = [(poses.import_animation(armor["animSkeleton"], p["anim"], p.get("frame")), p["root"]) for p in armor.get("parts") or []]
     poses.retarget(master, hk, legs, armor.get("spread") or 0, parts)
+    if armor.get("upright"):
+        poses.stand_upright(master, armor["upright"])
     planted = armor.get("plant") and poses.plant_staff(master, armor["plant"])
     if armor.get("light") and armor["light"].get("at"):
         poses.palm_up(master, armor["light"].get("hand", "L"), armor["light"]["at"])

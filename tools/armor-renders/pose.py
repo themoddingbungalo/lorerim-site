@@ -392,6 +392,25 @@ def rotate_about(arma, pb, rot, pivot):
     set_world(arma, pb, swing @ world(arma, pb))
 
 
+def stand_upright(master, amount=1.0):
+    """Bring the neck back over the base of the spine: a combat or draw pose's forward lean, put on
+    standing legs, reads as stooping (Auri, Rayya). The spine turns at its base by `amount` of the
+    lean (1: neck straight above the waist); arms, head and what they hold follow."""
+    bones = {b.name.lower().split(" [")[0]: b for b in master.pose.bones}
+    spine, neck = bones.get("npc spine"), bones.get("npc neck")
+    if not spine or not neck:
+        return
+    base = world(master, spine).translation
+    v = world(master, neck).translation - base
+    up = Vector((0, 0, 1))
+    axis = v.cross(up)
+    if axis.length < 1e-6:
+        return
+    angle = v.angle(up) * amount
+    rotate_about(master, spine, Matrix.Rotation(angle, 3, axis.normalized()), base)
+    bpy.context.view_layer.update()
+
+
 def point_bone(arma, pb, child, target):
     """Rotate pb about its head so that child's head moves onto the line toward target."""
     head = world(arma, pb).translation
