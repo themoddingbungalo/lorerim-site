@@ -569,7 +569,10 @@ export const browserToc = (data, path, mv) => {
     const on = new Set(visible(data, path).map((c) => c.id));
     return data.categories.map((c) => ({ level: 2, text: c.title, id: slugify(c.title), current: on.has(c.id) }));
   }
-  return visible(data, path).map((c) => ({ level: 2, text: c.title, id: slugify(c.title) }));
+  // `tocItems` on a section lists its cards by name instead of the section's title (Followers).
+  return visible(data, path).flatMap((c) =>
+    c.tocItems ? c.items.map((it) => ({ level: 2, text: it.name, id: it.id })) : [{ level: 2, text: c.title, id: slugify(c.title) }]
+  );
 };
 
 /** The path holding the thing an address's #id points at: the path itself, a section or a card. */
@@ -846,7 +849,8 @@ function Card({ item, align, picked, profile }) {
  * A filterable grid of cards, grouped by category (the Food and Dolls guides).
  * `data` is { legend, categories: [{ id, title, blurb, items: [{ name, badge, rows }] }] }.
  * The game guides (src/guides/game.js) add: an `id` per item, which becomes the card's link;
- * `wide` on a category for roomier cards; `profile`, one card per row with its picture down the left (Followers); `tree`, a perk tree drawn instead of the cards: a perk
+ * `wide` on a category for roomier cards; `tocItems`, the contents bar lists its cards by name, not its title;
+ * `untitled`, no heading over its cards; `profile`, one card per row with its picture down the left (Followers); `tree`, a perk tree drawn instead of the cards: a perk
  * is read by selecting it in the tree; and `paths` ([{ id, title, desc, icon, img, categories }]):
  * picture cards the page opens on, each showing only its categories. `path` and `choose` come from
  * usePath(). A search with no path chosen looks through every category. `picker` ({ label, options })
@@ -911,14 +915,16 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
 
       {view === 'cards' && cats.map((c) => (
         <section className="browser__cat" key={c.id}>
-          <header>
-            <h2 id={slugify(c.title)}>{c.title}</h2>
-            {!c.full && (
-              <span className="browser__count">
-                {c.shown.length} {c.shown.length === 1 ? noun.replace(/ies$/, 'y').replace(/s$/, '') : noun}
-              </span>
-            )}
-          </header>
+          {!c.untitled && (
+            <header>
+              <h2 id={slugify(c.title)}>{c.title}</h2>
+              {!c.full && (
+                <span className="browser__count">
+                  {c.shown.length} {c.shown.length === 1 ? noun.replace(/ies$/, 'y').replace(/s$/, '') : noun}
+                </span>
+              )}
+            </header>
+          )}
           {c.blurb && (
             <p className="browser__blurb">
               <Inline>{c.blurb}</Inline>

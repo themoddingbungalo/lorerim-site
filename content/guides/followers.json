@@ -2,10 +2,1391 @@
  "intro": "LoreRim adds many custom followers to accompany you on your adventures. Many of them have quests of their own, which dive into their backstory and let your characters bond over the course of your journey. Vanilla followers have been expanded too.",
  "categories": [
   {
-   "id": "katana",
-   "title": "Katana's Company",
+   "id": "dlc",
+   "title": "Dawnguard and Dragonborn",
    "profile": true,
-   "blurb": "*Katana - Journey in the Shadows* adds three human-voiced companions, with 8k+ lines of dialogue and dynamic combat. They join you one after another through Katana's quests, which unlock new features as you go. All three ride their own horses when you ride, cook for you, react to what you do (stealing, murder, shouts, buying a house) and comment on Skyrim's own quests. They have an affinity system, which you can turn off in dialogue. If you'd rather have all three straight away, their dialogue has options to skip the quests and unlock most features.",
+   "tocItems": true,
+   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These sections list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on).",
+   "items": [
+    {
+     "id": "serana",
+     "name": "Serana",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/serana.webp",
+       "alt": "Serana, in her vampire royal armor, arms folded"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Vampire mage"
+        },
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
+      },
+      {
+       "c": "where",
+       "t": "Dimhollow Crypt."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "50"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "An Ebony Tanto"
+        },
+        {
+         "k": "Spells",
+         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
+        },
+        {
+         "k": "Best skills",
+         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
+        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
+        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
+        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
+        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "From Arena to Oblivion",
+         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
+        },
+        {
+         "name": "Romance: The Bleeding Flower",
+         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
+        },
+        {
+         "name": "Romance: Solitude in Company",
+         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
+        },
+        {
+         "name": "Romance: At the Tempo of our Heartbeats",
+         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
+        },
+        {
+         "name": "Romance: Mirrors of Youth",
+         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
+        },
+        {
+         "name": "Romance: Ambivalence",
+         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "frea",
+     "name": "Frea",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/frea.webp",
+       "alt": "Frea, in Nordic Carved armor, her two axes Regnving and Snaerving drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior shaman"
+        },
+        {
+         "k": "From",
+         "t": "Dragonborn"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Storn Crag-Strider’s daughter: a Skaal warrior who fights with two named war axes, Regnving and Snaerving, enchanted by the All-Maker with the storm and the winter (from Royal Armory - New Artifacts), and heals with Restoration. She follows you through the Dragonborn story, and after it if you ask. LoreRim gives her a new look, but no dialogue expansion: she has a few lines with Serana."
+      },
+      {
+       "c": "where",
+       "t": "Solstheim: the Shaman’s Hut in the Skaal Village."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "32"
+        },
+        {
+         "k": "Armor",
+         "t": "Heavy"
+        },
+        {
+         "k": "Essential",
+         "t": "Yes"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "Regnving and Snaerving, dual-wielded, and a Nordic Heavy Bow with Quicksilver arrows"
+        },
+        {
+         "k": "Spells",
+         "t": "Heal Other, Fast Healing, Close Wounds, Stoneflesh and Ebonyflesh"
+        },
+        {
+         "k": "Best skills",
+         "t": "One-Handed and Alteration, then Heavy Armor, Restoration and Archery"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanilla",
+   "title": "Housecarls",
+   "blurb": "Become Thane of a hold and its Jarl gives you a housecarl, who waits in your house there. With *Housecarls Pre-Thaneship*, you'll see each of them about town before that, though they won't follow you yet.",
+   "align": 2,
+   "items": [
+    {
+     "id": "lydia",
+     "name": "Lydia",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/lydia.webp",
+       "alt": "Lydia, in fur-lined steel armor, steel sword held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of Whiterun."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Dragonsreach, then Breezehome."
+      }
+     ]
+    },
+    {
+     "id": "jordis-the-sword-maiden",
+     "name": "Jordis the Sword-Maiden",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/jordis-the-sword-maiden.webp",
+       "alt": "Jordis the Sword-Maiden, in Haafingar guard armor, sword raised behind her shield"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of Haafingar."
+      },
+      {
+       "c": "where",
+       "t": "Solitude: Proudspire Manor."
+      }
+     ]
+    },
+    {
+     "id": "iona",
+     "name": "Iona",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/iona.webp",
+       "alt": "Iona, in Rift guard armor and helmet, war axe low behind her kite shield"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of the Rift."
+      },
+      {
+       "c": "where",
+       "t": "Riften: Honeyside."
+      }
+     ]
+    },
+    {
+     "id": "argis-the-bulwark",
+     "name": "Argis the Bulwark",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/argis-the-bulwark.webp",
+       "alt": "Argis the Bulwark, in Reach guard armor, sword raised behind his shield"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of the Reach."
+      },
+      {
+       "c": "where",
+       "t": "Markarth: Vlindrel Hall."
+      }
+     ]
+    },
+    {
+     "id": "calder",
+     "name": "Calder",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/calder.webp",
+       "alt": "Calder, in white fur-lined steel armor, war axe held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of Eastmarch."
+      },
+      {
+       "c": "where",
+       "t": "Windhelm: Hjerim."
+      }
+     ]
+    },
+    {
+     "id": "rayya",
+     "name": "Rayya",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/rayya.webp",
+       "alt": "Rayya, in Alik’r armor, scimitar drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of Falkreath. She is also the steward of Lakeview Manor."
+      },
+      {
+       "c": "where",
+       "t": "Falkreath: the Jarl's Longhouse (Hakkvild's High Hall)."
+      }
+     ]
+    },
+    {
+     "id": "valdimar",
+     "name": "Valdimar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/valdimar.webp",
+       "alt": "Valdimar, in Hjaalmarch guard armor and helmet, crouched behind his shield with a steel mace"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of Hjaalmarch. He is also the steward of Windstad Manor."
+      },
+      {
+       "c": "where",
+       "t": "Morthal: Highmoon Hall."
+      }
+     ]
+    },
+    {
+     "id": "gregor",
+     "name": "Gregor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/gregor.webp",
+       "alt": "Gregor, in fur-lined steel armor, steel sword held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "From",
+         "t": "Hearthfire"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become Thane of the Pale. He is also the steward of Heljarchen Hall."
+      },
+      {
+       "c": "where",
+       "t": "Dawnstar: the White Hall."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercenaries",
+   "title": "Mercenaries for Hire",
+   "blurb": "Pay them and they follow you. LoreRim's price isn't vanilla's 500 gold: *Dynamic Mercenary Fees* asks 1500 gold, less 15 for every point of Speech, and 250 less again if they're your race or you've finished the main quest, the Companions or the College. That's about 1275 gold at Speech 15, and never less than 50. A mercenary you dismiss comes back for free for a while.",
+   "align": 2,
+   "items": [
+    {
+     "id": "belrand",
+     "name": "Belrand",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/belrand.webp",
+       "alt": "Belrand, war axe in one hand and frost in the other"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A war axe and frost magic."
+      },
+      {
+       "c": "where",
+       "t": "Solitude: the Winking Skeever."
+      }
+     ]
+    },
+    {
+     "id": "erik-the-slayer",
+     "name": "Erik the Slayer",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/erik-the-slayer.webp",
+       "alt": "Erik the Slayer, in light Nord iron armor, sword drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A farm boy who wants adventure: talk his father Mralki into letting him go, then hire him."
+      },
+      {
+       "c": "where",
+       "t": "Rorikstead: the Frostfruit Inn."
+      }
+     ]
+    },
+    {
+     "id": "jenassa",
+     "name": "Jenassa",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/jenassa.webp",
+       "alt": "Jenassa, in Camonna Tong armor, elven sword drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Dunmer with an elven sword and dagger. Follower Dialogue Expansion gives her more to say, and banter with Inigo and Auri."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: the Drunken Huntsman."
+      }
+     ]
+    },
+    {
+     "id": "marcurio",
+     "name": "Marcurio",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/marcurio.webp",
+       "alt": "Marcurio, in battlemage robes, lightning in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Destruction mage."
+      },
+      {
+       "c": "where",
+       "t": "Riften: the Bee and Barb."
+      }
+     ]
+    },
+    {
+     "id": "stenvar",
+     "name": "Stenvar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/stenvar.webp",
+       "alt": "Stenvar, in Ancient Nord armor, greatsword raised"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Two-handed."
+      },
+      {
+       "c": "where",
+       "t": "Windhelm: Candlehearth Hall."
+      }
+     ]
+    },
+    {
+     "id": "vorstag",
+     "name": "Vorstag",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vorstag.webp",
+       "alt": "Vorstag, in dwarven adventurer gear, war axe in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "One-handed."
+      },
+      {
+       "c": "where",
+       "t": "Markarth: the Silver-Blood Inn."
+      }
+     ]
+    },
+    {
+     "id": "teldryn-sero",
+     "name": "Teldryn Sero",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/teldryn-sero.webp",
+       "alt": "Teldryn Sero, in Ashlander spellsword robes, sword and fire in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Battlemage"
+        },
+        {
+         "k": "From",
+         "t": "Dragonborn"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Dunmer spellsword, in Ashlander robes in LoreRim. Extended Dialogue Overhaul gives him more to say. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
+      },
+      {
+       "c": "where",
+       "t": "Solstheim, Raven Rock: the Retching Netch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orcs",
+   "title": "Orc Strongholds",
+   "blurb": "Orcs who follow you once you are blood-kin to their stronghold. At Largashbur, finish *The Cursed Tribe*.",
+   "align": 2,
+   "items": [
+    {
+     "id": "borgakh-the-steel-heart",
+     "name": "Borgakh the Steel Heart",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/borgakh-the-steel-heart.webp",
+       "alt": "Borgakh the Steel Heart, in orcish armor, sword and shield raised"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become blood-kin to the Orcs, then pay Chief Larak her dowry."
+      },
+      {
+       "c": "where",
+       "t": "Mor Khazgur: Larak's Longhouse."
+      }
+     ]
+    },
+    {
+     "id": "ghorbash-the-iron-hand",
+     "name": "Ghorbash the Iron Hand",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ghorbash-the-iron-hand.webp",
+       "alt": "Ghorbash the Iron Hand, in Orcish war armor, an Imperial mace in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Become blood-kin to the Orcs, then ask."
+      },
+      {
+       "c": "where",
+       "t": "Dushnikh Yal: Burguk's Longhouse."
+      }
+     ]
+    },
+    {
+     "id": "lob",
+     "name": "Lob",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/lob.webp",
+       "alt": "Lob, in Orcish berserker armor and sabre cat helm, a hunting bow held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Cursed Tribe*."
+      },
+      {
+       "c": "where",
+       "t": "Largashbur."
+      }
+     ]
+    },
+    {
+     "id": "ogol",
+     "name": "Ogol",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ogol.webp",
+       "alt": "Ogol, in Orcish barbarian armor, a steel war axe in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Cursed Tribe*."
+      },
+      {
+       "c": "where",
+       "t": "Largashbur."
+      }
+     ]
+    },
+    {
+     "id": "ugor",
+     "name": "Ugor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ugor.webp",
+       "alt": "Ugor, in Orcish warchief armor, a steel sword in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *The Cursed Tribe*. Often left off follower lists, but she can follow you too."
+      },
+      {
+       "c": "where",
+       "t": "Largashbur."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daedric",
+   "title": "Daedric Quest",
+   "blurb": "Followers who join through a Daedric quest: Azura's, Vaermina's or Namira's.",
+   "align": 2,
+   "items": [
+    {
+     "id": "aranea-ienith",
+     "name": "Aranea Ienith",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/aranea-ienith.webp",
+       "alt": "Aranea Ienith, in Azura monk robes, staff in one hand and frost in the other"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*The Black Star*: side with Azura."
+      },
+      {
+       "c": "where",
+       "t": "The Shrine of Azura, south of Winterhold."
+      }
+     ]
+    },
+    {
+     "id": "erandur",
+     "name": "Erandur",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/erandur.webp",
+       "alt": "Erandur, in the robes of a priest of Mara, mace low and a healing light in his palm"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Healer"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Waking Nightmare*: finish it without killing him."
+      },
+      {
+       "c": "where",
+       "t": "Dawnstar: the Windpeak Inn."
+      }
+     ]
+    },
+    {
+     "id": "eola",
+     "name": "Eola",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/eola.webp",
+       "alt": "Eola, in dark moonstone leathers, steel sword low and fire in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Nightblade"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*The Taste of Death*: side with Namira."
+      },
+      {
+       "c": "where",
+       "t": "Markarth: the Hall of the Dead. She lives in Reachcliff Cave."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "earned",
+   "title": "Earn Their Loyalty",
+   "blurb": "Free followers who join once you do something for them: a favour, a brawl, or their quest.",
+   "align": 2,
+   "items": [
+    {
+     "id": "ahtar",
+     "name": "Ahtar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ahtar.webp",
+       "alt": "Ahtar, in executioner’s leathers, orcish sword in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Solitude's headsman. After the execution at the gate, kill the leader of the dungeon he names."
+      },
+      {
+       "c": "where",
+       "t": "Solitude: Jala's House."
+      }
+     ]
+    },
+    {
+     "id": "annekke-crag-jumper",
+     "name": "Annekke Crag-Jumper",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/annekke-crag-jumper.webp",
+       "alt": "Annekke Crag-Jumper, in miner’s clothes, bow in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Kill the leader of the dungeon she names."
+      },
+      {
+       "c": "where",
+       "t": "Darkwater Crossing: Verner and Annekke's House."
+      }
+     ]
+    },
+    {
+     "id": "benor",
+     "name": "Benor",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/benor.webp",
+       "alt": "Benor, in sleeved iron armor and a fur collar, battleaxe ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Beat him in a brawl."
+      },
+      {
+       "c": "where",
+       "t": "Morthal: the guardhouse."
+      }
+     ]
+    },
+    {
+     "id": "cosnach",
+     "name": "Cosnach",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/cosnach.webp",
+       "alt": "Cosnach, in drifter’s armor, iron mace in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Brawler"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Beat him in a brawl."
+      },
+      {
+       "c": "where",
+       "t": "Markarth: the Silver-Blood Inn."
+      }
+     ]
+    },
+    {
+     "id": "derkeethus",
+     "name": "Derkeethus",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/derkeethus.webp",
+       "alt": "Derkeethus, bare-chested in Saxhleel leathers, bow in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Rescue him from the Falmer."
+      },
+      {
+       "c": "where",
+       "t": "Darkwater Pass."
+      }
+     ]
+    },
+    {
+     "id": "faendal",
+     "name": "Faendal",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/faendal.webp",
+       "alt": "Faendal, in Hinterland ranger leathers, bow in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*A Lovely Letter*: take his side against Sven."
+      },
+      {
+       "c": "where",
+       "t": "Riverwood: Faendal's House."
+      }
+     ]
+    },
+    {
+     "id": "sven",
+     "name": "Sven",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/sven.webp",
+       "alt": "Sven, in a bard’s doublet, dagger drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Bard"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*A Lovely Letter*: take his side against Faendal. He isn't much of a fighter."
+      },
+      {
+       "c": "where",
+       "t": "Riverwood: Sven and Hilde's House."
+      }
+     ]
+    },
+    {
+     "id": "golldir",
+     "name": "Golldir",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/golldir.webp",
+       "alt": "Golldir, in iron armor, an iron war axe and shield ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Ancestral Worship*: help him clear his family tomb."
+      },
+      {
+       "c": "where",
+       "t": "Hillgrund's Tomb, Eastmarch."
+      }
+     ]
+    },
+    {
+     "id": "illia",
+     "name": "Illia",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/illia.webp",
+       "alt": "Illia, in blue robes, frost in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Darklight Tower*: help her against her mother."
+      },
+      {
+       "c": "where",
+       "t": "Darklight Tower, the Rift."
+      }
+     ]
+    },
+    {
+     "id": "kharjo",
+     "name": "Kharjo",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/kharjo.webp",
+       "alt": "Kharjo, in dark Lunar Guard armor, a Khajiiti cudgel in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Get back the Moon Amulet bandits stole from him."
+      },
+      {
+       "c": "where",
+       "t": "Ahkari's caravan (outside Dawnstar, Windhelm and the other cities)."
+      }
+     ]
+    },
+    {
+     "id": "mjoll-the-lioness",
+     "name": "Mjoll the Lioness",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/mjoll-the-lioness.webp",
+       "alt": "Mjoll the Lioness, in Nordic armor, a steel warhammer on her shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Grimsever's Return*: fetch her sword from Mzinchaleft."
+      },
+      {
+       "c": "where",
+       "t": "Riften: Aerin's House."
+      }
+     ]
+    },
+    {
+     "id": "roggi-knot-beard",
+     "name": "Roggi Knot-Beard",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/roggi-knot-beard.webp",
+       "alt": "Roggi Knot-Beard, in common clothes, a steel dagger in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Fetch his ancestral shield from the dungeon he names."
+      },
+      {
+       "c": "where",
+       "t": "Kynesgrove: Steamscorch Mine."
+      }
+     ]
+    },
+    {
+     "id": "talvas-fathryon",
+     "name": "Talvas Fathryon",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/talvas-fathryon.webp",
+       "alt": "Talvas Fathryon, in Telvanni apprentice robes, a conjuration spell in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Conjurer"
+        },
+        {
+         "k": "From",
+         "t": "Dragonborn"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Neloth's apprentice. He follows once you've done Neloth's work at Tel Mithryn."
+      },
+      {
+       "c": "where",
+       "t": "Solstheim: Tel Mithryn."
+      }
+     ]
+    },
+    {
+     "id": "uthgerd-the-unbroken",
+     "name": "Uthgerd the Unbroken",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/uthgerd-the-unbroken.webp",
+       "alt": "Uthgerd the Unbroken, in steel plate armor, a steel warhammer on her shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Beat her in a brawl."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: the Bannered Mare."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modded",
+   "title": "Modded Followers",
+   "untitled": true,
+   "profile": true,
+   "tocItems": true,
    "items": [
     {
      "id": "katana",
@@ -36,6 +1417,10 @@
       {
        "c": "text",
        "t": "A rogue shrouded in mystery: quick with a blade, at home in the shadows and handy with a bow. She carries a shade, an otherworldly being bound to her, and her quests are about where it came from."
+      },
+      {
+       "c": "text",
+       "t": "**Katana's Company.** *Katana - Journey in the Shadows* adds three human-voiced companions, with 8k+ lines of dialogue and dynamic combat. They join you one after another through Katana's quests, which unlock new features as you go. All three ride their own horses when you ride, cook for you, react to what you do (stealing, murder, shouts, buying a house) and comment on Skyrim's own quests. They have an affinity system, which you can turn off in dialogue. If you'd rather have all three straight away, their dialogue has options to skip the quests and unlock most features."
       },
       {
        "c": "where",
@@ -269,14 +1654,7 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "custom",
-   "title": "Custom Followers",
-   "profile": true,
-   "items": [
+    },
     {
      "id": "auri",
      "name": "Auri",
@@ -1051,189 +2429,6 @@
    ]
   },
   {
-   "id": "dlc",
-   "title": "Dawnguard and Dragonborn",
-   "items": [
-    {
-     "id": "serana",
-     "name": "Serana",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/serana.webp",
-       "alt": "Serana, in her vampire royal armor, arms folded"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Vampire mage"
-        },
-        {
-         "k": "From",
-         "t": "Dawnguard"
-        },
-        {
-         "k": "Quests",
-         "t": "Personal quests"
-        },
-        {
-         "k": "Romance",
-         "t": "Romance"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
-      },
-      {
-       "c": "where",
-       "t": "Dimhollow Crypt."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "50"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "An Ebony Tanto"
-        },
-        {
-         "k": "Spells",
-         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
-        },
-        {
-         "k": "Best skills",
-         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
-        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
-        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
-        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
-        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "From Arena to Oblivion",
-         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
-        },
-        {
-         "name": "Romance: The Bleeding Flower",
-         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
-        },
-        {
-         "name": "Romance: Solitude in Company",
-         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
-        },
-        {
-         "name": "Romance: At the Tempo of our Heartbeats",
-         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
-        },
-        {
-         "name": "Romance: Mirrors of Youth",
-         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
-        },
-        {
-         "name": "Romance: Ambivalence",
-         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "frea",
-     "name": "Frea",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/frea.webp",
-       "alt": "Frea, in Nordic Carved armor, her two axes Regnving and Snaerving drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior shaman"
-        },
-        {
-         "k": "From",
-         "t": "Dragonborn"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Storn Crag-Strider’s daughter: a Skaal warrior who fights with two named war axes, Regnving and Snaerving, enchanted by the All-Maker with the storm and the winter (from Royal Armory - New Artifacts), and heals with Restoration. She follows you through the Dragonborn story, and after it if you ask. LoreRim gives her a new look, but no dialogue expansion: she has a few lines with Serana."
-      },
-      {
-       "c": "where",
-       "t": "Solstheim: the Shaman’s Hut in the Skaal Village."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "32"
-        },
-        {
-         "k": "Armor",
-         "t": "Heavy"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Regnving and Snaerving, dual-wielded, and a Nordic Heavy Bow with Quicksilver arrows"
-        },
-        {
-         "k": "Spells",
-         "t": "Heal Other, Fast Healing, Close Wounds, Stoneflesh and Ebonyflesh"
-        },
-        {
-         "k": "Best skills",
-         "t": "One-Handed and Alteration, then Heavy Armor, Restoration and Archery"
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. This section and the Housecarls, Mercenaries and Earn Their Loyalty sections below list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on).",
-   "profile": true
-  },
-  {
    "id": "pets",
    "title": "Pets",
    "items": [
@@ -1828,1185 +3023,42 @@
    ],
    "align": 2,
    "blurb": "Animal companions. A pet takes the animal follower's place, not a person's, so one can come along with your follower. Beyond these, the Wayfarer perk *Animal Taming* (from Fury) lets you tame almost any wild animal: subdue it, then feed it."
-  },
+  }
+ ],
+ "paths": [
   {
    "id": "vanilla",
-   "title": "Housecarls",
-   "blurb": "Become Thane of a hold and its Jarl gives you a housecarl, who waits in your house there. With *Housecarls Pre-Thaneship*, you'll see each of them about town before that, though they won't follow you yet.",
-   "align": 2,
-   "items": [
-    {
-     "id": "lydia",
-     "name": "Lydia",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/lydia.webp",
-       "alt": "Lydia, in fur-lined steel armor, steel sword held low"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of Whiterun."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: Dragonsreach, then Breezehome."
-      }
-     ]
-    },
-    {
-     "id": "jordis-the-sword-maiden",
-     "name": "Jordis the Sword-Maiden",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/jordis-the-sword-maiden.webp",
-       "alt": "Jordis the Sword-Maiden, in Haafingar guard armor, sword raised behind her shield"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of Haafingar."
-      },
-      {
-       "c": "where",
-       "t": "Solitude: Proudspire Manor."
-      }
-     ]
-    },
-    {
-     "id": "iona",
-     "name": "Iona",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/iona.webp",
-       "alt": "Iona, in Rift guard armor and helmet, war axe low behind her kite shield"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of the Rift."
-      },
-      {
-       "c": "where",
-       "t": "Riften: Honeyside."
-      }
-     ]
-    },
-    {
-     "id": "argis-the-bulwark",
-     "name": "Argis the Bulwark",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/argis-the-bulwark.webp",
-       "alt": "Argis the Bulwark, in Reach guard armor, sword raised behind his shield"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of the Reach."
-      },
-      {
-       "c": "where",
-       "t": "Markarth: Vlindrel Hall."
-      }
-     ]
-    },
-    {
-     "id": "calder",
-     "name": "Calder",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/calder.webp",
-       "alt": "Calder, in white fur-lined steel armor, war axe held low"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of Eastmarch."
-      },
-      {
-       "c": "where",
-       "t": "Windhelm: Hjerim."
-      }
-     ]
-    },
-    {
-     "id": "rayya",
-     "name": "Rayya",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/rayya.webp",
-       "alt": "Rayya, in Alik’r armor, scimitar drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "From",
-         "t": "Hearthfire"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of Falkreath. She is also the steward of Lakeview Manor."
-      },
-      {
-       "c": "where",
-       "t": "Falkreath: the Jarl's Longhouse (Hakkvild's High Hall)."
-      }
-     ]
-    },
-    {
-     "id": "valdimar",
-     "name": "Valdimar",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/valdimar.webp",
-       "alt": "Valdimar, in Hjaalmarch guard armor and helmet, crouched behind his shield with a steel mace"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Mage"
-        },
-        {
-         "k": "From",
-         "t": "Hearthfire"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of Hjaalmarch. He is also the steward of Windstad Manor."
-      },
-      {
-       "c": "where",
-       "t": "Morthal: Highmoon Hall."
-      }
-     ]
-    },
-    {
-     "id": "gregor",
-     "name": "Gregor",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/gregor.webp",
-       "alt": "Gregor, in fur-lined steel armor, steel sword held low"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "From",
-         "t": "Hearthfire"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become Thane of the Pale. He is also the steward of Heljarchen Hall."
-      },
-      {
-       "c": "where",
-       "t": "Dawnstar: the White Hall."
-      }
-     ]
-    }
+   "title": "Vanilla",
+   "icon": "shield",
+   "img": "img/guides/followers-vanilla.webp",
+   "desc": "The base game's and the DLCs' followers, with more to say than before.",
+   "categories": [
+    "dlc",
+    "vanilla",
+    "mercenaries",
+    "orcs",
+    "daedric",
+    "earned"
    ]
   },
   {
-   "id": "mercenaries",
-   "title": "Mercenaries for Hire",
-   "blurb": "Pay them and they follow you. LoreRim's price isn't vanilla's 500 gold: *Dynamic Mercenary Fees* asks 1500 gold, less 15 for every point of Speech, and 250 less again if they're your race or you've finished the main quest, the Companions or the College. That's about 1275 gold at Speech 15, and never less than 50. A mercenary you dismiss comes back for free for a while.",
-   "align": 2,
-   "items": [
-    {
-     "id": "belrand",
-     "name": "Belrand",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/belrand.webp",
-       "alt": "Belrand, war axe in one hand and frost in the other"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Spellsword"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A war axe and frost magic."
-      },
-      {
-       "c": "where",
-       "t": "Solitude: the Winking Skeever."
-      }
-     ]
-    },
-    {
-     "id": "erik-the-slayer",
-     "name": "Erik the Slayer",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/erik-the-slayer.webp",
-       "alt": "Erik the Slayer, in light Nord iron armor, sword drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A farm boy who wants adventure: talk his father Mralki into letting him go, then hire him."
-      },
-      {
-       "c": "where",
-       "t": "Rorikstead: the Frostfruit Inn."
-      }
-     ]
-    },
-    {
-     "id": "jenassa",
-     "name": "Jenassa",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/jenassa.webp",
-       "alt": "Jenassa, in Camonna Tong armor, elven sword drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A Dunmer with an elven sword and dagger. Follower Dialogue Expansion gives her more to say, and banter with Inigo and Auri."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: the Drunken Huntsman."
-      }
-     ]
-    },
-    {
-     "id": "marcurio",
-     "name": "Marcurio",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/marcurio.webp",
-       "alt": "Marcurio, in battlemage robes, lightning in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Mage"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A Destruction mage."
-      },
-      {
-       "c": "where",
-       "t": "Riften: the Bee and Barb."
-      }
-     ]
-    },
-    {
-     "id": "stenvar",
-     "name": "Stenvar",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/stenvar.webp",
-       "alt": "Stenvar, in Ancient Nord armor, greatsword raised"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Two-handed."
-      },
-      {
-       "c": "where",
-       "t": "Windhelm: Candlehearth Hall."
-      }
-     ]
-    },
-    {
-     "id": "vorstag",
-     "name": "Vorstag",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/vorstag.webp",
-       "alt": "Vorstag, in dwarven adventurer gear, war axe in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "One-handed."
-      },
-      {
-       "c": "where",
-       "t": "Markarth: the Silver-Blood Inn."
-      }
-     ]
-    },
-    {
-     "id": "teldryn-sero",
-     "name": "Teldryn Sero",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/teldryn-sero.webp",
-       "alt": "Teldryn Sero, in Ashlander spellsword robes, sword and fire in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Battlemage"
-        },
-        {
-         "k": "From",
-         "t": "Dragonborn"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A Dunmer spellsword, in Ashlander robes in LoreRim. Extended Dialogue Overhaul gives him more to say. Dynamic Mercenary Fees doesn't set his price, so he asks whatever it last was (3000 gold on a new game)."
-      },
-      {
-       "c": "where",
-       "t": "Solstheim, Raven Rock: the Retching Netch."
-      }
-     ]
-    }
+   "id": "modded",
+   "title": "Modded",
+   "icon": "star",
+   "img": "img/guides/followers-modded.webp",
+   "desc": "Custom followers with their own voices, stories and quests.",
+   "categories": [
+    "modded"
    ]
   },
   {
-   "id": "earned",
-   "title": "Earn Their Loyalty",
-   "blurb": "Free followers who join once you do something for them: a favour, a brawl, or their quest.",
-   "align": 2,
-   "items": [
-    {
-     "id": "ahtar",
-     "name": "Ahtar",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/ahtar.webp",
-       "alt": "Ahtar, in executioner’s leathers, orcish sword in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Solitude's headsman. After the execution at the gate, kill the leader of the dungeon he names."
-      },
-      {
-       "c": "where",
-       "t": "Solitude: Jala's House."
-      }
-     ]
-    },
-    {
-     "id": "annekke-crag-jumper",
-     "name": "Annekke Crag-Jumper",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/annekke-crag-jumper.webp",
-       "alt": "Annekke Crag-Jumper, in miner’s clothes, bow in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Kill the leader of the dungeon she names."
-      },
-      {
-       "c": "where",
-       "t": "Darkwater Crossing: Verner and Annekke's House."
-      }
-     ]
-    },
-    {
-     "id": "aranea-ienith",
-     "name": "Aranea Ienith",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/aranea-ienith.webp",
-       "alt": "Aranea Ienith, in Azura monk robes, staff in one hand and frost in the other"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Mage"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*The Black Star*: side with Azura."
-      },
-      {
-       "c": "where",
-       "t": "The Shrine of Azura, south of Winterhold."
-      }
-     ]
-    },
-    {
-     "id": "benor",
-     "name": "Benor",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/benor.webp",
-       "alt": "Benor, in sleeved iron armor and a fur collar, battleaxe ready"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Beat him in a brawl."
-      },
-      {
-       "c": "where",
-       "t": "Morthal: the guardhouse."
-      }
-     ]
-    },
-    {
-     "id": "borgakh-the-steel-heart",
-     "name": "Borgakh the Steel Heart",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/borgakh-the-steel-heart.webp",
-       "alt": "Borgakh the Steel Heart, in orcish armor, sword and shield raised"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become blood-kin to the Orcs, then pay Chief Larak her dowry."
-      },
-      {
-       "c": "where",
-       "t": "Mor Khazgur: Larak's Longhouse."
-      }
-     ]
-    },
-    {
-     "id": "cosnach",
-     "name": "Cosnach",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/cosnach.webp",
-       "alt": "Cosnach, in drifter’s armor, iron mace in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Brawler"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Beat him in a brawl."
-      },
-      {
-       "c": "where",
-       "t": "Markarth: the Silver-Blood Inn."
-      }
-     ]
-    },
-    {
-     "id": "derkeethus",
-     "name": "Derkeethus",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/derkeethus.webp",
-       "alt": "Derkeethus, bare-chested in Saxhleel leathers, bow in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Rescue him from the Falmer."
-      },
-      {
-       "c": "where",
-       "t": "Darkwater Pass."
-      }
-     ]
-    },
-    {
-     "id": "eola",
-     "name": "Eola",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/eola.webp",
-       "alt": "Eola, in dark moonstone leathers, steel sword low and fire in her hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Nightblade"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*The Taste of Death*: side with Namira."
-      },
-      {
-       "c": "where",
-       "t": "Markarth: the Hall of the Dead. She lives in Reachcliff Cave."
-      }
-     ]
-    },
-    {
-     "id": "erandur",
-     "name": "Erandur",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/erandur.webp",
-       "alt": "Erandur, in the robes of a priest of Mara, mace low and a healing light in his palm"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Healer"
-        },
-        {
-         "k": "Essential",
-         "t": "Essential"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*Waking Nightmare*: finish it without killing him."
-      },
-      {
-       "c": "where",
-       "t": "Dawnstar: the Windpeak Inn."
-      }
-     ]
-    },
-    {
-     "id": "faendal",
-     "name": "Faendal",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/faendal.webp",
-       "alt": "Faendal, in Hinterland ranger leathers, bow in hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*A Lovely Letter*: take his side against Sven."
-      },
-      {
-       "c": "where",
-       "t": "Riverwood: Faendal's House."
-      }
-     ]
-    },
-    {
-     "id": "sven",
-     "name": "Sven",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/sven.webp",
-       "alt": "Sven, in a bard’s doublet, dagger drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Bard"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*A Lovely Letter*: take his side against Faendal. He isn't much of a fighter."
-      },
-      {
-       "c": "where",
-       "t": "Riverwood: Sven and Hilde's House."
-      }
-     ]
-    },
-    {
-     "id": "ghorbash-the-iron-hand",
-     "name": "Ghorbash the Iron Hand",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/ghorbash-the-iron-hand.webp",
-       "alt": "Ghorbash the Iron Hand, in Orcish war armor, an Imperial mace in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Become blood-kin to the Orcs, then ask."
-      },
-      {
-       "c": "where",
-       "t": "Dushnikh Yal: Burguk's Longhouse."
-      }
-     ]
-    },
-    {
-     "id": "golldir",
-     "name": "Golldir",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/golldir.webp",
-       "alt": "Golldir, in iron armor, an iron war axe and shield ready"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*Ancestral Worship*: help him clear his family tomb."
-      },
-      {
-       "c": "where",
-       "t": "Hillgrund's Tomb, Eastmarch."
-      }
-     ]
-    },
-    {
-     "id": "illia",
-     "name": "Illia",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/illia.webp",
-       "alt": "Illia, in blue robes, frost in her hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Mage"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*Darklight Tower*: help her against her mother."
-      },
-      {
-       "c": "where",
-       "t": "Darklight Tower, the Rift."
-      }
-     ]
-    },
-    {
-     "id": "kharjo",
-     "name": "Kharjo",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/kharjo.webp",
-       "alt": "Kharjo, in dark Lunar Guard armor, a Khajiiti cudgel in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Get back the Moon Amulet bandits stole from him."
-      },
-      {
-       "c": "where",
-       "t": "Ahkari's caravan (outside Dawnstar, Windhelm and the other cities)."
-      }
-     ]
-    },
-    {
-     "id": "lob",
-     "name": "Lob",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/lob.webp",
-       "alt": "Lob, in Orcish berserker armor and sabre cat helm, a hunting bow held low"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Finish *The Cursed Tribe*."
-      },
-      {
-       "c": "where",
-       "t": "Largashbur."
-      }
-     ]
-    },
-    {
-     "id": "ogol",
-     "name": "Ogol",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/ogol.webp",
-       "alt": "Ogol, in Orcish barbarian armor, a steel war axe in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Finish *The Cursed Tribe*."
-      },
-      {
-       "c": "where",
-       "t": "Largashbur."
-      }
-     ]
-    },
-    {
-     "id": "ugor",
-     "name": "Ugor",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/ugor.webp",
-       "alt": "Ugor, in Orcish warchief armor, a steel sword in her hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Finish *The Cursed Tribe*. Often left off follower lists, but she can follow you too."
-      },
-      {
-       "c": "where",
-       "t": "Largashbur."
-      }
-     ]
-    },
-    {
-     "id": "mjoll-the-lioness",
-     "name": "Mjoll the Lioness",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/mjoll-the-lioness.webp",
-       "alt": "Mjoll the Lioness, in Nordic armor, a steel warhammer on her shoulder"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        },
-        {
-         "k": "Essential",
-         "t": "Essential"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "*Grimsever's Return*: fetch her sword from Mzinchaleft."
-      },
-      {
-       "c": "where",
-       "t": "Riften: Aerin's House."
-      }
-     ]
-    },
-    {
-     "id": "roggi-knot-beard",
-     "name": "Roggi Knot-Beard",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/roggi-knot-beard.webp",
-       "alt": "Roggi Knot-Beard, in common clothes, a steel dagger in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Fetch his ancestral shield from the dungeon he names."
-      },
-      {
-       "c": "where",
-       "t": "Kynesgrove: Steamscorch Mine."
-      }
-     ]
-    },
-    {
-     "id": "talvas-fathryon",
-     "name": "Talvas Fathryon",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/talvas-fathryon.webp",
-       "alt": "Talvas Fathryon, in Telvanni apprentice robes, a conjuration spell in his hand"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Conjurer"
-        },
-        {
-         "k": "From",
-         "t": "Dragonborn"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Neloth's apprentice. He follows once you've done Neloth's work at Tel Mithryn."
-      },
-      {
-       "c": "where",
-       "t": "Solstheim: Tel Mithryn."
-      }
-     ]
-    },
-    {
-     "id": "uthgerd-the-unbroken",
-     "name": "Uthgerd the Unbroken",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/uthgerd-the-unbroken.webp",
-       "alt": "Uthgerd the Unbroken, in steel plate armor, a steel warhammer on her shoulder"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Warrior"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Beat her in a brawl."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: the Bannered Mare."
-      }
-     ]
-    }
+   "id": "pets",
+   "title": "Pets",
+   "icon": "tree",
+   "img": "img/guides/followers-pets.webp",
+   "desc": "Dogs, wolves and stranger companions to keep you company.",
+   "categories": [
+    "pets"
    ]
   }
  ]
