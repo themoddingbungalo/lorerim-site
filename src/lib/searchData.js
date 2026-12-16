@@ -71,6 +71,8 @@ function build() {
         secs.push({ heading: l.title, id: l.id, text: plain([l.sum, l.start.reqs.join('. '), l.start.t, l.gateway?.name || ''].join('. ')) });
         for (const x of sections(l.body)) if (x.heading) secs.push({ ...x, heading: `${l.title}: ${x.heading}`, id: l.id });
         for (const g of l.journal?.groups || []) for (const q of g.quests) secs.push({ heading: `${q.name} (${l.title})`, id: q.id, text: plain([g.title, q.sum, q.start, ...(q.steps || []), ...(q.more || []).map((m) => m.t)].filter(Boolean).join('. ')) });
+        if (l.rewards?.length) secs.push({ heading: `${l.title}: rewards`, id: `${l.id}-rewards`, text: plain(l.rewards.map((x) => `${x.name} (${x.type})`).join('. ')) });
+        if (l.changes?.length) secs.push({ heading: `${l.title}: in LoreRim`, id: `${l.id}-changes`, text: plain(l.changes.map((x) => `${x.mod}: ${x.t}`).join('. ')) });
         for (const p of l.pins || []) secs.push({ heading: `${p.name} (${l.title})`, id: p.id, text: plain(`${p.kind || ''}. ${p.t || ''}`) });
       }
       // A journal guide (Quest Expansions): one section per quest.

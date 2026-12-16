@@ -5,6 +5,7 @@ import Md, { headings, slugify } from './Md.jsx';
 import MapView from './MapView.jsx';
 import Journal from './Journal.jsx';
 import { url } from '../config.js';
+import { Inline } from './Browser.jsx';
 
 /**
  * An atlas of lands (New Lands). `data` is
@@ -16,7 +17,9 @@ import { url } from '../config.js';
  * names); a pin's Open button chooses the land shown. The address follows (#<land id>), and #<pin id> shows that
  * pin's land with the pin chosen. The contents bar lists the gateway map, then the chosen land's own sections. The land: its "Getting there" panel, its own map with its pins, and
  * its quests in a journal (`journal`: Journal.jsx's { groups }), then the notes that are not quests (body:
- * rewards, tips, LoreRim changes).
+ * tips, things to know). `rewards` ([{ name, type, quest, t, href }]) are drawn as an inventory, filtered by type, each
+ * linked to the quest that gives it (`quest`, an id in the journal) or another guide (`href`); `changes` ([{ op, tag, mod, t }])
+ * as a changelog of what LoreRim does to the land: op "+" added, "-" removed, "~" changed.
  */
 
 const hashId = () => decodeURIComponent(location.hash.slice(1));
@@ -25,7 +28,12 @@ const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 /** The land an id points at: the land, one of its pins, or its gateway pin. */
 const landOf = (data, id) =>
   data.lands.find(
-    (l) => l.id === id || `to-${l.id}` === id || l.pins?.some((p) => p.id === id) || l.journal?.groups.some((g) => g.id === id || g.quests.some((q) => q.id === id))
+    (l) =>
+      l.id === id ||
+      `to-${l.id}` === id ||
+      ['getting', 'map', 'quests', 'rewards', 'changes'].some((x) => id === `${l.id}-${x}`) ||
+      l.pins?.some((p) => p.id === id) ||
+      l.journal?.groups.some((g) => g.id === id || g.quests.some((q) => q.id === id)),
   )?.id ?? null;
 
 /** The land on show, kept in step with the address. Returns [land id, choose]. */
@@ -56,6 +64,8 @@ export const atlasToc = (data, land) => {
     { level: 2, text: 'Getting there', id: `${l.id}-getting` },
     ...(l.pins?.length ? [{ level: 2, text: 'The map', id: `${l.id}-map` }] : []),
     ...(l.journal ? [{ level: 2, text: 'Quests', id: `${l.id}-quests` }] : []),
+    ...(l.rewards?.length ? [{ level: 2, text: 'Rewards', id: `${l.id}-rewards` }] : []),
+    ...(l.changes?.length ? [{ level: 2, text: 'In LoreRim', id: `${l.id}-changes` }] : []),
     ...headings(l.body).map((h) => ({ ...h, level: 2 })),
   ];
 };
@@ -67,9 +77,7 @@ export default function Atlas({ data, land, choose }) {
   const gateMaps = mapsBy(data, [...new Set(data.lands.map((l) => l.gateway?.map).filter(Boolean))]);
   const [gateMap, setGateMap] = useState(gateMaps[0]?.id);
   const [landMap, setLandMap] = useState(null);
-  const gateways = data.lands
-    .filter((l) => l.gateway?.at)
-    .map((l) => ({ id: `to-${l.id}`, name: l.title, at: l.gateway.at, map: l.gateway.map, land: l }));
+  const gateways = data.lands.filter((l) => l.gateway?.at).map((l) => ({ id: `to-${l.id}`, name: l.title, at: l.gateway.at, map: l.gateway.map, land: l }));
   const landMaps = mapsBy(data, [shown.map]);
 
   return (
@@ -166,6 +174,9 @@ export default function Atlas({ data, land, choose }) {
           </section>
         )}
 
+        {shown.rewards?.length > 0 && <Rewards land={shown} />}
+        {shown.changes?.length > 0 && <Changes land={shown} />}
+
         {shown.body && (
           <div className="atlas__body">
             <Md>{shown.body}</Md>
@@ -173,5 +184,79 @@ export default function Atlas({ data, land, choose }) {
         )}
       </article>
     </div>
+  );
+}
+
+const OPS = { '+': ['added', 'Added'], '-': ['removed', 'Removed'], '~': ['changed', 'Changed'] };
+
+/** A land's rewards as an inventory: a card per item, filtered by type. */
+function Rewards({ land }) {
+  const [type, setType] = useState('all');
+  const types = [...new Set(land.rewards.map((r) => r.type))];
+  const quests = new Map(land.journal?.groups.flatMap((g) => g.quests.map((q) => [q.id, q.name])) ?? []);
+  const shown = land.rewards.filter((r) => type === 'all' || r.type === type);
+  return (
+    <section className="atlas__rewards" aria-labelledby={`${land.id}-rewards`}>
+      <h3 id={`${land.id}-rewards`} className="atlas__ph">
+        Rewards
+      </h3>
+      {types.length > 2 && (
+        <div className="loot__filters" role="group" aria-label="Show rewards by type">
+          {['all', ...types].map((t) => (
+            <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)}>
+              {t === 'all' ? 'All' : t} <span>{t === 'all' ? land.rewards.length : land.rewards.filter((r) => r.type === t).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="loot">
+        {shown.map((r) => (
+          <li key={r.name} className="loot__item">
+            <span className="loot__type">{r.type}</span>
+            <b className="loot__name">{r.name}</b>
+            {r.t && (
+              <span className="loot__t">
+                <Inline>{r.t}</Inline>
+              </span>
+            )}
+            {r.quest && quests.has(r.quest) && (
+              <a className="loot__from" href={`#${r.quest}`}>
+                From {quests.get(r.quest)} <Icon name="arrow" size={13} />
+              </a>
+            )}
+            {r.href && (
+              <a className="loot__from" href={url(r.href)}>
+                {r.type === 'Home' ? 'In Player Homes' : r.type === 'Follower' ? 'In Followers' : 'More'} <Icon name="arrow" size={13} />
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** What LoreRim does to a land, as a changelog: added, removed, changed, each with what it touches and the mod. */
+function Changes({ land }) {
+  return (
+    <section className="atlas__changes" aria-labelledby={`${land.id}-changes`}>
+      <h3 id={`${land.id}-changes`} className="atlas__ph">
+        In LoreRim
+      </h3>
+      <ul className="clog">
+        {land.changes.map((c, i) => (
+          <li key={i} className={`clog__row clog--${OPS[c.op][0]}`}>
+            <span className="clog__op" title={OPS[c.op][1]} aria-label={OPS[c.op][1]}>
+              {c.op === '-' ? '−' : c.op}
+            </span>
+            <span className="clog__tag">{c.tag}</span>
+            <span className="clog__t">
+              <Inline>{c.t}</Inline>
+              <small className="clog__mod">{c.mod}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

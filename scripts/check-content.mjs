@@ -88,6 +88,14 @@ function addJson(route, file) {
       }
       if (!l.title || !l.sum || !l.start || !(l.body || l.journal)) err(rel(file), `land "${l.id}" needs a title, sum, start, and a journal or body`);
       anchors.add(`${l.id}-quests`);
+      anchors.add(`${l.id}-rewards`);
+      anchors.add(`${l.id}-changes`);
+      const qids = new Set((l.journal?.groups ?? []).flatMap((g) => g.quests.map((q) => q.id)));
+      for (const r of l.rewards ?? []) {
+        if (!r.name || !r.type) err(rel(file), `${l.title}: a reward needs a name and a type`);
+        if (r.quest && !qids.has(r.quest)) err(rel(file), `${l.title}: reward "${r.name}" names quest "${r.quest}", which is not in its journal`);
+      }
+      for (const ch of l.changes ?? []) if (!['+', '-', '~'].includes(ch.op) || !ch.tag || !ch.t) err(rel(file), `${l.title}: a change needs an op (+, - or ~), a tag and a t`);
       for (const g of l.journal?.groups ?? []) {
         for (const id of [g.id, ...g.quests.map((q) => q.id)]) {
           if (anchors.has(id)) err(rel(file), `${l.title}: two groups, quests or pins have the id "${id}"`);
