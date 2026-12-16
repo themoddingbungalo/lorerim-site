@@ -98,6 +98,8 @@ Expanded Followers is one section, Serana first, then the modded followers, with
 - an `fx` row: what they do for you, one line each;
 - a `traits` row: their quests, each a fold-out (`name` and `t`), in the order you play them.
 
+Each profile also has a `dialogue` field, which the page doesn't show yet. It is **generated**: `node tools/query/dialogue.mjs` reads the followers' mods from the LoreRim install and writes it, leaving everything else in the file alone. It holds how many voiced lines they have (`lines`), who they have conversations with (`banter`: other followers from the Followers guide, with the number of scenes), one-sided lines (`remarks`: `"dir": "by"` for their lines to or about someone, `"about"` for someone's lines about them, such as Follower Dialogue Expansion's Aela on Inigo), the quests they comment on, grouped by questline and counted in lines (`quests`), and the places they react to (`places`). Rerun it after a LoreRim update (`--dry-run` prints it without writing), and don't edit `dialogue` by hand. How it decides who speaks a line and what counts as banter is at the top of the script.
+
 Leave out any row that has nothing in it. A section's `blurb` holds what is true of all its followers (Dawnguard and Dragonborn). What Katana's three share is a **Katana's Company.** text row on Katana's profile.
 
 The **Pets** section has no `"profile"`: it is an ordinary grid of small cards (`"align": 2` lines up their pictures and tags). A pet's card has just a `figure` row (its render: see "Creatures / pets" in the render-follower skill), a `tags` row (`From`: Creation Club or the mod), a `text` row and a `where` row (where to find it, and its price if you buy it).

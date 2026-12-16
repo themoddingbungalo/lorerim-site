@@ -115,7 +115,379 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 1735,
+      "banter": [
+       {
+        "name": "Mjoll the Lioness",
+        "scenes": 25
+       },
+       {
+        "name": "J'zargo",
+        "scenes": 25
+       },
+       {
+        "name": "Erandur",
+        "scenes": 24
+       },
+       {
+        "name": "Teldryn Sero",
+        "scenes": 13
+       },
+       {
+        "name": "Remiel",
+        "scenes": 9
+       },
+       {
+        "name": "Frea",
+        "scenes": 8
+       },
+       {
+        "name": "Erik the Slayer",
+        "scenes": 5
+       },
+       {
+        "name": "Fura Bloodmouth",
+        "scenes": 3
+       },
+       {
+        "name": "Meeko",
+        "scenes": 2
+       },
+       {
+        "name": "Auri",
+        "scenes": 1
+       },
+       {
+        "name": "Elisif the Fair",
+        "scenes": 1
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Meeko",
+        "lines": 10,
+        "dir": "by"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 89,
+        "quests": [
+         {
+          "name": "Diplomatic Immunity",
+          "n": 18
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 10
+         },
+         {
+          "name": "Dragon Rising",
+          "n": 8
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 8
+         },
+         {
+          "name": "The Fallen",
+          "n": 7
+         },
+         {
+          "name": "Season Unending",
+          "n": 5
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 4
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 4
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 4
+         },
+         {
+          "name": "Paarthurnax",
+          "n": 4
+         },
+         {
+          "name": "Sovngarde",
+          "n": 4
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 4
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 3
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 2
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 2
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 178,
+        "quests": [
+         {
+          "name": "Bloodline",
+          "n": 48
+         },
+         {
+          "name": "Kindred Judgment",
+          "n": 31
+         },
+         {
+          "name": "Chasing Echoes",
+          "n": 23
+         },
+         {
+          "name": "Prophet",
+          "n": 15
+         },
+         {
+          "name": "Beyond Death",
+          "n": 14
+         },
+         {
+          "name": "A New Order",
+          "n": 12
+         },
+         {
+          "name": "Prophet",
+          "n": 11
+         },
+         {
+          "name": "The Bloodstone Chalice",
+          "n": 10
+         },
+         {
+          "name": "Touching the Sky",
+          "n": 7
+         },
+         {
+          "name": "Durnehviir",
+          "n": 4
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 2
+         },
+         {
+          "name": "Seeking Disclosure",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 46,
+        "quests": [
+         {
+          "name": "The Temple of Miraak",
+          "n": 9
+         },
+         {
+          "name": "Dragonborn",
+          "n": 8
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 7
+         },
+         {
+          "name": "The Fate of the Skaal",
+          "n": 7
+         },
+         {
+          "name": "The Path of Knowledge",
+          "n": 6
+         },
+         {
+          "name": "The Gardener of Men",
+          "n": 6
+         },
+         {
+          "name": "Cleansing the Stones",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 3,
+        "quests": [
+         {
+          "name": "Take Up Arms",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 8,
+        "quests": [
+         {
+          "name": "J'zargo's Experiment",
+          "n": 4
+         },
+         {
+          "name": "First Lessons",
+          "n": 3
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 4,
+        "quests": [
+         {
+          "name": "Loud and Clear",
+          "n": 4
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 2,
+        "quests": [
+         {
+          "name": "With Friends Like These...",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 6,
+        "quests": [
+         {
+          "name": "Joining the Legion",
+          "n": 3
+         },
+         {
+          "name": "Joining the Stormcloaks",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 8,
+        "quests": [
+         {
+          "name": "Discerning the Transmundane",
+          "n": 4
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 4
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 29,
+        "quests": [
+         {
+          "name": "Laid to Rest",
+          "n": 13
+         },
+         {
+          "name": "Grimsever's Return",
+          "n": 5
+         },
+         {
+          "name": "Wedding Ceremony Scene",
+          "n": 4
+         },
+         {
+          "name": "Seeking A Cure",
+          "n": 4
+         },
+         {
+          "name": "In My Time Of Need",
+          "n": 2
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Morthal",
+        "lines": 13
+       },
+       {
+        "name": "Throat of the World",
+        "lines": 11
+       },
+       {
+        "name": "Solstheim",
+        "lines": 9
+       },
+       {
+        "name": "Soul Cairn",
+        "lines": 8
+       },
+       {
+        "name": "Thalmor Embassy",
+        "lines": 5
+       },
+       {
+        "name": "Sovngarde",
+        "lines": 4
+       },
+       {
+        "name": "Temple of Miraak",
+        "lines": 4
+       },
+       {
+        "name": "Dragonsreach",
+        "lines": 3
+       },
+       {
+        "name": "Raven Rock",
+        "lines": 3
+       },
+       {
+        "name": "Skaal Village",
+        "lines": 3
+       },
+       {
+        "name": "Solitude",
+        "lines": 3
+       },
+       {
+        "name": "High Hrothgar",
+        "lines": 2
+       }
+      ]
+     }
     },
     {
      "id": "katana",
@@ -225,7 +597,525 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 3935,
+      "banter": [
+       {
+        "name": "Megara",
+        "scenes": 117
+       },
+       {
+        "name": "Shale",
+        "scenes": 31
+       }
+      ],
+      "remarks": [],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 27,
+        "quests": [
+         {
+          "name": "Dragon Rising",
+          "n": 4
+         },
+         {
+          "name": "Season Unending",
+          "n": 4
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 3
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 3
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 2
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 2
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 2
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 1
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 1
+         },
+         {
+          "name": "Before the Storm",
+          "n": 1
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 1
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 1
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 1
+         },
+         {
+          "name": "The Fallen",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 10,
+        "quests": [
+         {
+          "name": "Touching the Sky",
+          "n": 3
+         },
+         {
+          "name": "A New Order",
+          "n": 1
+         },
+         {
+          "name": "Dawnguard",
+          "n": 1
+         },
+         {
+          "name": "Prophet",
+          "n": 1
+         },
+         {
+          "name": "Chasing Echoes",
+          "n": 1
+         },
+         {
+          "name": "Awakening",
+          "n": 1
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 1
+         },
+         {
+          "name": "Bloodline",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 11,
+        "quests": [
+         {
+          "name": "Lost Legacy",
+          "n": 2
+         },
+         {
+          "name": "Retaking Thirsk",
+          "n": 1
+         },
+         {
+          "name": "Unearthed",
+          "n": 1
+         },
+         {
+          "name": "The Ebony Warrior",
+          "n": 1
+         },
+         {
+          "name": "Dragonborn",
+          "n": 1
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 1
+         },
+         {
+          "name": "The Final Descent",
+          "n": 1
+         },
+         {
+          "name": "A New Source of Stalhrim",
+          "n": 1
+         },
+         {
+          "name": "Filial Bonds",
+          "n": 1
+         },
+         {
+          "name": "The Temple of Miraak",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 9,
+        "quests": [
+         {
+          "name": "Take Up Arms",
+          "n": 2
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 2
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 2
+         },
+         {
+          "name": "Proving Honor",
+          "n": 1
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 1
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 11,
+        "quests": [
+         {
+          "name": "First Lessons",
+          "n": 2
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 2
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 2
+         },
+         {
+          "name": "Containment",
+          "n": 2
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 1
+         },
+         {
+          "name": "Hitting the Books",
+          "n": 1
+         },
+         {
+          "name": "Good Intentions",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 13,
+        "quests": [
+         {
+          "name": "The Pursuit",
+          "n": 2
+         },
+         {
+          "name": "Taking Care of Business",
+          "n": 2
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 2
+         },
+         {
+          "name": "Blindsighted",
+          "n": 1
+         },
+         {
+          "name": "Under New Management",
+          "n": 1
+         },
+         {
+          "name": "A Chance Arrangement",
+          "n": 1
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 1
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 1
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 1
+         },
+         {
+          "name": "Hard Answers",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 9,
+        "quests": [
+         {
+          "name": "Delayed Burial",
+          "n": 1
+         },
+         {
+          "name": "With Friends Like These...",
+          "n": 1
+         },
+         {
+          "name": "Sanctuary",
+          "n": 1
+         },
+         {
+          "name": "Bound Until Death",
+          "n": 1
+         },
+         {
+          "name": "Breaching Security",
+          "n": 1
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 1
+         },
+         {
+          "name": "Hail Sithis!",
+          "n": 1
+         },
+         {
+          "name": "The Cure for Madness",
+          "n": 1
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 2,
+        "quests": [
+         {
+          "name": "Joining the Legion",
+          "n": 1
+         },
+         {
+          "name": "Message to Whiterun",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 19,
+        "quests": [
+         {
+          "name": "A Night To Remember",
+          "n": 9
+         },
+         {
+          "name": "The House of Horrors",
+          "n": 3
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 2
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 2
+         },
+         {
+          "name": "Discerning the Transmundane",
+          "n": 1
+         },
+         {
+          "name": "Pieces of the Past",
+          "n": 1
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 34,
+        "quests": [
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 2
+         },
+         {
+          "name": "Promises to Keep",
+          "n": 2
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 2
+         },
+         {
+          "name": "Lights Out!",
+          "n": 2
+         },
+         {
+          "name": "Missing In Action",
+          "n": 2
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 2
+         },
+         {
+          "name": "Laid to Rest",
+          "n": 2
+         },
+         {
+          "name": "The Bonds of Matrimony",
+          "n": 2
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 2
+         },
+         {
+          "name": "Elisif's Tribute",
+          "n": 1
+         },
+         {
+          "name": "Siege on the Dragon Cult",
+          "n": 1
+         },
+         {
+          "name": "Forbidden Legend",
+          "n": 1
+         },
+         {
+          "name": "A Scroll For Anska",
+          "n": 1
+         },
+         {
+          "name": "In My Time Of Need",
+          "n": 1
+         },
+         {
+          "name": "Repairing the Phial",
+          "n": 1
+         },
+         {
+          "name": "Seeking A Cure",
+          "n": 1
+         },
+         {
+          "name": "A Return To Your Roots",
+          "n": 1
+         },
+         {
+          "name": "The Book of Love",
+          "n": 1
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 1
+         },
+         {
+          "name": "Wedding Ceremony Scene",
+          "n": 1
+         },
+         {
+          "name": "Player Has Broken Up with the Love Interest",
+          "n": 1
+         },
+         {
+          "name": "MS01IntroWorldScene",
+          "n": 1
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 1
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 1
+         },
+         {
+          "name": "The White Phial",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Solitude",
+        "lines": 7
+       },
+       {
+        "name": "Katla's Farm",
+        "lines": 6
+       },
+       {
+        "name": "Windhelm",
+        "lines": 6
+       },
+       {
+        "name": "Kilerth's Rest",
+        "lines": 6
+       },
+       {
+        "name": "Silver-Blood Inn",
+        "lines": 5
+       },
+       {
+        "name": "Bee and Barb",
+        "lines": 5
+       },
+       {
+        "name": "Drunken Huntsman",
+        "lines": 5
+       },
+       {
+        "name": "Markarth",
+        "lines": 4
+       },
+       {
+        "name": "Whiterun",
+        "lines": 4
+       },
+       {
+        "name": "Abandoned Prison",
+        "lines": 2
+       },
+       {
+        "name": "Ansilvund",
+        "lines": 2
+       },
+       {
+        "name": "Dark Brotherhood Sanctuary",
+        "lines": 2
+       }
+      ]
+     }
     },
     {
      "id": "megara",
@@ -312,7 +1202,532 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 2698,
+      "banter": [
+       {
+        "name": "Katana",
+        "scenes": 117
+       },
+       {
+        "name": "Shale",
+        "scenes": 29
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Katana",
+        "lines": 42,
+        "dir": "by"
+       },
+       {
+        "name": "Shale",
+        "lines": 6,
+        "dir": "by"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 27,
+        "quests": [
+         {
+          "name": "Dragon Rising",
+          "n": 4
+         },
+         {
+          "name": "Season Unending",
+          "n": 4
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 3
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 3
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 2
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 2
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 2
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 1
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 1
+         },
+         {
+          "name": "Before the Storm",
+          "n": 1
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 1
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 1
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 1
+         },
+         {
+          "name": "The Fallen",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 10,
+        "quests": [
+         {
+          "name": "Touching the Sky",
+          "n": 3
+         },
+         {
+          "name": "A New Order",
+          "n": 1
+         },
+         {
+          "name": "Dawnguard",
+          "n": 1
+         },
+         {
+          "name": "Prophet",
+          "n": 1
+         },
+         {
+          "name": "Chasing Echoes",
+          "n": 1
+         },
+         {
+          "name": "Awakening",
+          "n": 1
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 1
+         },
+         {
+          "name": "Bloodline",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 11,
+        "quests": [
+         {
+          "name": "Lost Legacy",
+          "n": 2
+         },
+         {
+          "name": "Retaking Thirsk",
+          "n": 1
+         },
+         {
+          "name": "Unearthed",
+          "n": 1
+         },
+         {
+          "name": "The Ebony Warrior",
+          "n": 1
+         },
+         {
+          "name": "Dragonborn",
+          "n": 1
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 1
+         },
+         {
+          "name": "The Final Descent",
+          "n": 1
+         },
+         {
+          "name": "A New Source of Stalhrim",
+          "n": 1
+         },
+         {
+          "name": "Filial Bonds",
+          "n": 1
+         },
+         {
+          "name": "The Temple of Miraak",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 9,
+        "quests": [
+         {
+          "name": "Take Up Arms",
+          "n": 2
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 2
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 2
+         },
+         {
+          "name": "Proving Honor",
+          "n": 1
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 1
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 11,
+        "quests": [
+         {
+          "name": "First Lessons",
+          "n": 2
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 2
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 2
+         },
+         {
+          "name": "Containment",
+          "n": 2
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 1
+         },
+         {
+          "name": "Hitting the Books",
+          "n": 1
+         },
+         {
+          "name": "Good Intentions",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 13,
+        "quests": [
+         {
+          "name": "The Pursuit",
+          "n": 2
+         },
+         {
+          "name": "Taking Care of Business",
+          "n": 2
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 2
+         },
+         {
+          "name": "Blindsighted",
+          "n": 1
+         },
+         {
+          "name": "Under New Management",
+          "n": 1
+         },
+         {
+          "name": "A Chance Arrangement",
+          "n": 1
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 1
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 1
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 1
+         },
+         {
+          "name": "Hard Answers",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 9,
+        "quests": [
+         {
+          "name": "Delayed Burial",
+          "n": 1
+         },
+         {
+          "name": "With Friends Like These...",
+          "n": 1
+         },
+         {
+          "name": "Sanctuary",
+          "n": 1
+         },
+         {
+          "name": "Bound Until Death",
+          "n": 1
+         },
+         {
+          "name": "Breaching Security",
+          "n": 1
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 1
+         },
+         {
+          "name": "Hail Sithis!",
+          "n": 1
+         },
+         {
+          "name": "The Cure for Madness",
+          "n": 1
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 2,
+        "quests": [
+         {
+          "name": "Joining the Legion",
+          "n": 1
+         },
+         {
+          "name": "Message to Whiterun",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 19,
+        "quests": [
+         {
+          "name": "A Night To Remember",
+          "n": 9
+         },
+         {
+          "name": "The House of Horrors",
+          "n": 3
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 2
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 2
+         },
+         {
+          "name": "Discerning the Transmundane",
+          "n": 1
+         },
+         {
+          "name": "Pieces of the Past",
+          "n": 1
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 33,
+        "quests": [
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 2
+         },
+         {
+          "name": "Promises to Keep",
+          "n": 2
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 2
+         },
+         {
+          "name": "Lights Out!",
+          "n": 2
+         },
+         {
+          "name": "Missing In Action",
+          "n": 2
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 2
+         },
+         {
+          "name": "Laid to Rest",
+          "n": 2
+         },
+         {
+          "name": "The Bonds of Matrimony",
+          "n": 2
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 2
+         },
+         {
+          "name": "Siege on the Dragon Cult",
+          "n": 1
+         },
+         {
+          "name": "Forbidden Legend",
+          "n": 1
+         },
+         {
+          "name": "A Scroll For Anska",
+          "n": 1
+         },
+         {
+          "name": "In My Time Of Need",
+          "n": 1
+         },
+         {
+          "name": "Repairing the Phial",
+          "n": 1
+         },
+         {
+          "name": "Seeking A Cure",
+          "n": 1
+         },
+         {
+          "name": "A Return To Your Roots",
+          "n": 1
+         },
+         {
+          "name": "The Book of Love",
+          "n": 1
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 1
+         },
+         {
+          "name": "Wedding Ceremony Scene",
+          "n": 1
+         },
+         {
+          "name": "Player Has Broken Up with the Love Interest",
+          "n": 1
+         },
+         {
+          "name": "MS01IntroWorldScene",
+          "n": 1
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 1
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 1
+         },
+         {
+          "name": "The White Phial",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Silver-Blood Inn",
+        "lines": 3
+       },
+       {
+        "name": "Bee and Barb",
+        "lines": 3
+       },
+       {
+        "name": "Riften",
+        "lines": 3
+       },
+       {
+        "name": "Blackreach",
+        "lines": 2
+       },
+       {
+        "name": "Dark Brotherhood Sanctuary",
+        "lines": 2
+       },
+       {
+        "name": "High Hrothgar",
+        "lines": 2
+       },
+       {
+        "name": "Markarth",
+        "lines": 2
+       },
+       {
+        "name": "Hall of the Dead",
+        "lines": 2
+       },
+       {
+        "name": "Solitude",
+        "lines": 2
+       },
+       {
+        "name": "Throat of the World",
+        "lines": 2
+       },
+       {
+        "name": "Ustengrav",
+        "lines": 2
+       },
+       {
+        "name": "Drunken Huntsman",
+        "lines": 2
+       }
+      ]
+     }
     },
     {
      "id": "shale",
@@ -382,7 +1797,342 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 970,
+      "banter": [
+       {
+        "name": "Katana",
+        "scenes": 31
+       },
+       {
+        "name": "Megara",
+        "scenes": 29
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Megara",
+        "lines": 9,
+        "dir": "by"
+       },
+       {
+        "name": "Katana",
+        "lines": 6,
+        "dir": "by"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 14,
+        "quests": [
+         {
+          "name": "Dragon Rising",
+          "n": 2
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 2
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 1
+         },
+         {
+          "name": "Before the Storm",
+          "n": 1
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 1
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 1
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 1
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 1
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 1
+         },
+         {
+          "name": "The Fallen",
+          "n": 1
+         },
+         {
+          "name": "Season Unending",
+          "n": 1
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 5,
+        "quests": [
+         {
+          "name": "Touching the Sky",
+          "n": 2
+         },
+         {
+          "name": "Awakening",
+          "n": 1
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 1
+         },
+         {
+          "name": "Bloodline",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 2,
+        "quests": [
+         {
+          "name": "The Temple of Miraak",
+          "n": 1
+         },
+         {
+          "name": "Lost Legacy",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 3,
+        "quests": [
+         {
+          "name": "Take Up Arms",
+          "n": 1
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 1
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 6,
+        "quests": [
+         {
+          "name": "Hitting the Books",
+          "n": 1
+         },
+         {
+          "name": "Good Intentions",
+          "n": 1
+         },
+         {
+          "name": "Containment",
+          "n": 1
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 1
+         },
+         {
+          "name": "First Lessons",
+          "n": 1
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 6,
+        "quests": [
+         {
+          "name": "Scoundrel's Folly",
+          "n": 1
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 1
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 1
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 1
+         },
+         {
+          "name": "Hard Answers",
+          "n": 1
+         },
+         {
+          "name": "The Pursuit",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 1,
+        "quests": [
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 6,
+        "quests": [
+         {
+          "name": "The House of Horrors",
+          "n": 3
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 1
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 1
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 13,
+        "quests": [
+         {
+          "name": "The Bonds of Matrimony",
+          "n": 1
+         },
+         {
+          "name": "Salty Sea-Dogs",
+          "n": 1
+         },
+         {
+          "name": "The Heart of Dibella",
+          "n": 1
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 1
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 1
+         },
+         {
+          "name": "Promises to Keep",
+          "n": 1
+         },
+         {
+          "name": "Missing In Action",
+          "n": 1
+         },
+         {
+          "name": "The White Phial",
+          "n": 1
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 1
+         },
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 1
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 1
+         },
+         {
+          "name": "Lights Out!",
+          "n": 1
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Haelga's Bunkhouse",
+        "lines": 2
+       },
+       {
+        "name": "The Arcanaeum",
+        "lines": 1
+       },
+       {
+        "name": "Tolvald's Cave",
+        "lines": 1
+       },
+       {
+        "name": "Candlehearth Hall",
+        "lines": 1
+       },
+       {
+        "name": "Riverwood",
+        "lines": 1
+       },
+       {
+        "name": "Solitude",
+        "lines": 1
+       },
+       {
+        "name": "Windpeak Inn",
+        "lines": 1
+       },
+       {
+        "name": "Lucan's Dry Goods",
+        "lines": 1
+       },
+       {
+        "name": "Cronvangr Hall",
+        "lines": 1
+       },
+       {
+        "name": "Ansilvund",
+        "lines": 1
+       },
+       {
+        "name": "Jorrvaskr",
+        "lines": 1
+       },
+       {
+        "name": "Morthal",
+        "lines": 1
+       }
+      ]
+     }
     },
     {
      "id": "auri",
@@ -475,7 +2225,608 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 1477,
+      "banter": [
+       {
+        "name": "Remiel",
+        "scenes": 26
+       },
+       {
+        "name": "Inigo",
+        "scenes": 21
+       },
+       {
+        "name": "Lucien",
+        "scenes": 9
+       },
+       {
+        "name": "Gore",
+        "scenes": 5
+       },
+       {
+        "name": "Faendal",
+        "scenes": 2
+       },
+       {
+        "name": "Meeko",
+        "scenes": 1
+       },
+       {
+        "name": "Serana",
+        "scenes": 1
+       },
+       {
+        "name": "Beleval",
+        "scenes": 1
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Mjoll the Lioness",
+        "lines": 11,
+        "dir": "about"
+       },
+       {
+        "name": "Brelyna Maryon",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Aela the Huntress",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Jenassa",
+        "lines": 5,
+        "dir": "about"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 21,
+        "quests": [
+         {
+          "name": "The Throat of the World",
+          "n": 5
+         },
+         {
+          "name": "Dragon Rising",
+          "n": 4
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 3
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 2
+         },
+         {
+          "name": "Before the Storm",
+          "n": 1
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 1
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 1
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 1
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 1
+         },
+         {
+          "name": "The Fallen",
+          "n": 1
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 34,
+        "quests": [
+         {
+          "name": "Awakening",
+          "n": 4
+         },
+         {
+          "name": "A New Order",
+          "n": 4
+         },
+         {
+          "name": "Prophet",
+          "n": 4
+         },
+         {
+          "name": "Chasing Echoes",
+          "n": 4
+         },
+         {
+          "name": "Touching the Sky",
+          "n": 4
+         },
+         {
+          "name": "Beyond Death",
+          "n": 4
+         },
+         {
+          "name": "Bloodline",
+          "n": 3
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 3
+         },
+         {
+          "name": "Rings of Blood Magic",
+          "n": 2
+         },
+         {
+          "name": "Dawnguard",
+          "n": 1
+         },
+         {
+          "name": "Kindred Judgment",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 11,
+        "quests": [
+         {
+          "name": "Dragonborn",
+          "n": 3
+         },
+         {
+          "name": "The Chief of Thirsk Hall",
+          "n": 3
+         },
+         {
+          "name": "The Temple of Miraak",
+          "n": 3
+         },
+         {
+          "name": "March of the Dead",
+          "n": 1
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 8,
+        "quests": [
+         {
+          "name": "Glory of the Dead",
+          "n": 3
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 2
+         },
+         {
+          "name": "Proving Honor",
+          "n": 1
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 1
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 1,
+        "quests": [
+         {
+          "name": "First Lessons",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 27,
+        "quests": [
+         {
+          "name": "Taking Care of Business",
+          "n": 5
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 3
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 3
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 3
+         },
+         {
+          "name": "Blindsighted",
+          "n": 3
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 2
+         },
+         {
+          "name": "Hard Answers",
+          "n": 2
+         },
+         {
+          "name": "Under New Management",
+          "n": 2
+         },
+         {
+          "name": "Darkness Returns",
+          "n": 1
+         },
+         {
+          "name": "Trinity Restored",
+          "n": 1
+         },
+         {
+          "name": "A Chance Arrangement",
+          "n": 1
+         },
+         {
+          "name": "The Pursuit",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 5,
+        "quests": [
+         {
+          "name": "Sanctuary",
+          "n": 1
+         },
+         {
+          "name": "Delayed Burial",
+          "n": 1
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         },
+         {
+          "name": "With Friends Like These...",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Anoriath",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 6,
+        "quests": [
+         {
+          "name": "Joining the Legion",
+          "n": 3
+         },
+         {
+          "name": "Joining the Stormcloaks",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 24,
+        "quests": [
+         {
+          "name": "A Night To Remember",
+          "n": 5
+         },
+         {
+          "name": "Ill Met By Moonlight",
+          "n": 4
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 4
+         },
+         {
+          "name": "The Mind of Madness",
+          "n": 3
+         },
+         {
+          "name": "A Daedra's Best Friend",
+          "n": 3
+         },
+         {
+          "name": "Discerning the Transmundane",
+          "n": 1
+         },
+         {
+          "name": "The Whispering Door",
+          "n": 1
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 1
+         },
+         {
+          "name": "The House of Horrors",
+          "n": 1
+         },
+         {
+          "name": "Pieces of the Past",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 47,
+        "quests": [
+         {
+          "name": "Tending the Flames",
+          "n": 8
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 6
+         },
+         {
+          "name": "Lights Out!",
+          "n": 5
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 4
+         },
+         {
+          "name": "Laid to Rest",
+          "n": 2
+         },
+         {
+          "name": "The Man Who Cried Wolf",
+          "n": 2
+         },
+         {
+          "name": "The Wolf Queen Awakened",
+          "n": 2
+         },
+         {
+          "name": "In My Time Of Need",
+          "n": 2
+         },
+         {
+          "name": "Missing In Action",
+          "n": 2
+         },
+         {
+          "name": "Lifting the Shroud",
+          "n": 2
+         },
+         {
+          "name": "Promises to Keep",
+          "n": 2
+         },
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 1
+         },
+         {
+          "name": "The Straw that Broke",
+          "n": 1
+         },
+         {
+          "name": "The Book of Love",
+          "n": 1
+         },
+         {
+          "name": "Unfathomable Depths",
+          "n": 1
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 1
+         },
+         {
+          "name": "The White Phial",
+          "n": 1
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 1
+         },
+         {
+          "name": "The Heart of Dibella",
+          "n": 1
+         },
+         {
+          "name": "The Pale Lady",
+          "n": 1
+         },
+         {
+          "name": "Repairing the Phial",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Other mods",
+        "n": 78,
+        "quests": [
+         {
+          "name": "The Mad King",
+          "n": 13
+         },
+         {
+          "name": "The Blood Matron",
+          "n": 7
+         },
+         {
+          "name": "Thus Spoke Khajiit",
+          "n": 6
+         },
+         {
+          "name": "Child of Oblivion",
+          "n": 6
+         },
+         {
+          "name": "Old Regrets",
+          "n": 5
+         },
+         {
+          "name": "Knight of Hounds",
+          "n": 5
+         },
+         {
+          "name": "Empty Cells",
+          "n": 4
+         },
+         {
+          "name": "Stendarr Guide",
+          "n": 4
+         },
+         {
+          "name": "The Grand Inquisitor",
+          "n": 4
+         },
+         {
+          "name": "Vigilant of Stendarr",
+          "n": 3
+         },
+         {
+          "name": "Bloodsucker",
+          "n": 3
+         },
+         {
+          "name": "Dine and Dash",
+          "n": 3
+         },
+         {
+          "name": "Lazy Afternoon",
+          "n": 2
+         },
+         {
+          "name": "The Eye of Madness",
+          "n": 2
+         },
+         {
+          "name": "Art of Mercy",
+          "n": 2
+         },
+         {
+          "name": "Remnants",
+          "n": 2
+         },
+         {
+          "name": "He Who Cannot Be Touched",
+          "n": 1
+         },
+         {
+          "name": "No Mercy",
+          "n": 1
+         },
+         {
+          "name": "Funeral",
+          "n": 1
+         },
+         {
+          "name": "The Endless Fall",
+          "n": 1
+         },
+         {
+          "name": "Pelinal the Bloody",
+          "n": 1
+         },
+         {
+          "name": "After the Storm",
+          "n": 1
+         },
+         {
+          "name": "Temptation of Marukh",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Coldharbour",
+        "lines": 27
+       },
+       {
+        "name": "Riften",
+        "lines": 13
+       },
+       {
+        "name": "Solitude",
+        "lines": 9
+       },
+       {
+        "name": "Falkreath",
+        "lines": 7
+       },
+       {
+        "name": "Waterfront District",
+        "lines": 7
+       },
+       {
+        "name": "Windhelm",
+        "lines": 6
+       },
+       {
+        "name": "Whiterun",
+        "lines": 6
+       },
+       {
+        "name": "Morthal",
+        "lines": 6
+       },
+       {
+        "name": "Soul Cairn",
+        "lines": 6
+       },
+       {
+        "name": "Markarth",
+        "lines": 5
+       },
+       {
+        "name": "Raven Rock",
+        "lines": 4
+       },
+       {
+        "name": "Solstheim",
+        "lines": 4
+       }
+      ]
+     }
     },
     {
      "id": "inigo",
@@ -565,7 +2916,499 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 7322,
+      "banter": [
+       {
+        "name": "Lucien",
+        "scenes": 46
+       },
+       {
+        "name": "Auri",
+        "scenes": 21
+       },
+       {
+        "name": "Mjoll the Lioness",
+        "scenes": 17
+       },
+       {
+        "name": "Kharjo",
+        "scenes": 17
+       },
+       {
+        "name": "Lydia",
+        "scenes": 16
+       },
+       {
+        "name": "J'zargo",
+        "scenes": 15
+       },
+       {
+        "name": "Erik the Slayer",
+        "scenes": 15
+       },
+       {
+        "name": "Vigilance",
+        "scenes": 1
+       },
+       {
+        "name": "Meeko",
+        "scenes": 1
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Lydia",
+        "lines": 36,
+        "dir": "by"
+       },
+       {
+        "name": "Mjoll the Lioness",
+        "lines": 34,
+        "dir": "by"
+       },
+       {
+        "name": "Kharjo",
+        "lines": 25,
+        "dir": "by"
+       },
+       {
+        "name": "J'zargo",
+        "lines": 22,
+        "dir": "by"
+       },
+       {
+        "name": "Erik the Slayer",
+        "lines": 9,
+        "dir": "by"
+       },
+       {
+        "name": "Vigilance",
+        "lines": 6,
+        "dir": "by"
+       },
+       {
+        "name": "Meeko",
+        "lines": 5,
+        "dir": "by"
+       },
+       {
+        "name": "Brelyna Maryon",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Aela the Huntress",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Jenassa",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Cicero",
+        "lines": 4,
+        "dir": "by"
+       },
+       {
+        "name": "Illia",
+        "lines": 3,
+        "dir": "about"
+       },
+       {
+        "name": "Farkas",
+        "lines": 2,
+        "dir": "by"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 237,
+        "quests": [
+         {
+          "name": "Dragon Rising",
+          "n": 57
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 31
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 25
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 18
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 16
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 15
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 12
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 11
+         },
+         {
+          "name": "The Fallen",
+          "n": 10
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 8
+         },
+         {
+          "name": "Before the Storm",
+          "n": 7
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 7
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 6
+         },
+         {
+          "name": "Season Unending",
+          "n": 4
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 4
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 3
+         },
+         {
+          "name": "Sovngarde",
+          "n": 2
+         },
+         {
+          "name": "Unbound",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 83,
+        "quests": [
+         {
+          "name": "Glory of the Dead",
+          "n": 23
+         },
+         {
+          "name": "Take Up Arms",
+          "n": 17
+         },
+         {
+          "name": "Proving Honor",
+          "n": 13
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 12
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 10
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 6
+         },
+         {
+          "name": "Brotherhood",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 30,
+        "quests": [
+         {
+          "name": "The Eye of Magnus",
+          "n": 22
+         },
+         {
+          "name": "First Lessons",
+          "n": 4
+         },
+         {
+          "name": "Containment",
+          "n": 2
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 1
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 18,
+        "quests": [
+         {
+          "name": "Darkness Returns",
+          "n": 4
+         },
+         {
+          "name": "Under New Management",
+          "n": 4
+         },
+         {
+          "name": "A Chance Arrangement",
+          "n": 4
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 2
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 2
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 1
+         },
+         {
+          "name": "Blindsighted",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 80,
+        "quests": [
+         {
+          "name": "Destroy the Dark Brotherhood!",
+          "n": 26
+         },
+         {
+          "name": "Death Incarnate",
+          "n": 14
+         },
+         {
+          "name": "The Cure for Madness",
+          "n": 9
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 7
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 7
+         },
+         {
+          "name": "Hail Sithis!",
+          "n": 5
+         },
+         {
+          "name": "Sanctuary",
+          "n": 5
+         },
+         {
+          "name": "To Kill an Empire",
+          "n": 4
+         },
+         {
+          "name": "Bound Until Death",
+          "n": 2
+         },
+         {
+          "name": "Breaching Security",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 31,
+        "quests": [
+         {
+          "name": "The Jagged Crown",
+          "n": 8
+         },
+         {
+          "name": "The Jagged Crown",
+          "n": 8
+         },
+         {
+          "name": "Battle for <Alias=City>",
+          "n": 7
+         },
+         {
+          "name": "Joining the Stormcloaks",
+          "n": 4
+         },
+         {
+          "name": "Joining the Legion",
+          "n": 4
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 41,
+        "quests": [
+         {
+          "name": "A Night To Remember",
+          "n": 26
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 4
+         },
+         {
+          "name": "The Mind of Madness",
+          "n": 3
+         },
+         {
+          "name": "The Only Cure",
+          "n": 3
+         },
+         {
+          "name": "Boethiah's Calling",
+          "n": 2
+         },
+         {
+          "name": "A Daedra's Best Friend",
+          "n": 2
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 25,
+        "quests": [
+         {
+          "name": "Seeking A Cure",
+          "n": 5
+         },
+         {
+          "name": "Grimsever's Return",
+          "n": 3
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 3
+         },
+         {
+          "name": "Solitude Dialogue",
+          "n": 2
+         },
+         {
+          "name": "Lights Out!",
+          "n": 2
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 2
+         },
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 2
+         },
+         {
+          "name": "The Bonds of Matrimony",
+          "n": 2
+         },
+         {
+          "name": "The Raid",
+          "n": 1
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 1
+         },
+         {
+          "name": "Kyne's Sacred Trials",
+          "n": 1
+         },
+         {
+          "name": "The Book of Love",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Blackreach",
+        "lines": 33
+       },
+       {
+        "name": "Whiterun",
+        "lines": 22
+       },
+       {
+        "name": "The Bards College",
+        "lines": 21
+       },
+       {
+        "name": "The Rift",
+        "lines": 21
+       },
+       {
+        "name": "Throat of the World",
+        "lines": 13
+       },
+       {
+        "name": "Angi's Camp",
+        "lines": 7
+       },
+       {
+        "name": "Western Watchtower",
+        "lines": 7
+       },
+       {
+        "name": "High Hrothgar",
+        "lines": 7
+       },
+       {
+        "name": "Cronvangr Hall",
+        "lines": 6
+       },
+       {
+        "name": "Windhelm",
+        "lines": 6
+       },
+       {
+        "name": "Winterhold",
+        "lines": 6
+       },
+       {
+        "name": "Solitude",
+        "lines": 6
+       }
+      ]
+     }
     },
     {
      "id": "lucien",
@@ -655,7 +3498,478 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 5021,
+      "banter": [
+       {
+        "name": "Inigo",
+        "scenes": 46
+       },
+       {
+        "name": "Auri",
+        "scenes": 9
+       },
+       {
+        "name": "Lydia",
+        "scenes": 1
+       },
+       {
+        "name": "Vigilance",
+        "scenes": 1
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Brelyna Maryon",
+        "lines": 17,
+        "dir": "about"
+       },
+       {
+        "name": "Aela the Huntress",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Bone Wolf",
+        "lines": 3,
+        "dir": "by"
+       },
+       {
+        "name": "Cicero",
+        "lines": 2,
+        "dir": "by"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 158,
+        "quests": [
+         {
+          "name": "Dragonslayer",
+          "n": 28
+         },
+         {
+          "name": "Dragon Rising",
+          "n": 24
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 10
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 9
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 9
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 9
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 9
+         },
+         {
+          "name": "The Fallen",
+          "n": 9
+         },
+         {
+          "name": "Before the Storm",
+          "n": 8
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 8
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 7
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 6
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 6
+         },
+         {
+          "name": "Season Unending",
+          "n": 5
+         },
+         {
+          "name": "Paarthurnax",
+          "n": 5
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 3
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 2,
+        "quests": [
+         {
+          "name": "Bloodline",
+          "n": 1
+         },
+         {
+          "name": "Kindred Judgment",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 7,
+        "quests": [
+         {
+          "name": "The Path of Knowledge",
+          "n": 3
+         },
+         {
+          "name": "The Temple of Miraak",
+          "n": 2
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 1
+         },
+         {
+          "name": "The Kagrumez Gauntlet",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 61,
+        "quests": [
+         {
+          "name": "Proving Honor",
+          "n": 30
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 13
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 7
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 4
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 4
+         },
+         {
+          "name": "Take Up Arms",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 86,
+        "quests": [
+         {
+          "name": "Under Saarthal",
+          "n": 32
+         },
+         {
+          "name": "Good Intentions",
+          "n": 15
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 10
+         },
+         {
+          "name": "Hitting the Books",
+          "n": 9
+         },
+         {
+          "name": "First Lessons",
+          "n": 6
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 5
+         },
+         {
+          "name": "Onmund's Request",
+          "n": 4
+         },
+         {
+          "name": "Containment",
+          "n": 3
+         },
+         {
+          "name": "J'zargo's Experiment",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 2,
+        "quests": [
+         {
+          "name": "A Chance Arrangement",
+          "n": 1
+         },
+         {
+          "name": "Taking Care of Business",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 3,
+        "quests": [
+         {
+          "name": "Delayed Burial",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "Civil War",
+        "n": 1,
+        "quests": [
+         {
+          "name": "Battle for <Alias=City>",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 17,
+        "quests": [
+         {
+          "name": "Discerning the Transmundane",
+          "n": 15
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         },
+         {
+          "name": "Ill Met By Moonlight",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Creation Club",
+        "n": 91,
+        "quests": [
+         {
+          "name": "Balance of Power",
+          "n": 16
+         },
+         {
+          "name": "Gift of Kynareth",
+          "n": 13
+         },
+         {
+          "name": "Blood in the Water",
+          "n": 8
+         },
+         {
+          "name": "The Rising Dead",
+          "n": 7
+         },
+         {
+          "name": "Let Sleeping Wolves Lie",
+          "n": 7
+         },
+         {
+          "name": "In the Shadows",
+          "n": 7
+         },
+         {
+          "name": "Staada Quest",
+          "n": 6
+         },
+         {
+          "name": "Stealer of Souls",
+          "n": 5
+         },
+         {
+          "name": "Restoring Order",
+          "n": 5
+         },
+         {
+          "name": "Blue in the Face",
+          "n": 4
+         },
+         {
+          "name": "Amber and Madness Smithing",
+          "n": 3
+         },
+         {
+          "name": "Nerveshatter",
+          "n": 3
+         },
+         {
+          "name": "Myrwatch",
+          "n": 3
+         },
+         {
+          "name": "Swift as an Arrow",
+          "n": 2
+         },
+         {
+          "name": "Golden and Dark Smithing",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 29,
+        "quests": [
+         {
+          "name": "Revealing the Unseen",
+          "n": 10
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 7
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 4
+         },
+         {
+          "name": "Solitude Dialogue",
+          "n": 2
+         },
+         {
+          "name": "Elisif's Tribute",
+          "n": 1
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 1
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 1
+         },
+         {
+          "name": "Kyne's Sacred Trials",
+          "n": 1
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 1
+         },
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Other mods",
+        "n": 61,
+        "quests": [
+         {
+          "name": "Forgotten Seasons",
+          "n": 32
+         },
+         {
+          "name": "The Dwarven Horse",
+          "n": 9
+         },
+         {
+          "name": "Through a Glass, Darkly",
+          "n": 6
+         },
+         {
+          "name": "The Dwarven Crown",
+          "n": 6
+         },
+         {
+          "name": "My Pet Elytra (Mania)",
+          "n": 4
+         },
+         {
+          "name": "My Pet Elytra (Dementia)",
+          "n": 4
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Solstheim",
+        "lines": 161
+       },
+       {
+        "name": "Dumzbthar",
+        "lines": 89
+       },
+       {
+        "name": "Vardnknd",
+        "lines": 29
+       },
+       {
+        "name": "Whiterun",
+        "lines": 27
+       },
+       {
+        "name": "Riften",
+        "lines": 14
+       },
+       {
+        "name": "Myrwatch",
+        "lines": 12
+       },
+       {
+        "name": "Windhelm",
+        "lines": 11
+       },
+       {
+        "name": "Wintersand Manor",
+        "lines": 11
+       },
+       {
+        "name": "The Rift",
+        "lines": 9
+       },
+       {
+        "name": "Throat of the World",
+        "lines": 8
+       },
+       {
+        "name": "Winterhold",
+        "lines": 8
+       },
+       {
+        "name": "Summer",
+        "lines": 8
+       }
+      ]
+     }
     },
     {
      "id": "remiel",
@@ -757,7 +4071,706 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 5487,
+      "banter": [
+       {
+        "name": "Gore",
+        "scenes": 32
+       },
+       {
+        "name": "Auri",
+        "scenes": 26
+       },
+       {
+        "name": "Aela the Huntress",
+        "scenes": 13
+       },
+       {
+        "name": "Teldryn Sero",
+        "scenes": 9
+       },
+       {
+        "name": "Serana",
+        "scenes": 9
+       },
+       {
+        "name": "J'zargo",
+        "scenes": 7
+       },
+       {
+        "name": "Meeko",
+        "scenes": 2
+       }
+      ],
+      "remarks": [
+       {
+        "name": "Mjoll the Lioness",
+        "lines": 5,
+        "dir": "about"
+       },
+       {
+        "name": "Aela the Huntress",
+        "lines": 5,
+        "dir": "about"
+       }
+      ],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 57,
+        "quests": [
+         {
+          "name": "Elder Knowledge",
+          "n": 14
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 8
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 6
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 5
+         },
+         {
+          "name": "The Fallen",
+          "n": 5
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 3
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 3
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 3
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 3
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 2
+         },
+         {
+          "name": "Season Unending",
+          "n": 2
+         },
+         {
+          "name": "Before the Storm",
+          "n": 1
+         },
+         {
+          "name": "Dragon Rising",
+          "n": 1
+         },
+         {
+          "name": "Unbound",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 66,
+        "quests": [
+         {
+          "name": "Lost to the Ages",
+          "n": 25
+         },
+         {
+          "name": "The Bloodstone Chalice",
+          "n": 5
+         },
+         {
+          "name": "Touching the Sky",
+          "n": 5
+         },
+         {
+          "name": "Prophet",
+          "n": 5
+         },
+         {
+          "name": "Prophet",
+          "n": 4
+         },
+         {
+          "name": "Chasing Echoes",
+          "n": 4
+         },
+         {
+          "name": "Beyond Death",
+          "n": 4
+         },
+         {
+          "name": "Unseen Visions",
+          "n": 3
+         },
+         {
+          "name": "A New Order",
+          "n": 3
+         },
+         {
+          "name": "Awakening",
+          "n": 2
+         },
+         {
+          "name": "Seeking Disclosure",
+          "n": 2
+         },
+         {
+          "name": "Scroll Scouting",
+          "n": 1
+         },
+         {
+          "name": "Dawnguard",
+          "n": 1
+         },
+         {
+          "name": "Bloodline",
+          "n": 1
+         },
+         {
+          "name": "Kindred Judgment",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 45,
+        "quests": [
+         {
+          "name": "The Kagrumez Gauntlet",
+          "n": 9
+         },
+         {
+          "name": "The Chief of Thirsk Hall",
+          "n": 7
+         },
+         {
+          "name": "The Path of Knowledge",
+          "n": 6
+         },
+         {
+          "name": "Retaking Thirsk",
+          "n": 5
+         },
+         {
+          "name": "The Fate of the Skaal",
+          "n": 5
+         },
+         {
+          "name": "The Temple of Miraak",
+          "n": 4
+         },
+         {
+          "name": "Dragonborn",
+          "n": 3
+         },
+         {
+          "name": "The Gardener of Men",
+          "n": 2
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 2
+         },
+         {
+          "name": "Cleansing the Stones",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 27,
+        "quests": [
+         {
+          "name": "Glory of the Dead",
+          "n": 6
+         },
+         {
+          "name": "Take Up Arms",
+          "n": 5
+         },
+         {
+          "name": "The Silver Hand",
+          "n": 5
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 5
+         },
+         {
+          "name": "Proving Honor",
+          "n": 3
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 73,
+        "quests": [
+         {
+          "name": "Good Intentions",
+          "n": 10
+         },
+         {
+          "name": "Arniel's Endeavor",
+          "n": 10
+         },
+         {
+          "name": "Containment",
+          "n": 8
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 7
+         },
+         {
+          "name": "Hitting the Books",
+          "n": 7
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 7
+         },
+         {
+          "name": "Onmund's Request",
+          "n": 6
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 5
+         },
+         {
+          "name": "Arniel's Endeavor",
+          "n": 4
+         },
+         {
+          "name": "First Lessons",
+          "n": 2
+         },
+         {
+          "name": "J'zargo's Experiment",
+          "n": 2
+         },
+         {
+          "name": "Brelyna's Practice",
+          "n": 2
+         },
+         {
+          "name": "Arniel's Endeavor",
+          "n": 2
+         },
+         {
+          "name": "Arniel's Endeavor",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 49,
+        "quests": [
+         {
+          "name": "A Chance Arrangement",
+          "n": 8
+         },
+         {
+          "name": "Hard Answers",
+          "n": 7
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 6
+         },
+         {
+          "name": "Taking Care of Business",
+          "n": 5
+         },
+         {
+          "name": "Darkness Returns",
+          "n": 5
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 4
+         },
+         {
+          "name": "Blindsighted",
+          "n": 4
+         },
+         {
+          "name": "The Pursuit",
+          "n": 3
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 2
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 2
+         },
+         {
+          "name": "Trinity Restored",
+          "n": 2
+         },
+         {
+          "name": "Under New Management",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 64,
+        "quests": [
+         {
+          "name": "To Kill an Empire",
+          "n": 8
+         },
+         {
+          "name": "Hail Sithis!",
+          "n": 8
+         },
+         {
+          "name": "Mourning Never Comes",
+          "n": 7
+         },
+         {
+          "name": "The Silence Has Been Broken",
+          "n": 6
+         },
+         {
+          "name": "With Friends Like These...",
+          "n": 5
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 4
+         },
+         {
+          "name": "The Cure for Madness",
+          "n": 4
+         },
+         {
+          "name": "Delayed Burial",
+          "n": 3
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 3
+         },
+         {
+          "name": "Death Incarnate",
+          "n": 3
+         },
+         {
+          "name": "Whispers in the Dark",
+          "n": 2
+         },
+         {
+          "name": "Bound Until Death",
+          "n": 2
+         },
+         {
+          "name": "Breaching Security",
+          "n": 2
+         },
+         {
+          "name": "Sanctuary",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Beitild",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Narfi",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Hern",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Lurbuk",
+          "n": 1
+         },
+         {
+          "name": "Contract: Kill Ennodius Papius",
+          "n": 1
+         },
+         {
+          "name": "The Dark Brotherhood Forever",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 87,
+        "quests": [
+         {
+          "name": "A Night To Remember",
+          "n": 32
+         },
+         {
+          "name": "The House of Horrors",
+          "n": 15
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 11
+         },
+         {
+          "name": "Ill Met By Moonlight",
+          "n": 7
+         },
+         {
+          "name": "The Black Star",
+          "n": 6
+         },
+         {
+          "name": "Boethiah's Calling",
+          "n": 5
+         },
+         {
+          "name": "Investigate the Hall of the Dead",
+          "n": 5
+         },
+         {
+          "name": "A Daedra's Best Friend",
+          "n": 4
+         },
+         {
+          "name": "Discerning the Transmundane",
+          "n": 1
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 159,
+        "quests": [
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 25
+         },
+         {
+          "name": "The Book of Love",
+          "n": 14
+         },
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 14
+         },
+         {
+          "name": "Unfathomable Depths",
+          "n": 10
+         },
+         {
+          "name": "Laid to Rest",
+          "n": 10
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 10
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 9
+         },
+         {
+          "name": "The Lost Expedition",
+          "n": 7
+         },
+         {
+          "name": "Nimhe, the Poisoned One",
+          "n": 5
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 5
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 4
+         },
+         {
+          "name": "Wedding Ceremony Scene",
+          "n": 4
+         },
+         {
+          "name": "The Bonds of Matrimony",
+          "n": 4
+         },
+         {
+          "name": "No News is Good News",
+          "n": 3
+         },
+         {
+          "name": "The Straw that Broke",
+          "n": 3
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 3
+         },
+         {
+          "name": "Finn's Lute",
+          "n": 3
+         },
+         {
+          "name": "That Was Always There",
+          "n": 2
+         },
+         {
+          "name": "Lifting the Shroud",
+          "n": 2
+         },
+         {
+          "name": "Grimsever's Return",
+          "n": 2
+         },
+         {
+          "name": "Hunt and Gather",
+          "n": 2
+         },
+         {
+          "name": "Blood on the Ice",
+          "n": 2
+         },
+         {
+          "name": "Dungeon Delving (Jarl - Hagravens)",
+          "n": 2
+         },
+         {
+          "name": "Pantea's Flute",
+          "n": 2
+         },
+         {
+          "name": "Where You Hang Your Enemy's Head...",
+          "n": 1
+         },
+         {
+          "name": "Dark Ancestor",
+          "n": 1
+         },
+         {
+          "name": "Fit for a Jarl",
+          "n": 1
+         },
+         {
+          "name": "The Ghost of Old Hroldan",
+          "n": 1
+         },
+         {
+          "name": "Buy Dwarven artifact",
+          "n": 1
+         },
+         {
+          "name": "Spread the Love",
+          "n": 1
+         },
+         {
+          "name": "Bothela's Discreet Delivery",
+          "n": 1
+         },
+         {
+          "name": "Skilled Apprenticeship",
+          "n": 1
+         },
+         {
+          "name": "Delivery to Calcelmo",
+          "n": 1
+         },
+         {
+          "name": "Search and Seizure",
+          "n": 1
+         },
+         {
+          "name": "Thane of the Reach",
+          "n": 1
+         },
+         {
+          "name": "Rjorn's Drum",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Markarth",
+        "lines": 57
+       },
+       {
+        "name": "Winterhold College",
+        "lines": 39
+       },
+       {
+        "name": "Arkngchal",
+        "lines": 29
+       },
+       {
+        "name": "Riften",
+        "lines": 24
+       },
+       {
+        "name": "Windhelm",
+        "lines": 23
+       },
+       {
+        "name": "Solitude",
+        "lines": 20
+       },
+       {
+        "name": "Solstheim",
+        "lines": 20
+       },
+       {
+        "name": "Morthal",
+        "lines": 14
+       },
+       {
+        "name": "Blackreach",
+        "lines": 12
+       },
+       {
+        "name": "Avanchnzel",
+        "lines": 11
+       },
+       {
+        "name": "Winterhold",
+        "lines": 10
+       },
+       {
+        "name": "Whiterun",
+        "lines": 10
+       }
+      ]
+     }
     },
     {
      "id": "gore",
@@ -871,7 +4884,509 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 4019,
+      "banter": [
+       {
+        "name": "Remiel",
+        "scenes": 32
+       },
+       {
+        "name": "Auri",
+        "scenes": 5
+       },
+       {
+        "name": "Taliesin",
+        "scenes": 4
+       },
+       {
+        "name": "Meeko",
+        "scenes": 1
+       }
+      ],
+      "remarks": [],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 70,
+        "quests": [
+         {
+          "name": "The Way of the Voice",
+          "n": 9
+         },
+         {
+          "name": "Unbound",
+          "n": 8
+         },
+         {
+          "name": "Before the Storm",
+          "n": 8
+         },
+         {
+          "name": "Bleak Falls Barrow",
+          "n": 7
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 6
+         },
+         {
+          "name": "Dragon Rising",
+          "n": 6
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 4
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 4
+         },
+         {
+          "name": "The Fallen",
+          "n": 4
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 3
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 2
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 2
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 2
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 1
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 1
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 1
+         },
+         {
+          "name": "Paarthurnax",
+          "n": 1
+         },
+         {
+          "name": "Season Unending",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dawnguard",
+        "n": 11,
+        "quests": [
+         {
+          "name": "Bloodline",
+          "n": 5
+         },
+         {
+          "name": "Awakening",
+          "n": 3
+         },
+         {
+          "name": "Dawnguard",
+          "n": 1
+         },
+         {
+          "name": "The Bloodstone Chalice",
+          "n": 1
+         },
+         {
+          "name": "A New Order",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dragonborn",
+        "n": 14,
+        "quests": [
+         {
+          "name": "Dragonborn",
+          "n": 5
+         },
+         {
+          "name": "The Fate of the Skaal",
+          "n": 3
+         },
+         {
+          "name": "The Path of Knowledge",
+          "n": 3
+         },
+         {
+          "name": "March of the Dead",
+          "n": 1
+         },
+         {
+          "name": "The Gardener of Men",
+          "n": 1
+         },
+         {
+          "name": "At the Summit of Apocrypha",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 25,
+        "quests": [
+         {
+          "name": "The Silver Hand",
+          "n": 11
+         },
+         {
+          "name": "Take Up Arms",
+          "n": 5
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 4
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 2
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 2
+         },
+         {
+          "name": "Proving Honor",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 10,
+        "quests": [
+         {
+          "name": "The Eye of Magnus",
+          "n": 3
+         },
+         {
+          "name": "First Lessons",
+          "n": 2
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 1
+         },
+         {
+          "name": "Hitting the Books",
+          "n": 1
+         },
+         {
+          "name": "Good Intentions",
+          "n": 1
+         },
+         {
+          "name": "Containment",
+          "n": 1
+         },
+         {
+          "name": "The Staff of Magnus",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Thieves Guild",
+        "n": 43,
+        "quests": [
+         {
+          "name": "Darkness Returns",
+          "n": 8
+         },
+         {
+          "name": "Speaking With Silence",
+          "n": 7
+         },
+         {
+          "name": "Taking Care of Business",
+          "n": 5
+         },
+         {
+          "name": "Dampened Spirits",
+          "n": 4
+         },
+         {
+          "name": "The Pursuit",
+          "n": 4
+         },
+         {
+          "name": "Loud and Clear",
+          "n": 3
+         },
+         {
+          "name": "Blindsighted",
+          "n": 3
+         },
+         {
+          "name": "A Chance Arrangement",
+          "n": 2
+         },
+         {
+          "name": "Scoundrel's Folly",
+          "n": 2
+         },
+         {
+          "name": "Hard Answers",
+          "n": 2
+         },
+         {
+          "name": "Trinity Restored",
+          "n": 2
+         },
+         {
+          "name": "Darkness Returns Post Quest",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 32,
+        "quests": [
+         {
+          "name": "Mourning Never Comes",
+          "n": 10
+         },
+         {
+          "name": "Destroy the Dark Brotherhood!",
+          "n": 5
+         },
+         {
+          "name": "With Friends Like These...",
+          "n": 3
+         },
+         {
+          "name": "Whispers in the Dark",
+          "n": 3
+         },
+         {
+          "name": "Bound Until Death",
+          "n": 2
+         },
+         {
+          "name": "Sanctuary",
+          "n": 1
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         },
+         {
+          "name": "The Silence Has Been Broken",
+          "n": 1
+         },
+         {
+          "name": "Breaching Security",
+          "n": 1
+         },
+         {
+          "name": "The Cure for Madness",
+          "n": 1
+         },
+         {
+          "name": "To Kill an Empire",
+          "n": 1
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 1
+         },
+         {
+          "name": "Death Incarnate",
+          "n": 1
+         },
+         {
+          "name": "Hail Sithis!",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Daedric quests",
+        "n": 49,
+        "quests": [
+         {
+          "name": "Ill Met By Moonlight",
+          "n": 15
+         },
+         {
+          "name": "Boethiah's Calling",
+          "n": 7
+         },
+         {
+          "name": "Discerning the Transmundane",
+          "n": 6
+         },
+         {
+          "name": "The Black Star",
+          "n": 5
+         },
+         {
+          "name": "The Cursed Tribe",
+          "n": 4
+         },
+         {
+          "name": "A Daedra's Best Friend",
+          "n": 2
+         },
+         {
+          "name": "A Night To Remember",
+          "n": 2
+         },
+         {
+          "name": "The Break of Dawn",
+          "n": 2
+         },
+         {
+          "name": "The Only Cure",
+          "n": 1
+         },
+         {
+          "name": "The Taste of Death",
+          "n": 1
+         },
+         {
+          "name": "The Mind of Madness",
+          "n": 1
+         },
+         {
+          "name": "The Whispering Door",
+          "n": 1
+         },
+         {
+          "name": "Waking Nightmare",
+          "n": 1
+         },
+         {
+          "name": "The House of Horrors",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 43,
+        "quests": [
+         {
+          "name": "The Forsworn Conspiracy",
+          "n": 9
+         },
+         {
+          "name": "Missing In Action",
+          "n": 9
+         },
+         {
+          "name": "No One Escapes Cidhna Mine",
+          "n": 7
+         },
+         {
+          "name": "Evil in Waiting",
+          "n": 5
+         },
+         {
+          "name": "In My Time Of Need",
+          "n": 4
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 4
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 3
+         },
+         {
+          "name": "Lights Out!",
+          "n": 1
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Other mods",
+        "n": 1,
+        "quests": [
+         {
+          "name": "The Isle of Madness",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Falkreath",
+        "lines": 15
+       },
+       {
+        "name": "The Rift",
+        "lines": 11
+       },
+       {
+        "name": "Whiterun",
+        "lines": 11
+       },
+       {
+        "name": "The Pale",
+        "lines": 9
+       },
+       {
+        "name": "Winterhold",
+        "lines": 8
+       },
+       {
+        "name": "Hjaalmarch",
+        "lines": 8
+       },
+       {
+        "name": "Eastmarch",
+        "lines": 8
+       },
+       {
+        "name": "Haafingar",
+        "lines": 8
+       },
+       {
+        "name": "Sons of Skyrim Military Camp",
+        "lines": 7
+       },
+       {
+        "name": "The Reach",
+        "lines": 7
+       },
+       {
+        "name": "Karthwasten",
+        "lines": 5
+       },
+       {
+        "name": "Riften",
+        "lines": 5
+       }
+      ]
+     }
     },
     {
      "id": "othriel",
@@ -971,7 +5486,14 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 294,
+      "banter": [],
+      "remarks": [],
+      "quests": [],
+      "places": []
+     }
     },
     {
      "id": "taliesin",
@@ -1059,7 +5581,275 @@
         "Has scenes with Lydia and Cicero"
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 1997,
+      "banter": [
+       {
+        "name": "Gore",
+        "scenes": 4
+       },
+       {
+        "name": "Lydia",
+        "scenes": 1
+       }
+      ],
+      "remarks": [],
+      "quests": [
+       {
+        "line": "Main quest",
+        "n": 100,
+        "quests": [
+         {
+          "name": "Dragon Rising",
+          "n": 22
+         },
+         {
+          "name": "The Way of the Voice",
+          "n": 18
+         },
+         {
+          "name": "Elder Knowledge",
+          "n": 12
+         },
+         {
+          "name": "Diplomatic Immunity",
+          "n": 11
+         },
+         {
+          "name": "The Throat of the World",
+          "n": 7
+         },
+         {
+          "name": "The Horn of Jurgen Windcaller",
+          "n": 7
+         },
+         {
+          "name": "The Fallen",
+          "n": 6
+         },
+         {
+          "name": "A Blade in the Dark",
+          "n": 5
+         },
+         {
+          "name": "Alduin's Bane",
+          "n": 4
+         },
+         {
+          "name": "Alduin's Wall",
+          "n": 3
+         },
+         {
+          "name": "The World-Eater's Eyrie",
+          "n": 2
+         },
+         {
+          "name": "A Cornered Rat",
+          "n": 1
+         },
+         {
+          "name": "Season Unending",
+          "n": 1
+         },
+         {
+          "name": "Dragonslayer",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Companions",
+        "n": 63,
+        "quests": [
+         {
+          "name": "The Silver Hand",
+          "n": 23
+         },
+         {
+          "name": "Glory of the Dead",
+          "n": 10
+         },
+         {
+          "name": "Blood's Honor",
+          "n": 8
+         },
+         {
+          "name": "Proving Honor",
+          "n": 7
+         },
+         {
+          "name": "Take Up Arms",
+          "n": 7
+         },
+         {
+          "name": "Purity of Revenge",
+          "n": 3
+         },
+         {
+          "name": "Animal Extermination",
+          "n": 2
+         },
+         {
+          "name": "Stealing Plans",
+          "n": 2
+         },
+         {
+          "name": "Retrieval",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "College of Winterhold",
+        "n": 26,
+        "quests": [
+         {
+          "name": "First Lessons",
+          "n": 11
+         },
+         {
+          "name": "The Eye of Magnus",
+          "n": 10
+         },
+         {
+          "name": "Under Saarthal",
+          "n": 5
+         }
+        ]
+       },
+       {
+        "line": "Dark Brotherhood",
+        "n": 6,
+        "quests": [
+         {
+          "name": "Delayed Burial",
+          "n": 4
+         },
+         {
+          "name": "Recipe for Disaster",
+          "n": 1
+         },
+         {
+          "name": "Innocence Lost",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "line": "Side quests",
+        "n": 56,
+        "quests": [
+         {
+          "name": "Tending the Flames",
+          "n": 30
+         },
+         {
+          "name": "The Blessings of Nature",
+          "n": 6
+         },
+         {
+          "name": "Revealing the Unseen",
+          "n": 4
+         },
+         {
+          "name": "Solitude Dialogue",
+          "n": 3
+         },
+         {
+          "name": "Search and Seizure",
+          "n": 2
+         },
+         {
+          "name": "Smooth Jazbay",
+          "n": 2
+         },
+         {
+          "name": "The Golden Claw",
+          "n": 2
+         },
+         {
+          "name": "Elisif's Tribute",
+          "n": 1
+         },
+         {
+          "name": "MS01IntroWorldScene",
+          "n": 1
+         },
+         {
+          "name": "A Return To Your Roots",
+          "n": 1
+         },
+         {
+          "name": "Tending the Flames",
+          "n": 1
+         },
+         {
+          "name": "Finn's Lute",
+          "n": 1
+         },
+         {
+          "name": "Pantea's Flute",
+          "n": 1
+         },
+         {
+          "name": "Rjorn's Drum",
+          "n": 1
+         }
+        ]
+       }
+      ],
+      "places": [
+       {
+        "name": "Whiterun",
+        "lines": 19
+       },
+       {
+        "name": "Riften",
+        "lines": 16
+       },
+       {
+        "name": "Windhelm",
+        "lines": 15
+       },
+       {
+        "name": "Solitude",
+        "lines": 13
+       },
+       {
+        "name": "High Hrothgar",
+        "lines": 12
+       },
+       {
+        "name": "Markarth",
+        "lines": 8
+       },
+       {
+        "name": "Winterhold",
+        "lines": 7
+       },
+       {
+        "name": "Falkreath",
+        "lines": 6
+       },
+       {
+        "name": "Jorrvaskr",
+        "lines": 6
+       },
+       {
+        "name": "Bloated Man's Grotto",
+        "lines": 5
+       },
+       {
+        "name": "Temple of Dibella",
+        "lines": 5
+       },
+       {
+        "name": "Morthal",
+        "lines": 4
+       }
+      ]
+     }
     },
     {
      "id": "the-welkynar-knight",
@@ -1153,7 +5943,14 @@
         }
        ]
       }
-     ]
+     ],
+     "dialogue": {
+      "lines": 150,
+      "banter": [],
+      "remarks": [],
+      "quests": [],
+      "places": []
+     }
     }
    ]
   }

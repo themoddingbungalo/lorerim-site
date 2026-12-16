@@ -17,9 +17,12 @@ node tools/query/find.mjs --all <pattern>                    # include non-playa
 node tools/query/unique-armor.mjs [--json <out>] [--clothing] [--jewelry]   # every unique armor, as sets + singles
 node tools/query/winner.mjs <data path> [...] [--copy <dir>] # which mod/BSA a file comes from; copy it out
 node tools/query/npc.mjs <EDID or name> [--places]           # an NPC: race, outfit, weapons/ammo carried, FaceGen head; --places: the cells they're placed in
+node tools/query/dialogue.mjs [--dry-run] [--verbose]       # the Expanded Followers' dialogue: lines, banter, remarks, quests and places they comment on; writes `dialogue` into expanded-followers.json
 ```
 
 In Git Bash, prefix commands whose arguments start with `/` with `MSYS_NO_PATHCONV=1`. Data paths are relative to `Data`, e.g. `meshes/armor/ebony/m/cuirass_1.nif`.
+
+`dialogue.mjs` reads dialogue (DIAL/INFO), quests (QUST, with their aliases) and scenes (SCEN) from the followers' plugins with its own reader, which keeps each INFO's topic (the group it sits in), and reads the string tables (`strings/<plugin>_english.strings` / `.ilstrings`, through the armor tools' `Vfs`) for localized plugins, so vanilla quest and NPC names and Othriel's lines resolve. In a SCEN, PNAM inside an action is a package; the scene's quest is the last PNAM. A follower to add goes in its `FOLLOWERS` (NPC identities, and the plugins that are their mod).
 
 For something they don't cover, write a short script on `tools/query/lib.mjs` (`install`, `records(inst, types)`, `name`, `keywords`, `slots`, `armorType`, `ref`) rather than reading plugins by hand. It sits on the importer's reader (`tools/import/lib/raw-records.mjs`): records come back as `{ type, edid, identity, plugin, flags, subs }`, and the last plugin to touch a record wins, as in the game.
 
