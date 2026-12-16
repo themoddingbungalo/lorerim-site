@@ -4,9 +4,8 @@
   {
    "id": "dlc",
    "title": "Dawnguard and Dragonborn",
-   "profile": true,
-   "tocItems": true,
-   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These sections list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on), who are under Factions.",
+   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These sections list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on), who are under Factions. Serana has a full profile in [Expanded Followers](/guides/world/expanded-followers/#serana).",
+   "align": 2,
    "items": [
     {
      "id": "serana",
@@ -25,6 +24,10 @@
          "t": "Vampire mage"
         },
         {
+         "k": "Level",
+         "t": "Level 50"
+        },
+        {
          "k": "From",
          "t": "Dawnguard"
         },
@@ -40,80 +43,11 @@
       },
       {
        "c": "text",
-       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
+       "t": "A vampire of the old blood, woken in Dimhollow Crypt. The Serana Dialogue Expansion gives her over 1,500 new lines in her original voice, a quest and a romance. [Full profile](/guides/world/expanded-followers/#serana)"
       },
       {
        "c": "where",
        "t": "Dimhollow Crypt."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "50"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "An Ebony Tanto"
-        },
-        {
-         "k": "Spells",
-         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
-        },
-        {
-         "k": "Best skills",
-         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
-        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
-        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
-        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
-        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "From Arena to Oblivion",
-         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
-        },
-        {
-         "name": "Romance: The Bleeding Flower",
-         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
-        },
-        {
-         "name": "Romance: Solitude in Company",
-         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
-        },
-        {
-         "name": "Romance: At the Tempo of our Heartbeats",
-         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
-        },
-        {
-         "name": "Romance: Mirrors of Youth",
-         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
-        },
-        {
-         "name": "Romance: Ambivalence",
-         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
-        }
-       ]
       }
      ]
     },
@@ -134,6 +68,10 @@
          "t": "Warrior shaman"
         },
         {
+         "k": "Level",
+         "t": "Level 32"
+        },
+        {
          "k": "From",
          "t": "Dragonborn"
         }
@@ -141,45 +79,11 @@
       },
       {
        "c": "text",
-       "t": "Storn Crag-Strider’s daughter: a Skaal warrior who fights with two named war axes, Regnving and Snaerving, enchanted by the All-Maker with the storm and the winter (from Royal Armory - New Artifacts), and heals with Restoration. She follows you through the Dragonborn story, and after it if you ask. LoreRim gives her a new look, but no dialogue expansion: she has a few lines with Serana."
+       "t": "A Skaal warrior shaman with two named war axes, who follows you through the Dragonborn story. A new look, but no dialogue expansion."
       },
       {
        "c": "where",
        "t": "Solstheim: the Shaman’s Hut in the Skaal Village."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "32"
-        },
-        {
-         "k": "Armor",
-         "t": "Heavy"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Regnving and Snaerving, dual-wielded, and a Nordic Heavy Bow with Quicksilver arrows"
-        },
-        {
-         "k": "Spells",
-         "t": "Heal Other, Fast Healing, Close Wounds, Stoneflesh and Ebonyflesh"
-        },
-        {
-         "k": "Best skills",
-         "t": "One-Handed and Alteration, then Heavy Armor, Restoration and Archery"
-        }
-       ]
       }
      ]
     }
@@ -655,7 +559,7 @@
       },
       {
        "c": "text",
-       "t": "A Dunmer with an elven sword and dagger."
+       "t": "A Dunmer with an elven sword and dagger. [Full profile](/guides/world/expanded-followers/#jenassa)"
       },
       {
        "c": "traits",
@@ -2029,9 +1933,8 @@
   {
    "id": "modded",
    "title": "Modded Followers",
-   "untitled": true,
-   "profile": true,
-   "tocItems": true,
+   "blurb": "Custom followers with their own voices, stories and quests. Each has a full profile, with their stats, gear and a walkthrough of their quests, in [Expanded Followers](/guides/world/expanded-followers/).",
+   "align": 2,
    "items": [
     {
      "id": "katana",
@@ -2050,8 +1953,8 @@
          "t": "Bounty hunter"
         },
         {
-         "k": "Voice",
-         "t": "Human-voiced"
+         "k": "Level",
+         "t": "Level 50"
         },
         {
          "k": "Quests",
@@ -2061,85 +1964,11 @@
       },
       {
        "c": "text",
-       "t": "A rogue shrouded in mystery: quick with a blade, at home in the shadows and handy with a bow. She carries a shade, an otherworldly being bound to her, and her quests are about where it came from."
-      },
-      {
-       "c": "text",
-       "t": "**Katana's Company.** *Katana - Journey in the Shadows* adds three human-voiced companions, with 8k+ lines of dialogue and dynamic combat. They join you one after another through Katana's quests, which unlock new features as you go. All three ride their own horses when you ride, cook for you, react to what you do (stealing, murder, shouts, buying a house) and comment on Skyrim's own quests. They have an affinity system, which you can turn off in dialogue. If you'd rather have all three straight away, their dialogue has options to skip the quests and unlock most features."
+       "t": "A bounty hunter bound to a shade, and the first of three human-voiced companions whose story quests unlock the others. [Full profile](/guides/world/expanded-followers/#katana)"
       },
       {
        "c": "where",
        "t": "The Winking Skeever in Solitude. Katana's upstairs, probably eating."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "50"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Koroshi (a silver sword), Katana's Bow (an enchanted ebony bow) and steel arrows"
-        },
-        {
-         "k": "Best skills",
-         "t": "One-Handed, Two-Handed and Sneak, then Block, Light Armor, Lockpicking and Pickpocket"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Picks locks for you",
-        "Takes on bounty hunts (Katana's Bounty Hunts)"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "1. Meeting Katana",
-         "t": "Recruit her at the Winking Skeever."
-        },
-        {
-         "name": "2. Chasing the Current",
-         "t": "After a while, Katana asks for your help. A trail of bounties takes you around Skyrim's inns, with Megara passing on each lead, until you face the thief behind it all: River. **Megara joins you at the end.**"
-        },
-        {
-         "name": "3. The Ravens' Lament",
-         "t": "River isn't done. Talk to Katana about going to the Bee and Barb in Riften. The hunt leads through Vilemyr Inn and Fallowstone Cave. **It ends with you rescuing Shale, who joins you.**"
-        },
-        {
-         "name": "4. Serenata",
-         "t": "With Katana and Shale along, talk to Megara in a city during the day. Katana and Megara have a big day to plan."
-        },
-        {
-         "name": "5. Honey Nuts and the Chin of Fate",
-         "t": "After Serenata, a light-hearted trip with Katana and Megara to Solitude, Honningbrew Meadery, Riften and Riverwood."
-        },
-        {
-         "name": "Side quest: The Khat's Eye",
-         "t": "With Katana and Megara: a few nights at Moorside Inn in Morthal, a lost pair of spectacles near Movarth's Lair, and some Thalmor spies."
-        },
-        {
-         "name": "Side quest: Sugar and Spice",
-         "t": "With Katana: a trip to Kilerth's Rest, then to the coast by Katla's Farm."
-        }
-       ]
       }
      ]
     },
@@ -2160,8 +1989,8 @@
          "t": "Healer"
         },
         {
-         "k": "Voice",
-         "t": "Human-voiced"
+         "k": "Level",
+         "t": "Level 40"
         },
         {
          "k": "Quests",
@@ -2171,62 +2000,11 @@
       },
       {
        "c": "text",
-       "t": "The healer of Katana's company: a Nord with a radiant spirit, who fights with the Staff of Adrana."
+       "t": "The healer of Katana's company, fighting with the Staff of Adrana. She joins at the end of Katana's first quest. [Full profile](/guides/world/expanded-followers/#megara)"
       },
       {
        "c": "where",
-       "t": "The Drunken Huntsman in Whiterun, but she's unlocked through Katana's first quest, Chasing the Current, and joins you at the end of it."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "40"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "The Staff of Adrana (an enchanted Dragon Priest staff) and a Steel Dagger of Draining"
-        },
-        {
-         "k": "Spells",
-         "t": "Healing, Fast Healing, Grand Healing, Close Wounds and Heal Other, wards up to Superior Ward, and Heal Undead"
-        },
-        {
-         "k": "Best skills",
-         "t": "Restoration (up to Master) and Alchemy, then Alteration, Illusion, Enchanting, Speech and One-Handed"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Heals you when you ask, and can stay out of the fight while she does",
-        "Buffs you with potions",
-        "Hands out bounties on bandit leaders, and pays you when they're dead (Megara's Radiant Quests)"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "Side quest: The Sweetest Carrot",
-         "t": "Megara has her eye on a very special carrot at Chillfurrow Farm, and she needs your help to steal it."
-        }
-       ]
+       "t": "Unlocked by Katana's first quest, Chasing the Current."
       }
      ]
     },
@@ -2247,8 +2025,8 @@
          "t": "Spellsword"
         },
         {
-         "k": "Voice",
-         "t": "Human-voiced"
+         "k": "Level",
+         "t": "Level 40"
         },
         {
          "k": "Quests",
@@ -2258,45 +2036,11 @@
       },
       {
        "c": "text",
-       "t": "The spellsword of Katana's company. He fights with his sword, Tsukikage, and lightning in his other hand."
+       "t": "The spellsword of Katana's company, with sword and lightning. He joins at the end of Katana's second quest. [Full profile](/guides/world/expanded-followers/#shale)"
       },
       {
        "c": "where",
-       "t": "He isn't in the world when you start. Shale is unlocked through Katana's second quest, The Ravens' Lament, and joins you at the end of it."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "40"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Tsukikage (an enchanted silver sword)"
-        },
-        {
-         "k": "Spells",
-         "t": "Lightning Bolt and Greater Ward. His perks make the most of shock magic."
-        },
-        {
-         "k": "Best skills",
-         "t": "One-Handed and Block, then Light Armor, Destruction, Alteration, Sneak and Speech"
-        }
-       ]
+       "t": "Unlocked by Katana's second quest, The Ravens' Lament."
       }
      ]
     },
@@ -2317,6 +2061,10 @@
          "t": "Archer"
         },
         {
+         "k": "Level",
+         "t": "Levels with you, 20–81"
+        },
+        {
          "k": "Quests",
          "t": "Personal quest"
         },
@@ -2328,68 +2076,11 @@
       },
       {
        "c": "text",
-       "t": "A Bosmer archer with over 1,000 lines of dialogue, featuring interactions, scenes and banter with other followers. She has an approval system, and opens up about herself and her past as you build your relationship."
+       "t": "A Bosmer archer with over 1,000 lines, an approval system, a personal quest and a romance. [Full profile](/guides/world/expanded-followers/#auri)"
       },
       {
        "c": "where",
        "t": "In Falkreath Hold. Look for Auri's Pod on your map."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 20–81"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Auri's Bow with bone arrows, and two iron daggers"
-        },
-        {
-         "k": "Best skills",
-         "t": "Archery and Light Armor, then Sneak, One-Handed, Block and Lockpicking"
-        },
-        {
-         "k": "Birthsign",
-         "t": "The Lover"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Rides her own mount, Thistlefoot",
-        "Sings as you travel (you can ask her to stop)",
-        "Reacts to the music you play",
-        "Has banter with Inigo, Aela, Brelyna, Jenassa and Mjoll",
-        "Has extra dialogue for Wintersun (if you follow a deity) and for the VIGILANT quests"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "Song of the Green",
-         "t": "Auri is homesick. Cheer her up by taking her to the most beautiful places in Skyrim: Moss Mother Cavern, Eldergleam Sanctuary, Ancestor Glade, Bloated Man's Grotto and Shadowgreen Cavern. She opens up about why she came to Skyrim."
-        },
-        {
-         "name": "Romance",
-         "t": "Auri can be romanced, and the romance takes you both to Evergreen Grove."
-        }
-       ]
       }
      ]
     },
@@ -2410,8 +2101,8 @@
          "t": "Archer"
         },
         {
-         "k": "Voice",
-         "t": "Fully voiced"
+         "k": "Level",
+         "t": "Levels with you, 1–60"
         },
         {
          "k": "Quests",
@@ -2421,65 +2112,11 @@
       },
       {
        "c": "text",
-       "t": "A Khajiit and a fan favourite, with over a million unique downloads and more than 6,000 voiced lines. He excels in archery and sneak, which makes him a good companion for any class. Inigo is known for his extensive dialogue, his interactions with other followers, and his commentary on your choices and achievements."
+       "t": "A Khajiit archer and fan favourite, with more than 6,000 voiced lines and something to say about everything. [Full profile](/guides/world/expanded-followers/#inigo)"
       },
       {
        "c": "where",
        "t": "Riften Jail, in the first cell on your left."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 1–60"
-        },
-        {
-         "k": "Armor",
-         "t": "Any"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Inigo’s Ebony Bow, with Ebony arrows"
-        },
-        {
-         "k": "Armor",
-         "t": "None of his own: he wears what you give him (pictured in Leather Scout armor)"
-        },
-        {
-         "k": "Perks",
-         "t": "Ranger for archery; Sword & Spear Focus, Powerful Strike, Penetrating Strikes and Storm of Steel; Strong Grip, Defensive Stance and Elemental Protection for blocking; Stealth, Muffled Movement, Light Steps and Acrobatics; Dexterity; Cheap Tricks and Advanced Lockpicking"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Comments on the main quest and the Companions as you play them",
-        "Marks himself on your map, so you can always find him",
-        "Has scenes with Lydia, Kharjo, Mjoll, J’zargo, Erik, Derkeethus, Erandur and Jenassa",
-        "Has banter with Auri, Lucien, Aela, Brelyna, Illia and Jenassa",
-        "Orders himself a drink at inns, prays at temple shrines, and talks to children and beggars",
-        "Reacts to the music you play"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "Bad Vibrations",
-         "t": "Inigo suffers strange, painful visions. Follow them to Snowpoint Beacon and find the wooden posts he saw, which lead to the cabin of Langley. Gather six Snow Thrush eggs for him while he talks with Inigo. **Afterwards Langley can give you the Summon Inigo spell**, to call Inigo to your side."
-        }
-       ]
       }
      ]
     },
@@ -2500,8 +2137,8 @@
          "t": "Scholar"
         },
         {
-         "k": "Voice",
-         "t": "Fully voiced"
+         "k": "Level",
+         "t": "Level 10"
         },
         {
          "k": "Quests",
@@ -2511,65 +2148,11 @@
       },
       {
        "c": "text",
-       "t": "An Imperial scholar with over 5,000 lines of lore-friendly dialogue. He arrives in Skyrim a cowardly bookworm, and grows in strength and confidence by your side until he becomes a hero in his own right. He's curious about everything you find, and has plenty to say about it."
+       "t": "An Imperial scholar with over 5,000 lines, who grows from a cowardly bookworm into a hero at your side. [Full profile](/guides/world/expanded-followers/#lucien)"
       },
       {
        "c": "where",
        "t": "Dead Man's Drink in Falkreath."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "10"
-        },
-        {
-         "k": "Armor",
-         "t": "Clothes"
-        },
-        {
-         "k": "Essential",
-         "t": "Protected"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "An Imperial Sword, worn at his hip"
-        },
-        {
-         "k": "Perks",
-         "t": "None to start with. Train him and he can gain them: up to Expert in all five schools of magic (with Improved Wards, Improved Mage Armor, Domination and Sanctuary), Sword & Spear Focus and Weapon Mastery, light and heavy armor, blocking and archery. How he fights is up to you."
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Comments on the main quest as you play it, from Bleak Falls Barrow to Alduin, and on the College of Winterhold, the Companions, the Dark Brotherhood, the Bards College and Daedric quests",
-        "Asks to study what you find: the Dragonstone, Sky Haven Temple, an Elder Scroll",
-        "Asks you to train him, and grows into the fighter you train him to be",
-        "Leaves you if you tell him you'll kill Paarthurnax",
-        "Rides his own horse, Clive, once you've played Intruders",
-        "Has banter with Inigo, Auri, Aela and Brelyna"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "1. The Oblivion Engine",
-         "t": "Lucien gets a letter from his father, with the key to Dumzbthar, a Dwemer ruin on Solstheim. Inside, a Daedric intelligence seals you in and tries to kill you: turn the valves, reach its core, and hold it off while Lucien shuts it down. **Afterwards he sets up a laboratory there**, and travels with you again whenever you ask."
-        },
-        {
-         "name": "2. Intruders",
-         "t": "Lucien's resonant sphere warns that Dumzbthar is under attack. Back at his laboratory you find Dumzbthar reactivated, and Daedra pouring through an Oblivion Gate. **Defeat them and you meet Clive, a strange horse who travels with you from then on.**"
-        }
-       ]
       }
      ]
     },
@@ -2590,8 +2173,8 @@
          "t": "Dwemer scholar"
         },
         {
-         "k": "Voice",
-         "t": "Fully voiced"
+         "k": "Level",
+         "t": "Levels with you, 5–60"
         },
         {
          "k": "Quests",
@@ -2605,73 +2188,11 @@
       },
       {
        "c": "text",
-       "t": "Remi is a Breton suited to long playthroughs, with over 5,000 voiced lines. She has a strong interest in the Dwemer, a rich backstory and clear goals, and tinkers her way through Skyrim with a Dwemer spider at her side."
+       "t": "A Breton tinkerer with over 5,000 voiced lines, a Dwemer spider and a romance. [Full profile](/guides/world/expanded-followers/#remiel)"
       },
       {
        "c": "where",
        "t": "The Silver-Blood Inn in Markarth, where she’s looking to investigate a nearby Dwemer ruin."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 5–60"
-        },
-        {
-         "k": "Armor",
-         "t": "Clothes"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "A Dwarven Dagger"
-        },
-        {
-         "k": "Spells",
-         "t": "Fast Healing and Heal Other"
-        },
-        {
-         "k": "Best skills",
-         "t": "Lockpicking, Sneak, Pickpocket, Alchemy and Speech, then Restoration, One-Handed and Light Armor"
-        },
-        {
-         "k": "Perks",
-         "t": "Short Blade Focus, Flurry and Weapon Mastery; Stealth, Deft Strike and Anatomical Lore; Ranger, Power Shot, Quick Shot and Stunning Precision; Agility and Vexing Flanker; Sophisticated Lockpicking and Nimble Fingers"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Fixes up a Dwemer spider, Scrap, who fights beside her and grows stronger as you take her to more Dwemer ruins",
-        "Builds her own inventions: a tension wrench that makes lockpicking easier, an Aetherium lantern, a Dwemer crossbow, and a tuning fork that shuts down automatons",
-        "Cooks: Chaurus Pie at Candlehearth Hall, and Tamriel’s Tastiest Stew",
-        "Marks herself on your map, so you can always find her",
-        "Can be romanced, and married with an Amulet of Mara",
-        "Has banter with Gore, Auri, Serana, Teldryn, Aela and Mjoll"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "Arkngchal",
-         "t": "Remi tells you of her family’s fall from grace. Cheer her up with jewelry, dwarven oil for Scrap and a sweet roll, and she asks you to take her to Arkngchal, a Dwemer ruin near the border of High Rock. **Inside, pull the levers in the right order, power the ruin back up, and brew a lubricant for a stuck door from her unreadable notes.**"
-        },
-        {
-         "name": "Reunion of the Fallen",
-         "t": "An assassin attacks you, with a letter ordering Remi’s death. The trail leads to a ship in Solitude’s harbour, then to a smuggler in Riften: she was marked by her ex-fiancé, Morvic. Remi strikes back by framing him to the Order of the Hour, and **Morvic comes to Skyrim to hunt her down, all the way to Arkngchal.**"
-        }
-       ]
       }
      ]
     },
@@ -2692,8 +2213,8 @@
          "t": "Greatsword warrior"
         },
         {
-         "k": "Voice",
-         "t": "Fully voiced"
+         "k": "Level",
+         "t": "Levels with you, 1–60"
         },
         {
          "k": "Quests",
@@ -2707,85 +2228,11 @@
       },
       {
        "c": "text",
-       "t": "A lore-friendly Nord fighter on the run from the Thalmor, with over 3,800 voiced lines. He has things to say about the main quest, the factions and the DLC, and a story of his own that unfolds as you travel together."
+       "t": "A Nord greatsword fighter on the run from the Thalmor, with over 3,800 voiced lines and a story of his own. [Full profile](/guides/world/expanded-followers/#gore)"
       },
       {
        "c": "where",
-       "t": "Peak’s Shade Tower, outside Falkreath. Imperial patrols are searching the area, and you find him with his leg caught in a trap."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 1–60"
-        },
-        {
-         "k": "Armor",
-         "t": "Heavy"
-        },
-        {
-         "k": "Essential",
-         "t": "No"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Gore’s Greatsword"
-        },
-        {
-         "k": "Armor",
-         "t": "Gore’s Armor, Gauntlets and Boots; camp clothes when you make camp"
-        },
-        {
-         "k": "Spells",
-         "t": "Summon Count Fleet, his horse"
-        },
-        {
-         "k": "Best skills",
-         "t": "Two-Handed, Heavy Armor and Block, then Archery and One-Handed"
-        },
-        {
-         "k": "Perks",
-         "t": "Longweapon, Warhammer and Hafted Blade Focus, Great Weapon Mastery, Barbaric Might, Devastating Strike, Devastating Charge and Hyper Armor; Conditioning, Combat Training, Combat Meditation, Relentless Onslaught, Fortitude and Juggernaut; Improved and Experienced Blocking, Strong Grip, Elemental Protection, Powerful and Overpowering Bashes; Ranged Combat Training, Eagle Eye, Precise Aim and Piercing Shot; Weapon Mastery, Penetrating Strikes and Flurry; Light Steps"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Gets his own horse, Count Fleet, from the Whiterun Stables (“Count Fleet”), and can summon him",
-        "Has his armor remade by Taarie at Radiant Raiment in Solitude (“A New Coat”)",
-        "Takes you to the Drunken Huntsman to relax and talk (“The Drunken Hunted”), to a spot near Ivarstead (“Where We Stand”) and to a waterfall, where you’re ambushed (“Nest Left Empty”)",
-        "Investigates a suspicious house in Markarth for a Vigilant of Stendarr (“Fear and Loathing”)",
-        "Can be romanced: he takes you to Lake Illinalta and a shrine outside Helgen",
-        "Has banter with Auri and Remiel"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "Raven’s Flight and Wanted",
-         "t": "Free the Nord from the trap at Peak’s Shade Tower and get him back on his feet. The Thalmor hunting him catch up with you: talk to their envoy or defeat them, then take Gore to an inn, far from his pursuers, to find out more about him. **His name, in particular: he’s stand-offish about it.**"
-        },
-        {
-         "name": "Blood Ties",
-         "t": "Get to know Gore, then head to Dawnstar with him, where you find Pate, and then Pate’s family. **Talk to Gore before he does anything crazy, or intervene.**"
-        },
-        {
-         "name": "To Free a Raven and Come, the Crows",
-         "t": "Gore turns himself in to the guards. Wait a while, pay for his release and take him to the Windpeak Inn; later, head with him to an inn far from Dawnstar."
-        },
-        {
-         "name": "The Apple from the Tree",
-         "t": "Talk to Gore about everything that has happened. **He may leave you, and if you won’t let him go, it ends with you killing him.**"
-        }
-       ]
+       "t": "Peak’s Shade Tower, outside Falkreath."
       }
      ]
     },
@@ -2806,8 +2253,8 @@
          "t": "Snow Elf spellsword"
         },
         {
-         "k": "Voice",
-         "t": "Voiced"
+         "k": "Level",
+         "t": "Level 50"
         },
         {
          "k": "Quests",
@@ -2817,75 +2264,11 @@
       },
       {
        "c": "text",
-       "t": "Step through a magical mirror into a cursed frozen realm. Explore labyrinths, solve puzzles, ponder orbs, battle shadows, and help an ancient Snow Elf warrior cure her curse. Othriel fights with sword and frost magic, and after the quest she follows you back to Skyrim."
+       "t": "A cursed Snow Elf spellsword, found through a magical mirror in a frozen realm of puzzles and shadows. [Full profile](/guides/world/expanded-followers/#othriel)"
       },
       {
        "c": "where",
-       "t": "Buy the Snow Elf Mirror (Labyrinthian Passages) from Belethor's General Goods and read the back of it in your inventory. Use the Slow Time shout, then equip the mirror from the inventory menu, and you're taken to the Labyrinthian Passages. Shout Fire Breath at the door to open it."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "50"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Protected"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "The Rimeweld Sword"
-        },
-        {
-         "k": "Armor",
-         "t": "Red Robes at first; the Rimeweld Cuirass, Pauldrons, Gauntlets, Greaves and Circlet from Frostskarn Vault"
-        },
-        {
-         "k": "Spells",
-         "t": "Frostbite, Ice Spike and Icy Spear"
-        },
-        {
-         "k": "Best skills",
-         "t": "Destruction and Sneak, then Alteration and One-Handed"
-        },
-        {
-         "k": "Perks",
-         "t": "Sword & Spear Focus and Penetrating Strikes; Apprentice Destruction, Cryomancy, Deep Freeze, Pyromancy and Electromancy; Magic Resistance and Improved Mage Armor; Improved Healing and Mental Acuity; Defensive Stance, Strong Grip, Elemental Protection, Powerful and Overpowering Bashes; Combat Training, Combat Meditation, Fortitude and Power of the Combatant"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Approves and disapproves of what you do",
-        "Lives at her cabin in the Crag Spire Wastes, or wherever you ask her to",
-        "Cooks for you, and shares loot she finds on your adventures",
-        "Reforge the shattered Snow Elf Mirror for the Gallery of Mirrors, a way station with portals to all the major cities of Skyrim (“Seeking Out Shards”)"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "The Frozen Heart",
-         "t": "Othriel’s heart was frozen by a shout, and her brother cut it out to save her: it now lies imprisoned in the Whispering Walls Catacombs, at the heart of a maze. Retrieve the arms and armor from Frostskarn Vault, find your way through the labyrinth and defeat the curse. **Lifting it takes the Thu’um: Slow Time to unwind it, and Fire Breath to melt the ice.** You can also keep her heart, and her fate, for yourself."
-        },
-        {
-         "name": "A Book for Othriel and Another Book for Othriel",
-         "t": "Bring her “Feyfolken III”, then “The Armorer’s Challenge”. Having studied it, she asks for 5 Stalhrim Ores, and **crafts you a set of Rimeweld Armor, with the plans to make more.**"
-        }
-       ]
+       "t": "Buy the Snow Elf Mirror at Belethor's General Goods in Whiterun."
       }
      ]
     },
@@ -2906,8 +2289,8 @@
          "t": "Former Thalmor"
         },
         {
-         "k": "Voice",
-         "t": "Custom voiced"
+         "k": "Level",
+         "t": "Levels with you, 10–80"
         },
         {
          "k": "Quests",
@@ -2917,63 +2300,11 @@
       },
       {
        "c": "text",
-       "t": "A custom-voiced High Elf follower (voiced by Pat Mahoney), with over 1,900 voiced lines. A former member of the Thalmor wants a clean start, and only you can save him from his past. He’s vain, theatrical and fond of cats, and has a remark for most of Skyrim’s people and places."
+       "t": "A former Thalmor High Elf with over 1,900 custom-voiced lines: vain, theatrical and fond of cats. [Full profile](/guides/world/expanded-followers/#taliesin)"
       },
       {
        "c": "where",
        "t": "A hidden statue of Talos near Lake Illinalta."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 10–80"
-        },
-        {
-         "k": "Armor",
-         "t": "Clothes"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "Berwhale the Avenger, his dagger"
-        },
-        {
-         "k": "Armor",
-         "t": "Taliesin’s Robes, Gloves and Boots"
-        },
-        {
-         "k": "Spells",
-         "t": "Ice Spike and Icy Spear; Fast Healing and Close Wounds; Oakflesh and Stoneflesh; Repel Undead"
-        },
-        {
-         "k": "Best skills",
-         "t": "Destruction, Lockpicking and Sneak, then Alteration, Restoration and Illusion"
-        },
-        {
-         "k": "Perks",
-         "t": "Sword & Spear Focus, Powerful Strike, Penetrating Strikes, Flurry and Storm of Steel; Strong Grip, Defensive Stance and Elemental Protection; Stealth, Muffled Movement, Light Steps and Acrobatics; Dexterity; Adept Restoration; Cheap Tricks and Advanced Lockpicking"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Rides his own horse, Naomi",
-        "Comes when called with the Summon Taliesin spell",
-        "Comments on the main quest, the holds’ politics, the shrines and temples, and the Thalmor wherever you meet them",
-        "Has lines for the Companions, the Dark Brotherhood and the Bards College, with armor of his own for the first two (Wolf Armor, and a black Dark Brotherhood set)",
-        "Has scenes with Lydia and Cicero"
-       ]
       }
      ]
     },
@@ -2994,8 +2325,8 @@
          "t": "Elven knight"
         },
         {
-         "k": "Voice",
-         "t": "Voiced"
+         "k": "Level",
+         "t": "Levels with you, from 20"
         },
         {
          "k": "Quests",
@@ -3005,69 +2336,11 @@
       },
       {
        "c": "text",
-       "t": "Both a follower and a quest: aid an elven knight in a battle against the Thalmor. Your choices have consequences. Nirenoore is a High Elf and a Welkynar Knight, who fights with hammer and shield."
+       "t": "A High Elf knight with hammer and shield, and a quest against the Thalmor whose choices have consequences. [Full profile](/guides/world/expanded-followers/#the-welkynar-knight)"
       },
       {
        "c": "where",
        "t": "The quest begins on its own, with a letter from a courier."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "Yours, 20 and up"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        },
-        {
-         "k": "Essential",
-         "t": "Yes"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "The Welkynar Hussar Hammer"
-        },
-        {
-         "k": "Armor",
-         "t": "Travel Robes and Hood at first; the Welkynar Hussar Armor, Pauldrons, Bracers, Boots, Circlet, Cape and Shield once her things are recovered"
-        },
-        {
-         "k": "Best skills",
-         "t": "Illusion, One-Handed and Light Armor, then Block, Alteration, Conjuration, Destruction and Restoration"
-        },
-        {
-         "k": "Perks",
-         "t": "Mace, War Axe and Sword & Spear Focus, Powerful Strike, Powerful Charge and Penetrating Strikes; Strong Grip, Elemental Protection, Disarming, Powerful and Overpowering Bashes; Conditioning; Improved Healing; Pyromancy"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Sends you after ancient Welkynar artifacts in Skyrim’s dungeons: the Ancient Welkynar Armor, Helmet, Cape, Wings and Shield, the Iron Fist and the Saber of Siralys",
-        "Drinks with you: buy wine from the innkeeper and share it (“Drinking with Nirenoore”)"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "The Welkynar Knight",
-         "t": "A mysterious note brings you to the Bannered Mare in Whiterun, where Nirenoore asks your help stealing a painting from the Thalmor Headquarters in Solitude. You can report her to the Thalmor instead. Celebrate the theft and the mead turns out to be drugged: **you wake in a Thalmor cell, and must escape and rescue her before she’s taken across the border.** Then help her get her stolen things back from bandits."
-        },
-        {
-         "name": "A Welkynar Legend",
-         "t": "Nirenoore tells you of Siralys Featherwing, a Welkynar Knight who explored Skyrim in the Second Era. Buy a book about her from Urag gro-Shub at the College of Winterhold, and give it to Nirenoore."
-        }
-       ]
       }
      ]
     }
@@ -3111,7 +2384,7 @@
       },
       {
        "c": "text",
-       "t": "After *Glory of the Dead*, the end of the Companions questline."
+       "t": "After *Glory of the Dead*, the end of the Companions questline. [Full profile](/guides/world/expanded-followers/#aela-the-huntress)"
       },
       {
        "c": "traits",

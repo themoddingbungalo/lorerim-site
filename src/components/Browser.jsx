@@ -7,10 +7,14 @@ import Gallery from './Gallery.jsx';
 import MapView from './MapView.jsx';
 import { slugify } from './Md.jsx';
 
-/** **bold** and *italic* inside a data string. */
+/** **bold**, *italic* and [links](/site/path/) inside a data string. */
 function Inline({ children }) {
-  return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) =>
-    part.startsWith('**') ? (
+  return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/).map((part, i) =>
+    part.startsWith('[') ? (
+      <a key={i} href={part.match(/\(([^)]+)\)$/)[1].replace(/^\/.*/, (p) => url(p))}>
+        {part.slice(1, part.indexOf(']'))}
+      </a>
+    ) : part.startsWith('**') ? (
       <b key={i}>{part.slice(2, -2)}</b>
     ) : part.startsWith('*') ? (
       <em key={i}>{part.slice(1, -1)}</em>
