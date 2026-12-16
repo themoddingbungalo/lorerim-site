@@ -3324,7 +3324,7 @@
 
 .qstarts__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 12px;
   margin: 0 0 3.5rem;
   padding: 0;
@@ -3398,6 +3398,7 @@
 
 .qtrack__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
@@ -3621,5 +3622,300 @@
 @media (prefers-reduced-motion: reduce) {
   .qmod summary .icon {
     transition: none;
+  }
+}
+
+/* a line's intro, its gates, the rank a quest earns, and the guild's ranks and gear */
+.qtrack__blurb {
+  max-width: 52em;
+  margin: -0.6rem 0 1.6rem;
+}
+
+.qgates {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 0 2rem;
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.qgates__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qgates__step {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.qgates__gate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+}
+
+/* an arrow either side of the gate: what you must do to go on */
+.qgates__gate::before,
+.qgates__gate::after {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.qgates__gate:first-child::before {
+  display: none;
+}
+
+.qgates__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.qstep__rank {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgb(255 204 153 / 0.45);
+  border-radius: 2px;
+  color: var(--gold) !important;
+  letter-spacing: 0.12em !important;
+}
+
+.qranks {
+  margin: 0 0 3rem;
+}
+
+.qranks h3 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.qranks__ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.qranks__ladder li {
+  display: grid;
+}
+
+.qranks__ladder button {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.qranks__ladder button:hover {
+  border-color: var(--line-strong);
+  background: var(--lift);
+}
+
+.qranks__ladder button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: rgb(255 204 153 / 0.08);
+}
+
+.qranks__ladder button[aria-pressed='true'] b {
+  color: var(--gold);
+}
+
+/* the chosen rank in words: only on phones, where the rungs show just their numbers */
+.qranks__chosen {
+  display: none;
+  margin: -0.6rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.qranks__chosen b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.qranks__hint {
+  margin: -0.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.qranks__n {
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+
+.qranks__ladder b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.qranks__ladder small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* the gear as worn beside its table */
+.qranks__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.qranks__figs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.qranks__figs figure {
+  margin: 0;
+  text-align: center;
+}
+
+.qranks__figs img {
+  display: block;
+  width: auto;
+  height: 320px;
+}
+
+.qranks__figs figcaption {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qranks__gear {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.qranks__gear th,
+.qranks__gear td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.qranks__gear thead th {
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.qranks__gear tbody th {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.qranks__gear td:last-child {
+  color: var(--gold);
+}
+
+.qranks__boon {
+  margin: 1.1rem 0 0;
+}
+
+.qranks__note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .qranks__ladder {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .qranks__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qranks__figs {
+    justify-content: center;
+  }
+
+  .qranks__figs img {
+    height: 260px;
+  }
+
+  .qranks__ladder button {
+    padding: 0.6rem 0.5rem;
+  }
+
+  /* on a phone the rungs are just their numbers; the chosen rank's name is in the table's header row */
+  .qranks__ladder b,
+  .qranks__ladder small {
+    display: none;
+  }
+
+  .qranks__chosen {
+    display: block;
+  }
+
+  .qranks__gear,
+  .qranks__gear tbody,
+  .qranks__gear tr {
+    display: block;
+  }
+
+  .qranks__gear thead {
+    display: none;
+  }
+
+  .qranks__gear tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .qranks__gear th,
+  .qranks__gear td {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+    white-space: normal !important;
+  }
+
+  .qranks__gear td:last-child::before {
+    content: attr(data-rank);
+    color: var(--muted);
   }
 }

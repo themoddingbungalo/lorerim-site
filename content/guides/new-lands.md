@@ -99,6 +99,15 @@ Many unique armour sets, weapons and jewellery, mostly found or dropped by bosse
 - **VIGILANT Revised Scripts for MCO** (scripts only) removes the bosses' scripted killmove-based special attacks, which don't work with MCO. **Vigilant Boss Moveset** adds boss animations, and TrueHUD shows boss health bars.
 - LoreRim's own Vigilant patch edits the mod's armour, weapons, spells and recipes (for Requiem). There are also NPC visual overhauls and retextures.
 
+### Soldier of Stendarr
+
+Work for the Vigilants outside the questline. Turn in monster trophies to any Vigilant of Stendarr while wearing an **Amulet of Stendarr**:
+- 5 vampire dust: 200 gold.
+- 2 werewolf pelts: 300 gold.
+- 1 daedra heart: 500 gold.
+
+It's repeatable dialogue with no quest marker. LoreRim also has the voiced add-on, so the dialogue is voiced.
+
 ## Forgotten City
 
 ![Forgotten City](/img/guides/new-lands-2.webp)

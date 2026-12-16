@@ -69,6 +69,7 @@ function build() {
       // A timeline guide (Main Quests): one section per questline and per mod.
       for (const l of data.lines || []) {
         secs.push({ heading: l.title, id: l.id, text: plain(`${l.start.reqs.join('. ')}. ${l.start.t}`) });
+        if (l.ranks) secs.push({ heading: `${l.title}: ranks and guild gear`, id: l.id, text: plain([...l.ranks.items.map((r) => `${r.name} (${r.quest})`), ...l.ranks.gear.map((g) => `${g.piece}: ${g.t.replace(/\{(\d)\}/g, (_, i) => g.v?.[i]?.[0] ?? '')}`), l.ranks.boon || ''].join('. ')) });
         for (const s of l.steps) for (const m of s.mods || []) secs.push({ heading: m.name, id: m.id, text: plain(`${l.title}, ${s.quest}. ${m.sum} ${m.body}`) });
       }
       for (const c of data.categories || []) {

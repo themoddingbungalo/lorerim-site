@@ -1,0 +1,995 @@
+{
+  "intro": "Each faction as a timeline of its questline, with what LoreRim's mods change at each step, what holds you back between quests, and, for the four great guilds, the ranks you earn and what the guild's gear does at each.",
+  "timeline": true,
+  "toc": "lines",
+  "startsTitle": "Choose a faction",
+  "lead": "## Guild ranks and guild gear\n\n**Faction Ranks** gives the Companions, the College of Winterhold, the Thieves Guild and the Dark Brotherhood five ranks each, shown in the Stats menu. You earn them by doing the guild's questline (the quests are marked on each timeline) and reach rank 5 by finishing it.\n\nEach guild's own clothing is re-enchanted. A piece on its own is about as strong as a novice enchanter could make it. Wear **all four pieces** and every piece grows with each rank, until at rank 5 the set is slightly stronger than a master enchanter's work. A full set also gives a **boon**. Mixing pieces into other armor gives you only the base effects. Each guild's ranks and gear are at the end of its timeline.",
+  "lines": [
+    {
+      "id": "companions",
+      "title": "The Companions",
+      "blurb": "Improved Companions, Customizable Companions Questline Progression Requirements, Proving Honor Fix, Vilkas Spar Skip and Companions Radiant Expansion make you do more jobs between story quests, add new kinds of jobs, let you back out of becoming a werewolf without leaving Skjor and Aela stuck in the Underforge, and fix two common bugs.",
+      "start": {
+        "reqs": [
+          "Talk to Kodlak in Jorrvaskr, Whiterun"
+        ],
+        "t": "Vilkas then tests you in the yard; you can skip the spar."
+      },
+      "gates": {
+        "title": "Jobs between story quests",
+        "items": [
+          {
+            "t": "Take Up Arms"
+          },
+          {
+            "gate": "3 jobs"
+          },
+          {
+            "t": "Proving Honor"
+          },
+          {
+            "gate": "5 jobs"
+          },
+          {
+            "t": "The Silver Hand"
+          },
+          {
+            "gate": "4 jobs"
+          },
+          {
+            "t": "Blood's Honor"
+          }
+        ],
+        "note": "Vanilla needs 1, 1 and 2. The values are read once, when a new game starts."
+      },
+      "steps": [
+        {
+          "quest": "Take Up Arms",
+          "rank": 1,
+          "mods": [
+            {
+              "id": "vilkas-spar-skip",
+              "name": "Vilkas Spar Skip",
+              "tag": "skip",
+              "sum": "Skip Vilkas' sparring match in the yard.",
+              "body": "When you join, Kodlak has Vilkas test you in a sparring match in the yard, which often goes wrong (he can kill you, or treat you as using magic). With this mod you can say \"So you're supposed to train me?\" in the yard and he gives you the next objective without the fight."
+            },
+            {
+              "id": "improved-companions-questline-tweaks",
+              "name": "Improved Companions - Questline Tweaks",
+              "tag": "change",
+              "sum": "Fixes and tweaks from Take Up Arms to the werewolf ritual, and a way to say no.",
+              "body": "**Take Up Arms (joining)**: the giant attack outside Whiterun lasts longer, so you can join in. Ria won't panic during the Jorrvaskr brawl. Vilkas doesn't taunt you while training you.\n\n**Proving Honor**: Aela can be your observer (Shield-Sibling) if she's your most frequent quest giver. The \"meet me at Dustman's Cairn\" option is moved below the others so you don't pick it by accident.\n\n**The Silver Hand (werewolf)**: Skjor no longer thinks it's daytime at night and no longer makes you wait until 8 PM; Aela doesn't go to the Underforge until 6 PM. If you tell Skjor you might not want to be a werewolf, the conversation ends. If you leave the Underforge without accepting, Skjor and Aela go back to their lives during the day and return at night. Talk to Skjor in the Underforge again to say whether you're ready."
+            }
+          ]
+        },
+        {
+          "quest": "Proving Honor",
+          "rank": 2,
+          "mods": [
+            {
+              "id": "proving-honor-companions-quest-progression-fix",
+              "name": "Proving Honor Progression Fix",
+              "tag": "help",
+              "sum": "Vilkas waits for you however you enter Whiterun.",
+              "body": "In vanilla, after you bring back the fragment of Wuuthrad, Vilkas only waits at Jorrvaskr if you came in through Whiterun's main gate or the top of the Dragonsreach stairs. Otherwise the questline could stall (Skjor ends Proving Honor but nobody has work for you). With this fix, entering Whiterun any way sets it up: Vilkas waits in front of Jorrvaskr to lead you to your initiation."
+            }
+          ]
+        },
+        {
+          "quest": "The Silver Hand",
+          "rank": 3
+        },
+        {
+          "quest": "Blood's Honor",
+          "rank": 4
+        },
+        {
+          "quest": "Purity of Revenge"
+        },
+        {
+          "quest": "Glory of the Dead",
+          "rank": 5
+        },
+        {
+          "quest": "Between story quests",
+          "side": true,
+          "mods": [
+            {
+              "id": "customizable-companions-questline-progression-requirements",
+              "name": "Customizable Companions Questline Progression Requirements",
+              "tag": "change",
+              "sum": "3, 5 and 4 jobs before the next story quests.",
+              "body": "Sets how many radiant jobs you must do between story quests. **LoreRim's settings**:\n- **3** jobs before Proving Honor (vanilla: 1),\n- **5** before The Silver Hand (vanilla: 1),\n- **4** before Blood's Honor (vanilla: 2).\n\nThe values are read once, when a new game starts."
+            },
+            {
+              "id": "companions-radiant-expansion",
+              "name": "Companions Radiant Expansion",
+              "tag": "new",
+              "sum": "Eleven new kinds of Companions job.",
+              "body": "New radiant jobs from the Companions, so the extra required jobs have more variety. LoreRim uses the **Requiem version**. The jobs, from the mod's quest list:\n- **Trouble in Skyrim**: clear a location of bandits, draugr, Falmer, Forsworn, giants, hagravens, spriggans, vampires or warlocks by killing its leader.\n- **Animal Pelt Collection**: bring a number of a given pelt.\n- **Escaped Criminal**: track down and kill an escaped criminal in a hold.\n- **Rescue Mission**: rescue a kidnapped person from a lair and escort them home.\n- **Family Heirloom**: recover a noble family's stolen valuable from a location.\n- **Striking the Heart**: assassinate a Silver Hand lieutenant at a camp.\n- **Stealing Plans** (for Aela): steal Silver Hand documents from a camp.\n- **Retrieval** (for Aela): retrieve a fragment of Wuuthrad held by the Silver Hand.\n- **Totems of Hircine**: Aela comes with you to fetch a Totem of Hircine from a dungeon and take it to the Underforge.\n- **Dragon Seekers**: a Companion wants to kill a dragon and takes you along to its lair.\n- **Purity**: a Companion wants to be cured of lycanthropy. Collect a Glenmoril Witch's head, cleanse him at the Tomb of Ysgramor as Kodlak was, and kill his wolf spirit."
+            }
+          ]
+        }
+      ],
+      "ranks": {
+        "items": [
+          {
+            "name": "Whelp",
+            "quest": "Take Up Arms"
+          },
+          {
+            "name": "Shield-Brother",
+            "quest": "Proving Honor"
+          },
+          {
+            "name": "Wolf-Blood",
+            "quest": "The Silver Hand"
+          },
+          {
+            "name": "Guardian",
+            "quest": "Blood's Honor"
+          },
+          {
+            "name": "Harbinger",
+            "quest": "Glory of the Dead"
+          }
+        ],
+        "gear": [
+          {
+            "piece": "Armor",
+            "t": "Melee attacks do {0}% more damage",
+            "v": [
+              [
+                15,
+                5
+              ]
+            ]
+          },
+          {
+            "piece": "Boots",
+            "t": "+{0} Stamina",
+            "v": [
+              [
+                40,
+                10
+              ]
+            ]
+          },
+          {
+            "piece": "Gauntlets",
+            "t": "+{0}% critical chance",
+            "v": [
+              [
+                10,
+                3
+              ]
+            ]
+          },
+          {
+            "piece": "Helmet",
+            "t": "Bows do {0}% more damage",
+            "v": [
+              [
+                15,
+                5
+              ]
+            ]
+          }
+        ],
+        "boon": "**Companion's Boon**: after killing an enemy without sneaking, your next attack does +10% damage.",
+        "note": "The armor is in Jorrvaskr, next to Kodlak's room. It belongs to the Companions, but you may take it once you've joined. The critical chance (gauntlets) is applied by the mod's SKSE plugin; its rank values follow the author's description.",
+        "figures": [
+          {
+            "src": "img/guides/armor/wolf.webp",
+            "alt": "The Companions armor, as worn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "college-of-winterhold",
+      "title": "College of Winterhold",
+      "blurb": "The college in the base game has one lesson and gives you one spell, and a few quests later you are Arch-Mage. In LoreRim, joining is a proper entry test, you take seven apprentice lessons (one per school of magic, plus a reading test) before the Saarthal expedition, and you can hand the Arch-Mage's chair to someone else once you've earned it.",
+      "start": {
+        "reqs": [
+          "Talk to Faralda on the College bridge",
+          "Pass a spell test for your school"
+        ],
+        "t": "Faralda doesn't sell the test spell: buy it from a court wizard first. Or Shout at her, once you've finished The Way of the Voice."
+      },
+      "gates": {
+        "title": "Before the Saarthal expedition",
+        "items": [
+          {
+            "t": "First Lessons"
+          },
+          {
+            "gate": "7 lessons"
+          },
+          {
+            "t": "Under Saarthal"
+          }
+        ],
+        "note": "One lesson per school of magic, plus Urag's reading test. Tolfdir's comes first; the rest in any order."
+      },
+      "steps": [
+        {
+          "quest": "First Lessons",
+          "rank": 1,
+          "mods": [
+            {
+              "id": "improved-college-entry",
+              "name": "Improved College Entry - Questline Tweaks",
+              "tag": "change",
+              "sum": "An entry test for your chosen school, and fixes through Under Saarthal.",
+              "body": "Fixes and tweaks to the College's own quests, mostly First Lessons and Under Saarthal.\n\n**How to start**: as vanilla. Go to the College bridge in Winterhold and talk to Faralda (she now greets you on the bridge, not at the gate).\n\n**Joining (First Lessons)**:\n- You can ask Faralda to join straight away, and you **choose a favored school of magic**. Your entry test depends on the school:\n  - Alteration: cast Magelight.\n  - Conjuration: summon a Flame Atronach.\n  - Destruction: cast Firebolt.\n  - Illusion: cast Fear.\n  - Restoration: cast Healing Hands on Faralda.\n- Faralda **does not sell you the spell** for the test. She tells you to get it from a court wizard instead. Buy it in a hold capital before you travel to Winterhold.\n- You can also get in by Shouting at her, once you've finished The Way of the Voice.\n- Mirabelle Ervine gives you robes that match your entry test. You can skip her tour of the grounds. Tolfdir won't start his ward lesson until you've talked to Mirabelle (tour taken or skipped).\n- Lesser Ward isn't added if you already know Steadfast Ward or Greater Ward.\n\n**Under Saarthal**: Tolfdir and the apprentices no longer stop walking to greet you; less mist in the burial shaft; Savos Aren's reward is a leveled **Staff of Turning** instead of a Staff of Magelight.\n\n**Good Intentions**: you are fully blocked from the Arch-Mage's Quarters at the start of the quest (entering early could break the game).\n\n**Other**:\n- You **can break into the Arch-Mage's Quarters** by picking the lock or pickpocketing Savos Aren's key. This makes the Unusual Gem (Stone of Barenziah) there obtainable early.\n- College lectures start at 2:00 PM more reliably, with attendees showing up early. Phinis won't lecture about the Saarthal object before you've done Under Saarthal.\n- You can relight the bridge wells with Magelight.\n- Fixed: Brelyna's practice spells could be absorbed and break her quest."
+            }
+          ]
+        },
+        {
+          "quest": "College Curriculum",
+          "note": "Added by a mod.",
+          "mods": [
+            {
+              "id": "college-of-winterhold-quest-expansion",
+              "name": "College of Winterhold - Quest Expansion",
+              "tag": "new",
+              "sum": "Seven apprentice lessons, required before Under Saarthal.",
+              "body": "Seven short apprentice quests, fully voiced with spliced vanilla lines. Each scholar gives you a spell tome, a mini-lecture and a task that uses the spell. You **must finish these before the vanilla questline continues** to Under Saarthal.\n\n**How to start**: join the College (First Lessons). The tracking quest \"College Curriculum\" sends you to Tolfdir, whose lesson comes first; after that the other six can be done in any order. If you can't find a scholar, ask Tolfdir: he can mark the ones you haven't spoken to yet.\n\n**The lessons**:\n- **Rapture of the Deep** (Alteration, Tolfdir): study Waterbreathing, then talk to Arniel Gane and follow him north of the College. Cast Waterbreathing, dive into the sunken Dwemer ruins and find his crystal, then bring it to Arniel and show it to Tolfdir. *Hint from the author*: the crystal is in a brownish Dwemer chest, one of two chests underwater, in the furthest (north-ish) part of the ruins, near a half-buried broken Dwarven Centurion head.\n- **A Test of Ice and Fire** (Destruction, Faralda): study Firebolt, then pass her test by killing an Ice Wraith with it. The lesson is about matching the element to the enemy.\n- **Back-Stabbing Rodents** (Illusion, Drevis Neloren): study Fury, then use it on a nearby skeever den so the skeevers fight each other.\n- **Enchanted To Meet You** (Enchanting, Sergius Turrianus): he's busy and in a mood; offer to help. Find an Arcane Enchanter, disenchant the old dagger he gives you, find a filled soul gem, enchant the client's sword and show it to Sergius. He then sends you to deliver it to Gretilde in Stonehills (read his note). The \"client\" never ordered anything: her daughter Adara sent the order to reach the College because she wants to be a mage. Talk to Adara, then her mother; her mother lets her go, and you escort Adara to the College. Faralda wants to see Adara's ability before letting her in. Then report to Sergius.\n- **I Choose You, Familiar** (Conjuration, Phinis Gestor): study Conjure Familiar, follow Phinis and summon it near him. His Atronach destroys it at once; the lesson is that even a familiar has a use, as a distraction to buy time to retreat.\n- **None Escape The Light** (Restoration, Colette Marence): study Turn Lesser Undead, then talk to Tolfdir. Draugr have taken over the Midden; use Turn Lesser Undead on one, deal with them, and report to Colette.\n- **Reading Comprehension 101** (Urag gro-Shub): read *Olaf and the Dragon* and answer his questions. If you fail, talk him into another try and actually read the book. The lesson is about judging how reliable a source is.\n\n**Choices**: you can decline most lessons in dialogue (Destruction, Illusion, Conjuration, Restoration, Enchanting and Urag's test each have a refusal ending, clearly marked). Scholars notice if you don't use the spell they taught you. If you already know a spell, the scholar just asks you to practise it.\n\n**Rewards**: at least one basic spell in each school. If you complete **all seven** lessons the intended way (no skips, using each spell), you get **Apprentice's Boon**: skills improve 5% faster for 3 in-game days.\n\n**LoreRim changes**: a patch for Stonehills (Gonz - Stonehills ReRe) is installed for the Enchanting lesson."
+            }
+          ]
+        },
+        {
+          "quest": "Under Saarthal"
+        },
+        {
+          "quest": "Hitting the Books",
+          "rank": 2
+        },
+        {
+          "quest": "Good Intentions"
+        },
+        {
+          "quest": "Revealing the Unseen",
+          "rank": 3
+        },
+        {
+          "quest": "Containment",
+          "mods": [
+            {
+              "id": "college-of-winterhold-quest-start-fixes",
+              "name": "College of Winterhold Quest Start Fixes",
+              "tag": "help",
+              "sum": "Containment and the Magnus quests no longer fail to start.",
+              "body": "A bug fix. Containment, The Staff of Magnus, The Eye of Magnus and part 3 of Arniel's Endeavor could fail to start because they required NPCs (Arniel, Faralda) or the Winterhold location that another quest had reserved. The mod makes those requirements optional.\n\n**If you're stuck anyway** (author's console commands): `setstage MG07 10` (Staff of Magnus won't start after Containment), `setstage MG08 10` (Eye of Magnus won't start after Staff of Magnus), `startquest MGRArniel03` (Arniel's Endeavor part 3), `startquest MG05` (Containment won't start after Revealing the Unseen). UESP also notes that Containment can fail to start while another quest points at Labyrinthian; finish those first."
+            }
+          ]
+        },
+        {
+          "quest": "The Staff of Magnus",
+          "rank": 4
+        },
+        {
+          "quest": "The Eye of Magnus",
+          "rank": 5,
+          "mods": [
+            {
+              "id": "choose-your-own-arch-mage",
+              "name": "Choose Your Own Arch-Mage",
+              "tag": "choice",
+              "sum": "Step down and pick your successor.",
+              "body": "Lets you step down as Arch-Mage and pick your successor.\n\n**How to start**: become Arch-Mage (finish The Eye of Magnus). Every College member then has new dialogue about the role.\n\n**How it works**: ask anyone, even apprentices. Some accept at once, some need convincing, some refuse outright. The new Arch-Mage wears their own Arch-Mage robes, gets the key and a new schedule; you keep your robes. Greetings about the College's story still play after you step down, and the Aftershock dialogue no longer mentions your rank.\n\n**Warning**: this is permanent. You can't take the position back. Your choice has no effect on the story or gameplay beyond who holds the post."
+            }
+          ]
+        }
+      ],
+      "ranks": {
+        "items": [
+          {
+            "name": "Arcane Neophyte",
+            "quest": "First Lessons"
+          },
+          {
+            "name": "Arcane Seeker",
+            "quest": "Hitting the Books"
+          },
+          {
+            "name": "Arcanist",
+            "quest": "Revealing the Unseen"
+          },
+          {
+            "name": "Master of the Arcane",
+            "quest": "The Staff of Magnus"
+          },
+          {
+            "name": "Arch-Mage",
+            "quest": "The Eye of Magnus"
+          }
+        ],
+        "gear": [
+          {
+            "piece": "Robes",
+            "t": "Magicka regenerates {0}% faster",
+            "v": [
+              [
+                50,
+                10
+              ]
+            ]
+          },
+          {
+            "piece": "Gloves",
+            "t": "Novice spells are 15% stronger or last longer",
+            "rank": "The bonus extends to higher spell levels as you rank up (the mod doesn't say which level at which rank)"
+          },
+          {
+            "piece": "Hood",
+            "t": "+{0} Magicka",
+            "v": [
+              [
+                30,
+                10
+              ]
+            ]
+          },
+          {
+            "piece": "Boots",
+            "t": "{0}% chance to absorb hostile spells",
+            "v": [
+              [
+                5,
+                3
+              ]
+            ]
+          }
+        ],
+        "boon": "**Mages Guild's Boon**: after killing an enemy, your next spell is 10% stronger or lasts longer.",
+        "note": "The mod calls the College the Mages Guild.",
+        "figures": [
+          {
+            "src": "img/guides/factions/college-of-winterhold.webp",
+            "alt": "The College of Winterhold robes, hood, gloves and boots, as worn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thieves-guild",
+      "title": "Thieves Guild",
+      "blurb": "The Thieves Guild has been tweaked with Less Tedious Thieves Guild, Don't Hate Me - Taking Care of Business and Uncanny Luck, and GG's Thieves Guild Headquarters rebuilds the Cistern as you restore the guild.",
+      "start": {
+        "reqs": [
+          "Meet Brynjolf in Riften's market"
+        ],
+        "t": "He offers you a job that starts A Chance Arrangement."
+      },
+      "gates": {
+        "title": "The Ragged Flagon's treasures, by jobs done",
+        "items": [
+          {
+            "gate": "5 jobs"
+          },
+          {
+            "t": "Jeweled Candlestick"
+          },
+          {
+            "gate": "10"
+          },
+          {
+            "t": "Ornate Drinking Horn"
+          },
+          {
+            "gate": "11"
+          },
+          {
+            "t": "Golden Ship Model"
+          },
+          {
+            "gate": "13"
+          },
+          {
+            "t": "Golden Urn"
+          },
+          {
+            "gate": "15"
+          },
+          {
+            "t": "Jeweled Goblet"
+          },
+          {
+            "gate": "17"
+          },
+          {
+            "t": "Jeweled Pitcher"
+          },
+          {
+            "gate": "20"
+          },
+          {
+            "t": "Jeweled Flagon"
+          },
+          {
+            "gate": "25"
+          },
+          {
+            "t": "Safe"
+          }
+        ],
+        "note": "Less Tedious Thieves Guild: 25 jobs in all, down from 125. The city leadership quests still need 5 jobs in each hold."
+      },
+      "steps": [
+        {
+          "quest": "A Chance Arrangement"
+        },
+        {
+          "quest": "Taking Care of Business",
+          "rank": 1,
+          "mods": [
+            {
+              "id": "dont-hate-me-taking-care-of-business",
+              "name": "Don't Hate Me - Taking Care of Business",
+              "tag": "change",
+              "sum": "Convince one debtor and the other two pay up, without a grudge.",
+              "body": "For the guild's debt-collecting quest (Bersi, Haelga and Keerava in Riften):\n- Convince **one** of the three to pay, and the other two pay as soon as you ask.\n- They only make hostile remarks afterwards (\"You've got some nerve showing your face\") if you did the optional objectives: broke Bersi's urn, stole Haelga's statue or threatened Keerava's family in Black Marsh.\n\n**Tip** (author's): pick on Bersi first. If you collect without the optional objectives, none of the three hold a grudge."
+            }
+          ]
+        },
+        {
+          "quest": "Loud and Clear"
+        },
+        {
+          "quest": "Dampened Spirits"
+        },
+        {
+          "quest": "Scoundrel's Folly",
+          "rank": 2
+        },
+        {
+          "quest": "Speaking With Silence"
+        },
+        {
+          "quest": "Hard Answers"
+        },
+        {
+          "quest": "The Pursuit",
+          "rank": 3
+        },
+        {
+          "quest": "Trinity Restored",
+          "rank": 4
+        },
+        {
+          "quest": "Blindsighted"
+        },
+        {
+          "quest": "Darkness Returns",
+          "mods": [
+            {
+              "id": "uncanny-luck",
+              "name": "Uncanny Luck",
+              "tag": "change",
+              "sum": "Return the Skeleton Key and your pickpocket cap becomes 100%.",
+              "body": "After you finish **Darkness Returns** and return the Skeleton Key, your **maximum pickpocket chance becomes 100%** (vanilla cap: 90%). LoreRim uses the permanent version: it's an ability shown as \"Uncanny Luck\" in your active effects, not the 8-hour Nocturnal shrine blessing. You still need the Pickpocket skill to get near the cap."
+            }
+          ]
+        },
+        {
+          "quest": "Under New Management",
+          "rank": 5
+        },
+        {
+          "quest": "As the guild grows",
+          "side": true,
+          "mods": [
+            {
+              "id": "less-tedious-thieves-guild",
+              "name": "Less Tedious Thieves Guild",
+              "tag": "change",
+              "sum": "25 jobs to restore the guild instead of 125.",
+              "body": "Cuts the jobs needed to fully restore the guild from **125 to 25**. The Ragged Flagon's treasures and upgrades appear after:\n- Jeweled Candlestick: 5 jobs (vanilla 5)\n- Ornate Drinking Horn: 10 (15)\n- Golden Ship Model: 11 (25)\n- Golden Urn: 13 (35)\n- Jeweled Goblet: 15 (45)\n- Jeweled Pitcher: 17 (55)\n- Jeweled Flagon: 20 (75)\n- Safe: 25 (125)\n\nThe author's test was 5 jobs in each of the major holds (the city leadership quests in vanilla need 5 jobs per hold)."
+            },
+            {
+              "id": "ggs-thieves-guild-headquarters",
+              "name": "GG's Thieves Guild Headquarters",
+              "tag": "change",
+              "sum": "The Cistern is rebuilt step by step as you rise.",
+              "body": "A full rework of the Cistern under Riften (the Ragged Flagon tavern itself isn't changed). Most of it is tied to guild progress: the Cistern is **rebuilt step by step as you advance the Thieves Guild questline**, so \"work hard to get the best Thieves Guild\".\n\n**What's there**, from the author's page:\n- Kitchen and archery practice areas, thieves' quarters with a lounge, an office for Mercer and a room for Brynjolf.\n- A warehouse for stolen goods at the Ragged Flagon entrance.\n- A dedicated room for the Nightingale/Nocturnal rewards at the end of the questline.\n- A reworked treasure room where the treasures appear as you earn them.\n- An alchemy lab with mushroom crops.\n- A taller training room with an improved lockpicking area and a training zone with traps, secret passages and hidden rewards.\n- A crypt-style entrance and extended sewers, with more secrets and new entrances the author doesn't spoil.\n- **Three new NPCs**: Smell-Fish (Khajiit, Speech trainer, can be a follower and spouse), Smells-like-Guar (Argonian fence, runs the warehouse) and Plants-Dream (Argonian apothecary vendor, runs the alchemy lab).\n\n**LoreRim changes**: an updated plugin and cubemap, the Riften Docks Overhaul, USSEP and Lux patches, and the \"Daedric Shrines AIO by Xtudo - GG's Thieves Guild\" patch."
+            }
+          ]
+        }
+      ],
+      "ranks": {
+        "items": [
+          {
+            "name": "Footpad",
+            "quest": "Taking Care of Business"
+          },
+          {
+            "name": "Infiltrator",
+            "quest": "Scoundrel's Folly"
+          },
+          {
+            "name": "Shadowfoot",
+            "quest": "The Pursuit"
+          },
+          {
+            "name": "Nightingale",
+            "quest": "Trinity Restored"
+          },
+          {
+            "name": "Guild Master",
+            "quest": "Under New Management"
+          }
+        ],
+        "gear": [
+          {
+            "piece": "Armor",
+            "t": "+{0} carry weight",
+            "v": [
+              [
+                20,
+                15
+              ]
+            ]
+          },
+          {
+            "piece": "Boots",
+            "t": "{0}% less fall damage, {1}% faster movement",
+            "v": [
+              [
+                20,
+                20,
+                100
+              ],
+              [
+                10,
+                2
+              ]
+            ]
+          },
+          {
+            "piece": "Gloves",
+            "t": "Pickpocketing an enemy lowers their poison resistance by {0}%",
+            "v": [
+              [
+                30,
+                10
+              ]
+            ]
+          },
+          {
+            "piece": "Hood",
+            "t": "{0}% better prices",
+            "v": [
+              [
+                5,
+                3
+              ]
+            ]
+          },
+          {
+            "piece": "Improved armor",
+            "t": "+{0} carry weight",
+            "v": [
+              [
+                25,
+                20
+              ]
+            ]
+          },
+          {
+            "piece": "Improved boots",
+            "t": "{0}% faster movement",
+            "v": [
+              [
+                12,
+                3
+              ]
+            ]
+          },
+          {
+            "piece": "Improved hood",
+            "t": "{0}% better prices",
+            "v": [
+              [
+                7,
+                4
+              ]
+            ]
+          }
+        ],
+        "boon": "**Thieves Guild's Boon**: each pickpocket raises your damage by 2%, up to 10%; it resets after your next attack.",
+        "note": "The improved set is the upgraded Guild armor you get later in the questline (the mod ties it to the quest after Scoundrel's Folly). Its gloves work like the ordinary ones.",
+        "figures": [
+          {
+            "src": "img/guides/armor/thieves-guild.webp",
+            "alt": "The Thieves Guild armor, as worn",
+            "caption": "The improved set looks the same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-brotherhood",
+      "title": "Dark Brotherhood",
+      "blurb": "The Dark Brotherhood has more ways in (and out), more contracts and a new storyline for those who destroy it. Innocence Lost - Quest Expansion adds new paths, both good and evil, for the first quest; Destroy The Dark Brotherhood - Quest Expansion lets you be kidnapped without killing Grelod and turns the destroy path into a full quest; ACDB and Listen add contracts; Penitus Oculatus continues the destroy path with its own storyline.",
+      "start": {
+        "reqs": [
+          "Hear about Aventus Aretino in Windhelm"
+        ],
+        "t": "Kill Grelod the Kind and Astrid kidnaps you. Innocence Lost - Quest Expansion adds other ways to deal with Grelod, and Destroy The Dark Brotherhood a way in for those who didn't kill her."
+      },
+      "steps": [
+        {
+          "quest": "Innocence Lost",
+          "mods": [
+            {
+              "id": "the-innocence-lost-quest-expansion",
+              "name": "The Innocence Lost - Quest Expansion",
+              "tag": "choice",
+              "sum": "Poison her, drown her, or have her arrested.",
+              "body": "Adds new ways to deal with Grelod the Kind, fully voiced with spliced lines.\n\n**How to start**: as vanilla. Hear the rumor about Aventus Aretino in Windhelm, talk to him at his house, then go to Honorhall Orphanage in Riften.\n\n**Killing Grelod (hitman paths)**:\n- Kill her the vanilla way, or:\n- **Poison her wine**: listen to Grelod talk about her favorite wine to get the idea, then poison it and wait for her to drink it (custom scene).\n- **Lure her to the docks**: convince her that Aventus is just outside Riften, lead her to a secluded part of the Riften docks, and push her in.\n- Whichever way you kill her, tell Aventus; he rewards you with a family heirloom, and Astrid kidnaps you as in vanilla.\n\n**Arrest path**:\n- You must first see how Grelod treats the children. You don't need to have met Aventus.\n- Ask a Riften guard to arrest her: pay a bribe, use your Thane status, or explore the orphanage for evidence that unlocks a Speech check. Then witness the arrest.\n- You can visit her in jail. Tell Aventus; back in Riften, check on the children with Constance. You'll hear Grelod was found dead in her cell (the Brotherhood fulfilled the contract itself).\n- **Warning**: since you didn't kill her, Astrid won't kidnap you, which locks you out of joining the Dark Brotherhood the usual way. If you arrested her but haven't told Aventus yet, you can still go to the jail and kill her yourself to get back on the Brotherhood path. In LoreRim, Destroy The Dark Brotherhood - Quest Expansion adds another way to be kidnapped (below). Author's console fix if you regret it: `setstage db01 255`.\n\n**Other**: many small reactions. Steal her favorite wine and she rants about thieving foreigners; finding her secret room unlocks new guard dialogue; Constance reacts to every ending."
+            }
+          ]
+        },
+        {
+          "quest": "With Friends Like These...",
+          "rank": 1,
+          "mods": [
+            {
+              "id": "destroy-the-dark-brotherhood-quest-expansion",
+              "name": "Destroy The Dark Brotherhood - Quest Expansion",
+              "tag": "choice",
+              "sum": "Kill Astrid instead, and destroying the Brotherhood becomes a full quest.",
+              "body": "**Another way to be kidnapped**: only if you had Grelod **arrested** (Innocence Lost path) and finished that quest by talking to Constance. After that, if **you** kill any NPC who has a Black Sacrament contract in vanilla, Astrid kidnaps you and asks why you stole a kill from the Brotherhood. The targets: Helvard, Lurbuk, Hern, Deekus, Ma'randru-jo, Anoriath, Alain Dufont, Narfi, Agnis, Beitild and Safia (and technically Ennodius Papius, Maluril and Vittoria Vici). Some of these are hostile anyway. If Grelod is still alive, killing them does nothing.\n\n**Destroy the Dark Brotherhood (expanded)**: in Astrid's shack, kill Astrid instead of a prisoner.\n1. Report her death to a guard, who sends you to Commander Maro in Dragon Bridge.\n2. Maro gives you the Sanctuary's location but **not the password**: investigate the area around the Falkreath Sanctuary to learn it. During the quest you meet a new, voice-acted character, Gaston Bellefort (in vanilla the already-dead author of *The Night Mother's Truth*); the mod page doesn't say exactly where he fits in.\n3. Get in and kill the assassins; each has new combat behavior. **Gabriella and Veezara are outside the Sanctuary**: track them down using their contracts (Gabriella's Contract, Veezara's Contract). Some members may be disguised among common folk.\n4. Report to Maro for your reward. If you refuse Maro's task after killing Astrid, the quest ends there.\n\n**The three prisoners**: if they're alive and freed at the end, they later turn up in the world. Fultheim the Fearless becomes a **recruitable follower** (but he's a coward and often runs from fights); Vasha joins a bandit gang and still attacks you; Alea ends up in jail after visiting her husband. If you kill one, Astrid is assumed to have killed the rest."
+            }
+          ]
+        },
+        {
+          "quest": "Mourning Never Comes"
+        },
+        {
+          "quest": "Whispers in the Dark",
+          "rank": 2
+        },
+        {
+          "quest": "Bound Until Death",
+          "rank": 3
+        },
+        {
+          "quest": "Breaching Security"
+        },
+        {
+          "quest": "The Cure for Madness"
+        },
+        {
+          "quest": "Recipe for Disaster",
+          "rank": 4
+        },
+        {
+          "quest": "To Kill an Empire"
+        },
+        {
+          "quest": "Death Incarnate"
+        },
+        {
+          "quest": "Hail Sithis!",
+          "rank": 5,
+          "mods": [
+            {
+              "id": "listen-dark-brotherhood-radiant-quests",
+              "name": "Listen - Dark Brotherhood Radiant Quests",
+              "tag": "new",
+              "sum": "As Listener, the Night Mother gives you contracts.",
+              "body": "Makes the Night Mother give you contracts as Listener.\n\n**How to start**: finish **The Silence Has Been Broken** (after Hail Sithis!) and speak to the Night Mother.\n\n**How it works**: each time you talk to her, up to five contracts start (75% chance each by default, so usually three to five). Targets are vanilla NPCs across all nine holds, about sixty in total, each with a reason someone wants them dead and a schedule that gives you a chance at them; some are cut vanilla Brotherhood targets. Payment is left at a **Dead Drop** outside Riften, Solitude, Markarth, Whiterun or in Eastmarch. You can pick it up before or after the kill. You can also **assign a contract to another Brotherhood member**, who keeps the payment. Default pay is 500 gold (±100) per contract; pay and contract chance are MCM settings. Vanilla's \"The Dark Brotherhood Forever\" is disabled.\n\n**Warning**: none of the targets are essential or protected, and the author warns that killing an NPC early might break a quest that needs them."
+            }
+          ]
+        },
+        {
+          "quest": "From the Sanctuary's contract board",
+          "side": true,
+          "mods": [
+            {
+              "id": "acdb-additional-contracts-for-the-dark-brotherhood",
+              "name": "ACDB - Additional Contracts for the Dark Brotherhood",
+              "tag": "new",
+              "sum": "Nine extra contracts, Nazeem among them.",
+              "body": "Nine extra contracts, taken from a **contract board in the dining room** of the Falkreath or Dawnstar Sanctuary. Take a contract and read it to start; collect the reward from Nazir. As with vanilla contracts, you get three dialogue options with each target, and the target loses essential status when you accept.\n\n- Nazeem (Whiterun)\n- Braith (Whiterun). Needs a mod that lets you kill children, and LoreRim has none, so this contract can't be completed.\n- Taarie and Endarie (Solitude). Gisli takes over Radiant Raiment afterwards.\n- Rolff Stone-Fist (Windhelm)\n- Lemkil (Rorikstead)\n- Thonar Silver-Blood (Markarth): after No One Escapes Cidhna Mine, once Madanach is dead.\n- Elenwen (Thalmor Embassy): after Dragonslayer. She is hostile when you enter, so no dialogue.\n- Serana: after Kindred Judgment.\n- Erikur (Solitude): after The Dainty Sload and Diplomatic Immunity.\n\n**Tip**: for the Embassy's high-level locks, there's a master key on a wooden table upstairs in the Thalmor barracks. With the Wax Key perk you get it when you pick the first lock."
+            }
+          ]
+        },
+        {
+          "quest": "If you destroyed the Brotherhood",
+          "side": true,
+          "mods": [
+            {
+              "id": "penitus-oculatus",
+              "name": "Penitus Oculatus",
+              "tag": "new",
+              "sum": "Join the Emperor's security service and hunt down the rest of it.",
+              "body": "A new questline for characters who destroyed the Dark Brotherhood: join the Emperor's security service and hunt down the rest of it. Voiced with AI (ElevenLabs).\n\n**How to start**: complete **Destroy the Dark Brotherhood!** (above), then speak to Commander Maro to join.\n\n**Radiant assignments from Maro**:\n- Unfinished Business: eliminate an escaped Dark Brotherhood remnant.\n- House Cleaning: eliminate rogue Penitus Oculatus agents.\n- Paperwork: obtain documents from a Thalmor agent, without trouble with the hold's authorities.\n- Inquisition: eliminate a noble working for the Aldmeri Dominion (clandestine).\n- Troubleshoot: eliminate a Thalmor agent interfering with Penitus Oculatus operations (clandestine).\n\n**The questline** (after a few assignments):\n1. **Unfinished Business (informant)**: a Dark Brotherhood target offers to defect. Either escort them to the Penitus Oculatus outpost, where they give you a note with the whereabouts of the leadership, or kill them and search their body. Both lead to Cicero and Babette.\n2. **Bad Blood**: kill Babette.\n3. **Fool's Errand**: kill Cicero and read his journal for the Dawnstar Sanctuary passphrase (\"innocence, my brother\").\n4. **A Nest of Vipers**: enter the Dawnstar Sanctuary, clear it, and read the journal there, which uncovers a plot to assassinate the Emperor.\n5. **Loose Ends**: kill Amaund Motierre (and Rexus, per the mod page).\n\n**Rewards**: along the way you can get the Dark Brotherhood questline's unique items: Jeweled Amulet, Olava's Token, Ancient Shrouded Armor, Cicero's Journal, Jarrin Root, Gourmet's Writ of Passage, Windshear, the wedding wreath/sandals/dress, Emperor's Robes, Cicero's clothes, Gilded Wristguards, Muiri's Ring, Nightweaver's Band and Firiniel's End. Both Sanctuaries (Falkreath and Dawnstar) become usable, converted for Penitus Oculatus use. There's an **optional follower**, and you can free torture victims for a reward.\n\n**Tips / warnings**: the author warns that loading an earlier save without restarting the game can leave the world partly un-reset and break this (or any) quest. Quit to desktop before reloading older saves.\n\n**LoreRim changes**: a patch for Andrealphus Scene Tweaks is installed."
+            }
+          ]
+        }
+      ],
+      "ranks": {
+        "items": [
+          {
+            "name": "Dark Brother",
+            "quest": "With Friends Like These..."
+          },
+          {
+            "name": "Listener",
+            "quest": "Whispers in the Dark"
+          },
+          {
+            "name": "Widowermaker",
+            "quest": "Bound Until Death"
+          },
+          {
+            "name": "Grave Gourmet",
+            "quest": "Recipe for Disaster"
+          },
+          {
+            "name": "Void's Chosen",
+            "quest": "Hail Sithis!"
+          }
+        ],
+        "gear": [
+          {
+            "piece": "Robes",
+            "t": "Destruction spells cost {0}% less and are {0}% stronger",
+            "v": [
+              [
+                10,
+                5
+              ]
+            ]
+          },
+          {
+            "piece": "Armor",
+            "t": "Destruction spells cost {0}% less",
+            "v": [
+              [
+                10,
+                5
+              ]
+            ]
+          },
+          {
+            "piece": "Boots",
+            "t": "{0}% less movement noise",
+            "v": [
+              [
+                15,
+                7
+              ]
+            ]
+          },
+          {
+            "piece": "Handwraps / gauntlets",
+            "t": "One-handed sneak attacks do {0}% more damage",
+            "v": [
+              [
+                25,
+                15
+              ]
+            ]
+          },
+          {
+            "piece": "Cowl",
+            "t": "Bows do {0}% more damage",
+            "v": [
+              [
+                10,
+                5
+              ]
+            ]
+          },
+          {
+            "piece": "Hood",
+            "t": "Sneaking is {0}% better",
+            "v": [
+              [
+                10,
+                5
+              ]
+            ]
+          }
+        ],
+        "boon": "**Dark Brotherhood's Boon**: after killing an enemy while sneaking, your next attack does +10% damage.",
+        "note": "The Shrouded handwraps and boots start *weaker* than in vanilla, where they were overpowered. By rank 5 the handwraps double your sneak damage again; the author says the boots also reach their old silence when you finish the questline, though the plugin's own numbers stop at 50% less noise. The robes, armor and handwraps are applied by the mod's SKSE plugin; their rank values follow the author's description.",
+        "figures": [
+          {
+            "src": "img/guides/armor/shrouded.webp",
+            "alt": "The Dark Brotherhood armor, as worn",
+            "caption": "Armor"
+          },
+          {
+            "src": "img/guides/factions/shrouded-robes.webp",
+            "alt": "The Dark Brotherhood robes, hood, hand wraps and shoes, as worn",
+            "caption": "Robes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bards-college",
+      "title": "Bards College",
+      "blurb": "In the base game you fetch a poem, start a festival and become a bard who can't play an instrument, at a college with nothing to teach. In LoreRim instruments are playable (Skyrim's Got Talent), Boozy Obnoxious and Opulent Bards adds Speech perks for playing, inn bards teach you for a fee, and the College has exams, a poetry contest, Daedric lessons, a restored quest and an excavation.",
+      "start": {
+        "reqs": [
+          "Talk to Viarmo at the Bards College, Solitude"
+        ],
+        "t": "Instruments are playable from the start: any inn bard can teach you for 100 gold."
+      },
+      "steps": [
+        {
+          "quest": "Tending the Flames"
+        },
+        {
+          "quest": "After Tending the Flames",
+          "side": true,
+          "mods": [
+            {
+              "id": "collecting-the-edda",
+              "name": "Collecting the Edda",
+              "tag": "new",
+              "sum": "A restored quest: gather the Poetic Edda from five bards.",
+              "body": "Restores a cut vanilla quest.\n\n**How to start**: finish **Tending the Flames**, then talk to Giraud Gemane.\n\n**Walkthrough**: collect fragments of the Poetic Edda from **five bards** anywhere in Skyrim by talking to them, then take the fragments to Giraud. The fragments are inventory items but can't be read.\n\n**Reward**: leveled gold and a Speech bonus (the author added these; Bethesda left no reward in the files)."
+            },
+            {
+              "id": "bards-college-excavation",
+              "name": "Bards College Excavation",
+              "tag": "new",
+              "sum": "A dig at Dead Men's Respite, with a repeatable job.",
+              "body": "After Tending the Flames, the College sets up a dig at **Dead Men's Respite** with two new voiced bards, Rothen and Birinna.\n\n**How to start**: finish **Tending the Flames**. The camp appears the next time you travel to Dead Men's Respite.\n\n**What's there**:\n- On weekdays the two bards work in the camp and inside the tomb and practise their instruments for half an hour. On weekends they shop in Solitude and spend Saturday night at the College; if you've finished Laid to Rest they dine at Moorside Inn in Morthal on weekdays.\n- Their journals in the camp tell their backstories.\n- A larger tent for Giraud (he doesn't visit) and a spare tent you can use.\n\n**Repeatable quest**: once the tomb respawns (30 days after clearing it), ask Rothen or Birinna for work. Clear Dead Men's Respite by killing its boss, then report back. The reward is the same every time. You can say no without the quest going into your journal."
+            }
+          ]
+        },
+        {
+          "quest": "Lessons at the College",
+          "side": true,
+          "mods": [
+            {
+              "id": "tome-trials-bardic-college-book-exams",
+              "name": "Tome Trials - Bardic College Book Exams",
+              "tag": "new",
+              "sum": "36 history exams for Speech experience.",
+              "body": "History exams for Speech experience.\n\n**How to start**: join the Bards College, then tell the history teacher (Giraud Gemane) you're interested in history.\n\n**How it works**:\n- Buy history books from him, read them, then take a multiple-choice exam on each one. A pass earns Speech experience.\n- There are 36 exams in three tiers. The next tier unlocks when you've passed every exam of the previous one and have Speech 50 (tier 2) or 75 (tier 3).\n- The experience scales with your Speech level and the book's tier, so you won't always see a \"Speech increased\" message. At high levels it takes two or three exams per level.\n- Voiced with AI (Tortoise TTS).\n\n**LoreRim changes**: the Experience patch is installed, which connects the exams to the Experience leveling mod. The page doesn't say exactly what it gives.\n\n**Tip**: the questions are specific (dates, names, who did what). Read the book properly first."
+            },
+            {
+              "id": "poetic-duel",
+              "name": "Poetic Duel",
+              "tag": "new",
+              "sum": "Out-recite Aia Arria for Speech.",
+              "body": "Challenge Aia Arria at the Bards College, who claims to have memorized every song book in Skyrim.\n\n**How to start**: ask Aia why she's so arrogant, then challenge her claim.\n\n**How it works**: a menu asks you to fill in parts of a random poem from memory. There are six song books: *The Betrayed*, *Death Blow of Abernanit*, *Song of the Alchemists*, *Pirate King of the Abecean*, *The Third Door* and *Song of the Askelde Men*. You have to find them yourself. Each book can be tested three times; the second and third rounds need Speech 50 and 75 and get harder.\n\n**Reward**: a Speech skill increase for each pass."
+            },
+            {
+              "id": "typography-training",
+              "name": "Typography Training",
+              "tag": "new",
+              "sum": "Learn the Daedric alphabet from Viarmo.",
+              "body": "Learn the Daedric alphabet from Viarmo.\n\n**How to start**: join the Bards College, then ask Viarmo to teach you the Daedric alphabet.\n\n**How it works**:\n- Four lessons of six or seven letters each. Viarmo shows the glyphs one at a time and quizzes you now and then.\n- At the end of a lesson comes a timed exam: type the Daedric words shown before the hourglass runs out.\n- Pass most of them to earn a Speech level and unlock the next lesson. Repeating a lesson gives no more levels.\n- Voiced with AI (Tortoise TTS).\n\n**LoreRim changes**: a patch ties Abyssal Tides Magic to it. That mod's spell tomes (Abyssal Impact, Abyssal Ink Bolt, Apocryphal Gates, Chakram Shields, Conjure Lurker, Conjure Watcher, Fatecarver, Runeblades, Runemend) **can only be learned once you've progressed far enough in Typography Training**. Reading one too early shows a message instead. The required lesson differs by tome."
+            }
+          ]
+        },
+        {
+          "quest": "Playing an instrument",
+          "side": true,
+          "mods": [
+            {
+              "id": "skyrims-got-talent-improve-as-a-bard",
+              "name": "Skyrim's Got Talent - Improve As a Bard",
+              "tag": "new",
+              "sum": "Play the lute, flute and drum, from Clueless to Master.",
+              "body": "The mod that makes **lute, flute and drum playable** (songs from BA Bard Songs, also installed).\n\n**How to play**: activate an instrument in your inventory. A song lasts about 35 seconds; press Activate to stop early, but then the song doesn't count.\n\n**Progress**: each instrument has five ranks: Clueless, Beginner, OK, Pretty Good and Master. A finished song gives 1 to 5 points, and about 25 points take you up a rank. Each rank unlocks 3 to 8 new songs.\n- +2 points per song if you've **finished the Bards College questline**.\n- +2 points per song while Well Rested.\n- −2 points while tired (this mod's debuff) or diseased.\n- **Lessons**: most inn bards can teach you once each for **100 gold** (you need to carry an instrument). Each lesson gives +10 points to all three instruments, so seek out every bard.\n\n**Buffs and debuffs** (10 minutes, may apply after a song, don't stack):\n- Ranks 1-2 give debuffs, rank 3 nothing, ranks 4-5 buffs.\n- Drum: ±10 / ±20 Health.\n- Flute: ±10% / ±20% prices.\n- Lute: ±10 / ±20 Stamina and Magicka.\n\n**Other**:\n- NPCs react to your playing (50+ reactions): they gather round when you're good and mock you when you're bad. At rank 3 they ignore you.\n- When you play well at an inn you may get small tips. You can **tip bards** too.\n\n**LoreRim changes**: Show in UI (shows your instrument mastery), the Player Reactions add-on, Beginner Bard Animations, and a demo patch are installed alongside it."
+            },
+            {
+              "id": "boozy-obnoxious-and-opulent-bards",
+              "name": "Boozy Obnoxious and Opulent Bards",
+              "tag": "new",
+              "sum": "Eight bard perks in the Speech tree, and a lute to fight with.",
+              "body": "Adds **bard perks to the Speech tree** (Requiem version). Most effects trigger more often the higher your mastery of the instrument (Skyrim's Got Talent ranks):\n- **Battle Muse** (Speech 0): playing in battle can inspire allies (drum), soothe foes (flute) or sow chaos among enemies (lute).\n- **Windborne Melody** (25): playing no longer slows you down.\n- **Standing Ovation** (25): bonuses from playing for a crowd at inns are doubled and last twice as long.\n- **Boozy Bard** (25): alcohol has no negative effects, and playing drunk strengthens your music and your bardic weapons.\n- **Skald** (50): keep playing in combat for more: drums bolster allies, lute and flute weaken enemies' defenses.\n- **Song of Power** (50): your music periodically releases a shockwave that knocks enemies back.\n- **Symphony of Storms** (75): your playing calls down elemental storms, different for each instrument.\n- **Ethereal Echo** (75): drink Ectoplasm before playing and the drum burns nearby undead, the flute makes them flee, and the lute banishes lesser Daedra.\n\n**The lute as a weapon**: drop your lute on the ground and it turns into a melee lute you can fight with (from Instruments of Torture - Melee Lute). Drop that and it turns back into a playable lute, keeping enchantments and improvements."
+            },
+            {
+              "id": "js-instruments-of-skyrim-se",
+              "name": "JS Instruments of Skyrim SE",
+              "tag": "change",
+              "sum": "New looks for the instruments; no gameplay change.",
+              "body": "**Not a gameplay mod**: new models and textures for the lute, flute and drum. Its small plugin gives the three College quest instruments (Finn's Lute, Pantea's Flute and Rjorn's Drum) their own unique looks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civil-war",
+      "title": "Civil War",
+      "blurb": "LoreRim doesn't overhaul the Civil War questline itself. These mods change what happens around it.",
+      "start": {
+        "reqs": [
+          "Join the Legion in Solitude",
+          "or the Stormcloaks in Windhelm"
+        ],
+        "t": "Legate Rikke at Castle Dour, or Galmar Stone-Fist at the Palace of the Kings."
+      },
+      "steps": [
+        {
+          "quest": "Joining the Legion / Joining the Stormcloaks"
+        },
+        {
+          "quest": "The Jagged Crown"
+        },
+        {
+          "quest": "Message to Whiterun"
+        },
+        {
+          "quest": "Battle for Whiterun"
+        },
+        {
+          "quest": "Reunification / Liberation of Skyrim",
+          "note": "Take the forts and holds one by one."
+        },
+        {
+          "quest": "Battle for Windhelm / Battle for Solitude",
+          "mods": [
+            {
+              "id": "civil-war-champions-reduced-cut",
+              "name": "Civil War Champions - Reduced Cut",
+              "tag": "skip",
+              "sum": "No champions' duel: the armour comes from your commander.",
+              "body": "Removes the Creation Club quest \"Battle of the Champions\" (the champions' duel) but keeps its armour.\n\n**How to start**: shortly after \"Battle for Solitude\" (Stormcloaks) or \"Battle for Windhelm\" (Imperials) begins, you get a miscellaneous quest to pick up the champion's armour from your commanding officer. If it doesn't appear, the mod's page gives `setstage cwcrquest 10`.\n\n**Rewards**: the Imperial side gets the Imperial Dragon Armor, the Stormcloak side the Storm-Bear Armor. The other side's set is in a chest hidden in Castle Dour (Solitude) or the Palace of the Kings (Windhelm), which you can raid. The armour's stats are unchanged."
+            }
+          ]
+        },
+        {
+          "quest": "After the war",
+          "mods": [
+            {
+              "id": "after-the-civil-war-siege-damage-repairs",
+              "name": "After the Civil War - Siege Damage Repairs",
+              "tag": "new",
+              "sum": "The damaged cities are rebuilt; donations make it faster.",
+              "body": "The cities damaged in the war (Whiterun and Solitude or Windhelm) are repaired after it ends. Quest name: \"Repairing the Cities\".\n\n**How to start**: two or three days after the final battle, when Ulfric or Tullius is dead, but only after you have left Solitude or Windhelm.\n\n**Walkthrough**: for two days the Temple of the Divines in Solitude collects donations in a box. If you give nothing, the box is removed after two days. If you donate, the box stays, locked, and the gold is collected 24 hours later. The quest completes when you enter any interior after the repairs are done.\n\n**Choices**\n\n- No donation: repairs take about 20 to 21 days.\n- 5,000 gold: 15 to 16 days.\n- 10,000 gold: 10 to 11 days.\n- 15,000 gold: 5 to 6 days.\n- Steal the donations (there is a key to the box somewhere): you get your gold back plus other citizens' offerings, and the repairs take 30 to 31 days.\n\n**LoreRim changes**: the patch for JK's Temple of the Divines moves the donation box to a proper place in the rebuilt temple."
+            }
+          ]
+        },
+        {
+          "quest": "In the military camps",
+          "side": true,
+          "mods": [
+            {
+              "id": "more-sensible-quartermasters",
+              "name": "More Sensible Quartermasters",
+              "tag": "change",
+              "sum": "Quartermasters sell their side's gear, to members only.",
+              "body": "The quartermasters in the Imperial Legion and Stormcloak camps now sell their own faction's gear instead of generic blacksmith stock, and **only trade with you if you are in their faction** (otherwise they just greet you like any soldier). The iron and steel lying around the camps is swapped for gear that matches the faction (via Base Object Swapper, so it also applies to mod-added camps that are set up for it)."
+            },
+            {
+              "id": "military-camps-begone",
+              "name": "Military Camps Begone",
+              "tag": "change",
+              "sum": "Kill a camp's commander and the camp is gone in a week or so.",
+              "body": "When you kill a military camp's commander, the camp is taken down 7 to 10 days later, instead of its soldiers staying around for good."
+            }
+          ]
+        },
+        {
+          "quest": "In the main quest",
+          "side": true,
+          "mods": [
+            {
+              "id": "civil-war-f-off",
+              "name": "Civil War F Off",
+              "tag": "skip",
+              "sum": "No peace council during The Fallen.",
+              "body": "Removes the peace council (\"Season Unending\") from the main quest. During \"The Fallen\", Jarl Balgruuf agrees to let you trap a dragon in Dragonsreach right away, instead of demanding a truce between the Imperials and the Stormcloaks first. \"Paarthurnax\" still starts, as it follows \"The Fallen\".\n\n**Tips**: the mod is controlled by the global `CWFOisCivilWarFuckOff`. Setting it to 1 in the console brings back the vanilla negotiation; the author says this should work, but changing it is at your own risk."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

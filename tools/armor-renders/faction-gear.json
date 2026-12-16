@@ -1,0 +1,4 @@
+[
+  { "id": "college-of-winterhold", "name": "College of Winterhold robes", "pieces": ["FactionRanks_MG_Robes", "FactionRanks_MG_Hood", "FactionRanks_MG_Gloves", "FactionRanks_MG_Boots"] },
+  { "id": "shrouded-robes", "name": "Dark Brotherhood robes", "pieces": ["FactionRanks_DB_Robes", "FactionRanks_DB_Hood", "FactionRanks_DB_Gloves", "FactionRanks_DB_Shoes"] }
+]

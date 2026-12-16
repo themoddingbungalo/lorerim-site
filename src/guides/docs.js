@@ -45,7 +45,7 @@ export const GUIDES = [
     desc: 'DLC-sized adventures, new factions and vanilla quests with real choices.',
     items: [
       { id: 'main-quests', slug: 'main', title: 'Main Quests', desc: 'How the main quest, Dawnguard and Dragonborn have changed.', image: true, kind: 'cards', noun: 'changes' },
-      { id: 'factions', title: 'Factions', desc: 'Earning your place in the College, Companions, guilds and more.', image: true },
+      { id: 'factions', title: 'Factions', desc: 'Earning your place in the College, Companions, guilds and more.', image: true, kind: 'cards', noun: 'changes' },
       { id: 'quest-expansions', title: 'Quest Expansions', desc: 'Vanilla quests that now give you a choice.', image: true },
       { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true },
       { id: 'new-lands', title: 'New Lands', desc: 'Forgotten cities, far islands and realms beyond Skyrim.', image: true },

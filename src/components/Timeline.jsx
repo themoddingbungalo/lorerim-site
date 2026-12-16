@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Icon from './Icons.jsx';
-import Md, { slugify } from './Md.jsx';
+import Md, { headings, slugify } from './Md.jsx';
 import { Inline } from './Browser.jsx';
+import { url } from '../config.js';
 
 /**
- * Questline timelines (Main Quests). `data` is
- *   { startsTitle, lines: [{ id, title, start: { reqs, t }, steps: [{ quest, note, skipped, side, mods }] }] }
- * where a mod is { id, name, tag, sum, body (markdown) }. The start cards at the top say how each
+ * Questline timelines (Main Quests, Factions). `data` is
+ *   { startsTitle, lines: [{ id, title, blurb, start: { reqs, t }, gates, steps: [{ quest, note, skipped, side, rank, mods }], ranks }] }
+ * where a mod is { id, name, tag, sum, body (markdown) }. Optional, per line: `gates`
+ * ({ title, items: [{ t } or { gate }], note }), what holds you back between quests, drawn as a strip over the
+ * line; `rank` on a step, the rank that quest earns; and `ranks` ({ items: [{ name, quest }], gear:
+ * [{ piece, t, v } or { piece, t, rank }], boon, note }), the guild's ranks, as buttons that choose the rank its gear's
+ * values are shown at, after the line (Faction Ranks; see `effect` below for `v`). `ranks.figures`
+ * ([{ src, alt, caption }]) are renders of the gear, shown beside the table: the look doesn't change with rank. The start cards at the top say how each
  * questline begins and choose which timeline is shown; the address follows the choice (#<line id>),
  * and #<mod id> (a search result, a link inside a body) shows that mod's line with the mod open.
  */
@@ -57,9 +63,12 @@ export function useTimeline(data) {
   return [line, choose];
 }
 
-/** Contents bar entries: the start panel, then the three lines (the one on show marked current). */
+/**
+ * Contents bar entries: the lead's headings and the start panel, then the lines (the one on show marked
+ * current). With `"toc": "lines"` in the data, just the lines (Factions).
+ */
 export const timelineToc = (data, line) => [
-  { level: 2, text: data.startsTitle, id: slugify(data.startsTitle) },
+  ...(data.toc === 'lines' ? [] : [...headings(data.lead || ''), { level: 2, text: data.startsTitle, id: slugify(data.startsTitle) }]),
   ...data.lines.map((l) => ({ level: 2, text: l.title, id: l.id, current: l.id === line })),
 ];
 
@@ -67,6 +76,7 @@ export default function Timeline({ data, line, choose }) {
   const shown = data.lines.find((l) => l.id === line) ?? data.lines[0];
   return (
     <div className="qline">
+      {data.lead && <Md>{data.lead}</Md>}
       <section className="qstarts" aria-labelledby={slugify(data.startsTitle)}>
         <h2 id={slugify(data.startsTitle)}>{data.startsTitle}</h2>
         <ul className="qstarts__grid">
@@ -103,9 +113,16 @@ export default function Timeline({ data, line, choose }) {
         <header className="qtrack__head">
           <h2 id={shown.id}>{shown.title}</h2>
           <span className="browser__count">
-            {shown.steps.filter((s) => !s.side).length} quests · {mods(shown).length} changes
+            {shown.steps.filter((s) => !s.side).length > 0 && <>{shown.steps.filter((s) => !s.side).length} quests · </>}
+            {mods(shown).length} changes
           </span>
         </header>
+        {shown.blurb && (
+          <p className="qtrack__blurb">
+            <Inline>{shown.blurb}</Inline>
+          </p>
+        )}
+        {shown.gates && <Gates gates={shown.gates} />}
         <ol className="qtrack__steps">
           {shown.steps.map((s) => (
             <li
@@ -117,6 +134,11 @@ export default function Timeline({ data, line, choose }) {
                 {s.side ? <small>Alongside</small> : null}
                 <span>{s.quest}</span>
                 {s.skipped && <small className="qstep__skipped">{s.skipped}</small>}
+                {s.rank && shown.ranks && (
+                  <small className="qstep__rank">
+                    Rank {s.rank}: {shown.ranks.items[s.rank - 1]?.name}
+                  </small>
+                )}
               </p>
               {s.note && (
                 <p className="qstep__note">
@@ -147,7 +169,113 @@ export default function Timeline({ data, line, choose }) {
             </li>
           ))}
         </ol>
+        {shown.ranks && <Ranks title={shown.title} ranks={shown.ranks} />}
       </section>
+    </div>
+  );
+}
+
+/** What holds you back between quests: quests and the gates between them, in a row. */
+function Gates({ gates }) {
+  return (
+    <div className="qgates">
+      <p className="picker__label">{gates.title}</p>
+      <ol className="qgates__row">
+        {gates.items.map((x, i) =>
+          x.gate ? (
+            <li className="qgates__gate" key={i}>
+              <span>{x.gate}</span>
+            </li>
+          ) : (
+            <li className="qgates__step" key={i}>
+              {x.t}
+            </li>
+          )
+        )}
+      </ol>
+      {gates.note && (
+        <p className="qgates__note">
+          <Inline>{gates.note}</Inline>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A piece's effect at a rank: `t` with {0}, {1}... filled from `v` ([base, step, cap?] per number).
+ * Rank 0 is the piece worn alone (or without the full set); at rank n with the full set each number is
+ * base + n × step, as the Faction Ranks plugin's enchantments are built.
+ */
+const effect = (g, rank) =>
+  g.t.replace(/\{(\d)\}/g, (_, i) => {
+    const [base, step, cap = Infinity] = g.v[i];
+    return String(Math.min(cap, base + rank * step));
+  });
+
+/** A guild's five ranks as buttons (the quest that earns each), and what its gear does at the chosen rank. */
+function Ranks({ title, ranks }) {
+  const [rank, setRank] = useState(1);
+  return (
+    <div className="qranks">
+      <h3>Ranks and guild gear</h3>
+      <p className="qranks__hint">Choose a rank to see what the full set does at it.</p>
+      <ol className="qranks__ladder">
+        {ranks.items.map((r, i) => (
+          <li key={r.name}>
+            <button type="button" aria-pressed={rank === i + 1} onClick={() => setRank(i + 1)}>
+              <span className="qranks__n">Rank {i + 1}</span>
+              <b>{r.name}</b>
+              <small>{r.quest}</small>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="qranks__chosen" aria-live="polite">
+        Rank {rank}: <b>{ranks.items[rank - 1].name}</b>, earned with {ranks.items[rank - 1].quest}
+      </p>
+      <div className="qranks__body">
+      {ranks.figures && (
+        <div className="qranks__figs">
+          {ranks.figures.map((f) => (
+            <figure key={f.src}>
+              <img src={url(f.src)} alt={f.alt} loading="lazy" decoding="async" />
+              {f.caption && <figcaption>{f.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+      <table className="qranks__gear">
+        <thead>
+          <tr>
+            <th scope="col">{title} gear</th>
+            <th scope="col">Worn alone</th>
+            <th scope="col" aria-live="polite">
+              Rank {rank}, full set
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {ranks.gear.map((g) => (
+            <tr key={g.piece}>
+              <th scope="row">{g.piece}</th>
+              <td>{g.v ? effect(g, 0) : g.t}</td>
+              <td data-rank={`Rank ${rank}, full set: `}>{g.v ? effect(g, rank) : g.rank}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+      {ranks.boon && (
+        <p className="qranks__boon">
+          <Inline>{ranks.boon}</Inline>
+        </p>
+      )}
+      {ranks.note && (
+        <p className="qranks__note">
+          <Inline>{ranks.note}</Inline>
+        </p>
+      )}
     </div>
   );
 }
