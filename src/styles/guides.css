@@ -2820,12 +2820,19 @@
 
 .roster__filters {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--line);
+}
+
+.roster__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 100%;
 }
 
 .roster__search {
@@ -2853,7 +2860,7 @@
 
 .roster__body {
   display: grid;
-  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
 }
@@ -2863,7 +2870,8 @@
   top: calc(var(--nav-h) + 1rem);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--nav-h) - 2rem);
+  /* as tall as the panel beside it (set from Roster.jsx); the viewport until that is known */
+  height: var(--panel-h, calc(100vh - var(--nav-h) - 2rem));
   border: 1px solid var(--line);
   background: var(--panel);
 }
@@ -2980,7 +2988,7 @@
 
 .roster__role {
   overflow: hidden;
-  max-width: 8.5rem;
+  max-width: 9rem;
   color: var(--muted);
   font-size: 0.75rem;
   white-space: nowrap;
@@ -3085,26 +3093,48 @@
   line-height: 1.6;
 }
 
-.roster__facts {
-  margin: 0;
+.roster__fact {
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
 }
 
-.roster__facts dt {
-  margin-bottom: 0.3rem;
+.roster__head {
+  margin: 0 0 0.35rem;
   color: var(--muted);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.roster__facts dd {
+.roster__fact > p:not(.roster__head),
+.roster__fact .bcard__where {
   margin: 0;
 }
 
-.roster__facts .bcard__where {
-  margin: 0;
+.roster__badge {
+  align-self: flex-start;
+  margin: -0.3rem 0 0;
+  padding: 0.1em 0.6em;
+  border: 1px solid rgb(255 204 153 / 0.45);
+  border-radius: 2px;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.roster .roster__clear {
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+.roster .roster__clear:hover {
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3128,7 +3158,7 @@
 
   .roster__side {
     position: static;
-    max-height: none;
+    height: auto;
   }
 
   .roster__detail {
@@ -3160,4 +3190,61 @@
   align-self: flex-start;
   margin-top: auto;
   gap: 0.6rem;
+}
+
+/* a one-at-a-time filter (a follower's class): a dropdown styled like the chips */
+.roster__select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.roster__select select {
+  appearance: none;
+  min-width: 11rem;
+  padding: 0.4rem 2.2rem 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.roster__select select:hover {
+  background: var(--lift);
+  color: var(--text);
+}
+
+.roster__select select:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* a class chosen: gold, like a chip switched on */
+.roster__select.is-set select {
+  border-color: var(--gold);
+  background: rgb(255 204 153 / 0.1);
+  color: var(--gold);
+}
+
+.roster__select select option {
+  background: var(--panel);
+  color: var(--text);
+  text-transform: none;
+}
+
+.roster__select.is-set .icon {
+  color: var(--gold);
+}
+
+.roster__select .icon {
+  position: absolute;
+  right: 0.7rem;
+  color: var(--muted);
+  pointer-events: none;
 }

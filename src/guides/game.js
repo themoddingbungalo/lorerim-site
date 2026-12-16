@@ -906,6 +906,8 @@ function food(get) {
   const h = data.hunger;
   const sizes = [h.VerySmall, h.Small, h.Medium, h.Large].filter((n) => n != null).join(', ');
   return {
+    // Laid out as a roster (components/Roster.jsx): a list of dishes beside the chosen one, filtered by effect.
+    roster: 'food',
     legend: [
       { k: 'v', t: `**${items.length}** dishes` },
       { k: 'h', t: `**Hunger** restored: ${sizes}, depending on the dish` },
