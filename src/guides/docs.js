@@ -49,7 +49,7 @@ export const GUIDES = [
       { id: 'quest-expansions', title: 'Quest Expansions', desc: 'Vanilla quests that now give you a choice.', image: true, kind: 'cards', noun: 'quests' },
       { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true, kind: 'cards', noun: 'creations' },
       { id: 'new-lands', title: 'New Lands', desc: 'Far islands, Hammerfell, Coldharbour and Morrowind, each on its own map.', image: true, kind: 'cards', noun: 'lands' },
-      { id: 'new-quests', title: 'New Quests', desc: 'New questlines, dungeons, factions and activities.', image: true },
+      { id: 'new-quests', title: 'New Quests', desc: 'New questlines, dungeons, factions and activities.', image: true, kind: 'cards', noun: 'quests' },
     ],
   },
 ];

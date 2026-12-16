@@ -1,0 +1,786 @@
+{
+  "journal": true,
+  "intro": "LoreRim has many new modded quests for you to undertake from huge dungeons, new factions and new gameplay mechanics all waiting to be discovered.",
+  "listTitle": "Quests",
+  "levelBar": false,
+  "filter": {
+    "title": "What can I start now?",
+    "t": "Set your level and tick what you have done, and the quests you can't start yet are dimmed."
+  },
+  "spoilers": "Each quest shows how to start it and what it needs; walkthroughs, choices and rewards open with **Show spoilers** (or the V key).",
+  "groups": [
+    {
+      "id": "questlines",
+      "title": "Questlines",
+      "icon": "scroll",
+      "blurb": "Long stories with several quests, most of them voiced.",
+      "quests": [
+        {
+          "id": "the-forgotten-city",
+          "name": "The Forgotten City",
+          "mod": "The Forgotten City",
+          "place": "Forgotten Ruins, the Reach",
+          "image": "/img/guides/new-quests-forgotten-city.webp",
+          "sum": "The Forgotten City is the first mod to win a national Writers' Guild award for its script. It is a 6 to 8 hour murder-mystery investigation in an ancient underground Dwarven city, with time travel. The story is non-linear, has several endings and moral dilemmas, and is fully voiced (over 1,200 lines from 18 actors) with an original orchestral score. It is designed to be played solo; the author says you'll understand why once you play it.",
+          "start": "- The base mod sends a courier with a letter (\"Cassia's Plea\") once you are level 5 and enter a city. **In LoreRim the courier is effectively switched off**: LoreRim's World Fixes patch raises that requirement to level 200.\n- So start it yourself: travel to the **Forgotten Ruins** in the **Reach** (the south-west of Skyrim). Discovering the ruins on your own starts the quest.\n- The old guide said LoreRim uses a delayed-start mod that raises the level to 25. That is not the case: there is no level gate on the ruins. The author says the story responds to your character's history, so a higher level is recommended.",
+          "steps": [
+            "At the ruins, meet **Cassia**. She asks you to find her younger brother, who went down into the hidden Dwarven ruins.",
+            "Take a leap of faith into the city, then explore it and look for a way out.",
+            "You find an old man who hanged himself, but he is too old to be Cassia's brother. Optionally read his suicide note.",
+            "The key to the **Lakehouse** is guarded by a ghost (Altrius's ghost) on the **Citadel balcony**. Get it, unlock the Lakehouse and pass through the strange door inside."
+          ],
+          "stepsTitle": "The Forgotten City",
+          "more": [
+            {
+              "h": "Walkthrough: Forget-me-not",
+              "t": "1. You arrive **20 years in the past** (1 Last Seed, 4E 180), in the living city. Follow your guide to **Jarl Metellus** on the top floor of the Citadel.\n2. Metellus asks you to work out, discreetly, who is going to trigger the destruction of the city. The city is bound by the **Dwarves' Law**: if anyone sins, everyone is punished. Talk to every resident and look around; when you have a suspect, tell him.\n3. Optional threads, many of which give clues or alternative solutions:\n   - **Ulrin's missing wife, Maisi**: ask Ulrin, search his home, find the locked room in the Citadel and free Maisi (you can also confront Metellus about her). Human remains in the underground tunnels can be identified with a necklace you show to Ulrin.\n   - Find \"**Quintus**\" and see whether he is a threat.\n   - **Brol the Scholar**: learn about the city, find a way into the abandoned **Palace**, and show Brol the book proving the Dwarves' Law is real.\n   - **Immaculate Dwarven Armour**: get it from **Rykas**, show it to **Gaia**, ask an expert about it, and find a way to protect yourself from the quarry's radiation. Also retrieve the Immaculate Helmet from the tunnels.\n   - **Vernon's threatening notes**: find out it is **Rykas**. You can intimidate him, persuade him (three persuasion checks) or expose him, then tell Vernon.\n   - **Habiq's ring** went under a door into the tunnels beneath the city.\n   - **Dooley's letter** and his hidden fortune (Guul's treasure).\n   - **Skooma** for **Dwemora** and **Asanshi** (giving or refusing it is a choice). Dwemora also asks you to break into her father's locked room.\n   - **Deglund's Elixir of Acrobatics** is defective; you can confront him about it.\n   - Brandas, Luki, Domitus, Safira, Hjormund, Vitus and others each have their own threads.\n4. Name a suspect (Domitus, Gulvar, Vernon, Ulrin, Marius, Rykas, Deglund, Metellus himself, or yourself). Metellus may ask you to lure the suspect into the underground tunnels and kill them; you can refuse, in which case you have to return to your own time without his help.\n\n**Endings** (from the journal)\n\n- **Metellus' portal:** Metellus goes to the Lakehouse and sacrifices himself to open a portal back in time. Follow him to go through it again, which starts another loop.\n- **Paradox:** if Metellus dies before he creates the portal, you couldn't have passed through it, and you are thrown back to your own time.\n- **Altrius escapes:** return to the present to find **Altrius** alive. Smash the cracked wall in the Citadel bathroom, escort him out and conclude your business with Cassia. The ending changes if Cassia is missing or dead (she can be knocked down the shaft).\n- **The Arbiter (best ending):** convince **the Arbiter** to wind back the Dwarves' Law, which prevents the events that sent you back in time. Back in your own time, jog up with Altrius to Cassia, who rewards you and enters the city.\n- Breaking the bathroom wall also lets the city's inhabitants escape (the \"exodus\").\n- An optional objective asks you to travel back in time and show the Arbiter's helmet to him as proof of your deeds."
+            },
+            {
+              "h": "Tips",
+              "t": "- Go alone: the mod is designed for solo play.\n- Talk to everyone and read the notes. Lateral thinking, not brute force, gets the best outcome."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "- **Tools of Kagrenac - Forgotten Cities Patch**: merges the courier-delivery dialogue of The Forgotten City and The Tools of Kagrenac so both mods' letters can be delivered.\n- NPC visual patches (Modpocalypse NPCs), a Dwemer metal texture patch, lighting, water and road patches, and a music fix that removes \"Cassia's Plea\" from the music rotation."
+            }
+          ],
+          "at": [
+            11.68,
+            59.36
+          ],
+          "startPlace": "Forgotten Ruins, the Reach. Discovering the ruins starts it; Cassia waits there."
+        },
+        {
+          "id": "the-tools-of-kagrenac",
+          "name": "The Tools of Kagrenac",
+          "mod": "The Tools of Kagrenac",
+          "place": "Silver-Blood Inn, Markarth",
+          "image": "/img/guides/new-quests-2.webp",
+          "needs": [
+            "Arniel's Endeavor",
+            "The Way of the Voice"
+          ],
+          "sum": "The Tools of Kagrenac brings back Sunder and Wraithguard and restores Keening to the strength it had in Morrowind. It is a voiced quest (300+ lines) with large new dungeons, puzzles and new enemies, spread over Skyrim, Solstheim and Blackreach.",
+          "start": "Get Keening by finishing Arniel's Endeavor at the College of Winterhold, and finish The Way of the Voice in the main quest. A couple of days later a courier brings an anonymous note. Keep Keening in your inventory: when the quest starts it becomes a quest item. If the courier never comes, drop Keening, pick it up again and leave the area. The MCM has an \"Alternate Start\" toggle that skips the requirements and starts the quest at once.",
+          "steps": [
+            "Read the Anonymous Note and meet Mathis Valen at the Silver-Blood Inn in Markarth. He knows where the lost tools are and how to restore them.",
+            "**Sunder:** find Vonos Dreloth at the College of Winterhold. His side quest, Lost Heritage, asks you to find his missing ring in the Arcanaeum. In return you get the cursed key to Sunder's hiding place.",
+            "**Wraithguard:** find Yassour Tansumiran in Raven Rock on Solstheim. Once convinced, he tells you a thief took it to the Dwemer ruin of Nchardak, east of Raven Rock. (His side quest, My Precious, optionally asks you to bring it back to him.)",
+            "**Sunder's vault (Vivec's Trial of Wisdom):** find the three Stanzas of Kagrenac, place them on the receptacles and disable the magical barrier.",
+            "With both tools, find the three Bal am as Aedra stones in an Ayleid ruin near the Cyrodiil border. The dungeon puzzle there (Darkest Depths) has you lower the western and eastern portcullises, find the key to the Main Chamber and defeat an Ayleid Lich.",
+            "Return to Mathis Valen, who tells you to meet him at the pedestal in Blackreach.",
+            "In Blackreach a portal takes you to an unfamiliar region. Find the Dwarven ruins and a giant lift (you drop down it), and keep going to Mathis. Exploring here turns up extra loot.",
+            "Mathis Valen turns out to lead the remnants of the Sixth House and wants the tools to reclaim Morrowind. Defeat him and both his bodyguards, then restore the tools at the ancient pedestal."
+          ],
+          "more": [
+            {
+              "h": "Puzzle hints",
+              "t": "- **Vonos's ring** spawns in one of five places in the Arcanaeum: Urag gro-Shub's desk; the right-hand table in the middle of the room; under a pile of books on the far right; in a cup on the far-left table nearest Urag's desk; or under a bench near the entrance.\n- **Sunder vault:** read the journal by the three receptacles to start the puzzle, and read the note in it after placing the Stanzas. Its titles point to Sermons 1, 13 and 29 of the 36 Lessons of Vivec (copies are at the vault entrance). Take the 349th word of Sermon 1, the 129th of Sermon 13 and the 56th of Sermon 29. The combination is **348**."
+            },
+            {
+              "h": "Rewards",
+              "t": "Fully restored Keening, Sunder and Wraithguard, plus spells (including Shapeshift tomes for every race) and other treasure."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "A Forgotten Cities compatibility patch is installed. Draugr retextures cover the mod's undead."
+            }
+          ],
+          "at": [
+            9.3,
+            50.87
+          ],
+          "startPlace": "Silver-Blood Inn, Markarth. The courier's anonymous note: meet Mathis Valen at the Silver-Blood Inn."
+        },
+        {
+          "id": "undeath",
+          "name": "Undeath",
+          "mod": "Undeath",
+          "place": "Attacked Vigil caravan, the Reach",
+          "image": "/img/guides/new-quests-4.webp",
+          "needs": [
+            "The Wolf Queen Awakened",
+            "Blood on the Ice"
+          ],
+          "sum": "Undeath is a questline about Antioch, a necromancer chasing the secret of lichdom. You can stop him for good or take his research and become a lich yourself. It needs Dawnguard and Dragonborn and adds three dungeons (the Solitude Sewers, a pocket of Apocrypha, and Scourg Barrow in the Dragontail Mountains), two necromancer lairs you can claim and upgrade, a black-market vendor called the Broker, altars to the Shade of the Revenant, and poison and decay spells. LoreRim runs it with **Classical Lichdom**, which fixes many bugs and reworks the lich itself.",
+          "start": "In LoreRim the Sensible Undeath Prerequisite patch replaces the level 30 requirement. The questline can start once you have finished **The Wolf Queen Awakened** and **Blood on the Ice**, with no level needed. It opens with a rumour about an attacked Vigil of Stendarr caravan in the Reach. Classical Lichdom triggers the start on a skill increase. If nothing happens, save and reload. The Classical Lichdom page also describes an optional \"immersive start\" (a traveller's note at the Silver-Blood Inn in Markarth), toggled in the MCM. Which start LoreRim uses isn't confirmed.",
+          "steps": [
+            "**In their Footsteps:** find the destroyed caravan in the Reach and read the Ambush Orders on a necromancer. The tome went to Ravenscorn Spire. Search the tower, read Antioch's journals and search the basement. Antioch has gone to the Dragontail Mountains and sent followers across Skyrim to collect more components.",
+            "Three quests follow, one per group of followers:\n- **Exhuming Power:** stop the necromancers digging up former Archmage Vyngald's grave near Winterhold.\n- **Arkay the Enemy:** stop the necromancers attacking a Temple of Arkay in Falkreath Hold, where one priest survives.\n- **Infernal Alchemy:** kill the necromancers brewing at a ritual site on a plateau overlooking the Reach.",
+            "**Scourg Barrow:** once every follower is dead, search their bodies for the Orders. Antioch has gone to Scourg Barrow, a crypt deep in the Dragontail Mountains. Read *Barrows of the Mountains* to be able to travel there and back. Climb the frozen trail, enter Scourg Barrow and defeat Antioch.",
+            "That ends the threat. The crypt still holds what he was looking for: the Black Book *Whispers of the Veil*.",
+            "**The Path of Transcendence** (only if you want to become a lich): reading the book gives you the Ritual Notes. Gather the components, construct your Phylactery, brew the Elixir of Defilation, establish a ritual site, then perform the Ritual of Transcendence there."
+          ],
+          "more": [
+            {
+              "h": "Choices",
+              "t": "- *Exhuming Power:* re-cover Vyngald's grave, or take the Shroud of Vyngald (his spirit then attacks you).\n- *Arkay the Enemy:* free the surviving priest, or kill him and take his heart. Classical Lichdom notes that **freeing the priest locks you out of the lich path**.\n- *Infernal Alchemy:* destroy the cauldron, or try to finish one of the concoctions, which can fail or give you Namira's Corrosion or Embalming Essence. Classical Lichdom puts a Deathbell in the alchemist chest there, which you need for Namira's Corrosion.\n- The items you collect during the questline change your lich's final look. The mod's FAQ mentions dyes from Radiant Raiment in Solitude, for example.\n\n> **The lich ritual cannot be undone.**\n> Read the Ritual Notes carefully: one missing or wrong component kills you. Have more than 100 health when you start. A vampire can't perform it. You can't be a lich and a vampire or werewolf at once: transforming into a lich removes the other."
+            },
+            {
+              "h": "Being a lich (Classical Lichdom)",
+              "t": "- You get a lich form (switch with the power; press Sneak in lich form for the full spell menu; bound weapons, shouts and touch spells don't work in it).\n- When you die as a lich, you come back to life at your phylactery.\n- Drawbacks: 100% fire weakness, no natural health regeneration, and normal healing spells, food and healing potions don't heal you. Benefits: resistances to frost, poison and disease, and a set of lich spells (Ice Coffin, Necrotic Rejuvenation, Sacrifice Thrall, Poison Shroud, Seed of Pestilence, True Sight).\n- Feed filled black soul gems to your phylactery (up to 50 souls) to unlock more abilities and spells. At 25 souls you can change the lich's look, and NPCs no longer fear your lich form.\n- The ritual also opens access to the Soul Cairn.\n- The Necromantic Altars need 50 Enchanting and 75 Conjuration by default (an MCM setting).\n- The Staff of the Worm Lord drops from the lich in Scourg Barrow."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "- LoreRim's own patch (Undeath Apocrypha Skip) makes the Black Book give you the Ritual Notes on the spot. You don't go through the Apocrypha dungeon.\n- Requiem - Undeath removes the mod's spells (Expanded Grimoire's are used instead), raises the value of its artifacts, rebalances all its NPCs and gives lich form 150 extra health.\n- With Undeath Lich Can Fly, pressing jump repeatedly in lich form lets you fly, and you take no fall damage."
+            }
+          ],
+          "at": [
+            25.84,
+            57.89
+          ],
+          "startPlace": "Attacked Vigil caravan, the Reach. The rumour sends you to the ambushed Vigil of Stendarr caravan east of Markarth."
+        },
+        {
+          "id": "meridias-order",
+          "name": "Meridia's Order",
+          "mod": "Meridia's Order",
+          "place": "Meridia's Sanctum",
+          "hold": "Haafingar",
+          "image": "/img/guides/new-quests-5.webp",
+          "needs": [
+            "The Break of Dawn"
+          ],
+          "rec": 25,
+          "sum": "Meridia's Order is a large, fully voiced faction questline: more than 15 quests, most with several ways to finish them. A witch, Dark Master Fiya, has rallied Skyrim's necromancers to raise an ancient being. You work with Meridia's Order against her, and you can infiltrate groups, turn enemies against each other and choose who lives. It adds new locations, bosses, followers and artifacts.",
+          "start": "Complete The Break of Dawn (available from level 20 in LoreRim, after finding Meridia's Beacon or visiting her statue near Solitude). Then wait in any major city for Paladin Marith to approach you, or go to Meridia's Sanctum yourself, near Rimerock Burrow far west of Solitude, and speak with High Priestess Alara. Undead are dangerous under Requiem: aim for level 25 or more.",
+          "steps": [
+            "**Meridia's Order:** to earn Alara's trust, kill a necromancer in Solitude.",
+            "**Our Lady:** follow Alara to Meridia's Shrine. Her attempt to commune with Meridia fails, and necromancers attack.",
+            "**Prisoner:** Alara wants the staff Summoner's Demise, held by a Wood Elf named Findar. Marith sends you to his mother's shack outside Solitude, who tells you Findar is in the Dragonsreach dungeon in Whiterun. You can help him escape (or bail him out); if he dies, his mother helps instead. The staff is in Golvunter, a ruin outside Riften. Alara lets you keep it.",
+            "**Infiltration:** Arch-Paladin Laracin sends you to Deep Moon Lookout to join the Dark Dawn necromancers. Their recruiter Dralos tells you to kill a woman named Adelaide: kill her, try to reason with them, or kill the necromancers and get in another way. In the Dark Dawn Sanctuary, learn their plan by searching documents, earning favour or fighting through. In **The Dark Dawn**, Sanctuary Master Reeshi sets tasks: kill or warn a Markarth court member, then deliver a sealed letter (opening it is your choice). Completing his tasks gets you the key to his chamber. The plan: raise the First Vampire created by Molag Bal.",
+            "**Fort Justice:** the Sanctum has been attacked by The Malevolent, and Acolyte Kariss is dead. Initiate Velteth sends you to Fort Justice, an abandoned outpost in the Rift, where you meet Fiya and clear out her forces. Kariss's funeral is then attacked.",
+            "**A New Day:** a letter to \"the Champion\" leads you and Alara to Old Hroldan Inn and to Vaegra of the Necromancer Union, who warns that a Dark Elf has infiltrated the Order. Alara suspects Garin, Garin accuses Velteth, and Velteth confesses and is executed. Meridia then appears and orders the destruction of a pocket realm Molag Bal gave Fiya.",
+            "**The Way In:** to enter it, you need someone who has been there. With Marith, track down Orthelos, a Wood Elf who defected from Fiya. Vaegra points you to the College of Winterhold, then the road near Dawnstar. Garin uses Orthelos's essence to send you into Coldharbour.",
+            "**The Pocket Realm:** destroy the realm by playing Fiya's games (**A Fate Worse Than Death**), by helping The Jester turn Alzacar against Fiya (**The Jester, In The Bedroom, With The Knife**: find evidence, kill Kelrog, then kill a conjured dog named Molag in the Master Bedroom), by winning over the slave Cleans-Many-Boots (find a sentimental item for him), or by attacking everything. Escape with Garin.",
+            "**The Ritual:** with Alara, interrupt Fiya's ritual to raise the First Vampire. Lamae Bal pulls you into her crypt: destroy her. Report to Alara and speak with Meridia."
+          ],
+          "more": [
+            {
+              "h": "Side quests (after the main story)",
+              "t": "- **Stendarr's Mercy** (Laracin): assassinate the leader of Stendarr's Beacon, or persuade him to let you try a truce. If you help, Laracin offers his services.\n- **Repentance Upheld** (Garin Anathri): confront Rosette, the leader of his old cult in Windhelm. Garin then offers his services.\n- **Champion's Choice** (Paladin Asger): a Riften noble and a man in the Ratway (Arandar and Orfoljt) tell opposite stories about a warlock. Pick who to believe. Depending on your choice, Asger joins you or wants nothing more to do with you.\n- **Finding Yourself** (Acolyte Una): accompany her to Meridia's Shrine and back to the Sanctum, and kill a vampire. She becomes a trader.\n- **A Parting Gift** (Initiate Valrar): recover his family ring from his ex-partner without harming them. He becomes a trader and healer and gives you a free potion every day. If you kill the ex-partner and tell him, he shuns you. You can also convince him to leave the Order for love.\n- Garin will also take your Dawnbreaker and give you a new one."
+            },
+            {
+              "h": "Rewards",
+              "t": "The Ring of Khajiiti from Meridia at the end, the staff Summoner's Demise, a new Dawnbreaker, followers (Laracin, Garin, Asger) and traders (Una, Valrar), and the spells Conjure Necromancer and Meridia's Light."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "Patches for The Great Village of Old Hroldan and Northern Roads move NPCs and markers that would otherwise float outside their cells, so the Old Hroldan meeting works."
+            }
+          ],
+          "at": [
+            17.05,
+            19.47
+          ],
+          "startPlace": "Meridia's Sanctum. High Priest at the Sanctum near Rimerock Burrow, far west of Solitude."
+        },
+        {
+          "id": "heart-of-the-reach",
+          "name": "Heart of the Reach",
+          "mod": "Heart of the Reach",
+          "place": "Silver-Blood Inn, Markarth",
+          "image": "/img/guides/new-quests-9.webp",
+          "sum": "Heart of the Reach takes you into the Ever-Bog, an underground swamp in the Reach, to heal the \"Heart\" for a priest, or to kill it for someone else. It is voiced and adds two bows, a sword, a Summon Spriggan spell, three creature variants, a ring and new ingredients.",
+          "start": "Speak to Gwilym, a priest who usually stands by the fireplace in the Silver-Blood Inn in Markarth. Under LoreRim's Requiem patch the bosses are high level (see below), so don't go in at the mod page's suggested level 10 to 15.",
+          "steps": [
+            "Gwilym asks you to heal the Heart with a remedy he provides. Optionally confront Vinillian, who wants you to make a poison instead and gives you a poisonous root.",
+            "Travel to the Ever-Bog and collect the ingredients: 1 Imbued Algae, 10 Bog Beacons, 5 Swamp Spider Eggs and 3 Swamp Taproots.",
+            "Make the remedy or the poison at the cooking station.",
+            "Go deeper and apply it to the Heart."
+          ],
+          "more": [
+            {
+              "h": "Choices and endings",
+              "t": "- **Remedy:** tell Gwilym. He returns to the Heart, and you can go and watch him there about a day later. Siding with Gwilym earns the Ring of the Tree.\n- **Poison:** tell Vinillian, who pays you and sends you on your way."
+            },
+            {
+              "h": "Rewards",
+              "t": "Antler Bow, Heart Sentinel Bow (lower damage, faster fire rate), Heart Sentinel Sword, Ring of the Tree (Gwilym's side), and the spell Conjure Swamp Spriggan."
+            },
+            {
+              "h": "LoreRim changes (Requiem - Heart of the Reach)",
+              "t": "Everything is unleveled, and enemies, ingredients, spells, weapons and the ring are rebalanced. The patch author lists level 30 Forsworn bosses, a level 55 Spider Queen and a level 35 Hagraven, tuned for Requiem."
+            }
+          ],
+          "at": [
+            9.3,
+            50.87
+          ],
+          "startPlace": "Silver-Blood Inn, Markarth. Gwilym the priest by the fireplace."
+        },
+        {
+          "id": "belethors-sister",
+          "name": "Belethor's Sister",
+          "mod": "Belethor's Sister",
+          "place": "Belethor's General Goods, Whiterun",
+          "image": "/img/guides/new-quests-10.webp",
+          "level": 20,
+          "needs": [
+            "Chasing Echoes"
+          ],
+          "sum": "Belethor sold his sister. Trace her through a chain of sales to the Soul Cairn, bring her home, then help her take over Belethor's General Goods and collect weekly dividends. Two main quests and three repeatable side quests.",
+          "start": "Be level 20, have completed Chasing Echoes (Dawnguard, which opens the Soul Cairn), and keep Nazeem and the other Whiterun shareholders alive. Talk to Belethor at Belethor's General Goods in Whiterun. If you're already in the shop when you meet the requirements, leave and come back.",
+          "more": [
+            {
+              "h": "Belethor's Sister",
+              "t": "1. Belethor sold her to Ysolda. Ysolda sold her to Ma'dran, the Khajiit caravan leader: bribe, persuade or intimidate him for his sales contract and read it.\n2. Go to the bandit camp named in the contract (it varies), kill the leader and read their journal. They sold her to necromancers.\n3. Go to the necromancer camp named in the journal, kill the leader and read their journal. They sacrificed her to the Ideal Masters.\n4. In the Soul Cairn, find Lelaegh and speak to Morven Stroud. He frees her for 30 Soul Husks.\n5. Speak to Lelaegh, then return to Belethor. Persuade or intimidate him for a bigger reward. Speak to Lelaegh again for Speech training."
+            },
+            {
+              "h": "Hostile Takeover",
+              "t": "1. Wait three or more days, changing locations a few times. A courier brings a note from Lelaegh.\n2. Meet her at the Bannered Mare and agree to her plan. Get the shares of Ysolda, Nazeem and Hulda by pickpocketing, persuading, intimidating or paying market price.\n3. Return to her, follow her to the shop and confront Belethor at the shareholders' meeting.\n4. Vote for Lelaegh (200 gold, and she runs the store) or for Belethor (10 gold, and the questline ends)."
+            },
+            {
+              "h": "After the takeover",
+              "t": "Visit Lelaegh weekly for a dividend. Its size depends on how many of her side jobs you've done. She also keeps your stock certificates for you. Her side jobs:\n\n- **Delivery:** take goods to someone in Whiterun (or, at higher business levels, to Elisif in Solitude). Repeats every 8 hours. +1 business level (+2 for Elisif).\n- **Shipment:** fetch a crate from Orthus Endario in Windhelm or Vittoria Vici in Solitude. Unlocks at business level 9 and repeats every 16 hours. +2.\n- **Bandits:** recover a stolen crate from a bandit camp. Unlocks at level 19 and repeats every 24 hours. +3."
+            },
+            {
+              "h": "Tips",
+              "t": "If the bandit or necromancer location can't be reached, the author gives `setstage belethorSisterQuest01 300` and `setstage belethorSisterQuest01 500` to skip them."
+            }
+          ],
+          "at": [
+            54.17,
+            55.26
+          ],
+          "startPlace": "Belethor's General Goods, Whiterun. Talk to Belethor."
+        }
+      ]
+    },
+    {
+      "id": "dungeons",
+      "title": "Daedric quests and dungeons",
+      "icon": "skull",
+      "blurb": "One adventure each, built around a dungeon or a Daedric Prince.",
+      "quests": [
+        {
+          "id": "sirenroot",
+          "name": "Sirenroot",
+          "mod": "Sirenroot",
+          "place": "Elgrim's Elixirs, Riften",
+          "image": "/img/guides/new-quests-1.webp",
+          "sum": "Sirenroot: Deluge of Deceit is a dialogue-heavy puzzle dungeon in Ayleid ruins under Lake Honrich, near Riften. You jump, climb, dive, control the water level, solve puzzles and fight undead, and you also take control of other characters, persuade them and decide who lives. It is fully voiced (about 1000 lines), runs 2 to 6 hours, and has several endings. The lead characters can live or die depending on your choices, and the others react; the author asks you not to reload.",
+          "start": "No level or quest requirement. Read the Diving Work Notice, or speak to Frissa Black-Briar at Elgrim's Elixirs in Riften. If you find the singing plant at the bottom of the lake first, the journal sends you to an alchemist in the city.",
+          "steps": [
+            "Accept the job from Frissa Black-Briar. Her hired diving team waits on the shore north of the Riften docks, by Merryfair Farm.",
+            "Meet the team. Optionally talk to all four members, and give Yineel 1 Nordic Barnacle and 1 Histcarp. When you're ready, speak to Ingun's assistant (the Argonian) to start the dive.",
+            "Swim to the lowest point of Lake Honrich and investigate the cave. Uprooting the plant collapses the cavern and traps you in the ruins below.",
+            "In the great hall (Atasel Hall) Tilael stays behind to rest. The hall has pedestals for Varla stones: find the Topaz Varla stone and place it to flood the room and swim up to the bridge. Optionally find Cayrice's documents.",
+            "While exploring you fall into a trance and meet a ghostly woman (Larelleis, \"the Siren\") with bad intentions. From here the job is to find each team member before the ruins' magic gets to them: Yineel, Tilael (a mirrored puzzle you solve, then one she solves while you wait, then her soul gem), Peletius (go with him and loot), and Cayrice. Each has an optional \"convince them to leave\" route.",
+            "Each further Varla stone raises the water again. With all four placed, a portal opens on the bridge.",
+            "Through the portal you find the resting place of the Ayleid haunting the ruins and put them to rest. The halls then flood: escape.",
+            "Return to Frissa Black-Briar at Elgrim's Elixirs, who pays you for the danger."
+          ],
+          "more": [
+            {
+              "h": "Choices and endings",
+              "t": "Each lead character's section has several completion routes, and you can skip them all and head for the end, which changes the outcome. The author's notes mention that you can soul-trap Larelleis. Your choices decide which team members survive."
+            },
+            {
+              "h": "Tips",
+              "t": "- There are long underwater sections. Water breathing helps but isn't required.\n- The ruins are nearly pitch-black on purpose: the lighting guides you. A torch or light spell works, but it can hide those cues.\n- Leave followers behind. Support is minimal and they get lost.\n- All platforming is possible in vanilla without sprint- or double-jumping.\n- Enemies come from the game's leveled lists, so under Requiem they are whatever the list puts there. The story suits an early character (the author suggests levels 3 to 15).\n- A full walkthrough article is linked from the mod page if you get stuck."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "The list adds the HD texture pack, a body patch and a Wispmother replacer for Sirenroot's siren. The quest itself is unchanged."
+            }
+          ],
+          "at": [
+            87.79,
+            82.85
+          ],
+          "startPlace": "Elgrim's Elixirs, Riften. Frissa Black-Briar, or the Diving Work Notice."
+        },
+        {
+          "id": "miasma",
+          "name": "Miasma",
+          "mod": "Miasma",
+          "place": "The Retching Netch, Raven Rock",
+          "image": "/img/guides/new-quests-3.webp",
+          "rec": 20,
+          "sum": "Miasma is a fully voiced quest on Solstheim. You help Haj-Xul, a member of Black Marsh's An-Xileel, hunt down Zirath Ryon, a Telvanni wizard wanted for crimes against the Argonians. It takes about an hour to an hour and a half and adds a new Nordic ruin buried in the ash, nine poison (\"Miasma\") spells and a unique bow.",
+          "start": "Speak to Haj-Xul in the Retching Netch in Raven Rock. The author recommends at least level 20: the quest is about as hard as the rest of Dragonborn.",
+          "steps": [
+            "Follow Haj-Xul and look for clues in a wreckage, then show him what you found.",
+            "Investigate a reaver hideout. Check on the prisoner, search the cave and bring the notes back to Haj-Xul.",
+            "Find and confront Zirath Ryon in the Ashbound Prison and defeat him.",
+            "The exit locks behind you. Find another way out through the Ashbound Depths and the Ashbound Sanctum, where Durvith, the dragon priest who lured Ryon to Solstheim, waits. Defeat him. The fight has phases: at two health thresholds he teleports to a balcony and sends waves of draugr.",
+            "Return to Haj-Xul."
+          ],
+          "more": [
+            {
+              "h": "Rewards",
+              "t": "Haj-Xul's own bow and the title of friend of the An-Xileel. Spells found along the way:\n\n- Miasmic Spray (Novice): Zirath Ryon's desk at the end of the Abandoned Mine.\n- Miasmic Bolt (Apprentice): side room near the Ashbound Prison entrance.\n- Miasmic Rune (Apprentice): catacomb section of the Ashbound Prison.\n- Miasmic Cloud (Adept): first side room of the Ashbound Depths, on the table with the dead draugr.\n- Miasmic Stream (Adept): the pillar puzzle room in the Ashbound Depths, on the altar.\n- Miasmic Cloak (Adept): halfway through the Ashbound Sanctum.\n- Miasmic Missile (Expert): on a pedestal next to Durvith's sarcophagus.\n- Conjure Miasmic Thrall: on Zirath Ryon.\n- Miasmic Breath (a shout): in Durvith's room.\n\nMiasma damage stacks with itself and is reduced by magic resistance, not poison resistance. The mod's own equipment can be tempered."
+            }
+          ],
+          "at": [
+            23.97,
+            69.63
+          ],
+          "map": "solstheim",
+          "startPlace": "The Retching Netch, Raven Rock. Haj-Xul in the tavern."
+        },
+        {
+          "id": "sleepwalking-into-a-nightmare",
+          "name": "Sleepwalking into a Nightmare",
+          "mod": "Sleepwalking into a Nightmare",
+          "place": "Green-Tip Cabin",
+          "hold": "The Rift",
+          "image": "/img/guides/new-quests-6.webp",
+          "sum": "A voiced Daedric quest for Vaermina. Ralforn's wife Gretska has vanished overnight. You track her down, enter her nightmares and overcome her fears. It has several endings with different rewards.",
+          "start": "Speak with Ralforn at Green-Tip Cabin, a new location north-east of Ivarstead.",
+          "steps": [
+            "Search Gretska's usual spots: her fishing spot, her archery target, and the path, where you find her knapsack. Read her journal. Her nightmares always begin with her falling asleep somewhere in northern Skyrim.",
+            "Show the journal to Ralforn, then go to the place from her nightmares. Gretska is there, asleep, and you can't wake her.",
+            "Fall asleep there yourself and wake inside her nightmare. Find the cave and the Awakening Chambers. The stone bed there won't let you sleep until you overcome three nightmares (and loot an Omen in each):\n- **Nightmare of Bereavement:** kill the werewolf that killed Gretska's father.\n- **Nightmare of Anguish:** fix the vase and tell Gretska's mother.\n- **Nightmare of Self Doubt.**",
+            "With every sconce in the Awakening Chambers lit, sleep on the stone bed. Defeat the Lotus, a ghost, then speak to the statue: Vaermina offers you a boon for Gretska's life."
+          ],
+          "more": [
+            {
+              "h": "Choices and endings",
+              "t": "- **Accept:** kill Gretska and become Vaermina's champion.\n- **Refuse:** wake Gretska, then meet her and Ralforn back at the cabin and speak with her."
+            },
+            {
+              "h": "Rewards",
+              "t": "A bow and a ring (each a possible quest reward, depending on the ending), a helmet (light or heavy, with enchantment variants) found by exploring, and the spells Encase in Nightmare (Lesser, normal and Greater) and Detect Sleeping. Explore the new areas fully to find everything."
+            }
+          ],
+          "at": [
+            69.58,
+            64.79
+          ],
+          "startPlace": "Green-Tip Cabin. Ralforn at his cabin north-east of Ivarstead."
+        },
+        {
+          "id": "gravewind",
+          "name": "Gravewind",
+          "mod": "Gravewind",
+          "place": "Cemetery Homestead, Falkreath",
+          "image": "/img/guides/new-quests-7.webp",
+          "rec": 25,
+          "sum": "Gravewind is a large, multi-layered dungeon in a realm of undead created by a forgotten witch, the Wraithmother. It has abandoned homesteads, catacombs, traps and an underground city of ghosts and golems. It adds three schools of magic (Scarlet Lightning, Heavy Fire and Shadow), unique bosses and two endings: rule Gravewind or free the souls trapped in it.",
+          "start": "Enter the abandoned homestead just north-west of the Roadside Ruins in Falkreath. The author recommends level 25 or more (\"probably an emphasis on +\").",
+          "steps": [
+            "**The house (In the Pines):** read the book upstairs for the lore, then go into the basement door that appears. The front door is now locked. Back in the basement, the way opens into a flooded catacomb. Pull the lever, defeat the boss, take the key and leave the house. Outside isn't Falkreath any more.",
+            "**The forest:** most houses are blocked off. The one with a wheat farm has an alchemy shop. Enter the mausoleum opposite the farm. Both of its paths must be finished, in either order, to open the coffin at the end:\n- **Right-hand path** (red sludge): at the first fork, right leads to enchanting and alchemy tables and a spell tome. Left leads through a small maze to the Corpse Fissure. Kill the Walking Mound, take the Token of Rebirth and use the portal back.\n- **Left-hand path:** go through traps and fire to a Scrawled Note and a unique spell tome. At the dead end with the Wraithmother's taunt, activate the wall left of the tablet, follow the tunnel and take the cage down. Kill the Awakened Vessel and use the portal back.",
+            "**The coffin:** go through the open coffin and unlock the door with the Token of Rebirth. Fight the Wraithmother in her throne room, take the Homeward Idol and go back to the portal.",
+            "**The Pit of Rejects:** cross the tar on the sinking cages while Grave Guardians shoot darts at you. On a side island, a small altar holds a Torn Journal Page: take it for a bonus later. An elevator at the end goes up to the Undercity.",
+            "**The Undercity:** the wraiths here revive once after dying, so it's easy to get swarmed. At the top of the temple stairs, the writer of the notes (Richter, a priest of Arkay) offers you his gear: take it, since this is your only chance at the enchanted versions. Then go to the building he mentions.",
+            "**Gravewind Study:** take the two Scarlet Lightning tomes and read *On Mortality*. Activate the suspicious cabinet, go down to the hidden shrine, read her Prayer to Orkey and activate the totem. The temple is now open: defeat the Sentinel and escape through the red portal."
+          ],
+          "more": [
+            {
+              "h": "Warning: before you go in",
+              "t": "You are trapped from the moment you go in.\nStock up on supplies first. Go alone: followers can't keep up."
+            },
+            {
+              "h": "Choices and endings",
+              "t": "What decides it is **whether you carry Richter's Fingerbone Necklace into the temple**.\n\n- **With the necklace** (Richter's ending): you're free, and Richter leaves Arkay's Light where he stood. Activating it collapses the realm and frees the souls (quest: Lost to Oblivion), and you have to escape before it sinks. You gain permanent protection against damage from undead, and a trophy if you kill a certain someone. You miss most of the ruler perks.\n- **Without the necklace** (drop it or leave it in a chest before entering, or never take it): reject Richter's offer and you rule Gravewind. The Undercity fills with servants. Demand offerings for an Illusion buff (Mark of the Tyrant), or give them some of your health for a Conjuration buff (Mark of Benevolence). Use the containers (but not those in the two shopkeepers' houses, whose cells respawn), and turn servants into spells."
+            },
+            {
+              "h": "Rewards in either ending",
+              "t": "Teleport between the Mausoleum throne and the Undercity throne with the ball of darkness next to each. Spell tomes: Conjure Putrid Mass and Conjure Shade in the Mausoleum throne room; Expel Greater Spirit, Conjure Walking Mound and Grasp Soul in the Gravewind Temple, Corpse Fissure and Sunken Hatching Grounds arenas. The journal says Herrah (the Wraithmother) leaves you Lifesurge, her axe and her Scarlet Cloak. With an Amulet of Arkay in your inventory and the Steel Plate smithing perk, you can craft unenchanted copies of Richter's gear at any forge. If you took the Torn Journal Page, Falion in Morthal has a line about it."
+            }
+          ],
+          "at": [
+            36.66,
+            75.96
+          ],
+          "startPlace": "Cemetery Homestead, Falkreath. Enter the abandoned homestead north-west of the Roadside Ruins."
+        },
+        {
+          "id": "demon-of-dream",
+          "name": "Demon of Dream",
+          "mod": "Demon of Dream",
+          "place": "Cragwallow Slope",
+          "hold": "The Pale",
+          "image": "/img/guides/new-quests-8.webp",
+          "rec": 15,
+          "sum": "Demon of Dream is an unmarked Daedric quest about three ex-cultists of Vaermina, trapped in their own minds after trying to get back at her. Each dream is a small dungeon-like pocket of Oblivion, built around its dreamer's fears and desires, and you can't leave until you resolve it. It adds nightmare-themed spells, enchanted artifacts, a trading \"throne\" and Vaermina's minions, the Omen.",
+          "start": "Go to Cragwallow Slope and take the Idol of Vaermina. The note beside it explains the idol and marks the three dreamers on your map. Recommended level 15+. The dreams can be done in any order, but the one at Fort Greenwall is meant to be last.",
+          "more": [
+            {
+              "h": "Walkthrough",
+              "t": "- **The Courier (Riverside Shack):** read the note next to the body, then activate the body with the idol in your inventory. Take the Delivery Bag, follow the long trail of torches and trade the bag to the Omen of Possibilities. Leave by the ladder next to him. Afterwards, the body on the bed is replaced by a key.\n- **The King (Autumnshade Clearing):**\n  1. Read the note on the practice dummy and activate the body.\n  2. Read the note on the throne and take the west hallway, then the stairs north. Note the locked door at the south end of the dining table, which leads to the Castle Depths.\n  3. Kill a Lesser Omen in the abandoned bedroom west of the dining room and take its key. Pull the lever in the room of straw (north of the dining room), go to the stairs opposite and kill a second Lesser Omen for another key.\n  4. Unlock the doors south of the table, take the key from the Gatekeeper to the east and go down into the Depths.\n  5. In the second abandoned bedroom (next to the gated doorway in the collapsed hall), pull the lever in the dresser nearest the door. Go through the new doorway at the end of the hall into Hroldar's Keep.\n  6. On the bottom floor, take the south hallway and the west door to the third abandoned bedroom. Read the note and pull the lever. Go down to the flooded room and into the Abandoned Garden (south-west cave), and pull the lever by the unusable chair.\n  7. Back at the start of the bottom floor, the treasury is open. Kill the Omen of Abandonment and take Hroldar's head and crown. Return to the garden, sit in the chair and leave through the portal. Hroldar's body is then replaced by a key.\n- **The Leader (Fort Greenwall):** enter the cave (by the side passage or the well inside the fort) and find the trapdoor to the Greenwall Hideout. Read the note, open the cell with a key from one of the other dreamers (or pick the lock) and activate the body. Kill Nilarion, read the note on his corpse and escape the dream. Take Nilarion's Skull: trade it to the Omen of Possibilities, or keep it."
+            },
+            {
+              "h": "Rewards",
+              "t": "- Sit in the Throne of Trade in front of the Omen of Possibilities to trade items found in the dreams for items and artifacts. Old Servant's Masks can be traded for an enchanted sword.\n- After you finish the Courier's and the King's dreams, a Dreamstride spell takes you back to each of them once a day.\n- Spell tomes: Warm Slumber, Night Terror, Conjure Lesser Omen and Conjure Loyal Knight."
+            },
+            {
+              "h": "Warning: Known issue",
+              "t": "If two casters use Warm Slumber on the same target, the slow can briefly turn into a speed-up."
+            }
+          ],
+          "at": [
+            84.1,
+            53.16
+          ],
+          "startPlace": "Cragwallow Slope. Take the Idol of Vaermina."
+        },
+        {
+          "id": "legends-of-aetherium",
+          "name": "Legends of Aetherium",
+          "mod": "Legends of Aetherium",
+          "place": "Itharzel Excavation Site",
+          "hold": "The Rift",
+          "image": "/img/guides/new-quests-11.webp",
+          "sum": "Follow an expedition into Itharzel, a lost Dwemer city in the Rift, and find lost Aetherium armor, weapons and the materials to improve them.",
+          "start": "Read the Hiring Notice in one of these inns: the Bee and Barb (Riften), the Frozen Hearth (Winterhold), Candlehearth Hall (Windhelm) or the Bannered Mare (Whiterun). You can also go straight to the excavation site, south of Riften and Crystaldrift Cave.",
+          "steps": [
+            "Travel to the Itharzel excavation site. Optionally find Amandia Screvius, then go down the mine.",
+            "In the great chamber, the central tower is barred and its three levers won't move. Investigate the three other Dwemer structures in the chamber to make them work.",
+            "Climb the tower and enter the throne room. Defeat the Aetherial Colossus, a Dwemer centurion guarding the armory.",
+            "Search the Aetherial Armoury."
+          ],
+          "more": [
+            {
+              "h": "Rewards",
+              "t": "The Aetherial Armour set, Aetherial Sword, Bow, Greatsword and Warhammer, Aetherial Mage Armor, Aetherium Ingots, Raw Aetherium ore, a Dwarven Pickaxe, and the spells Conjure Aetherial Sphere and Conjure Aetherial Spider. The weapons and armor come in tiers by level, and you can upgrade them at the forge: no special name below level 20, then Adorned (20 to 29), Enriched (30 to 39) and Ascended (40+)."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "Metallurgy and Ancient Dwemer Metal patches cover the mod's items. Katria's Legacy also lets you craft the book *Uncovering the Aetherium Forge* at a tanning rack, if you carry Katria's Journal and an Aetherial artifact (that one belongs to the vanilla quest Lost to the Ages)."
+            }
+          ],
+          "at": [
+            85.43,
+            91.71
+          ],
+          "startPlace": "Itharzel Excavation Site. The excavation south of Riften; Hiring Notices in four inns also send you here."
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "title": "Activities",
+      "icon": "star",
+      "blurb": "Things to find or win across Skyrim, at your own pace.",
+      "quests": [
+        {
+          "id": "fists-of-fury",
+          "name": "Fists of Fury",
+          "mod": "Fists of Fury - Skyrim",
+          "place": "Maul, Riften",
+          "image": "/img/guides/new-quests-12.webp",
+          "needs": [
+            "Win 3 brawls"
+          ],
+          "sum": "Brawling tournaments in three holds, each with three challengers and a champion.",
+          "start": "Win **3** brawls anywhere (the game's own \"Brawls Won\" statistic counts). Some time later a courier brings *An Invitation to Fight* from \"The Organizer\". It points you either to Maul in Riften, or to Maul, Falion in Morthal and Niranye in Windhelm. Winning in Riften brings a second letter, *Another Opportunity*, pointing to Morthal and Windhelm.",
+          "more": [
+            {
+              "h": "The Rift (Maul)",
+              "t": "1. Maul sends you to the Ratway Arena in the Ratway Vaults. Talk to The Organizer. There is a gold entry fee, and he sends you away if you can't pay.\n2. Beat the three contenders, Drackis, Fights-With-Fists and Barin, then the Rift's champion, Gian the Fist (if he isn't ready, come back later).\n3. Talk to Gian, then to The Organizer for your reward."
+            },
+            {
+              "h": "Eastmarch (Niranye)",
+              "t": "1. Go to the Brawler's Camp east of Windhelm. Talk to Reggr, then to Erdith.\n2. Beat Kjer, Maljorn and Ulthyn, then Eastmarch's champion, Erdith the Bear.\n3. Collect your earnings from Reggr."
+            },
+            {
+              "h": "Hjaalmarch (Falion)",
+              "t": "1. Falion sends you to the Summoning Stones outside Morthal. If you are a vampire, the objectives have him cure you first.\n2. He summons the dead for you to fight: Erel Pure-Heart, the Forgotten Captain and the Lost Blade. Talk to him, then fight the champion, Captain Grimm."
+            },
+            {
+              "h": "Notes",
+              "t": "The plugin also has objectives for a Whiterun contact and a final \"Skyrim's Champion\", but both are blank placeholders with no journal entries behind them, so only the three tournaments above are playable. LoreRim includes the mod's Brawl Lines Expanded patch and patches for Northern Roads and Daedric Shrines."
+            }
+          ],
+          "at": [
+            88.27,
+            82.43
+          ],
+          "startPlace": "Maul, Riften. The Organizer's invitation sends you to Maul, who leads you to the Ratway Arena."
+        },
+        {
+          "id": "ascend",
+          "name": "Ascend",
+          "mod": "Ascend - Hidden Peaks of Skyrim",
+          "place": "Nine mountain peaks",
+          "hold": "Skyrim",
+          "image": "/img/guides/new-quests-13.webp",
+          "sum": "Hidden mountain peaks to find and climb: nine in LoreRim (the mod's tenth, the Shrine to Kyne, needs a mod LoreRim doesn't have). At the top, meditate for a haiku, a flute song and a small passive reward. The routes are \"invisible\" paths on the vanilla landscape. In Skyrim proper they use EVG Animated Traversal climbing. If you're lost, look for wind blowing nearby: it shows the way. The start of each path is usually marked with a small cairn and a red cloth.",
+          "start": "Nothing to start. Find a peak and meditate at the top.",
+          "more": [
+            {
+              "h": "The peaks",
+              "t": "- Skyrim: Brittleshin Hills (reached after exiting Bleak Falls Barrow), Mount Anthor (near the Shrine of Azura), Forelhost Mountain (near Forelhost), Skyborn Range (near Labyrinthian) and High Hrothgar (the Throat of the World). An optional sixth, the Shrine to Kyne, needs a patch for another mod.\n- Solstheim (vanilla peaks, barely changed, no traversal markers, all doable on foot): Frykte Peak (near Saering's Watch), Hvitkald Peak (near Fahlbtharz), Mortrag Peak (near White Ridge Barrow) and Mount Moesring (near Moesring Pass)."
+            },
+            {
+              "h": "Rewards",
+              "t": "Each peak gives about 5% resistance to one element, capped at 15%, and only **while in very cold areas or high mountains**. The Solstheim peaks give fire resistance and the Skyrim peaks frost or shock. Hidden extras: golden feathers on each mountain (no fall damage for a short while), a frozen skeleton in a snow mound (thaw it with fire) carrying a journal and the heavy \"dagger of self-doubt\", the hammer Ice-Breaker (extra damage to frost atronachs and ice wraiths) on a frozen corpse in a cauldron, and on Solstheim a climber frozen in ice (free them with Ice-Breaker) wearing an enchanted scarf."
+            }
+          ],
+          "extra": [
+            {
+              "name": "Peak: Brittleshin Peak",
+              "at": [
+                47.04,
+                66.07
+              ]
+            },
+            {
+              "name": "Peak: Mount Anthor Peak",
+              "at": [
+                72.89,
+                30.92
+              ]
+            },
+            {
+              "name": "Peak: Forelhost Peak",
+              "at": [
+                89.57,
+                87.55
+              ]
+            },
+            {
+              "name": "Peak: Skyborn Range Peak",
+              "at": [
+                44.21,
+                42.14
+              ]
+            },
+            {
+              "name": "Peak: Monahven Peak (Throat of the World)",
+              "at": [
+                61.12,
+                69.23
+              ]
+            },
+            {
+              "name": "Peak: Hvitkald Peak",
+              "at": [
+                27.09,
+                54.13
+              ],
+              "map": "solstheim"
+            },
+            {
+              "name": "Peak: Mount Moesring",
+              "at": [
+                38.26,
+                44.41
+              ],
+              "map": "solstheim"
+            },
+            {
+              "name": "Peak: Mortrag Peak",
+              "at": [
+                28,
+                27.67
+              ],
+              "map": "solstheim"
+            },
+            {
+              "name": "Peak: Frykte Peak",
+              "at": [
+                35.93,
+                27.57
+              ],
+              "map": "solstheim"
+            }
+          ],
+          "extraLabel": "Ascend peaks"
+        },
+        {
+          "id": "leaps-of-faith",
+          "name": "Leaps of Faith",
+          "mod": "Leaps of Faith - A Misc Quest",
+          "place": "Twelve high jumps",
+          "hold": "Skyrim",
+          "image": "/img/guides/new-quests-14.webp",
+          "sum": "Twelve high jumps into water across Skyrim. Stand near the edge of one and you get the message \"I could probably survive this fall\". Jump from the top and land in water (swimming, not standing on it), and the misc quest counts it. Each jump plays a custom jump and fall animation and adds 4% fall damage reduction, about 50% for all twelve. Hints in the world: feathers, a hawk's nest, a suspicious tree at a cliff edge, a wooden plank.",
+          "start": "The misc quest \"Leaps Of Faith\" appears with your first completed jump.",
+          "more": [
+            {
+              "h": "Where they are",
+              "t": "The mod page hides the list. From the plugin, jump triggers sit at or near:\n\n- Valtheim Towers (over the river)\n- the Tower Stone\n- near the College of Winterhold\n- near the Guardian Stones (by Riverwood)\n- Stalleo's camp below Treva's Watch\n- in the Rift, about two cells from Snapleg Cave and Nilheim\n- Rockjoint Island, off the coast north-east of Windhelm\n- near Bruca's Leap Redoubt\n- near Orotheim and Talking Stone Camp\n- Solitude\n- Markarth\n- Bard's Leap Summit (the vanilla jump, the highest of them)\n- Kagrenzel (a special trigger inside)"
+            },
+            {
+              "h": "Tips",
+              "t": "If a jump played its animation but didn't count, stay in the water for a second, or do it again: there's a time window between jump and landing. Every jump is possible at normal speed."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "The list includes a Valtheim 2.0 patch for the Valtheim Towers jump."
+            }
+          ],
+          "extra": [
+            {
+              "name": "Leap: Solitude arch",
+              "at": [
+                36.26,
+                20.04
+              ]
+            },
+            {
+              "name": "Leap: Bard's Leap Summit",
+              "at": [
+                28.04,
+                63.81
+              ]
+            },
+            {
+              "name": "Leap: Bruca's Leap Redoubt",
+              "at": [
+                21.4,
+                33.61
+              ]
+            },
+            {
+              "name": "Leap: Near Lainalten Ruins",
+              "at": [
+                31.09,
+                42.2
+              ]
+            },
+            {
+              "name": "Leap: The Guardian Stones waterfall",
+              "at": [
+                49.3,
+                70.65
+              ]
+            },
+            {
+              "name": "Leap: Valtheim Towers",
+              "at": [
+                65.67,
+                52.34
+              ]
+            },
+            {
+              "name": "Leap: The Tower Stone",
+              "at": [
+                64.88,
+                18.82
+              ]
+            },
+            {
+              "name": "Leap: College of Winterhold bridge",
+              "at": [
+                75.13,
+                17.89
+              ]
+            },
+            {
+              "name": "Leap: Rockjoint Island, east of Windhelm",
+              "at": [
+                83.98,
+                33.8
+              ]
+            },
+            {
+              "name": "Leap: Near Nilheim (Statue of Phynaster)",
+              "at": [
+                73.22,
+                69.71
+              ]
+            },
+            {
+              "name": "Leap: Treva's Watch",
+              "at": [
+                74.48,
+                80.49
+              ]
+            },
+            {
+              "name": "Leap: Kagrenzel (inside; the jump is down its shaft)",
+              "at": [
+                92.17,
+                61.87
+              ]
+            }
+          ],
+          "extraLabel": "Leaps of Faith jumps"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "title": "Small quests",
+      "icon": "chat",
+      "blurb": "Short quests in the cities.",
+      "quests": [
+        {
+          "id": "unmasking-sybille",
+          "name": "Unmasking Sybille",
+          "mod": "Unmasking Sybille",
+          "place": "Blue Palace, Solitude",
+          "image": "/img/guides/new-quests-15.webp",
+          "sum": "\"Somethin' just ain't right about that Sybille. You know I've never seen her eat a thing? That can't be natural.\" A small, unmarked quest in Solitude. The Court Wizard, Sybille Stentor, is a vampire. Investigate her, then decide her fate. It is voiced with spliced vanilla lines.",
+          "start": "Ask Melaran the Wizard or Odar the Cook about Sybille, or find evidence of her misdeeds around Solitude.",
+          "more": [
+            {
+              "h": "Walkthrough and choices",
+              "t": "Gather evidence (Sybille's Note and a Scribbled Note are part of it), then:\n\n- confront Sybille and **keep her secret**, or tell her to stop;\n- report her to Falk Firebeard, Bolgeir or Jarl Elisif and have her **arrested**. \"Proof is key\" if you want to do it by the book;\n- or **fight and kill** her.\n\nHer relationship with you depends on your choice, and some choices are rewarded (the mod page doesn't say how)."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "The Dialogue Tweak patch hides the leftover topics once the quest is done (Melaran's and Odar's evidence questions, and the \"Sybille Stentor is a vampire\" report to Falk, Bolgeir and Elisif)."
+            }
+          ],
+          "at": [
+            37.12,
+            19.89
+          ],
+          "startPlace": "Blue Palace, Solitude. Ask Odar the Cook (or Melaran) about Sybille."
+        },
+        {
+          "id": "revealing-rune",
+          "name": "Revealing Rune",
+          "mod": "Revealing Rune",
+          "place": "The Ragged Flagon, Riften",
+          "image": "/img/guides/new-quests-16.webp",
+          "needs": [
+            "Join the Thieves Guild"
+          ],
+          "sum": "Rune of the Thieves Guild was found shipwrecked as a child with nothing but small stones carved with runes. This short, voiced quest (spliced vanilla lines) finally lets you look into his past and find out what happened to his parents.",
+          "start": "Talk to Rune in the Thieves Guild, ask how he got his unusual name and agree to keep an eye out for information.",
+          "more": [
+            {
+              "h": "Walkthrough",
+              "t": "Search along the coast of Solitude for a clue (a Drenched Note), then return to Rune. The quest can also fail."
+            },
+            {
+              "h": "Rewards",
+              "t": "A better relationship with Rune. The mod page says you can even marry him."
+            }
+          ],
+          "at": [
+            87.88,
+            83.56
+          ],
+          "startPlace": "The Ragged Flagon, Riften. Talk to Rune in the Thieves Guild."
+        }
+      ]
+    }
+  ],
+  "startMap": {
+    "title": "Where each quest starts",
+    "hint": "Choose a pin to see which quest starts there.",
+    "maps": [
+      {
+        "id": "skyrim",
+        "title": "Skyrim",
+        "src": "img/guides/maps/skyrim.webp",
+        "small": "img/guides/maps/skyrim-sm.webp",
+        "w": 2400,
+        "h": 1697,
+        "credit": "Map: *Skyrim Paper Map*, drawn by Caro Tuts and released by Caites, the world map LoreRim uses in game (Flat World Map Framework).",
+        "alt": "Map of Skyrim with the player homes marked",
+        "label": "Skyrim"
+      },
+      {
+        "id": "solstheim",
+        "title": "Solstheim",
+        "src": "img/guides/maps/solstheim.webp",
+        "small": "img/guides/maps/solstheim-sm.webp",
+        "w": 1950,
+        "h": 2450,
+        "alt": "Map of Solstheim with the player homes marked",
+        "credit": "Map: *Solstheim and Baan Malur Paper Map for FWMF*, drawn by Limon and released by Caites, the Solstheim map LoreRim uses in game.",
+        "label": "Solstheim"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Icon, { Key } from './Icons.jsx';
 import Md from './Md.jsx';
+import MapView from './MapView.jsx';
 import { Inline } from './Browser.jsx';
 import { url } from '../config.js';
 
@@ -20,6 +21,12 @@ import { url } from '../config.js';
  * journal), `startTitle` on a quest (instead of "How to start"), and `board` (Creation Club): a filterable grid of
  * tiles shown above the journal, `{ id, title, lead, statuses: [{ id, label, t }], items: [{ id, name, kind, status, t,
  * entry, home }] }`, where `entry` is the id of a journal quest the tile opens and `home` a site path it links to.
+ *
+ * New Quests adds: `filter` ({ title, t }), a panel above the journal with the level bar and a button per requirement
+ * (`needs` on the quests, e.g. "Chasing Echoes"): ticking what you have done dims the quests you can't start yet;
+ * `rec`, a suggested level (shown, not filtered); `image`, a screenshot on the quest's page; and `startMap`
+ * ({ title, hint, maps }), a map above with a pin where each quest starts (`at`, `map` and `startPlace` on the quest;
+ * `extra` for activities with many places, shown only when their switch is on, labelled `extraLabel`), each opening its quest.
  */
 
 const hashId = () => decodeURIComponent(location.hash.slice(1));
@@ -38,6 +45,9 @@ export default function Journal({ data }) {
   const [hideMinor, setHideMinor] = useState(false);
   const [level, setLevel] = useState(null);
   const [ticked, setTicked] = useState(() => new Set());
+  // The requirement filter (New Quests): what the reader has done; null until they tick something.
+  const [done, setDone] = useState(null);
+  const needsAll = [...new Set(all.flatMap((q) => q.needs ?? []))];
   const root = useRef(null);
   const listRef = useRef(null);
   const frame = useRef(null);
@@ -45,7 +55,14 @@ export default function Journal({ data }) {
   const anyNew = all.some((q) => q.kind === 'new');
 
   const quest = find(sel) ?? all[0];
-  const locked = (q) => q.level && level != null && level < q.level;
+  const missing = (q) => (done ? (q.needs ?? []).filter((n) => !done.has(n)) : []);
+  const locked = (q) => Boolean((q.level && level != null && level < q.level) || missing(q).length);
+  const toggleDone = (n) =>
+    setDone((d) => {
+      const x = new Set(d ?? []);
+      x.has(n) ? x.delete(n) : x.add(n);
+      return x;
+    });
 
   // Follow the address: a search result or a link to #<quest id> picks that quest.
   useEffect(() => {
@@ -116,6 +133,56 @@ export default function Journal({ data }) {
   return (
     <div className={`journal${sel ? ' has-sel' : ''}`} ref={root}>
       {data.board && <Board board={data.board} pick={(id) => pick(id, true)} />}
+      {data.startMap && <StartMap map={data.startMap} quests={all} />}
+      {data.filter && (
+        <section className="jfilter" aria-labelledby="jfilter-title">
+          <h2 id="jfilter-title" className="jfilter__title">
+            {data.filter.title}
+          </h2>
+          {data.filter.t && <p className="jfilter__t">{data.filter.t}</p>}
+          <div className="jfilter__row">
+            <div className="jlevel">
+              <label className="jlevel__label" htmlFor="jfilter-level">
+                Level <output className="jlevel__n">{level ?? 'Any'}</output>
+              </label>
+              <input
+                id="jfilter-level"
+                type="range"
+                min="1"
+                max={MAX_LEVEL}
+                value={level ?? MAX_LEVEL}
+                style={{ '--fill': `${(((level ?? MAX_LEVEL) - 1) / (MAX_LEVEL - 1)) * 100}%` }}
+                onChange={(e) => setLevel(Number(e.target.value))}
+              />
+            </div>
+            <div className="jfilter__needs" role="group" aria-label="Quests and steps you have done">
+              {needsAll.map((n) => (
+                <button key={n} type="button" aria-pressed={Boolean(done?.has(n))} onClick={() => toggleDone(n)}>
+                  <span className="jfilter__box" aria-hidden="true" />
+                  {n}
+                </button>
+              ))}
+            </div>
+            {(level != null || done) && (
+              <button
+                type="button"
+                className="jlevel__any"
+                onClick={() => {
+                  setLevel(null);
+                  setDone(null);
+                }}
+              >
+                Reset
+              </button>
+            )}
+          </div>
+          {(level != null || done) && (
+            <p className="jfilter__count" aria-live="polite">
+              You can start {all.filter((q) => !locked(q)).length} of {all.length} quests.
+            </p>
+          )}
+        </section>
+      )}
 
       {data.journalTitle && (
         <h2 className="journal__title" id="journal">
@@ -168,7 +235,15 @@ export default function Journal({ data }) {
                             <span
                               className="jlist__mark"
                               aria-hidden="true"
-                              title={locked(q) ? `Opens at level ${q.level}` : q.kind === 'new' ? 'Adds a new quest' : undefined}
+                              title={
+                                locked(q)
+                                  ? missing(q).length
+                                    ? `Needs ${missing(q).join(', ')}`
+                                    : `Opens at level ${q.level}`
+                                  : q.kind === 'new'
+                                    ? 'Adds a new quest'
+                                    : undefined
+                              }
                             >
                               {locked(q) ? <Icon name="key" size={13} /> : q.kind === 'new' ? '!' : ''}
                             </span>
@@ -249,13 +324,22 @@ export default function Journal({ data }) {
             </div>
           </header>
 
-          {(quest.level || quest.kind === 'new') && (
+          {quest.image && <img className="jpage__shot" src={url(quest.image)} alt="" loading="lazy" decoding="async" />}
+
+          {(quest.level || quest.kind === 'new' || quest.needs?.length || quest.rec) && (
             <ul className="jpage__tags">
               {quest.level && (
-                <li className={locked(quest) ? 'is-locked' : ''}>
-                  {locked(quest) ? `Opens at level ${quest.level}, you are ${level}` : `Opens at level ${quest.level}`}
+                <li className={level != null && level < quest.level ? 'is-locked' : ''}>
+                  {level != null && level < quest.level ? `Opens at level ${quest.level}, you are ${level}` : `Opens at level ${quest.level}`}
                 </li>
               )}
+              {quest.needs?.map((n) => (
+                <li key={n} className={done ? (done.has(n) ? 'is-done' : 'is-locked') : ''}>
+                  {done?.has(n) ? '✓ ' : ''}
+                  {n}
+                </li>
+              ))}
+              {quest.rec && <li className="is-rec">Level {quest.rec}+ suggested</li>}
               {quest.kind === 'new' && <li>Adds a new quest</li>}
             </ul>
           )}
@@ -411,6 +495,86 @@ function Board({ board, pick }) {
         ))}
       </ul>
       {!shown.length && <p className="ccboard__none">No Creation matches.</p>}
+    </section>
+  );
+}
+
+/** New Quests' map: a pin where each quest starts (`at` and `map` on the quest, `extra` for more places), each opening its quest. */
+function StartMap({ map, quests }) {
+  const [mapId, setMapId] = useState(map.maps[0].id);
+  // Activities with many places (Ascend's peaks, Leaps of Faith's jumps) are off until their switch is on.
+  const [extras, setExtras] = useState(() => new Set());
+  const many = quests.filter((q) => q.extra?.length);
+  const items = quests.flatMap((q) => [
+    ...(q.at ? [{ id: q.id, name: q.name, at: q.at, map: q.map ?? map.maps[0].id, quest: q, how: q.startPlace }] : []),
+    ...(extras.has(q.id) ? q.extra : []).map((x, i) => ({
+      id: `${q.id}-${i + 1}`,
+      name: x.name,
+      at: x.at,
+      map: x.map ?? map.maps[0].id,
+      quest: q,
+      how: `One of the places for ${q.name}.`,
+    })),
+  ]);
+  const open = (id) => {
+    if (decodeURIComponent(location.hash.slice(1)) === id) document.querySelector('.journal__frame')?.scrollIntoView({ block: 'start', behavior: motion() });
+    else location.hash = id;
+  };
+  return (
+    <section className="jmap" aria-labelledby="start-map">
+      <h2 id="start-map" className="jfilter__title">
+        {map.title}
+      </h2>
+      <div className="jmap__bar">
+        {map.maps.length > 1 && (
+          <div className="loot__filters" role="group" aria-label="Map">
+            {map.maps.map((m) => (
+              <button key={m.id} type="button" aria-pressed={m.id === mapId} onClick={() => setMapId(m.id)}>
+                {m.label ?? m.id}
+              </button>
+            ))}
+          </div>
+        )}
+        {many.length > 0 && (
+          <div className="jfilter__needs jmap__extras" role="group" aria-label="Show more places">
+            {many.map((q) => (
+              <button
+                key={q.id}
+                type="button"
+                aria-pressed={extras.has(q.id)}
+                onClick={() =>
+                  setExtras((e) => {
+                    const n = new Set(e);
+                    n.has(q.id) ? n.delete(q.id) : n.add(q.id);
+                    return n;
+                  })
+                }
+              >
+                <span className="jfilter__box" aria-hidden="true" />
+                {q.extraLabel ?? q.name} <span className="jmap__n">{q.extra.length}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <MapView
+        maps={map.maps}
+        mapId={mapId}
+        setMapId={setMapId}
+        hint={map.hint}
+        categories={[{ title: map.title, items }]}
+        match={() => true}
+        card={(it) => (
+          <div className="atlas__pin">
+            <p className="atlas__kicker">{it.quest.group.title}</p>
+            <h4>{it.quest.name}</h4>
+            {it.how && <p>{it.how}</p>}
+            <button type="button" className="atlas__open" onClick={() => open(it.quest.id)}>
+              Open in the journal <Icon name="arrow" size={16} />
+            </button>
+          </div>
+        )}
+      />
     </section>
   );
 }

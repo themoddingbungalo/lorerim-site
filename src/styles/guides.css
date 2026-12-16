@@ -5191,3 +5191,140 @@ html:has(.tocbar) {
   }
 }
 
+
+/* ---- New Quests: the start map and the "what can I start now?" filter above the journal ---- */
+.jmap {
+  margin-bottom: 2.5rem;
+}
+
+.jmap .mapview {
+  margin-bottom: 0;
+}
+
+.jfilter {
+  margin-bottom: 2rem;
+  padding: 1.2rem 1.4rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.jfilter__title {
+  margin: 0 0 0.4rem;
+  color: var(--text);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jmap .jfilter__title {
+  margin-bottom: 1rem;
+}
+
+.jfilter__t {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.jfilter__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+}
+
+.jfilter__row .jlevel {
+  flex: 0 1 320px;
+}
+
+.jfilter__needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 360px;
+}
+
+.jfilter__needs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.jfilter__needs button:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.jfilter__box {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.jfilter__needs button[aria-pressed='true'] {
+  border-color: #7fbf6a;
+  color: var(--text);
+}
+
+.jfilter__needs button[aria-pressed='true'] .jfilter__box {
+  border-color: #7fbf6a;
+  background: #7fbf6a;
+}
+
+.jfilter__count {
+  margin: 0.9rem 0 0;
+  color: var(--gold);
+  font-size: 0.875rem;
+}
+
+.jpage__tags li.is-done {
+  border-color: #7fbf6a;
+  color: #a9d69c;
+}
+
+.jpage__tags li.is-rec {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.jpage__shot {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  margin-top: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.jmap__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.jmap__bar .loot__filters {
+  margin-bottom: 0;
+}
+
+.jmap__extras {
+  flex: 0 1 auto;
+}
+
+.jmap__n {
+  color: var(--muted);
+}

@@ -110,6 +110,7 @@ function addJson(route, file) {
   }
   // A journal guide (Quest Expansions): each group and each quest.
   if (data.journal) {
+    if (data.startMap) anchors.add('start-map');
     if (data.board) {
       anchors.add(data.board.id);
       anchors.add('journal');
@@ -131,6 +132,8 @@ function addJson(route, file) {
         anchors.add(q.id);
         for (const k of ['name', 'place']) if (!q[k]) err(rel(file), `quest "${q.id}" has no ${k}`);
         if (!q.sum && !q.start) err(rel(file), `quest "${q.id}" needs a sum or a start`);
+        if (q.image && !existsSync(at('public', q.image.replace(/^\//, '')))) err(rel(file), `picture not found for "${q.id}": public${q.image}`);
+        if (q.at && data.startMap && !data.startMap.maps.some((m) => m.id === (q.map ?? data.startMap.maps[0].id))) err(rel(file), `quest "${q.id}": map "${q.map}" is not in startMap.maps`);
         if (q.kind && q.kind !== 'new') err(rel(file), `quest "${q.id}": kind should be "new" or left out`);
       }
     }

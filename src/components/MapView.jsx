@@ -110,7 +110,7 @@ export default function MapView({ maps, mapId, setMapId, hint, categories, match
     ro.observe(el);
     return () => ro.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map.id, current && key(current)]);
+  }, [map.id, current && key(current), map.pins.map(key).join('|')]);
 
   const detail = useRef(null);
   const choose = (p) => {
