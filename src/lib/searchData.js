@@ -66,6 +66,11 @@ function build() {
       // if it has an id of its own, otherwise to its category.
       const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
       const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
+      // A timeline guide (Main Quests): one section per questline and per mod.
+      for (const l of data.lines || []) {
+        secs.push({ heading: l.title, id: l.id, text: plain(`${l.start.reqs.join('. ')}. ${l.start.t}`) });
+        for (const s of l.steps) for (const m of s.mods || []) secs.push({ heading: m.name, id: m.id, text: plain(`${l.title}, ${s.quest}. ${m.sum} ${m.body}`) });
+      }
       for (const c of data.categories || []) {
         for (const item of c.items || []) {
           const rows = (item.rows || [])

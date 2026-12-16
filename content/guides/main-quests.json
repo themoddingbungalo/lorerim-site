@@ -1,0 +1,325 @@
+{
+  "intro": "The main quest, Dawnguard and Dragonborn, each as a timeline of its quests in order, with what LoreRim's mods change at each step. None of the three is early-game content for a Requiem character, so LoreRim delays their starts.",
+  "timeline": true,
+  "startsTitle": "How each questline starts",
+  "lines": [
+    {
+      "id": "main-quest",
+      "title": "Main Quest",
+      "start": {
+        "reqs": [
+          "Rent a room in Helgen: \"Start Intro\" (10 gold)",
+          "Or pick a Dragonborn start"
+        ],
+        "t": "Every other start leaves Helgen standing and the main quest unstarted, so you are free to explore Skyrim first."
+      },
+      "steps": [
+        {
+          "quest": "Unbound",
+          "mods": [
+            {
+              "id": "alternate-perspective",
+              "name": "Alternate Perspective",
+              "tag": "change",
+              "sum": "The intro waits until you choose to start it.",
+              "body": "Rent a room at the Resting Pilgrim in Helgen with \"Start Intro (10 gold)\" and sleep there, or pick one of the Dragonborn starts when you begin the game. You see the attack on Helgen as a bystander, not a prisoner. The whole start is in [Starting a new game](/guides/character/starting-a-new-game/#starting-the-main-quest-later)."
+            }
+          ]
+        },
+        {
+          "quest": "Before the Storm",
+          "mods": [
+            {
+              "id": "in-my-time-of-need-early",
+              "name": "In My Time Of Need Early",
+              "tag": "side",
+              "sum": "The Redguards' quest in Whiterun can start sooner.",
+              "body": "**In My Time Of Need Early** changes when the Whiterun side quest \"In My Time of Need\" (the Redguards and Saadia) can start. In vanilla it waits for \"Dragon Rising\". LoreRim has the version that ties it to \"Before the Storm\" instead. With Alternate Perspective, that still means after you've started the main quest at Helgen."
+            }
+          ]
+        },
+        {
+          "quest": "Bleak Falls Barrow"
+        },
+        {
+          "quest": "Dragon Rising"
+        },
+        {
+          "quest": "The Way of the Voice",
+          "mods": [
+            {
+              "id": "dragonborn-unlocks",
+              "name": "Dragonborn can begin",
+              "tag": "unlock",
+              "sum": "With this done and level 25, Miraak's cultists come for you.",
+              "body": "Finishing \"The Way of the Voice\" is one of the two conditions for the Dragonborn questline; the other is level 25 (both from Timing is Everything, changeable in its MCM). See the [Dragonborn](#dragonborn) timeline."
+            }
+          ]
+        },
+        {
+          "quest": "The Horn of Jurgen Windcaller"
+        },
+        {
+          "quest": "A Blade in the Dark"
+        },
+        {
+          "quest": "Diplomatic Immunity",
+          "mods": [
+            {
+              "id": "storm-the-thalmor-embassy",
+              "name": "Storm the Thalmor Embassy",
+              "tag": "choice",
+              "sum": "Skip the party and fight your way into the embassy.",
+              "body": "Adds a second way through \"Diplomatic Immunity\": skip the party and fight your way into the Thalmor Embassy.\n\n**How to start**: when \"Diplomatic Immunity\" begins, the first objective reads \"Meet Delphine in Riverwood or storm the Thalmor Embassy\". Go to the embassy instead of meeting Delphine.\n\n**Walkthrough**\n\n- The party route still works as before: meet Delphine, meet her contact Malborn at the Winking Skeever in Solitude, give him your equipment, meet Delphine at the Solitude stables, get into the party, create a distraction, slip away, retrieve your gear.\n- Either way, search the embassy for information about the dragons, search the torture chamber, and escape. You learn that the Thalmor are searching Riften for a Blade named Esbern.\n- After escaping you can report to Delphine or go straight to Riften to look for Esbern (the objective allows both).\n\n**Tips / warnings**\n\n- Elenwen is disabled in the embassy if you storm it, because the main quest needs her later.\n- A character who isn't yet the Dragonborn can enter the embassy before \"Diplomatic Immunity\" and kill everyone in it, Elenwen included. The mod's page says this breaks the main quest.\n- Storming the embassy means fighting every Thalmor inside at once, with your own gear. In Requiem the Thalmor are dangerous."
+            }
+          ]
+        },
+        {
+          "quest": "A Cornered Rat"
+        },
+        {
+          "quest": "Alduin's Wall",
+          "mods": [
+            {
+              "id": "redeeming-fultheim",
+              "name": "Redeeming Fultheim",
+              "tag": "new",
+              "sum": "Recruit Fultheim to the Blades, by honour or by revenge.",
+              "body": "A Blades add-on with 90+ new voiced lines (AI voices) for Fultheim, Delphine and Esbern. Quest name: \"A Forgotten Blade\".\n\n**How to start**: after \"Alduin's Wall\", once the Blades are in Sky Haven Temple, talk to Fultheim and point out that he carries an Akaviri sword.\n\n**Walkthrough**\n\n1. Fultheim doesn't want to talk about the Blades. Ask Delphine about him; she still thinks he's worth recruiting. Optionally ask Esbern too.\n2. Go back to Fultheim and try to recruit him. Appeal to his honour or to his need for revenge.\n3. He wants proof of what the Blades can do. Honour: bring him a Dragon Bone. Revenge: bring him a Thalmor Justiciar's robes.\n\n**Choices and endings**\n\n- **Honour**: he rejoins to redeem himself as a dragonslayer.\n- **Revenge**: he rejoins for vengeance against the Thalmor.\n- **Insult him**: he attacks you and can no longer be recruited.\n\nDelphine's and Esbern's opinion of him changes with your choice. Fultheim is not a follower afterwards."
+            },
+            {
+              "id": "the-blades",
+              "name": "Dragon Hunting",
+              "tag": "change",
+              "sum": "The Blades' radiant quests, new dragon ingredients and the Blessing of the Blades.",
+              "body": "**Rebuilding the Blades, Dragon Hunting and Dragon Research** are changed by **Dragon Hunting**:\n\n- After you finish \"Rebuilding the Blades\", Esbern can give you the **Blessing of the Blades**: your weapon enchantments are 25% stronger against dragons for 8 hours.\n- The radiant \"Dragon Hunting\" quest can be repeated every 24 in-game hours.\n- \"Dragon Research\" now asks for 3 Dragon Blood, 3 Dragon Bile and 3 Dragon Rheum (LoreRim has the Paarthurnax Quest Expansion version of this). Esbern's reward, **Dragon Infusion**, makes you take 10% less damage from dragons.\n- Dead dragons carry new alchemy ingredients as well as bones and scales. Dragon Blood, Dragon Bile and Dragon Rheum can always be looted. Dragon Claw, Dragon Heartscales and Dragon Horn are body parts and need **Kahvozein's Fang** in your inventory; the mod's page says the Fang is in one of the Dragon Priest dungeons.\n  - Dragon Blood: Frenzy, Fortify Health/Magicka/Stamina Regeneration.\n  - Dragon Bile: Weakness to Fire, Frost, Shock and Poison.\n  - Dragon Rheum: Poison Damage, Restore Health/Magicka/Stamina.\n  - Dragon Claw: Fortify One-handed, Two-handed, Marksman, Destruction.\n  - Dragon Heartscales: Resist Fire, Frost, Shock, Poison.\n  - Dragon Horn: Fortify Heavy Armor, Health, Magicka, Stamina.\n- Farengar in Whiterun buys dragon parts for more than they are worth. **Quantity Trade - Dragon Hunting** gives that sale a slider, so you can sell any number at once.\n- Tolfdir's Alteration ritual quest (collect dragon heartscales with Kahvozein's Fang) is adjusted to the new heartscales."
+            }
+          ]
+        },
+        {
+          "quest": "The Throat of the World",
+          "mods": [
+            {
+              "id": "defeat-the-dragon-cult",
+              "name": "Defeat the Dragon Cult",
+              "tag": "new",
+              "sum": "Esbern asks you to kill the eight Dragon Priests before you face Alduin.",
+              "body": "Adds a quest, \"Destroy the Dragon Cult\", that gives you an in-story reason to hunt down the Dragon Priests before facing Alduin at the Throat of the World.\n\n**How to start**: after Paarthurnax tells you that you need an Elder Scroll, Esbern sends you a note. It tells you that the Dragon Priests are sworn to Alduin and must be killed so they can't join their strength with his.\n\n**Walkthrough**: the quest marks every priest. Objectives: defeat Hevnoraak, Krosis, Morokei, Nahkriin, Otar the Mad, Rahgot, Vokun and Volsung, and investigate Labyrinthian (where the Wooden Mask is).\n\n**Tips**: the quest can be ignored, and the main quest finished as usual. On its own the quest is roleplay only, but in LoreRim it is paired with Cult of the World Eater, which makes the priests matter."
+            },
+            {
+              "id": "cult-of-the-world-eater",
+              "name": "Cult of the World Eater",
+              "tag": "harder",
+              "sum": "Each living Dragon Priest makes Alduin stronger.",
+              "body": "Makes Alduin much stronger, and every named Dragon Priest holds part of that strength. Killing a priest removes his part.\n\n**Alduin's added strength, by priest**\n\n- Morokei (Labyrinthian): 20% magic resistance.\n- Vokun (High Gate Ruins): 20% magic resistance.\n- Nahkriin (Skuldafn): 500 health.\n- Rahgot (Forelhost): 1,500 health.\n- Volsung (Volskygge): 1,500 health.\n- Krosis (Shearpoint): 2 health per second regeneration.\n- Hevnoraak (Valthume): 2 health per second regeneration.\n- Otar the Mad (Ragnvald): 2 health per second regeneration.\n\nIn total: +3,500 health, 6 health per second regeneration and +40% magic resistance (the mod's page puts this at 90% on top of vanilla Alduin's 50%; Requiem changes Alduin, so the exact numbers in LoreRim may differ).\n\n**Tips / warnings**\n\n- Nahkriin is in Skuldafn, which you can't reach before the first Alduin fight, so he holds the smallest buff.\n- A book, \"Old Record\", in Sky Haven Temple next to Dragonbane hints at what the priests give Alduin. It doesn't give their locations; Defeat the Dragon Cult does.\n- The deaths are tracked retroactively: priests you killed earlier count.\n- The Solstheim priests don't count; they belong to Miraak (see Cult of the True Dragonborn).\n- Alduin can be beaten with priests alive, but the author warns it is a hard fight regardless. Prefer to clear the priests first."
+            }
+          ]
+        },
+        {
+          "quest": "Elder Knowledge",
+          "mods": [
+            {
+              "id": "discerning-the-transmundane",
+              "name": "Septimus and the Oculory",
+              "tag": "help",
+              "sum": "Give your own blood for the lexicon, and a readable Oculory puzzle.",
+              "body": "Two small mods help with Septimus Signus' part of the main quest (finding the Elder Scroll in Blackreach):\n\n- **Harvest Your Blood for Septimus**: if you are a Dark Elf, High Elf, Orc or Wood Elf, use the Essence Extractor from your inventory to collect your own blood for the lexicon, instead of killing someone of that race. LoreRim also has the optional add-on: you can ask an NPC for a sample of their blood, and they refuse unless they like you enough (relationship rank 3).\n- **Sensible Oculory Solution**: the Oculory puzzle in the Tower of Mzark works exactly as in vanilla, but a display shows the logic of the buttons. Click the buttons slowly. The author warns that the vanilla puzzle can still misbehave if you press them too fast."
+            }
+          ]
+        },
+        {
+          "quest": "Alduin's Bane"
+        },
+        {
+          "quest": "The Fallen",
+          "mods": [
+            {
+              "id": "civil-war-f-off",
+              "name": "Civil War F Off",
+              "tag": "skip",
+              "sum": "No peace council: Balgruuf lets you trap the dragon straight away.",
+              "body": "Jarl Balgruuf agrees to trap a dragon in Dragonsreach without first demanding a truce between the Imperials and the Stormcloaks, so \"Season Unending\" never happens. More in [Factions](/guides/quests/factions/#civil-war-f-off)."
+            }
+          ]
+        },
+        {
+          "quest": "Season Unending",
+          "skipped": "Skipped in LoreRim (Civil War F Off)"
+        },
+        {
+          "quest": "Paarthurnax",
+          "mods": [
+            {
+              "id": "paarthurnax-quest-expansion",
+              "name": "Paarthurnax - Quest Expansion",
+              "tag": "choice",
+              "sum": "Spare him or kill him, with real arguments either way.",
+              "body": "Rewrites the \"Paarthurnax\" quest (the Blades' demand that you kill him) with about 60 new lines, spliced from vanilla voice lines, and a real choice either way.\n\n**How to start**: as in vanilla. After the Blades learn that Paarthurnax was one of Alduin's chief allies, they refuse to help you until you kill him.\n\n**Walkthrough**: talk to Paarthurnax before you decide. You can ask him how he feels about his past, whether he deserves forgiveness, and what he plans for the dragons who have started to follow him.\n\n**Choices and endings**\n\n- **Spare him**: tell Delphine. You can make her recite the Blades' oath and accept that they serve the Dragonborn; she gives in reluctantly and sends you to Esbern. Esbern argues harder. You may need to shout him down to end it, or you can let him convince you. If you spare Paarthurnax, both the Blades' and the Greybeards' services stay available.\n- **Kill him**: he accepts your challenge, but his two new dragon students fight with him. You face three dragons at once, with new combat lines. The dragons have vanilla stats, which in LoreRim means Requiem dragons.\n\n**LoreRim changes**: the Enigma patch for the mod only replaces voice files."
+            }
+          ]
+        },
+        {
+          "quest": "The World-Eater's Eyrie"
+        },
+        {
+          "quest": "Sovngarde"
+        },
+        {
+          "quest": "Dragonslayer",
+          "mods": [
+            {
+              "id": "alduins-strength",
+              "name": "Alduin's strength",
+              "tag": "harder",
+              "sum": "How hard the last fight is depends on the Dragon Priests you killed.",
+              "body": "Every Dragon Priest still alive adds to Alduin (see [Cult of the World Eater](#cult-of-the-world-eater) at \"The Throat of the World\"). Clear them before Sovngarde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawnguard",
+      "title": "Dawnguard",
+      "start": {
+        "reqs": [
+          "Level 30",
+          "\"Laid to Rest\" complete"
+        ],
+        "t": "Then a recruiter or a rumour sends you to Fort Dawnguard, and the Hall of the Vigilant burns. Vampire attacks on towns are off."
+      },
+      "steps": [
+        {
+          "quest": "Dawnguard",
+          "mods": [
+            {
+              "id": "sensible-dawnguard-prerequisite",
+              "name": "Sensible Dawnguard Prerequisite",
+              "tag": "change",
+              "sum": "The questline waits for \"Laid to Rest\" and level 30.",
+              "body": "In vanilla, a Dawnguard recruiter (or a rumour) sends you to Fort Dawnguard once you reach a certain level, and the Hall of the Vigilant is burned at the same point. In LoreRim:\n\n- **Sensible Dawnguard Prerequisite** makes the side quest **\"Laid to Rest\"** a requirement. Dawnguard recruitment, the rumour about the Dawnguard reforming and the rumour about the Hall of the Vigilant being burned only appear once \"Laid to Rest\" is complete.\n- **Timing is Everything** sets the recruitment level, and LoreRim sets it to **level 30** (in `LoreRim - Global Modifiers.esp`). The same level controls when the Hall of the Vigilant is burned. LoreRim also turns vampire attacks on towns off.\n\n\"Laid to Rest\" is in Morthal: the Jarl of Morthal wants the fire that killed Hroggar's wife and child investigated. You investigate the burned house, find the ghost Helgi after dark, ask around about Laelette, search Alva's house, show Alva's journal to the Jarl, and kill the master vampire in Movarth's Lair. Movarth's Lair is a hard vampire dungeon for a low-level Requiem character. LoreRim also has The Choice is Yours, which edits \"Laid to Rest\": the quest isn't forced on you by what you overhear, so talk to the Jarl or investigate the house to start it.\n\nYou can also go to Fort Dawnguard in Dayspring Canyon yourself. Whether that starts the questline before the prerequisites are met hasn't been checked for this guide. Either way, vampires are dangerous enemies in Requiem and Dawnguard is not low-level content."
+            }
+          ]
+        },
+        {
+          "quest": "Awakening"
+        },
+        {
+          "quest": "Bloodline",
+          "note": "Here you choose a side: the Dawnguard or Clan Volkihar.",
+          "mods": [
+            {
+              "id": "skip-vampire-lord-tutorial",
+              "name": "Skip Vampire Lord Tutorial",
+              "tag": "skip",
+              "sum": "Accept Harkon's gift without the tutorial.",
+              "body": "If you accept Harkon's gift at Castle Volkihar, the Vampire Lord tutorial is skipped. Harkon still gives his speech (which you can skip too)."
+            }
+          ]
+        },
+        {
+          "quest": "A New Order",
+          "note": "Dawnguard side only."
+        },
+        {
+          "quest": "The Bloodstone Chalice",
+          "note": "Volkihar side only."
+        },
+        {
+          "quest": "Prophet"
+        },
+        {
+          "quest": "Seeking Disclosure"
+        },
+        {
+          "quest": "Beyond Death",
+          "mods": [
+            {
+              "id": "more-to-do-in-the-soul-cairn",
+              "name": "More to do in the Soul Cairn",
+              "tag": "new",
+              "sum": "Three voiced quests with the Soul Cairn's lost souls.",
+              "body": "Three voiced quests in the Soul Cairn, which you visit during the Dawnguard questline. The mod's pictures have a map of where the three NPCs stand; talk to them to start the quests.\n\n**Chapel of Love** (Glendora Messenia)\n\n- **How to start**: talk to Glendora, a lost soul who wants to find the Chapel of Love.\n- **Walkthrough**: search the north-western edges of the Soul Cairn for the chapel. Glendora is already there when you find it. Its portal doesn't work, and the levers on its sides are broken. Tell Glendora.\n- **Ending**: Glendora tries to teleport out anyway, shouting \"Shade Perilous\", and vanishes: an Ideal Master appears, having punished her for trying to escape. Talk to the Ideal Master.\n\n**Grief** (Angarion the Bold)\n\n- **How to start**: talk to Angarion, a man with no memory of how he came to the Soul Cairn.\n- **Walkthrough**: follow him into four Memory Shards in turn, talking to him after each. You learn that he died in a farmhouse, killed by a mage he met in an inn, after being badly wounded in an arena; knowing he was dying, he had asked the mage to put his soul in a soul gem for his family.\n- This is a revoiced version of the mod \"Grief\".\n\n**Black Soul Cairn Gem** (Gavo Antonius)\n\n- **How to start**: talk to Gavo, who wants his black soul gem back.\n- **Walkthrough**: find Gavo's black soul gem and bring it to him. He attacks you and tries to steal your body. Defeat him; an Ideal Master appears and takes care of him. Talk to the Ideal Master."
+            }
+          ]
+        },
+        {
+          "quest": "Chasing Echoes"
+        },
+        {
+          "quest": "Unseen Visions"
+        },
+        {
+          "quest": "Touching the Sky"
+        },
+        {
+          "quest": "Kindred Judgment",
+          "mods": [
+            {
+              "id": "seranacurequestplus",
+              "name": "SeranaCureQuestPlus",
+              "tag": "change",
+              "sum": "Afterwards, watch Serana's cure at Falion's ritual.",
+              "body": "Makes Serana's cure a scene you can watch, using Falion's ritual.\n\n**How to start**: unchanged from vanilla. After the Dawnguard questline is finished, ask Serana whether she has thought about getting cured. Whether she agrees depends on what you said to her during the questline. If she refuses, the mod's page gives the console command `setstage DLC1SeranaCureSelfQuest 10`.\n\n**Walkthrough**: Serana goes to Falion in Morthal and stays about two days. Follow her if you like. Then go to the summoning circle in the marsh to watch the ritual. It completes after a day even if you aren't there. Talk to Serana afterwards.\n\n**Tips**: if Serana doesn't set off for Morthal, wait an hour or so."
+            }
+          ]
+        },
+        {
+          "quest": "Any time you are a vampire",
+          "side": true,
+          "mods": [
+            {
+              "id": "seeking-the-cure",
+              "name": "Seeking The Cure",
+              "tag": "change",
+              "sum": "Falion's cure now fails: a one-time story instead of a repeatable fix.",
+              "body": "Rewrites \"Rising at Dawn\", the vanilla quest to cure your own vampirism, into a short, one-time story in which Falion's ritual **fails**. Over 100 new lines, voiced with AI clones of the vanilla voices. Quest name: \"Seeking A Cure\".\n\n**How to start** (as a vampire): innkeepers no longer point you to Falion. Either go to the College of Winterhold and speak to Urag gro-Shub: in the book \"Undeath Undone\" you find a note to Urag written by Falion, and Urag points you to him. Or go straight to Falion's house in Morthal; he recognises what you are as soon as you walk in.\n\n**Walkthrough**\n\n1. Speak to Falion. He needs three days to go through his notes; wait, then speak to him again.\n2. Bring him a filled Black Soul Gem. He no longer sells you one, and there is no quest marker: find one yourself.\n3. Meet him at the summoning circle in the marsh outside Morthal at dawn, stand in the centre of the circle and enact the ritual with him.\n4. The ritual fails.\n\nDon't be Blood-Starved when you meet Falion, or he won't trust you enough to help.\n\n**Choices and endings**: after the ritual you can spare Falion, or kill him because he knows too much. Killing him rules out A Forlorn Hope (below).\n\n**Tips**\n\n- Falion is no longer essential once the quest is done, and he fights back with spells.\n- Falion carries an \"Experimental Potion\" that cures vampirism. The author added it as a debug tool, not as part of the story.\n- Serana can still be cured (see SeranaCureQuestPlus), and Isran still tells you to get cured.\n- **Seeking the Cure - COTN Morthal Patch** makes the quest trigger in Falion's house as rebuilt by Cities of the North - Morthal. If it doesn't trigger when you enter as a vampire, walk around the house and let Falion speak to you first."
+            },
+            {
+              "id": "a-forlorn-hope",
+              "name": "A Forlorn Hope",
+              "tag": "new",
+              "sum": "The real cure, by way of the Aetherium Forge.",
+              "body": "A continuation of Seeking The Cure: the real cure for your vampirism.\n\n**How to start**: fail the cure in Seeking The Cure and leave Falion alive. After your third level-up since then, Falion sends you a letter. He and a former colleague, Phinis Gestor of the College of Winterhold, think a cure is possible using an essence extracted from a Daedric artifact, with the Aetherium Forge as the heat source. A book about the Aetherium Wars, in the library of the College of Winterhold or the Bards College, is the place to start looking for the forge.\n\n**Walkthrough**\n\n1. Find the Aetherium Forge and use it to make Daedric Essence. You need a Daedric artifact for this.\n2. Bring the essence to Phinis Gestor at the College of Winterhold.\n3. Wait until Phinis contacts you. His letter says the cure works.\n4. Make the potion at the Atronach Forge under the College: it takes a pile of Vampire Dust and a second Daedric Essence (Phinis used up the first).\n5. Drink \"A Potion to Remove Vampirism\", or don't.\n\n**Tips**: the author mentions a dialogue bug that a save and reload fixes. The mod's optional patches (Serana's cure and A Cure For The Keeper needing the potion) are not in LoreRim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragonborn",
+      "title": "Dragonborn",
+      "start": {
+        "reqs": [
+          "Level 25",
+          "\"The Way of the Voice\" complete"
+        ],
+        "t": "Then Miraak's cultists find you. On Solstheim the questline can start earlier, on a random chance, whatever your level."
+      },
+      "steps": [
+        {
+          "quest": "Dragonborn",
+          "note": "Both conditions come from Timing is Everything and can be changed in its MCM."
+        },
+        {
+          "quest": "The Temple of Miraak"
+        },
+        {
+          "quest": "The Fate of the Skaal"
+        },
+        {
+          "quest": "At the Summit of Apocrypha",
+          "mods": [
+            {
+              "id": "cult-of-the-true-dragonborn",
+              "name": "Cult of the True Dragonborn",
+              "tag": "harder",
+              "sum": "Miraak's Dragon Priests make him stronger; one makes him weaker.",
+              "body": "The Solstheim counterpart of Cult of the World Eater. Three of Solstheim's Dragon Priests sided with Miraak and strengthen him from their tombs; the fourth, Vahlok, fought Miraak and sealed him away.\n\n**Miraak's added strength**: +500 health, +500 magicka, +50% magic resistance, +25% Destruction and +25% shout power.\n\n**Killing a priest**\n\n- Dukaan: removes +500 health and +25% magic resistance.\n- Zahkriisos: removes +500 magicka and +25% magic resistance.\n- Ahzidal: removes the +25% Destruction and +25% shouts.\n- Vahlok: **adds** +25% magic resistance, +1,000 health, +75% Destruction and +25% One-handed to Miraak. Kill him only if you want Miraak at his strongest.\n\n**Tips**: there are no rewards for this, and no quest; the main quest's stage about breaking Miraak's influence is the only hint in game."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -76,6 +76,20 @@ function addJson(route, file) {
   const anchors = new Set();
   // The markdown shown above and below the cards (lead, after): its headings are anchors too.
   for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
+  // A timeline guide (Main Quests): the start panel, each questline and each mod.
+  if (data.timeline) {
+    anchors.add(slugify(data.startsTitle ?? ''));
+    for (const l of data.lines ?? []) {
+      anchors.add(l.id);
+      for (const s of l.steps ?? []) {
+        for (const m of s.mods ?? []) {
+          if (anchors.has(m.id)) err(rel(file), `two entries have the id "${m.id}"`);
+          anchors.add(m.id);
+          if (!m.name || !m.tag || !m.body) err(rel(file), `"${m.id}" at "${s.quest}" needs a name, a tag and a body`);
+        }
+      }
+    }
+  }
   for (const c of data.categories ?? []) {
     const id = slugify(c.title ?? '');
     if (anchors.has(id)) err(rel(file), `two categories are called "${c.title}"`);

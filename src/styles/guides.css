@@ -3309,3 +3309,317 @@
     margin-left: 0;
   }
 }
+
+/* ---- Questline timelines (Main Quests): start cards that choose a line, then the line's quests ---- */
+.qstarts h2,
+.qtrack__head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.qstarts h2 {
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.qstarts__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.qstarts__grid > li {
+  display: grid;
+}
+
+.qstart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.2rem 1.3rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--dim);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.qstart:hover {
+  border-color: var(--line-strong);
+  background: var(--lift);
+}
+
+.qstart.is-current {
+  border-color: var(--gold);
+}
+
+.qstart__title {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.qstart.is-current .qstart__title {
+  color: var(--gold);
+}
+
+.qstart__reqs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qstart__reqs li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+
+.qstart__t {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.qstart .card__go {
+  margin-top: auto;
+}
+
+.qtrack__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* the line itself: a hairline down the left, a diamond per quest */
+.qtrack__steps {
+  position: relative;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.qtrack__steps::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 6px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.qstep {
+  position: relative;
+  padding: 0 0 1.1rem 2.2rem;
+}
+
+.qstep__dot {
+  position: absolute;
+  top: 0.45rem;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  transform: rotate(45deg);
+}
+
+.qstep.has-mods .qstep__dot {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.qstep__quest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.qstep.has-mods .qstep__quest {
+  color: var(--text);
+  font-size: 1.125rem;
+}
+
+.qstep__quest small {
+  color: var(--accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.qstep.is-skipped .qstep__quest span {
+  text-decoration: line-through;
+}
+
+.qstep.is-skipped .qstep__dot {
+  border-style: dashed;
+}
+
+.qstep.is-side {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--line);
+}
+
+.qstep.is-side .qstep__dot {
+  top: 1.65rem;
+}
+
+.qstep__note {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.qstep__mods {
+  display: grid;
+  gap: 6px;
+  margin: 0.7rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.qmod {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  scroll-margin-top: calc(var(--nav-h) + 72px);
+}
+
+.qmod[open] {
+  border-color: var(--line-strong);
+}
+
+.qmod summary {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.qmod summary::-webkit-details-marker {
+  display: none;
+}
+
+.qmod summary:hover {
+  background: var(--lift);
+}
+
+.qmod summary .icon {
+  align-self: center;
+  color: var(--muted);
+  transition: transform 0.2s var(--ease);
+}
+
+.qmod[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.qmod__tag {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.qmod--choice .qmod__tag {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.qmod--harder .qmod__tag {
+  border-color: rgb(238 93 93 / 0.6);
+  color: var(--red);
+}
+
+.qmod--new .qmod__tag {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.qmod__name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.qmod__sum {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.qmod__body {
+  padding: 0.2rem 1.2rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.qmod__body .md > :first-child {
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .qstarts__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qmod summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .qmod__name {
+    grid-column: 1 / -2;
+    grid-row: 2;
+  }
+
+  .qmod__sum {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .qmod summary .icon {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .qstep {
+    padding-left: 1.6rem;
+  }
+
+  .qmod__body {
+    padding: 0.1rem 0.9rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qmod summary .icon {
+    transition: none;
+  }
+}

@@ -9,6 +9,7 @@ import Nav from '../components/Nav.jsx';
 import Reveal, { Rise } from '../components/Reveal.jsx';
 import Doc from './Doc.jsx';
 import Md, { headings, slugify } from '../components/Md.jsx';
+import Timeline, { timelineToc, useTimeline } from '../components/Timeline.jsx';
 
 // Every content/guides/<id>.md and <id>.json, keyed by id.
 const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
@@ -156,10 +157,27 @@ export default function Guides({ doc, group, game }) {
     hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
   };
 
+  if (meta.kind === 'cards' && DATA[doc]?.timeline) return <TimelineDoc shared={shared} meta={meta} data={DATA[doc]} />;
   if (meta.kind === 'cards' || meta.kind === 'game') {
     return <BrowserDoc shared={shared} meta={meta} data={meta.kind === 'game' ? game : DATA[doc]} />;
   }
   return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
+}
+
+/** A guide drawn as questline timelines (Main Quests): the start cards choose the line on show. */
+function TimelineDoc({ shared, meta, data }) {
+  const [line, choose] = useTimeline(data);
+  return (
+    <Doc
+      {...shared}
+      page={{
+        title: meta.title,
+        intro: data.intro || meta.desc,
+        toc: timelineToc(data, line),
+        render: () => <Timeline data={data} line={line} choose={choose} />,
+      }}
+    />
+  );
 }
 
 /**
