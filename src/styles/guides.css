@@ -3248,3 +3248,64 @@
   color: var(--muted);
   pointer-events: none;
 }
+
+/* ---- Start picker (Starting a new game): a few questions, and the cards that fit ---- */
+.quiz {
+  margin: 0 0 3rem;
+}
+
+.quiz > header h2 {
+  margin: 3.2rem 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.quiz > header p {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+}
+
+.quiz__questions {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.quiz__q {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz__q .picker__options {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.quiz__sum {
+  margin: 1.1rem 0 1.4rem;
+}
+
+.quiz__sum .picker__clear + .picker__clear {
+  margin-left: 0;
+}
+
+.quiz__results > div {
+  display: grid;
+}
+
+.quiz__sum .quiz__msg {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .quiz__sum .quiz__msg {
+    flex: 1 0 100%;
+  }
+
+  .quiz__sum .quiz__lucky {
+    margin-left: 0;
+  }
+}

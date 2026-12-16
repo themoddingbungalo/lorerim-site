@@ -8,7 +8,7 @@ import Icon, { Key } from '../components/Icons.jsx';
 import Nav from '../components/Nav.jsx';
 import Reveal, { Rise } from '../components/Reveal.jsx';
 import Doc from './Doc.jsx';
-import Md, { headings } from '../components/Md.jsx';
+import Md, { headings, slugify } from '../components/Md.jsx';
 
 // Every content/guides/<id>.md and <id>.json, keyed by id.
 const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
@@ -177,7 +177,7 @@ function BrowserDoc({ shared, meta, data }) {
         intro: data.intro || meta.desc,
         // A roster (Followers) has its own groups and filters, and a codex (Expanded Followers) its own
         // page strip, so neither has a contents bar.
-        toc: data.roster || data.codex ? [] : [...headings(data.lead || ''), ...browserToc(data, path, mv), ...headings(data.after || '')],
+        toc: data.roster || data.codex ? [] : [...headings(data.lead || ''), ...(data.quiz ? [{ level: 2, text: data.quiz.title, id: slugify(data.quiz.title) }] : []), ...browserToc(data, path, mv), ...headings(data.after || '')],
         render: (query) =>
           data.roster ? (
             <Roster data={data} />

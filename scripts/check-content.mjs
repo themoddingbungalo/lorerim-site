@@ -98,6 +98,21 @@ function addJson(route, file) {
         }
       });
   }
+  // A start picker (quiz): every card needs a fit, and each answer must be one of its question's options.
+  if (data.quiz) {
+    const options = new Map(data.quiz.questions.map((q) => [q.id, new Set(q.options.map((o) => o.v))]));
+    for (const c of data.categories ?? []) {
+      for (const it of c.items ?? []) {
+        if (!it.fit) warn(rel(file), `${it.name} has no fit, so the picker never suggests it`);
+        for (const [q, v] of Object.entries(it.fit ?? {})) {
+          for (const x of [].concat(v)) {
+            if (!options.has(q)) err(rel(file), `${it.name} answers ${q}, which is not a question`);
+            else if (!options.get(q).has(x)) err(rel(file), `${it.name} answers ${q}: ${x}, which is not one of its options`);
+          }
+        }
+      }
+    }
+  }
   pages.set(route, { file, md: JSON.stringify(data), anchors, json: true });
 }
 

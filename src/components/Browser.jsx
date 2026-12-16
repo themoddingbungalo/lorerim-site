@@ -5,6 +5,7 @@ import Icon from './Icons.jsx';
 import PerkTree from './PerkTree.jsx';
 import Gallery from './Gallery.jsx';
 import MapView from './MapView.jsx';
+import StartPicker from './StartPicker.jsx';
 import { slugify } from './Md.jsx';
 
 /** **bold**, *italic* and [links](/site/path/) inside a data string. */
@@ -805,8 +806,10 @@ export function useMapView(data, noun) {
  * of their text; the rest of the card goes in one last track, so a fold-out opening there does not
  * stretch its neighbours.
  */
-function Card({ item, align, picked, profile }) {
+function Card({ item, align, picked, profile, noId }) {
   const fit = pickFit(item, picked);
+  // A copy of a card shown elsewhere on the page (the start picker's results) has no id of its own.
+  const id = noId ? undefined : item.id;
   const head = (
     <header>
       <h3>{item.name}</h3>
@@ -822,7 +825,7 @@ function Card({ item, align, picked, profile }) {
     // A profile (Followers): the picture down the left, everything else beside it.
     const pic = item.rows.find((r) => r.c === 'figure' || r.c === 'img');
     return (
-      <article className={`${cls} bcard--profile${pic ? '' : ' bcard--nopic'}`} id={item.id}>
+      <article className={`${cls} bcard--profile${pic ? '' : ' bcard--nopic'}`} id={id}>
         {pic && <div className="bcard__pic">{rows([pic])}</div>}
         <div className="bcard__body">
           {head}
@@ -833,7 +836,7 @@ function Card({ item, align, picked, profile }) {
   }
   if (!align) {
     return (
-      <article className={cls} id={item.id}>
+      <article className={cls} id={id}>
         {head}
         {rows(item.rows)}
       </article>
@@ -844,7 +847,7 @@ function Card({ item, align, picked, profile }) {
   const foot = align < item.rows.length - 1 && item.rows.at(-1).c === 'where' ? item.rows.at(-1) : null;
   const rest = item.rows.slice(align, foot ? -1 : undefined);
   return (
-    <article className={cls} id={item.id} style={{ '--rows': align + 1 + (rest.length > 0) + !!foot }}>
+    <article className={cls} id={id} style={{ '--rows': align + 1 + (rest.length > 0) + !!foot }}>
       {head}
       {rows(item.rows.slice(0, align))}
       {rest.length > 0 && <div className="bcard__rest">{rows(rest)}</div>}
@@ -866,7 +869,8 @@ function Card({ item, align, picked, profile }) {
  * the chosen race, and the card is faded or marked to match (Deities). `maps` (see MapView.jsx) opens the
  * guide on a map, with a switch to the cards; items with `at: [x%, y%]` are pinned on it (Standing
  * Stones, Player Homes). `mapHint` is the line shown until a pin is chosen. `mv` is the page's
- * useMapView(), which holds the map / cards choice so the contents bar can follow it.
+ * useMapView(), which holds the map / cards choice so the contents bar can follow it. `quiz` (see
+ * StartPicker.jsx) asks a few questions over the cards and shows the ones that fit (Starting a new game).
  */
 export default function Browser({ data, query = '', noun = 'entries', path = null, choose, mv }) {
   const [picked, pick] = usePicked(data.picker);
@@ -878,6 +882,10 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
 
   return (
     <div className="browser">
+      {data.quiz && (
+        <StartPicker quiz={data.quiz} items={data.categories.flatMap((c) => c.items)} card={(item) => <Card item={item} noId />} />
+      )}
+
       {data.legend?.length > 0 && (
         <ul className="browser__legend">
           {data.legend.map((l) => (

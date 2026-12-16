@@ -1,6 +1,78 @@
 {
   "intro": "How a new LoreRim character begins. Alternate Perspective replaces the vanilla cart ride: you pick where your character starts from a list, and the Helgen intro waits until you choose to start the main quest.",
-  "lead": "## How a new game begins\n\n1. **Make your character.** A new game puts you in a closed room made to look like a room in the Resting Pilgrim, Helgen's inn. Choose your race, birthsign, skills, blessing and traits here (the steps are on the [Guides](/guides/) page).\n2. **Take what you need.** The room holds items to set up your build. Most starts give you nothing extra, so take them now.\n3. **Talk to the little dragon** sitting on a lantern. He offers the list of starts below.\n4. **Step through the door** next to him into the black void. You arrive at your start.\n\n> If you ignore the dragon (or `coc` out of the room), you get the default start: the Resting Pilgrim in Helgen.\n\n## Starting the main quest later\n\nHelgen stays standing, as a working town with an inn, a shop and townsfolk, until you choose to start the main quest.\n\n1. **Go to the Resting Pilgrim in Helgen** and talk to the innkeeper.\n2. **Rent a room with \"Start Intro (10 gold)\".** Otherwise it is a normal room rental.\n3. **Sleep in the inn.** The intro begins, seen from a different angle: you are not a prisoner, Ulfric is being executed, and the dragon interrupts.\n4. **Escape through the keep** with Hadvar or Ralof, much as in the vanilla quest, still called \"Unbound\" in your journal.\n\n> **Do Helgen's jobs first**\n>\n> Helgen has new paths and residents in the houses the vanilla game leaves empty, and a few small jobs, such as delivering Skalei's package to Shahvee and collecting 20 juniper berries for Vilod. Once the main quest starts, the town and its people are gone.\n\n## The starts",
+  "lead": "## How a new game begins\n\n1. **Make your character.** A new game puts you in a closed room made to look like a room in the Resting Pilgrim, Helgen's inn. Choose your race, birthsign, skills, blessing and traits here (the steps are on the [Guides](/guides/) page).\n2. **Take what you need.** The room holds items to set up your build. Most starts give you nothing extra, so take them now.\n3. **Talk to the little dragon** sitting on a lantern. He offers the list of starts below.\n4. **Step through the door** next to him into the black void. You arrive at your start.\n\n> If you ignore the dragon (or `coc` out of the room), you get the default start: the Resting Pilgrim in Helgen.\n\n## Starting the main quest later\n\nHelgen stays standing, as a working town with an inn, a shop and townsfolk, until you choose to start the main quest.\n\n1. **Go to the Resting Pilgrim in Helgen** and talk to the innkeeper.\n2. **Rent a room with \"Start Intro (10 gold)\".** Otherwise it is a normal room rental.\n3. **Sleep in the inn.** The intro begins, seen from a different angle: you are not a prisoner, Ulfric is being executed, and the dragon interrupts.\n4. **Escape through the keep** with Hadvar or Ralof, much as in the vanilla quest, still called \"Unbound\" in your journal.\n\n> **Do Helgen's jobs first**\n>\n> Helgen has new paths and residents in the houses the vanilla game leaves empty, and a few small jobs, such as delivering Skalei's package to Shahvee and collecting 20 juniper berries for Vilod. Once the main quest starts, the town and its people are gone.",
+  "quiz": {
+    "title": "Find your start",
+    "intro": "Not sure which start to pick? Answer one, two or all three questions, and the starts that fit show below them. Choose an answer again to clear it.",
+    "questions": [
+      {
+        "id": "where",
+        "q": "Where do you want to wake up?",
+        "options": [
+          {
+            "v": "town",
+            "t": "Among people"
+          },
+          {
+            "v": "wilds",
+            "t": "In the wilds"
+          },
+          {
+            "v": "captive",
+            "t": "Locked up"
+          }
+        ]
+      },
+      {
+        "id": "trouble",
+        "q": "How hard a start?",
+        "options": [
+          {
+            "v": "calm",
+            "t": "An easy start"
+          },
+          {
+            "v": "rough",
+            "t": "Rough, but no fight"
+          },
+          {
+            "v": "fight",
+            "t": "Straight into a fight"
+          }
+        ]
+      },
+      {
+        "id": "tie",
+        "q": "Something to build your story on?",
+        "options": [
+          {
+            "v": "faction",
+            "t": "A faction"
+          },
+          {
+            "v": "faith",
+            "t": "Faith"
+          },
+          {
+            "v": "trade",
+            "t": "A trade"
+          },
+          {
+            "v": "curse",
+            "t": "A curse"
+          },
+          {
+            "v": "dragonborn",
+            "t": "The Dragonborn"
+          },
+          {
+            "v": "none",
+            "t": "A blank slate"
+          }
+        ]
+      }
+    ]
+  },
   "after": "## Tips\n\n- Alternate Perspective has a shrine that lets you skip the execution scene and go straight to the start of Helgen Keep. It is there for when the scene breaks, or when you've seen it too many times.\n- Several starts drop you into a fight at level 1, which is dangerous under Requiem. Arm yourself from the starting room before you pick one of them.\n\n## Add-ons in LoreRim\n\n- **Alternate Perspective - Voiced Addon** (the \"Gate to Sovngarde\" edition) voices every line of the mod with spliced vanilla lines; some dialogue was reworded to fit them. It also improves the starting room's lighting, adds music, adds an ear-ringing effect when Alduin knocks you down, and stops the exit door hitting you in the face.\n- **Alternate Perspective - Alternate Start - No Markers** removes the \"Examine the Room\" objective in the starting room.\n- **Alternate Perspective - Alternate Start - Messenger** is a small script change to the skip-intro shrine. Its effect in play isn't documented.\n- **Alternate Perspective - TrueHUD Compatibility Fix** hides the HUD only during the intro's cutscenes, so you can still see your health while you run across the rooftops.\n- **Helgen and Alternate Perspective NPC replacer** changes the look of Helgen's residents and the NPCs Alternate Perspective adds.\n\n## Starts LoreRim leaves out\n\nLoreRim ships its own lists of starts (in its MCM and INI settings mod), which leave out some of the options the mods offer on their own:\n\n- **Alternate Perspective**: Shipwrecked, My own Home, Vampire and Werewolf, and the \"Vanilla Start\" and \"High Hrothgar\" Dragonborn starts.\n- **Adventurer's Start**: Orc Stronghold and Saved by Vigilants. Its Bruma starts need Beyond Skyrim - Bruma, which isn't in LoreRim.\n- **New Beginnings**: Warlock and Attacked by a Dragon.",
   "legend": [
     {
@@ -62,7 +134,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "none"
+          }
         },
         {
           "id": "from-overseas",
@@ -91,7 +168,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "none"
+          }
         },
         {
           "id": "guilds",
@@ -120,7 +202,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "faction"
+          }
         },
         {
           "id": "merchant",
@@ -158,7 +245,12 @@
               "c": "note",
               "t": "The horse is unique. It levels with you, at three-quarters of your level up to level 50, and respawns at the start location some time after it dies."
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "trade"
+          }
         },
         {
           "id": "mercenary",
@@ -192,7 +284,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "trade"
+          }
         },
         {
           "id": "pilgrim-temple",
@@ -226,7 +323,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "calm",
+            "tie": "faith"
+          }
         },
         {
           "id": "beggar",
@@ -257,7 +359,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "addict",
@@ -284,7 +391,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "rough",
+            "tie": "none"
+          }
         }
       ]
     },
@@ -325,7 +437,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "fight",
+            "tie": "none"
+          }
         },
         {
           "id": "bounty-hunter",
@@ -362,7 +479,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "fight",
+            "tie": "trade"
+          }
         },
         {
           "id": "fell-in-a-spike-pit",
@@ -386,7 +508,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "left-for-dead",
@@ -415,7 +542,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "wanted-criminal",
@@ -449,7 +581,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "forsworn",
@@ -476,7 +613,12 @@
               "c": "note",
               "t": "If you turn on them, the Forsworn treat you as a traitor."
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "calm",
+            "tie": "faction"
+          }
         }
       ]
     },
@@ -522,7 +664,12 @@
               "c": "note",
               "t": "If you break out, your belongings are in the evidence chest."
             }
-          ]
+          ],
+          "fit": {
+            "where": "captive",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "prisoner-in-a-bandit-fort",
@@ -556,7 +703,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "captive",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "thalmor-prisoner",
@@ -583,7 +735,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "captive",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "dwemer-ruin",
@@ -610,7 +767,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "captive",
+            "trouble": "rough",
+            "tie": "none"
+          }
         }
       ]
     },
@@ -655,7 +817,12 @@
               "c": "note",
               "t": "An optional setting strips your items and dresses you in beggar's clothes: set the global `MissileAPWildernessRemoveItems` to 1."
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "rough",
+            "tie": "none"
+          }
         },
         {
           "id": "pilgrim-shrine",
@@ -692,7 +859,12 @@
               "c": "note",
               "t": "At Azura's shrine you are sent to the priestess for a blessing, and at Peryite's to the priest. Boethiah's and Mehrunes Dagon's shrines are abandoned when you arrive."
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "calm",
+            "tie": "faith"
+          }
         },
         {
           "id": "at-angis-camp",
@@ -719,7 +891,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "calm",
+            "tie": "none"
+          }
         },
         {
           "id": "alchemist",
@@ -746,7 +923,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "calm",
+            "tie": "trade"
+          }
         }
       ]
     },
@@ -788,7 +970,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "rough",
+            "tie": "curse"
+          }
         },
         {
           "id": "werewolf",
@@ -815,7 +1002,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "calm",
+            "tie": "curse"
+          }
         }
       ]
     },
@@ -845,7 +1037,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "town",
+            "trouble": "fight",
+            "tie": "dragonborn"
+          }
         },
         {
           "id": "helgen-keep-end",
@@ -868,7 +1065,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "fit": {
+            "where": "wilds",
+            "trouble": "rough",
+            "tie": "dragonborn"
+          }
         }
       ]
     }
