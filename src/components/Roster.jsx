@@ -41,9 +41,10 @@ const followers = {
     return {
       tags,
       cls: classOf(tags.Role),
-      // In one of the sections of the data's Vanilla path (the base game's and the DLCs' followers), or a
-      // pet from the base game or a DLC (its From tag; Meeko, Vigilance, the Dawnguard dogs).
-      vanilla: !!data.paths?.find((p) => p.id === 'vanilla')?.categories.includes(cat.id) || VANILLA_FROM.includes(tags.From),
+      // From the base game or a DLC: in one of the sections of the data's Vanilla path, in a section
+      // marked `"vanilla": true` (a base-game faction), or a pet whose From tag says so (Meeko, the
+      // Dawnguard dogs). `"vanilla": false` on a follower overrides it (one a mod adds to a faction).
+      vanilla: it.vanilla ?? (cat.vanilla || !!data.paths?.find((p) => p.id === 'vanilla')?.categories.includes(cat.id) || VANILLA_FROM.includes(tags.From)),
       // "Level 25" → 25; "Levels with you, 10–100" → 10 (sorted by where they start), shown as "10+".
       level: Number(n ?? 0),
       line: {
