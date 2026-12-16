@@ -135,7 +135,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 300 new lines",
-         "t": "Loyal and pious. A mercenary overshadowed by the Companions, she escorted Erandur to Dawnstar, took Mara's teachings to heart, then swore herself to Balgruuf's service, and now to you. She can't stand mead. She comments on the main quest, the DLC stories and the Companions, and on Mjoll and Jordis; she banters with Erik, has a rivalry with Jenassa, and has new lines if you marry her."
+         "t": "Loyal and pious. A mercenary overshadowed by the Companions, she escorted Erandur to Dawnstar, took Mara's teachings to heart, then swore herself to Balgruuf's service, and now to you. She can't stand mead. She comments on the main quest, the DLC stories and the Companions, and has a word about Mjoll; she banters with Erik, has a rivalry with Jenassa, and has new lines if you marry her. Aela banters with her too, and Inigo's mod gives her conversations with him."
         }
        ]
       },
@@ -184,7 +184,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 191 new lines",
-         "t": "A cheerful joker from Dragon Bridge. Her parents sent her to the Bards College to find a rich husband; she had no gift for verse, so she joined the Solitude guard instead. She comments on the main quest, the DLC stories, the Dark Brotherhood and a few side quests, and has new lines if you marry her."
+         "t": "A cheerful joker from Dragon Bridge. Her parents sent her to the Bards College to find a rich husband; she had no gift for verse, so she joined the Solitude guard instead. She comments on the main quest, the DLC stories, the Dark Brotherhood and a few side quests, banters with Jenassa, has a few lines about Lydia and Aranea, and has new lines if you marry her."
         }
        ]
       },
@@ -518,7 +518,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 222 new lines",
-         "t": "A Rorikstead farm boy who dreams of being a famous adventurer, and of seeing Hammerfell one day. Once his father lets him go, he fights beside you to learn, and he can join the Companions. He comments on the main quest and the DLC stories, and he can now be married."
+         "t": "A Rorikstead farm boy who dreams of being a famous adventurer, and of seeing Hammerfell one day. Once his father lets him go, he fights beside you to learn, and he can join the Companions. He comments on the main quest and the DLC stories, has a few lines about Lydia, and he can now be married. He banters with Lydia, Rayya and Aela, and Inigo's and Serana's mods give him conversations with Inigo and Serana."
         }
        ]
       },
@@ -567,7 +567,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 2,071 new lines",
-         "t": "A cold, cynical mercenary shaped by loss: driven from her village by the An-Xileel, she lost the artist she loved to Windhelm's prejudice, and was freed from prison only to kill for Imperial oligarchs. Her story opens up as her approval rises, and she has a romance quest. She comments on every guild, the main quest, the DLC stories, the Daedric quests and many side quests, banters with Inigo, Auri and Lydia, and talks with your children."
+         "t": "A cold, cynical mercenary shaped by loss: driven from her village by the An-Xileel, she lost the artist she loved to Windhelm's prejudice, and was freed from prison only to kill for Imperial oligarchs. Her story opens up as her approval rises, and she has a romance quest. She comments on every guild, the main quest, the DLC stories, the Daedric quests and many side quests, banters with Lydia, Illia, Brelyna, Jordis and Aela, has a few lines about Inigo and Auri, and talks with your children."
         }
        ]
       },
@@ -616,7 +616,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 210 new lines",
-         "t": "An arrogant, rebellious wizard with a dark sense of humour: the second son of a Cyrodiilic noble, made to join the Synod, who walked out to be his own man. Approval system and romance. He comments on the College, the Dark Brotherhood, the main quest and the DLC stories, and has lines for family life. More to Say gives him new idles and banter too."
+         "t": "An arrogant, rebellious wizard with a dark sense of humour: the second son of a Cyrodiilic noble, made to join the Synod, who walked out to be his own man. Approval system and romance. He comments on the College, the Dark Brotherhood, the main quest and the DLC stories, and has lines for family life. More to Say gives him new idles, and banter with Mjoll."
         }
        ]
       },
@@ -737,7 +737,7 @@
        "items": [
         {
          "name": "Extended Dialogue Overhaul: 770 new lines",
-         "t": "A womanising, sarcastic sellsword with a high opinion of himself. Idle comments on places, the weather and the enemy at hand, whispered lines when you sneak, taunts by race, faction and weapon, and quest commentary, mostly for Dragonborn. Bandits and Reavers taunt him back; he has scenes with old acquaintances in Windhelm and banter with Frea."
+         "t": "A womanising, sarcastic sellsword with a high opinion of himself. Idle comments on places, the weather and the enemy at hand, whispered lines when you sneak, taunts by race, faction and weapon, and quest commentary, mostly for Dragonborn. Bandits and Reavers taunt him back; he has scenes with old acquaintances in Windhelm and lines about Frea. Serana's mod gives him conversations with Serana and Frea, and Remiel's with Remiel."
         }
        ]
       },
@@ -794,7 +794,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 206 new lines",
-         "t": "A young Orc of Mor Khazgur, devoted to Malacath, who wants more than the marriage her clan arranged for her. She tells you about Orc customs and faith, comments on the main quest, the DLC stories, the Dark Brotherhood and the Companions, banters with Illia, and has new lines if you marry her. A sword-and-shield tank in heavy armour."
+         "t": "A young Orc of Mor Khazgur, devoted to Malacath, who wants more than the marriage her clan arranged for her. She tells you about Orc customs and faith, comments on the main quest, the DLC stories, the Dark Brotherhood and the Companions, banters with Illia and Aela, and has new lines if you marry her. A sword-and-shield tank in heavy armour."
         }
        ]
       },
@@ -983,7 +983,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 345 new lines",
-         "t": "A priestess who lives only to fulfil Azura's prophecies, kept alive by her goddess since the Third Era. At first she follows you only as Azura's Chosen; you can earn her loyalty for yourself. Romance and marriage. She comments on the main quest, the DLC stories and every guild, and banters with Brelyna and Erandur."
+         "t": "A priestess who lives only to fulfil Azura's prophecies, kept alive by her goddess since the Third Era. At first she follows you only as Azura's Chosen; you can earn her loyalty for yourself. Romance and marriage. She comments on the main quest, the DLC stories and every guild, and banters with Brelyna, Erandur and Fura."
         }
        ]
       },
@@ -1451,7 +1451,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 918 new lines",
-         "t": "A good witch seeking to make amends for her mother's sins. She grew up among the hagravens of Darklight Tower and knows little of the world outside. Approval system: her gratitude can grow into friendship or romance. She comments on the main quest, the DLC stories and every guild (the College most of all), and banters with Inigo and Borgakh. A frost mage who heals."
+         "t": "A good witch seeking to make amends for her mother's sins. She grew up among the hagravens of Darklight Tower and knows little of the world outside. Approval system: her gratitude can grow into friendship or romance. She comments on the main quest, the DLC stories and every guild (the College most of all), banters with Jenassa, Aela and Borgakh, and has a few lines about Inigo, Lydia and Mjoll. A frost mage who heals."
         }
        ]
       },
@@ -1536,7 +1536,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 451 new lines",
-         "t": "A selfless heroine who stayed in Riften to stand against Maven Black-Briar. A personal quest, a romance arc, an approval system and wake-up calls. She comments on the main quest, the DLC stories and side quests, and on the Thieves Guild if you join it, and banters with Auri and Remiel. More to Say gives her new idles and banter too."
+         "t": "A selfless heroine who stayed in Riften to stand against Maven Black-Briar. A personal quest, a romance arc, an approval system and wake-up calls. She comments on the main quest, the DLC stories and side quests, and on the Thieves Guild if you join it, and has a few lines about Auri and Remiel. More to Say gives her new idles, and banter with Marcurio; Serana's and Inigo's mods give her conversations with Serana (and with J'zargo and Erandur) and with Inigo."
         }
        ]
       },
@@ -1727,7 +1727,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 180 new lines",
-         "t": "A young businesswoman with a dark secret: she deals Sleeping Tree Sap. A childhood of hunger, after her father died in a Skooma cartel's feud, taught her to value gold above all. She haggles for you, so prices are better while she's with you, and fights with daggers and a bow. She comments on the Dark Brotherhood, the College, the Thieves Guild, the main quest and the DLC stories, and has new lines if you marry her."
+         "t": "A young businesswoman with a dark secret: she deals Sleeping Tree Sap. A childhood of hunger, after her father died in a Skooma cartel's feud, taught her to value gold above all. She haggles for you, so prices are better while she's with you, and fights with daggers and a bow. She comments on the Dark Brotherhood, the College, the Thieves Guild, the main quest and the DLC stories, banters with Aela, and has new lines if you marry her."
         }
        ]
       },
@@ -1825,7 +1825,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 231 new lines",
-         "t": "A barmaid hiding her true story. At first she's a damsel in distress, with talents she only shows once she trusts you; after a point in her story she becomes a fighter worth having. Approval system; romance and marriage, or friendship. She comments on the Thieves Guild, the Dark Brotherhood, the main quest and the DLC stories."
+         "t": "A barmaid hiding her true story. At first she's a damsel in distress, with talents she only shows once she trusts you; after a point in her story she becomes a fighter worth having. Approval system; romance and marriage, or friendship. She comments on the Thieves Guild, the Dark Brotherhood, the main quest and the DLC stories, and banters with Olfina."
         }
        ]
       },
@@ -1874,7 +1874,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 398 new lines",
-         "t": "A young woman kept in her brothers' shadow, who wants to prove she's a warrior worthy of the Gray-Manes. A new path through *Missing in Action*, an approval system, and romance and marriage, with a way to reconcile her with Jon or end it. She fights one-handed. She comments on every guild, the main quest and the DLC stories."
+         "t": "A young woman kept in her brothers' shadow, who wants to prove she's a warrior worthy of the Gray-Manes. A new path through *Missing in Action*, an approval system, and romance and marriage, with a way to reconcile her with Jon or end it. She fights one-handed. She comments on every guild, the main quest and the DLC stories, banters with Saadia, and has a few lines about Ysolda."
         }
        ]
       },
@@ -1919,7 +1919,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 423 new lines",
-         "t": "Become the young queen's guardian and mentor, protect her from the schemers at court, and shape her into a compassionate or a ruthless ruler. Train her as a mage, healer, fighter, archer or spellsword. Approval system. She comments on the Thieves Guild, the Companions, the main quest and the DLC stories. The mod's romance with her is turned off in LoreRim."
+         "t": "Become the young queen's guardian and mentor, protect her from the schemers at court, and shape her into a compassionate or a ruthless ruler. Train her as a mage, healer, fighter, archer or spellsword. Approval system. She comments on the Thieves Guild, the Companions, the main quest and the DLC stories, and banters with Aela. The mod's romance with her is turned off in LoreRim."
         }
        ]
       },
@@ -2393,7 +2393,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 2,158 new lines",
-         "t": "A stoic huntress from a long line of Shield-Sisters, who took Hircine's blood to avenge her mother and won't let anyone take it from her. A romance arc, wake-up calls and combat lines for every boss fight, and you can tell her to turn into a werewolf in battle. She comments on the Companions, the Dark Brotherhood, the College, the main quest, the DLC stories, every Daedric quest and most side quests, and banters with Lydia, Jenassa, Borgakh, Erik, Ysolda, Elisif and Faralda, and with Auri, Inigo, Lucien and Remiel."
+         "t": "A stoic huntress from a long line of Shield-Sisters, who took Hircine's blood to avenge her mother and won't let anyone take it from her. A romance arc, wake-up calls and combat lines for every boss fight, and you can tell her to turn into a werewolf in battle. She comments on the Companions, the Dark Brotherhood, the College, the main quest, the DLC stories, every Daedric quest and most side quests, banters with Uthgerd, Illia, Lydia, Jenassa, Borgakh, Erik, Ysolda, Elisif and Faralda, and has a few lines about Auri, Inigo and Lucien. Remiel's mod gives her conversations with him."
         }
        ]
       },
@@ -2667,7 +2667,7 @@
        "items": [
         {
          "name": "Follower Dialogue Expansion: 326 new lines",
-         "t": "A Telvanni heir pushed by her family to master Conjuration, who would sooner find her own happiness. New sub-storylines, and romantic lines if you marry her. She comments on the College, the main quest and the DLC stories, looks up to her relative Neloth on Solstheim, and banters with Illia, Jenassa, Talvas, Aranea and Neloth, and with Auri, Inigo and Lucien."
+         "t": "A Telvanni heir pushed by her family to master Conjuration, who would sooner find her own happiness. New sub-storylines, and romantic lines if you marry her. She comments on the College, the main quest and the DLC stories, looks up to her relative Neloth on Solstheim, banters with Illia, Jenassa, Talvas, Aranea and Neloth, and has a few lines about Auri, Inigo and Lucien."
         }
        ]
       },
