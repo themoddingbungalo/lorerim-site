@@ -88,7 +88,7 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 
 Followers are split over two guides. **Followers** (`content/guides/followers.json`) lists every follower as a small card. **Expanded Followers** (`content/guides/expanded-followers.json`) holds full profiles of the followers with the most to them: the modded followers, and vanilla followers whose expansions give them quests of their own, as a custom follower has (so far only Serana). A follower with a profile also has a small card in Followers, whose `text` ends with a link to it, `[Full profile](/guides/world/expanded-followers/#<id>)` (links work in any card text).
 
-The Expanded Followers sections have `"profile": true`: one card per row, the follower's picture down the left and everything else beside it (on phones, the picture on top), and `"tocItems": true`, which puts each follower's name in the bar under the title. A profile has, in this order:
+Expanded Followers is one section, Serana first, then the modded followers, with `"untitled": true` (no heading) and `"profile": true`: one card per row, the follower's picture down the left and everything else beside it (on phones, the picture on top), and `"tocItems": true`, which puts each follower's name in the bar under the title. A profile has, in this order:
 
 - a `figure` row (their render, from `tools/armor-renders/`; see the render-follower skill), or an `img` row (a screenshot) until they have one;
 - a `tags` row: `Role` in gold (Archer, Healer), then anything worth a glance (Human-voiced, Romance);

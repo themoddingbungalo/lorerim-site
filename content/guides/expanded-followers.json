@@ -2,12 +2,121 @@
  "intro": "The followers with the most to them: LoreRim's custom followers, with their own voices, stories and quests, and Serana, whose dialogue expansion gives her over 1,500 new lines, a quest and a romance. Each has a full profile here: where to find them, their stats and gear, what they comment on and a walkthrough of their quests. Every follower, these included, is listed in the Followers guide.",
  "categories": [
   {
-   "id": "modded",
-   "title": "Modded Followers",
+   "id": "followers",
+   "title": "Followers",
+   "untitled": true,
    "profile": true,
    "tocItems": true,
-   "blurb": "Custom followers added by LoreRim, most of them fully voiced, each with quests of their own.",
    "items": [
+    {
+     "id": "serana",
+     "name": "Serana",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/serana.webp",
+       "alt": "Serana, in her vampire royal armor, arms folded"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Vampire mage"
+        },
+        {
+         "k": "From",
+         "t": "Dawnguard"
+        },
+        {
+         "k": "Quests",
+         "t": "Personal quests"
+        },
+        {
+         "k": "Romance",
+         "t": "Romance"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
+      },
+      {
+       "c": "where",
+       "t": "Dimhollow Crypt."
+      },
+      {
+       "c": "figures",
+       "items": [
+        {
+         "k": "Level",
+         "t": "50"
+        },
+        {
+         "k": "Armor",
+         "t": "Light"
+        }
+       ]
+      },
+      {
+       "c": "kv",
+       "items": [
+        {
+         "k": "Weapons",
+         "t": "An Ebony Tanto"
+        },
+        {
+         "k": "Spells",
+         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
+        },
+        {
+         "k": "Best skills",
+         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
+        }
+       ]
+      },
+      {
+       "c": "fx",
+       "items": [
+        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
+        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
+        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
+        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
+        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
+       ]
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "From Arena to Oblivion",
+         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
+        },
+        {
+         "name": "Romance: The Bleeding Flower",
+         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
+        },
+        {
+         "name": "Romance: Solitude in Company",
+         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
+        },
+        {
+         "name": "Romance: At the Tempo of our Heartbeats",
+         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
+        },
+        {
+         "name": "Romance: Mirrors of Youth",
+         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
+        },
+        {
+         "name": "Romance: Ambivalence",
+         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
+        }
+       ]
+      }
+     ]
+    },
     {
      "id": "katana",
      "name": "Katana",
@@ -1041,124 +1150,6 @@
         {
          "name": "A Welkynar Legend",
          "t": "Nirenoore tells you of Siralys Featherwing, a Welkynar Knight who explored Skyrim in the Second Era. Buy a book about her from Urag gro-Shub at the College of Winterhold, and give it to Nirenoore."
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "vanilla",
-   "title": "Serana",
-   "profile": true,
-   "tocItems": true,
-   "blurb": "The base game follower with an expansion as big as a custom follower’s: the Serana Dialogue Expansion, with her own quest and a romance.",
-   "items": [
-    {
-     "id": "serana",
-     "name": "Serana",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/serana.webp",
-       "alt": "Serana, in her vampire royal armor, arms folded"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Vampire mage"
-        },
-        {
-         "k": "From",
-         "t": "Dawnguard"
-        },
-        {
-         "k": "Quests",
-         "t": "Personal quests"
-        },
-        {
-         "k": "Romance",
-         "t": "Romance"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "Probably the best-known follower in the base game. LoreRim uses the Serana Dialogue Expansion (not to be confused with SDA), which keeps her original voice actress rather than revoicing her: over 1,500 new voiced lines, with a quest of her own, and a romance in its Romance add-on. Wake her in Dimhollow Crypt (*Awakening*): she follows you through either side of the Dawnguard story, and after it."
-      },
-      {
-       "c": "where",
-       "t": "Dimhollow Crypt."
-      },
-      {
-       "c": "figures",
-       "items": [
-        {
-         "k": "Level",
-         "t": "50"
-        },
-        {
-         "k": "Armor",
-         "t": "Light"
-        }
-       ]
-      },
-      {
-       "c": "kv",
-       "items": [
-        {
-         "k": "Weapons",
-         "t": "An Ebony Tanto"
-        },
-        {
-         "k": "Spells",
-         "t": "Vampiric Drain, Lightning Bolt and Ice Spike; Reanimate Revenant, Conjure Spectral Archer and Conjure Spectral Warrior; Heal Undead and Ironflesh"
-        },
-        {
-         "k": "Best skills",
-         "t": "Alchemy, Conjuration, Sneak, One-Handed and Light Armor, then Alteration"
-        }
-       ]
-      },
-      {
-       "c": "fx",
-       "items": [
-        "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
-        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
-        "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
-        "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
-        "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
-       ]
-      },
-      {
-       "c": "traits",
-       "items": [
-        {
-         "name": "From Arena to Oblivion",
-         "t": "Serana wants to catch up on the history she slept through. Find her four books, starting with Urag at the College: A Brief History of the Empire v4, Where were you when the Dragon Broke?, The Battle of Red Mountain and The Oblivion Crisis. **In return she teaches you the skills she is good at.**"
-        },
-        {
-         "name": "Romance: The Bleeding Flower",
-         "t": "She hasn’t fed in years, and asks to drink your blood while you sleep (an inn is best). You wake up weakened, and she is stronger for a day."
-        },
-        {
-         "name": "Romance: Solitude in Company",
-         "t": "Show her Solitude. She wants a circlet, but her coins are from another era: Jarl Elisif sends you both to Kilkreath Temple after a guard who stole Torygg’s scroll, and the reward buys it."
-        },
-        {
-         "name": "Romance: At the Tempo of our Heartbeats",
-         "t": "Ask her to dance, and make it up to her in Castle Volkihar’s courtyard."
-        },
-        {
-         "name": "Romance: Mirrors of Youth",
-         "t": "Before the Ancestor Glade, Arcadia trades a discount for finding Braith, who has her hands on an experimental potion."
-        },
-        {
-         "name": "Romance: Ambivalence",
-         "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
         }
        ]
       }
