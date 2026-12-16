@@ -8,6 +8,8 @@
  *
  *   --dry-run  print the summary, write nothing
  *   --verbose  also print each follower's quests one by one, and the scenes behind each banter
+ *   --pairs    instead, list every pair of followers in the Followers guide who have scenes together
+ *              or lines about each other, with the plugins they come from (to check the guides' text)
  *
  * How it decides (read the summary it prints after a LoreRim update; the rules are heuristics):
  * - A line (INFO) belongs to whoever its conditions say speaks it: its Speaker, a GetIsID or
@@ -56,8 +58,12 @@ const FOLLOWERS = {
   taliesin: { npc: ["00taliesin.esp|5905"], mod: /^00Taliesin/i },
   "the-welkynar-knight": { npc: ["ksws04_quest.esp|800"], mod: /^ksws04/i },
 };
-/** The plugins read: the followers' mods, their patches and add-ons, and Follower Dialogue Expansion. */
-const PLUGINS = /serana|katana|auri|inigo|lucien|remi|gore|ksws0|taliesin|^fde /i;
+/**
+ * The plugins read: the followers' mods, their patches and add-ons, and the other followers' dialogue
+ * expansions (Follower Dialogue Expansion, More to Say's follower banter, Teldryn's Extended
+ * Hireling Dialogue, Moira, the House of Horrors expansion).
+ */
+const PLUGINS = /serana|katana|auri|inigo|lucien|remi|gore|ksws0|taliesin|^fde |^mtsfollowerbanter|^Extended Hireling Dialogue|^MoiraFollowerMod|^HouseOfHorrorsQuestExpansion|^(Eola|FuraB|Sapphire)DF\.esp$/i;
 
 /** Questline of a quest, from its editor ID and plugin. */
 const QUESTLINES = [
@@ -346,6 +352,96 @@ const says = (i, name) => {
   const word = flat(rosterNames.get(name.toLowerCase())?.pet ? name : name.split(" ")[0]);
   return i.lines.some((l) => new RegExp(`\\b${word}\\b`).test(flat(l)));
 };
+
+// ---------------------------------------------------------------------------------------------
+// --pairs: every pair of the Followers guide's followers, from every plugin read
+
+if (argv.includes("--pairs")) {
+  const topicSpeakerName = new Map();
+  for (const s of scenes) for (const a of s.actions) {
+    const f = aliasFollower(s.quest, a.alias);
+    if (f) topicSpeakerName.set(a.topic, f.name);
+  }
+  /** Who of the Followers guide speaks an INFO: its conditions, its quest's, its scene, or the mod it is in. */
+  const speakerNames = (i) => {
+    const out = new Set();
+    const add = (npc) => {
+      const f = follower(npc);
+      if (f) out.add(f.name);
+    };
+    const quest = topics.get(i.topic)?.quest;
+    if (i.speaker?.type === "NPC_") add(i.speaker);
+    for (const c of i.conds) {
+      if (c.run !== "subject" || !isTrue(c)) continue;
+      if (c.fn === GET_IS_ID && c.p1?.type === "NPC_") add(c.p1);
+      if (c.fn === GET_IS_ALIAS_REF) {
+        const f = aliasFollower(quest, c.p1);
+        if (f) out.add(f.name);
+      }
+    }
+    if (out.size) return out;
+    for (const c of quests.get(quest)?.conds ?? []) if (c.fn === GET_IS_ID && c.run === "subject" && isTrue(c) && c.p1?.type === "NPC_") add(c.p1);
+    if (out.size) return out;
+    if (topicSpeakerName.has(i.topic)) return out.add(topicSpeakerName.get(i.topic));
+    const fde = i.plugin.match(/^FDE (\S+)/i);
+    const owner = fde ? byAliasName(fde[1])?.name : ownerOf(i.plugin) && expandedName(ownerOf(i.plugin));
+    if (owner) out.add(owner);
+    return out;
+  };
+  const pairs = new Map();
+  const pair = (a, b) => {
+    const k = [a, b].sort().join(" + ");
+    if (!pairs.has(k)) pairs.set(k, { scenes: 0, scenePlugins: new Set(), lines: new Map() });
+    return pairs.get(k);
+  };
+  for (const s of scenes) {
+    const people = new Map();
+    for (const a of s.actors) {
+      const f = aliasFollower(s.quest, a);
+      if (f) people.set(f.name, f);
+    }
+    const names = [...people.keys()];
+    for (let x = 0; x < names.length; x++)
+      for (let y = x + 1; y < names.length; y++) {
+        const p = pair(names[x], names[y]);
+        p.scenes++;
+        p.scenePlugins.add(s.plugin);
+      }
+  }
+  for (const i of infos) {
+    const n = i.lines.length || 1;
+    const fde = i.plugin.match(/^FDE (\S+) (?:- )?(\S+)\.esp$/i);
+    const found = [];
+    if (fde) {
+      const by = byAliasName(fde[1]);
+      const about = byAliasName(fde[2]);
+      if (by && about) found.push([by.name, about.name]);
+    } else {
+      for (const by of speakerNames(i)) {
+        const seen = new Set();
+        for (const c of i.conds) {
+          const other = c.fn === GET_IS_ID && c.run === "target" && isTrue(c) ? follower(c.p1) : c.ref ? follower(placed.get(c.ref)) : null;
+          if (other && other.name !== by && !seen.has(other.name) && says(i, other.name)) seen.add(other.name), found.push([by, other.name]);
+        }
+      }
+    }
+    for (const [by, about] of found) {
+      const p = pair(by, about);
+      const e = p.lines.get(`${by} > ${about}`) ?? { n: 0, plugins: new Set() };
+      e.n += n;
+      e.plugins.add(i.plugin);
+      p.lines.set(`${by} > ${about}`, e);
+    }
+  }
+  const rows = [...pairs.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  for (const [k, p] of rows) {
+    const parts = [];
+    if (p.scenes) parts.push(`${p.scenes} scenes [${[...p.scenePlugins].join(", ")}]`);
+    for (const [dir, e] of p.lines) parts.push(`${dir}: ${e.n} lines [${[...e.plugins].join(", ")}]`);
+    console.log(`${k}\n  ${parts.join("\n  ")}`);
+  }
+  process.exit(0);
+}
 
 // ---------------------------------------------------------------------------------------------
 // Counting
