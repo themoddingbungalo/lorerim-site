@@ -2,12 +2,15 @@
   "intro": "Each faction as a timeline of its questline, with what LoreRim's mods change at each step, what holds you back between quests, and, for the four great guilds, the ranks you earn and what the guild's gear does at each.",
   "timeline": true,
   "toc": "lines",
+  "picker": "banners",
   "startsTitle": "Choose a faction",
-  "lead": "## Guild ranks and guild gear\n\n**Faction Ranks** gives the Companions, the College of Winterhold, the Thieves Guild and the Dark Brotherhood five ranks each, shown in the Stats menu. You earn them by doing the guild's questline (the quests are marked on each timeline) and reach rank 5 by finishing it.\n\nEach guild's own clothing is re-enchanted. A piece on its own is about as strong as a novice enchanter could make it. Wear **all four pieces** and every piece grows with each rank, until at rank 5 the set is slightly stronger than a master enchanter's work. A full set also gives a **boon**. Mixing pieces into other armor gives you only the base effects. Each guild's ranks and gear are at the end of its timeline.",
+  "bannerCredit": "Banners as they hang in LoreRim: *Sigils of Skyrim - Banners*, *Legacy of Ysgramor* (the Companions) and *Rally's Banners of Skyrim* (Sithis, for the Dark Brotherhood). The Bards College hangs Solitude's banner.",
+  "ranksAbout": "Five ranks from **Faction Ranks**, shown in the Stats menu. Each is earned by a quest in this questline (marked on the timeline above), and finishing the questline makes you rank 5. On its own, each piece of the guild's gear is about as strong as a novice enchanter's work. Wear **all four pieces** and every piece grows with each rank, until at rank 5 the set is slightly stronger than a master enchanter's; a full set also grants a **boon**. Mixed with other armour, the pieces give only their base effects. Choose a rank to see the full set at it.",
   "lines": [
     {
       "id": "companions",
       "title": "The Companions",
+      "banner": "img/guides/factions/banner-companions.webp",
       "blurb": "Improved Companions, Customizable Companions Questline Progression Requirements, Proving Honor Fix, Vilkas Spar Skip and Companions Radiant Expansion make you do more jobs between story quests, add new kinds of jobs, let you back out of becoming a werewolf without leaving Skjor and Aela stuck in the Underforge, and fix two common bugs.",
       "start": {
         "reqs": [
@@ -190,6 +193,7 @@
     {
       "id": "college-of-winterhold",
       "title": "College of Winterhold",
+      "banner": "img/guides/factions/banner-college-of-winterhold.webp",
       "blurb": "The college in the base game has one lesson and gives you one spell, and a few quests later you are Arch-Mage. In LoreRim, joining is a proper entry test, you take seven apprentice lessons (one per school of magic, plus a reading test) before the Saarthal expedition, and you can hand the Arch-Mage's chair to someone else once you've earned it.",
       "start": {
         "reqs": [
@@ -357,6 +361,7 @@
     {
       "id": "thieves-guild",
       "title": "Thieves Guild",
+      "banner": "img/guides/factions/banner-thieves-guild.webp",
       "blurb": "The Thieves Guild has been tweaked with Less Tedious Thieves Guild, Don't Hate Me - Taking Care of Business and Uncanny Luck, and GG's Thieves Guild Headquarters rebuilds the Cistern as you restore the guild.",
       "start": {
         "reqs": [
@@ -613,6 +618,7 @@
     {
       "id": "dark-brotherhood",
       "title": "Dark Brotherhood",
+      "banner": "img/guides/factions/banner-dark-brotherhood.webp",
       "blurb": "The Dark Brotherhood has more ways in (and out), more contracts and a new storyline for those who destroy it. Innocence Lost - Quest Expansion adds new paths, both good and evil, for the first quest; Destroy The Dark Brotherhood - Quest Expansion lets you be kidnapped without killing Grelod and turns the destroy path into a full quest; ACDB and Listen add contracts; Penitus Oculatus continues the destroy path with its own storyline.",
       "start": {
         "reqs": [
@@ -817,6 +823,7 @@
     {
       "id": "bards-college",
       "title": "Bards College",
+      "banner": "img/guides/factions/banner-bards-college.webp",
       "blurb": "In the base game you fetch a poem, start a festival and become a bard who can't play an instrument, at a college with nothing to teach. In LoreRim instruments are playable (Skyrim's Got Talent), Boozy Obnoxious and Opulent Bards adds Speech perks for playing, inn bards teach you for a fee, and the College has exams, a poetry contest, Daedric lessons, a restored quest and an excavation.",
       "start": {
         "reqs": [
@@ -907,6 +914,10 @@
     {
       "id": "civil-war",
       "title": "Civil War",
+      "banner": [
+        "img/guides/factions/banner-civil-war-imperial.webp",
+        "img/guides/factions/banner-civil-war-stormcloak.webp"
+      ],
       "blurb": "LoreRim doesn't overhaul the Civil War questline itself. These mods change what happens around it.",
       "start": {
         "reqs": [

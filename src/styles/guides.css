@@ -5328,3 +5328,256 @@ html:has(.tocbar) {
 .jmap__n {
   color: var(--muted);
 }
+
+/* ==========================================================================
+   Factions: the banner picker. Each faction's banner hangs from an iron rail;
+   the chosen one hangs lower and lit, the rest dim.
+   ========================================================================== */
+.qbanners {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.qbanners__title {
+  margin: 0 0 1.2rem;
+  color: var(--text);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.qbanners__hall {
+  position: relative;
+  padding-top: 14px;
+}
+
+/* the rail: a dark iron bar with end caps */
+.qbanners__rail {
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4a4f55, #23262a 60%, #15171a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.qbanners__rail::before,
+.qbanners__rail::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6b7178, #24272b 70%);
+}
+
+.qbanners__rail::before {
+  left: -4px;
+}
+
+.qbanners__rail::after {
+  right: -4px;
+}
+
+.qbanners__row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 28px);
+  margin: 0;
+  padding: 0 clamp(6px, 1.5vw, 20px);
+  list-style: none;
+}
+
+.qbanner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--dim);
+  text-decoration: none;
+}
+
+.qbanner__cloth {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  /* as wide as the banner itself, so the hanging rings sit on its top corners */
+  width: fit-content;
+  max-width: 100%;
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease), filter 0.4s;
+  filter: brightness(0.62) saturate(0.75);
+}
+
+/* rings where the cloth hangs from the rail */
+.qbanner__cloth::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 18%;
+  right: 18%;
+  height: 10px;
+  border-inline: 2px solid #4a4f55;
+  transition: top 0.6s var(--ease), height 0.6s var(--ease);
+}
+
+.qbanner__cloth img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(190px, 22vw, 300px);
+  object-fit: contain;
+  /* a banner narrowed to fit hangs from the top, not centred below the rail */
+  object-position: 50% 0;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+.qbanner__cloth img:not(:only-child) {
+  max-width: calc(50% - 2px);
+}
+
+.qbanner:hover .qbanner__cloth,
+.qbanner:focus-visible .qbanner__cloth {
+  filter: brightness(0.9) saturate(0.95);
+  animation: qbanner-sway 2.4s ease-in-out infinite;
+}
+
+.qbanner.is-current .qbanner__cloth {
+  filter: none;
+  transform: translateY(14px);
+  animation: none;
+}
+
+/* the chosen banner hangs lower: its rings stretch to stay on the rail */
+.qbanner.is-current .qbanner__cloth::before {
+  top: -26px;
+  height: 24px;
+}
+
+.qbanner:focus-visible {
+  outline: none;
+}
+
+.qbanner:focus-visible .qbanner__name {
+  outline: 1px solid var(--text);
+  outline-offset: 4px;
+}
+
+.qbanner__name {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.3s, transform 0.6s var(--ease);
+}
+
+.qbanner:hover .qbanner__name {
+  color: var(--text);
+}
+
+.qbanner.is-current .qbanner__name {
+  color: var(--gold);
+  transform: translateY(14px);
+}
+
+@keyframes qbanner-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(1.4deg);
+  }
+  70% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+.qbanners__join {
+  max-width: 760px;
+  margin: 2.6rem auto 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: 2px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.qbanners__join .qstart__reqs {
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.qbanners__join .qstart__t {
+  font-size: 0.9375rem;
+}
+
+.qbanners__kicker {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.qbanners__credit {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.qranks__about {
+  max-width: 78ch;
+  margin-bottom: 1.2rem;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.qranks__about p:last-child {
+  margin-bottom: 0;
+}
+
+/* Phones: the row scrolls sideways, a banner a little under half the screen wide */
+@media (max-width: 760px) {
+  .qbanners__hall {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.4rem;
+    scrollbar-width: none;
+  }
+
+  .qbanners__row {
+    grid-template-columns: repeat(6, 40vw);
+  }
+
+  .qbanners__rail {
+    right: auto;
+    width: calc(6 * 40vw + 5 * 10px + 12px);
+  }
+
+  .qbanners__row > li {
+    scroll-snap-align: center;
+  }
+
+  .qbanner__cloth img {
+    height: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qbanner__cloth,
+  .qbanner__name {
+    transition: none;
+  }
+
+  .qbanner:hover .qbanner__cloth,
+  .qbanner:focus-visible .qbanner__cloth {
+    animation: none;
+  }
+}

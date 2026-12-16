@@ -144,6 +144,7 @@ function addJson(route, file) {
     for (const l of data.lines ?? []) {
       anchors.add(l.id);
       for (const f of l.ranks?.figures ?? []) if (!existsSync(at('public', f.src ?? ''))) err(rel(file), `picture not found for ${l.title}'s gear: public/${f.src}`);
+      for (const src of [].concat(l.banner ?? [])) if (!existsSync(at('public', src))) err(rel(file), `banner not found for ${l.title}: public/${src}`);
       for (const s of l.steps ?? []) {
         for (const m of s.mods ?? []) {
           if (anchors.has(m.id)) err(rel(file), `two entries have the id "${m.id}"`);

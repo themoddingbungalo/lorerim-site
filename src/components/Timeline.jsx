@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Icon from './Icons.jsx';
 import Md, { headings, slugify } from './Md.jsx';
@@ -15,7 +15,9 @@ import { url } from '../config.js';
  * values are shown at, after the line (Faction Ranks; see `effect` below for `v`). `ranks.figures`
  * ([{ src, alt, caption }]) are renders of the gear, shown beside the table: the look doesn't change with rank. The start cards at the top say how each
  * questline begins and choose which timeline is shown; the address follows the choice (#<line id>),
- * and #<mod id> (a search result, a link inside a body) shows that mod's line with the mod open.
+ * and #<mod id> (a search result, a link inside a body) shows that mod's line with the mod open. With `"picker": "banners"`
+ * (Factions) the start cards are banners instead (`banner` on each line; `bannerCredit`), and `ranksAbout` (markdown)
+ * explains the ranks at the top of each guild's ranks section.
  */
 export const TAGS = {
   choice: 'Choice',
@@ -77,37 +79,41 @@ export default function Timeline({ data, line, choose }) {
   return (
     <div className="qline">
       {data.lead && <Md>{data.lead}</Md>}
-      <section className="qstarts" aria-labelledby={slugify(data.startsTitle)}>
-        <h2 id={slugify(data.startsTitle)}>{data.startsTitle}</h2>
-        <ul className="qstarts__grid">
-          {data.lines.map((l) => (
-            <li key={l.id}>
-              <a
-                className={`qstart ${l.id === shown.id ? 'is-current' : ''}`}
-                href={`#${l.id}`}
-                aria-current={l.id === shown.id ? 'true' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  choose(l.id);
-                }}
-              >
-                <b className="qstart__title">{l.title}</b>
-                <ul className="qstart__reqs">
-                  {l.start.reqs.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-                <span className="qstart__t">
-                  <Inline>{l.start.t}</Inline>
-                </span>
-                <span className="card__go">
-                  {mods(l).length} changes <Icon name="arrow" size={16} />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {data.picker === 'banners' ? (
+        <Banners data={data} shown={shown} choose={choose} />
+      ) : (
+        <section className="qstarts" aria-labelledby={slugify(data.startsTitle)}>
+          <h2 id={slugify(data.startsTitle)}>{data.startsTitle}</h2>
+          <ul className="qstarts__grid">
+            {data.lines.map((l) => (
+              <li key={l.id}>
+                <a
+                  className={`qstart ${l.id === shown.id ? 'is-current' : ''}`}
+                  href={`#${l.id}`}
+                  aria-current={l.id === shown.id ? 'true' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    choose(l.id);
+                  }}
+                >
+                  <b className="qstart__title">{l.title}</b>
+                  <ul className="qstart__reqs">
+                    {l.start.reqs.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                  <span className="qstart__t">
+                    <Inline>{l.start.t}</Inline>
+                  </span>
+                  <span className="card__go">
+                    {mods(l).length} changes <Icon name="arrow" size={16} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="qtrack" aria-labelledby={shown.id}>
         <header className="qtrack__head">
@@ -125,10 +131,7 @@ export default function Timeline({ data, line, choose }) {
         {shown.gates && <Gates gates={shown.gates} />}
         <ol className="qtrack__steps">
           {shown.steps.map((s) => (
-            <li
-              key={s.quest}
-              className={['qstep', s.mods ? 'has-mods' : '', s.skipped ? 'is-skipped' : '', s.side ? 'is-side' : ''].join(' ').trim()}
-            >
+            <li key={s.quest} className={['qstep', s.mods ? 'has-mods' : '', s.skipped ? 'is-skipped' : '', s.side ? 'is-side' : ''].join(' ').trim()}>
               <i className="qstep__dot" aria-hidden="true" />
               <p className="qstep__quest">
                 {s.side ? <small>Alongside</small> : null}
@@ -169,7 +172,7 @@ export default function Timeline({ data, line, choose }) {
             </li>
           ))}
         </ol>
-        {shown.ranks && <Ranks title={shown.title} ranks={shown.ranks} />}
+        {shown.ranks && <Ranks title={shown.title} ranks={shown.ranks} about={data.ranksAbout} />}
       </section>
     </div>
   );
@@ -190,7 +193,7 @@ function Gates({ gates }) {
             <li className="qgates__step" key={i}>
               {x.t}
             </li>
-          )
+          ),
         )}
       </ol>
       {gates.note && (
@@ -214,12 +217,18 @@ const effect = (g, rank) =>
   });
 
 /** A guild's five ranks as buttons (the quest that earns each), and what its gear does at the chosen rank. */
-function Ranks({ title, ranks }) {
+function Ranks({ title, ranks, about }) {
   const [rank, setRank] = useState(1);
   return (
     <div className="qranks">
       <h3>Ranks and guild gear</h3>
-      <p className="qranks__hint">Choose a rank to see what the full set does at it.</p>
+      {about ? (
+        <div className="qranks__about">
+          <Md>{about}</Md>
+        </div>
+      ) : (
+        <p className="qranks__hint">Choose a rank to see what the full set does at it.</p>
+      )}
       <ol className="qranks__ladder">
         {ranks.items.map((r, i) => (
           <li key={r.name}>
@@ -235,36 +244,36 @@ function Ranks({ title, ranks }) {
         Rank {rank}: <b>{ranks.items[rank - 1].name}</b>, earned with {ranks.items[rank - 1].quest}
       </p>
       <div className="qranks__body">
-      {ranks.figures && (
-        <div className="qranks__figs">
-          {ranks.figures.map((f) => (
-            <figure key={f.src}>
-              <img src={url(f.src)} alt={f.alt} loading="lazy" decoding="async" />
-              {f.caption && <figcaption>{f.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      )}
-      <table className="qranks__gear">
-        <thead>
-          <tr>
-            <th scope="col">{title} gear</th>
-            <th scope="col">Worn alone</th>
-            <th scope="col" aria-live="polite">
-              Rank {rank}, full set
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {ranks.gear.map((g) => (
-            <tr key={g.piece}>
-              <th scope="row">{g.piece}</th>
-              <td>{g.v ? effect(g, 0) : g.t}</td>
-              <td data-rank={`Rank ${rank}, full set: `}>{g.v ? effect(g, rank) : g.rank}</td>
+        {ranks.figures && (
+          <div className="qranks__figs">
+            {ranks.figures.map((f) => (
+              <figure key={f.src}>
+                <img src={url(f.src)} alt={f.alt} loading="lazy" decoding="async" />
+                {f.caption && <figcaption>{f.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+        <table className="qranks__gear">
+          <thead>
+            <tr>
+              <th scope="col">{title} gear</th>
+              <th scope="col">Worn alone</th>
+              <th scope="col" aria-live="polite">
+                Rank {rank}, full set
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {ranks.gear.map((g) => (
+              <tr key={g.piece}>
+                <th scope="row">{g.piece}</th>
+                <td>{g.v ? effect(g, 0) : g.t}</td>
+                <td data-rank={`Rank ${rank}, full set: `}>{g.v ? effect(g, rank) : g.rank}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       {ranks.boon && (
         <p className="qranks__boon">
@@ -277,5 +286,73 @@ function Ranks({ title, ranks }) {
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Factions' picker: each line's banner (`banner`: one picture, or two side by side for the Civil War) hanging
+ * from a rail. The chosen banner hangs lower and lit; how to join it is shown beneath.
+ */
+function Banners({ data, shown, choose }) {
+  // On a phone the row scrolls sideways: keep the chosen banner in view (without moving the page).
+  const hall = useRef(null);
+  useEffect(() => {
+    const box = hall.current;
+    const el = box?.querySelector('.qbanner.is-current');
+    if (!box || !el || box.scrollWidth <= box.clientWidth) return;
+    const b = box.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    box.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2);
+  }, [shown.id]);
+  return (
+    <section className="qbanners" aria-labelledby={slugify(data.startsTitle)}>
+      <h2 id={slugify(data.startsTitle)} className="qbanners__title">
+        {data.startsTitle}
+      </h2>
+      <div className="qbanners__hall" ref={hall}>
+        <span className="qbanners__rail" aria-hidden="true" />
+        <ul className="qbanners__row">
+          {data.lines.map((l) => {
+            const on = l.id === shown.id;
+            return (
+              <li key={l.id}>
+                <a
+                  className={`qbanner${on ? ' is-current' : ''}`}
+                  href={`#${l.id}`}
+                  aria-current={on ? 'true' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    choose(l.id);
+                  }}
+                >
+                  <span className="qbanner__cloth">
+                    {[].concat(l.banner ?? []).map((src) => (
+                      <img key={src} src={url(src)} alt="" loading="lazy" decoding="async" />
+                    ))}
+                  </span>
+                  <b className="qbanner__name">{l.title}</b>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="qbanners__join" aria-live="polite">
+        <p className="qbanners__kicker">How to join</p>
+        <ul className="qstart__reqs">
+          {shown.start.reqs.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+        <p className="qstart__t">
+          <Inline>{shown.start.t}</Inline>
+        </p>
+      </div>
+      {data.bannerCredit && (
+        <p className="qbanners__credit">
+          <Inline>{data.bannerCredit}</Inline>
+        </p>
+      )}
+    </section>
   );
 }
