@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Icon, { Key } from './Icons.jsx';
 import Md from './Md.jsx';
+import { Inline } from './Browser.jsx';
+import { url } from '../config.js';
 
 /**
  * A quest journal, laid out like Norden UI's Quest Journal Overhaul patch (Quest Expansions). `data` is
@@ -13,6 +15,11 @@ import Md from './Md.jsx';
  * opens at (dimmed in the list when the level bar is below it), `minor` a one-line tweak (hidden by "Hide minor").
  * The address follows the chosen quest (#<quest id>). On phones the list and the page take turns.
  * Ticked steps, the level and the switches last until the page is reloaded.
+ *
+ * Optional: `listTitle` (default "Quests"), `levelBar: false` to drop the level bar, `journalTitle` (a heading over the
+ * journal), `startTitle` on a quest (instead of "How to start"), and `board` (Creation Club): a filterable grid of
+ * tiles shown above the journal, `{ id, title, lead, statuses: [{ id, label, t }], items: [{ id, name, kind, status, t,
+ * entry, home }] }`, where `entry` is the id of a journal quest the tile opens and `home` a site path it links to.
  */
 
 const hashId = () => decodeURIComponent(location.hash.slice(1));
@@ -33,6 +40,9 @@ export default function Journal({ data }) {
   const [ticked, setTicked] = useState(() => new Set());
   const root = useRef(null);
   const listRef = useRef(null);
+  const frame = useRef(null);
+  const levelBar = data.levelBar !== false;
+  const anyNew = all.some((q) => q.kind === 'new');
 
   const quest = find(sel) ?? all[0];
   const locked = (q) => q.level && level != null && level < q.level;
@@ -42,7 +52,7 @@ export default function Journal({ data }) {
     const follow = () => {
       const q = find(hashId());
       flushSync(() => setSel(q?.id ?? null));
-      if (q) root.current?.scrollIntoView({ block: 'start', behavior: motion() });
+      if (q) frame.current?.scrollIntoView({ block: 'start', behavior: motion() });
     };
     addEventListener('hashchange', follow);
     addEventListener('popstate', follow);
@@ -64,11 +74,15 @@ export default function Journal({ data }) {
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  const pick = (id) => {
+  const pick = (id, scroll = narrow()) => {
     history.pushState(null, '', `#${id}`);
     flushSync(() => setSel(id));
-    // On a phone the page replaces the list: start it at the top.
-    if (narrow()) root.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+    // On a phone the page replaces the list, and from the board the journal is further down: bring it into view.
+    if (scroll)
+      frame.current?.scrollIntoView({
+        block: 'start',
+        behavior: narrow() ? 'auto' : motion(),
+      });
   };
 
   const back = () => {
@@ -101,20 +115,32 @@ export default function Journal({ data }) {
 
   return (
     <div className={`journal${sel ? ' has-sel' : ''}`} ref={root}>
+      {data.board && <Board board={data.board} pick={(id) => pick(id, true)} />}
+
+      {data.journalTitle && (
+        <h2 className="journal__title" id="journal">
+          {data.journalTitle}
+        </h2>
+      )}
       {data.spoilers && (
         <div className="journal__note">
           <Md>{data.spoilers}</Md>
         </div>
       )}
 
-      <div className="journal__frame">
-        <nav className="jlist" aria-label="Quests" ref={listRef} onKeyDown={onListKey}>
+      <div className="journal__frame" ref={frame}>
+        <nav className="jlist" aria-label={data.listTitle ?? 'Quests'} ref={listRef} onKeyDown={onListKey}>
           <div className="jlist__head">
-            <span className="jlist__title">Quests</span>
+            <span className="jlist__title">{data.listTitle ?? 'Quests'}</span>
             <span className="jlist__count">{all.length}</span>
-            <span className="jlist__legend">
-              <span className="jlist__mark" aria-hidden="true">!</span> Adds a new quest
-            </span>
+            {anyNew && (
+              <span className="jlist__legend">
+                <span className="jlist__mark" aria-hidden="true">
+                  !
+                </span>{' '}
+                Adds a new quest
+              </span>
+            )}
           </div>
           <div className="jlist__scroll">
             {data.groups.map((g) => {
@@ -139,7 +165,11 @@ export default function Journal({ data }) {
                               pick(q.id);
                             }}
                           >
-                            <span className="jlist__mark" aria-hidden="true" title={locked(q) ? `Opens at level ${q.level}` : q.kind === 'new' ? 'Adds a new quest' : undefined}>
+                            <span
+                              className="jlist__mark"
+                              aria-hidden="true"
+                              title={locked(q) ? `Opens at level ${q.level}` : q.kind === 'new' ? 'Adds a new quest' : undefined}
+                            >
                               {locked(q) ? <Icon name="key" size={13} /> : q.kind === 'new' ? '!' : ''}
                             </span>
                             <span className="jlist__name">{q.name}</span>
@@ -156,29 +186,35 @@ export default function Journal({ data }) {
           </div>
 
           <div className="jlist__foot">
-            <div className="jlevel">
-              <label className="jlevel__label" htmlFor="jlevel">
-                Level <output className="jlevel__n">{level ?? 'Any'}</output>
-              </label>
-              <input
-                id="jlevel"
-                type="range"
-                min="1"
-                max={MAX_LEVEL}
-                value={level ?? MAX_LEVEL}
-                style={{ '--fill': `${(((level ?? MAX_LEVEL) - 1) / (MAX_LEVEL - 1)) * 100}%` }}
-                onChange={(e) => setLevel(Number(e.target.value))}
-                aria-describedby="jlevel-help"
-              />
-              {level != null && (
-                <button type="button" className="jlevel__any" onClick={() => setLevel(null)}>
-                  Any
-                </button>
-              )}
-            </div>
-            <p id="jlevel-help" className="jlevel__help">
-              Set your level to dim the quests that haven't opened yet.
-            </p>
+            {levelBar && (
+              <>
+                <div className="jlevel">
+                  <label className="jlevel__label" htmlFor="jlevel">
+                    Level <output className="jlevel__n">{level ?? 'Any'}</output>
+                  </label>
+                  <input
+                    id="jlevel"
+                    type="range"
+                    min="1"
+                    max={MAX_LEVEL}
+                    value={level ?? MAX_LEVEL}
+                    style={{
+                      '--fill': `${(((level ?? MAX_LEVEL) - 1) / (MAX_LEVEL - 1)) * 100}%`,
+                    }}
+                    onChange={(e) => setLevel(Number(e.target.value))}
+                    aria-describedby="jlevel-help"
+                  />
+                  {level != null && (
+                    <button type="button" className="jlevel__any" onClick={() => setLevel(null)}>
+                      Any
+                    </button>
+                  )}
+                </div>
+                <p id="jlevel-help" className="jlevel__help">
+                  Set your level to dim the quests that haven't opened yet.
+                </p>
+              </>
+            )}
             <div className="jhints">
               <button type="button" className="jhint" aria-pressed={hideMinor} onClick={() => setHideMinor((h) => !h)}>
                 <Key>H</Key> {hideMinor ? 'Show minor' : 'Hide minor'}
@@ -189,7 +225,7 @@ export default function Journal({ data }) {
 
         <article className="jpage" id={quest.id} aria-labelledby={`${quest.id}-title`}>
           <button type="button" className="jpage__back" onClick={back}>
-            <Icon name="arrow" size={14} className="jpage__back-i" /> All quests
+            <Icon name="arrow" size={14} className="jpage__back-i" /> All {(data.listTitle ?? 'Quests').toLowerCase()}
           </button>
 
           <div className="jpage__hints">
@@ -198,7 +234,7 @@ export default function Journal({ data }) {
                 <Key>V</Key> {spoilers ? 'Hide spoilers' : 'Show spoilers'}
               </button>
             )}
-            <span className="jpage__mod">{quest.mod}</span>
+            {quest.mod && <span className="jpage__mod">{quest.mod}</span>}
           </div>
 
           <header className="jpage__head">
@@ -209,7 +245,7 @@ export default function Journal({ data }) {
               <h2 id={`${quest.id}-title`} className="jpage__title">
                 {quest.name}
               </h2>
-              <p className="jpage__where">{quest.hold === 'Skyrim' ? `${quest.place}, Skyrim` : `${quest.place}, ${quest.hold}`}</p>
+              <p className="jpage__where">{[quest.place, quest.hold].filter((x, i) => x && !(i === 1 && quest.place?.includes(x))).join(', ')}</p>
             </div>
           </header>
 
@@ -230,7 +266,7 @@ export default function Journal({ data }) {
 
           {quest.start && (
             <section className="jpage__start">
-              <h3 className="jpage__h">How to start</h3>
+              <h3 className="jpage__h">{quest.startTitle ?? 'How to start'}</h3>
               <Md>{quest.start}</Md>
             </section>
           )}
@@ -241,7 +277,8 @@ export default function Journal({ data }) {
                 {quest.steps?.length > 0 && (
                   <section className="jobj">
                     <h3 className="jpage__h">
-                      <Icon name="down" size={14} /> Objectives{quest.stepsTitle && <span className="jobj__sub">{quest.stepsTitle}</span>}
+                      <Icon name="down" size={14} /> Objectives
+                      {quest.stepsTitle && <span className="jobj__sub">{quest.stepsTitle}</span>}
                     </h3>
                     <ol className="jobj__list">
                       {quest.steps.map((s, i) => {
@@ -251,7 +288,11 @@ export default function Journal({ data }) {
                           <li key={key}>
                             <button type="button" className={`jobj__step${done ? ' is-done' : ''}`} aria-pressed={done} onClick={() => tick(key)}>
                               <span className="jobj__box" aria-hidden="true">
-                                {done ? <svg viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" /></svg> : null}
+                                {done ? (
+                                  <svg viewBox="0 0 16 16">
+                                    <path d="M2.5 8.5l3.5 3.5 7.5-8" />
+                                  </svg>
+                                ) : null}
                               </span>
                               <span className="jobj__t">
                                 <Md>{s}</Md>
@@ -302,5 +343,72 @@ export default function Journal({ data }) {
         </details>
       )}
     </div>
+  );
+}
+
+/** Creation Club's board: every Creation as a tile, filtered by status or by name. */
+function Board({ board, pick }) {
+  const [status, setStatus] = useState('all');
+  const [find, setFind] = useState('');
+  const label = Object.fromEntries(board.statuses.map((s) => [s.id, s.label]));
+  const count = (id) => board.items.filter((it) => it.status === id).length;
+  const words = find.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = board.items.filter(
+    (it) => (status === 'all' || it.status === status) && words.every((w) => `${it.name} ${it.kind} ${it.t}`.toLowerCase().includes(w))
+  );
+  const about = board.statuses.find((s) => s.id === status);
+  return (
+    <section className="ccboard" aria-labelledby={board.id}>
+      <h2 id={board.id} className="ccboard__title">
+        {board.title}
+      </h2>
+      {board.lead && (
+        <div className="ccboard__lead">
+          <Md>{board.lead}</Md>
+        </div>
+      )}
+      <div className="ccboard__bar">
+        <div className="ccboard__filters" role="group" aria-label="Show Creations by what LoreRim does to them">
+          <button type="button" aria-pressed={status === 'all'} onClick={() => setStatus('all')}>
+            All <span>{board.items.length}</span>
+          </button>
+          {board.statuses.map((s) => (
+            <button key={s.id} type="button" className={`ccstat--${s.id}`} aria-pressed={status === s.id} onClick={() => setStatus(s.id)}>
+              {s.label} <span>{count(s.id)}</span>
+            </button>
+          ))}
+        </div>
+        <label className="ccboard__find">
+          <Icon name="search" size={16} />
+          <input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a Creation" aria-label="Find a Creation" />
+        </label>
+      </div>
+      {about?.t && <p className="ccboard__about">{about.t}</p>}
+      <ul className="ccboard__grid">
+        {shown.map((it) => (
+          <li key={it.id} id={it.id} className={`cctile ccstat--${it.status}`}>
+            <p className="cctile__meta">
+              <span className="cctile__status">{label[it.status]}</span>
+              <span className="cctile__kind">{it.kind}</span>
+            </p>
+            <h3 className="cctile__name">{it.name}</h3>
+            <p className="cctile__t">
+              <Inline>{it.t}</Inline>
+            </p>
+            {it.entry && (
+              <button type="button" className="cctile__go" onClick={() => pick(it.entry)}>
+                Read more <Icon name="arrow" size={14} />
+              </button>
+            )}
+            {it.home && (
+              <a className="cctile__go" href={url(it.home)}>
+                In Player Homes <Icon name="arrow" size={14} />
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      {!shown.length && <p className="ccboard__none">No Creation matches.</p>}
+    </section>
   );
 }

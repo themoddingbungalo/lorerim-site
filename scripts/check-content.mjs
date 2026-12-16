@@ -78,13 +78,27 @@ function addJson(route, file) {
   for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
   // A journal guide (Quest Expansions): each group and each quest.
   if (data.journal) {
+    if (data.board) {
+      anchors.add(data.board.id);
+      anchors.add('journal');
+      const statuses = new Set(data.board.statuses.map((x) => x.id));
+      const ids = new Set(data.groups.flatMap((g) => g.quests.map((q) => q.id)));
+      for (const it of data.board.items) {
+        if (anchors.has(it.id)) err(rel(file), `two board tiles have the id "${it.id}"`);
+        anchors.add(it.id);
+        if (!statuses.has(it.status)) err(rel(file), `${it.name}: status "${it.status}" is not one of the board's statuses`);
+        if (it.entry && !ids.has(it.entry)) err(rel(file), `${it.name}: entry "${it.entry}" is not a quest in the journal`);
+        if (!it.name || !it.t || !it.kind) err(rel(file), `board tile "${it.id}" needs a name, a kind and a t`);
+      }
+    }
     for (const g of data.groups ?? []) {
       if (anchors.has(g.id)) err(rel(file), `two groups or quests have the id "${g.id}"`);
       anchors.add(g.id);
       for (const q of g.quests ?? []) {
         if (anchors.has(q.id)) err(rel(file), `two groups or quests have the id "${q.id}"`);
         anchors.add(q.id);
-        for (const k of ['name', 'mod', 'place', 'hold', 'sum']) if (!q[k]) err(rel(file), `quest "${q.id}" has no ${k}`);
+        for (const k of ['name', 'place']) if (!q[k]) err(rel(file), `quest "${q.id}" has no ${k}`);
+        if (!q.sum && !q.start) err(rel(file), `quest "${q.id}" needs a sum or a start`);
         if (q.kind && q.kind !== 'new') err(rel(file), `quest "${q.id}": kind should be "new" or left out`);
       }
     }

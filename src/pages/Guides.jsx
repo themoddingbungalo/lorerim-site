@@ -12,6 +12,10 @@ import Md, { headings, slugify } from '../components/Md.jsx';
 import Timeline, { timelineToc, useTimeline } from '../components/Timeline.jsx';
 import Journal from '../components/Journal.jsx';
 
+// A journal with a board above it (Creation Club) gets a contents bar: the board, then the journal.
+const journalToc = (data) =>
+  data.board ? [{ level: 2, text: data.board.title, id: data.board.id }, { level: 2, text: data.journalTitle ?? 'Journal', id: 'journal' }] : [];
+
 // Every content/guides/<id>.md and <id>.json, keyed by id.
 const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
 const json = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
@@ -168,7 +172,7 @@ export default function Guides({ doc, group, game }) {
 
 /** A guide drawn as a quest journal (Quest Expansions): the list of quests beside the chosen quest's page. */
 function JournalDoc({ shared, meta, data }) {
-  return <Doc {...shared} page={{ title: meta.title, intro: data.intro || meta.desc, toc: [], render: () => <Journal data={data} /> }} />;
+  return <Doc {...shared} page={{ title: meta.title, intro: data.intro || meta.desc, toc: journalToc(data), render: () => <Journal data={data} /> }} />;
 }
 
 /** A guide drawn as questline timelines (Main Quests): the start cards choose the line on show. */

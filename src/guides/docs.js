@@ -47,7 +47,7 @@ export const GUIDES = [
       { id: 'main-quests', slug: 'main', title: 'Main Quests', desc: 'How the main quest, Dawnguard and Dragonborn have changed.', image: true, kind: 'cards', noun: 'changes' },
       { id: 'factions', title: 'Factions', desc: 'Earning your place in the College, Companions, guilds and more.', image: true, kind: 'cards', noun: 'changes' },
       { id: 'quest-expansions', title: 'Quest Expansions', desc: 'Vanilla quests that now give you a choice.', image: true, kind: 'cards', noun: 'quests' },
-      { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true },
+      { id: 'creation-club', title: 'Creation Club', desc: 'What was removed, reworked or overhauled from the AE content.', image: true, kind: 'cards', noun: 'creations' },
       { id: 'new-lands', title: 'New Lands', desc: 'Forgotten cities, far islands and realms beyond Skyrim.', image: true },
       { id: 'new-quests', title: 'New Quests', desc: 'New questlines, dungeons, factions and activities.', image: true },
     ],

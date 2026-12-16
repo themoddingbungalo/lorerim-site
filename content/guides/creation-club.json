@@ -1,0 +1,1026 @@
+{
+  "journal": true,
+  "intro": "LoreRim requires the full Anniversary Edition upgrade, so every Creation Club Creation is installed. Many come with quests that amount to \"here, it's all in this note\", so LoreRim overhauls, removes or folds them into the world. Below is what happens to each one, then the details.",
+  "board": {
+    "id": "every-creation",
+    "title": "Every Creation",
+    "lead": "All 74 Creations in LoreRim's load order (the 15 Alternative Armors share a tile, as do the two horse armors). Filter by what LoreRim does to them, or find one by name. The player homes are described in [Player Homes](/guides/world/player-homes/).",
+    "statuses": [
+      {
+        "id": "overhauled",
+        "label": "Overhauled",
+        "t": "A mod rebuilds its quest or its content."
+      },
+      {
+        "id": "removed",
+        "label": "Removed",
+        "t": "Its quest is gone. Where it had an item, the item is somewhere else now."
+      },
+      {
+        "id": "integrated",
+        "label": "Integrated",
+        "t": "Its intro quest is off, and its items are part of the world: crafted, sold, looted and worn."
+      },
+      {
+        "id": "home",
+        "label": "Home",
+        "t": "A player home. Several must now be earned: see Player Homes for how."
+      },
+      {
+        "id": "changed",
+        "label": "Changed",
+        "t": "Plays much as in AE, with tweaks, patches or new voice lines."
+      },
+      {
+        "id": "unchanged",
+        "label": "Unchanged",
+        "t": "As in AE, apart from Requiem's rebalancing."
+      }
+    ],
+    "items": [
+      {
+        "id": "cc-divine-crusader",
+        "name": "Divine Crusader",
+        "kind": "quest",
+        "status": "overhauled",
+        "t": "Knight of the North spreads the seven relics across Skyrim, each with a note that starts \"Relics of the Crusader\", and replaces Infamy with Honor. LoreRim adds its own Divine Crusader plugin and the Requiem patch rebalances the relics.",
+        "entry": "knight-of-the-north",
+        "plugins": [
+          "ccmtysse001-knightsofthenine.esl"
+        ]
+      },
+      {
+        "id": "cc-lord-s-mail",
+        "name": "Lord's Mail",
+        "kind": "armor",
+        "status": "overhauled",
+        "t": "The quest is removed. Morihaus' Refuge (No Bruma Version) adds an Ancient Imperial dungeon in Skyrim whose Minotaur lord boss wears the Lord's Mail; take it from him.",
+        "entry": "morihaus-refuge",
+        "plugins": [
+          "ccbgssse021-lordsmail.esl"
+        ]
+      },
+      {
+        "id": "cc-ruin-s-edge",
+        "name": "Ruin's Edge",
+        "kind": "weapon",
+        "status": "overhauled",
+        "t": "The quest and its bandit-chief boss are disabled; the Saints & Seducers Extended Cut patch places Ruin's Edge inside the Extended Cut's own content instead.",
+        "entry": "saints-and-seducers",
+        "plugins": [
+          "ccbgssse004-ruinsedge.esl"
+        ]
+      },
+      {
+        "id": "cc-saints-and-seducers",
+        "name": "Saints & Seducers",
+        "kind": "quest",
+        "status": "overhauled",
+        "t": "The Creation's quests are removed and replaced by Skyrim: Extended Cut - Saints and Seducers, a voiced quest in a new Shivering Isles region (the Asylum), open after The Mind of Madness at level 20.",
+        "entry": "saints-and-seducers",
+        "plugins": [
+          "ccBGSSSE025-AdvDSGS.esm"
+        ]
+      },
+      {
+        "id": "cc-staff-of-sheogorath",
+        "name": "Staff of Sheogorath",
+        "kind": "weapon",
+        "status": "overhauled",
+        "t": "The quest is emptied and the Creation's staff renamed \"Other Staff of Sheogorath\"; the Saints & Seducers Extended Cut patch replaces it with its own Staff of Sheogorath, folded into the Extended Cut's content.",
+        "entry": "saints-and-seducers",
+        "plugins": [
+          "ccbgssse019-staffofsheogorath.esl"
+        ]
+      },
+      {
+        "id": "cc-the-cause",
+        "name": "The Cause",
+        "kind": "quest",
+        "status": "overhauled",
+        "t": "Starts from a note on a dead Vigilant in the ruined Hall of the Vigilant (The Cause Tweaks - Alternate Start); the gate can be closed by taking both sigil stones (Close the Gate); Land of Razors rebuilds the Deadlands; the Requiem patch adds undead to Rielle.",
+        "entry": "the-cause",
+        "plugins": [
+          "ccbgssse067-daedinv.esm"
+        ]
+      },
+      {
+        "id": "cc-arms-of-chaos",
+        "name": "Arms of Chaos",
+        "kind": "quest",
+        "status": "removed",
+        "t": "The quest is removed (in the lore the staff was shattered at the end of Arena) and the staves' placed copies are disabled. The \"Kanjs - Arms of Chaos\" mod only retextures the staves and necklace.",
+        "entry": "the-arms-of-chaos",
+        "plugins": [
+          "ccpewsse002-armsofchaos.esl"
+        ]
+      },
+      {
+        "id": "cc-bow-of-shadows",
+        "name": "Bow of Shadows",
+        "kind": "weapon",
+        "status": "removed",
+        "t": "The quest is disabled; the bow is static loot in the Severin family safe in Severin Manor, Raven Rock (Mirri Severin's key, from \"Served Cold\").",
+        "entry": "bow-of-shadows",
+        "plugins": [
+          "ccbgssse038-bowofshadows.esl"
+        ]
+      },
+      {
+        "id": "cc-chrysamere",
+        "name": "Chrysamere",
+        "kind": "weapon",
+        "status": "removed",
+        "t": "The quest is emptied. The sword is carried by The Lost Paladin, a unique draugr boss in Ustengrav Depths (Requiem - More Unique Enemies).",
+        "entry": "chrysamere",
+        "plugins": [
+          "ccbgssse007-chrysamere.esl"
+        ]
+      },
+      {
+        "id": "cc-civil-war-champions",
+        "name": "Civil War Champions",
+        "kind": "armor",
+        "status": "removed",
+        "t": "The duel quest is removed; shortly after Battle for Solitude or Battle for Windhelm you collect your side's champion armor from your commanding officer. The other set is in a chest in Castle Dour or the Palace of the Kings.",
+        "entry": "civil-war-champions",
+        "plugins": [
+          "ccffbsse001-imperialdragon.esl"
+        ]
+      },
+      {
+        "id": "cc-plague-of-the-dead",
+        "name": "Plague of the Dead",
+        "kind": "creature",
+        "status": "removed",
+        "t": "The start quest and the five \"Zombie Attack\" world encounters are emptied, and the zombies and spell tomes the Creation places are disabled (LoreRim - World Fixes and Global Modifiers, the Requiem patch). Its zombies survive as enemies elsewhere, such as Rielle in The Cause; the Conjure Zombie tomes are not in any leveled list found.",
+        "plugins": [
+          "ccbgssse003-zombies.esl"
+        ],
+        "entry": "plague-of-the-dead"
+      },
+      {
+        "id": "cc-rare-curios",
+        "name": "Rare Curios",
+        "kind": "misc",
+        "status": "removed",
+        "t": "Requiem switches off the quest that stocks the caravans (its changelog: \"all items from Rare Curios are removed\"). Many curios still turn up through other mods: Journey to Baan Malur, Saints & Seducers Extended Cut, Wyrmstooth, and the Requiem patch's Deadlands ingredient lists.",
+        "plugins": [
+          "ccBGSSSE037-Curios.esl"
+        ],
+        "entry": "rare-curios"
+      },
+      {
+        "id": "cc-stendarr-s-hammer",
+        "name": "Stendarr's Hammer",
+        "kind": "weapon",
+        "status": "removed",
+        "t": "The quest is emptied and the hammer's placed copy disabled. Vigilant Tyranus (met in Markarth for The House of Horrors) carries it, at weight 32.",
+        "entry": "stendarr-s-hammer",
+        "plugins": [
+          "ccbgssse006-stendarshammer.esl"
+        ]
+      },
+      {
+        "id": "cc-sunder-and-wraithguard",
+        "name": "Sunder & Wraithguard",
+        "kind": "weapon",
+        "status": "removed",
+        "t": "The quest and its tracking quest are emptied and its notes changed (LoreRim - World Fixes). The tools come back in a new quest, \"The Tools of Kagrenac\", from a separate mod.",
+        "entry": "sunder-and-wraithguard",
+        "plugins": [
+          "ccbgssse008-wraithguard.esl"
+        ]
+      },
+      {
+        "id": "cc-the-gray-cowl-returns",
+        "name": "The Gray Cowl Returns!",
+        "kind": "quest",
+        "status": "removed",
+        "t": "The quest is emptied (LoreRim - World Fixes) and the Creation's cowl is renamed \"DO NOT USE\". The Gray Cowl story comes from Betalille's The Gray Cowl of Nocturnal (Hammerfell Quests Bundle) instead.",
+        "plugins": [
+          "ccbgssse020-graycowl.esl"
+        ],
+        "entry": "the-gray-cowl-returns"
+      },
+      {
+        "id": "cc-umbra",
+        "name": "Umbra",
+        "kind": "weapon",
+        "status": "removed",
+        "t": "Both quests are emptied (LoreRim - World Fixes). The Umbra boss is still placed in the Creation's dungeon (Champion's Rest) and drops the sword, which uses SKYBLIVION - Umbra's model; how you're led there without the quest isn't confirmed.",
+        "entry": "umbra",
+        "plugins": [
+          "ccbgssse016-umbra.esm"
+        ]
+      },
+      {
+        "id": "cc-alternative-armors",
+        "name": "Alternative Armors",
+        "kind": "armor",
+        "status": "integrated",
+        "t": "15 Creations: Daedric Mail, Daedric Plate, Dragon Plate, Dragonscale, Dwarven Mail, Dwarven Plate, Ebony Plate, Elven Hunter, Iron, Leather, Orcish Plate, Orcish Scaled, Silver, Stalhrim Fur, Steel Soldier. Their quests are disabled; the armors are part of the world instead: crafted with the matching smithing perk, sold, looted and worn by NPCs. The Daedric Mail quest's Ring of Masser is worn by Ma'dran, leader of the Khajiit caravan.",
+        "entry": "alternative-armors",
+        "plugins": [
+          "ccbgssse050-ba_daedric.esl",
+          "ccbgssse052-ba_iron.esl",
+          "ccbgssse054-ba_orcish.esl",
+          "ccbgssse058-ba_steel.esl",
+          "ccbgssse059-ba_dragonplate.esl",
+          "ccbgssse061-ba_dwarven.esl",
+          "ccbgssse064-ba_elven.esl",
+          "ccbgssse063-ba_ebony.esl",
+          "ccbgssse062-ba_dwarvenmail.esl",
+          "ccbgssse060-ba_dragonscale.esl",
+          "ccbgssse056-ba_silver.esl",
+          "ccbgssse055-ba_orcishscaled.esl",
+          "ccbgssse053-ba_leather.esl",
+          "ccbgssse051-ba_daedricmail.esl",
+          "ccbgssse057-ba_stalhrim.esl"
+        ]
+      },
+      {
+        "id": "cc-arcane-archer-pack",
+        "name": "Arcane Archer Pack",
+        "kind": "weapon",
+        "status": "integrated",
+        "t": "The start-up quest and both arrow quests are emptied (LoreRim - Arrow Tweaks). The arrows are forged: fire, ice, lightning, telekinesis and soul stealer arrows with Arcane Craftsmanship, refined dragonbone arrows with Draconic Blacksmithing. The spots where the letter and research notes lay now hold the Bound Quiver and Telekinesis Arrows tomes, but those references are initially disabled and nothing found enables them, so the tomes may not be obtainable.",
+        "entry": "arcane-archer-pack",
+        "plugins": [
+          "ccbgssse002-exoticarrows.esl"
+        ]
+      },
+      {
+        "id": "cc-elite-crossbows",
+        "name": "Elite Crossbows",
+        "kind": "weapon",
+        "status": "integrated",
+        "t": "The quest is emptied. Requiem replaces the Creation's crossbows with its own, crafted with the material perks and spread through loot and merchants, and uses this Creation's models for all its crossbows.",
+        "plugins": [
+          "ccbgssse043-crosselv.esl"
+        ]
+      },
+      {
+        "id": "cc-expanded-crossbow-pack",
+        "name": "Expanded Crossbow Pack",
+        "kind": "weapon",
+        "status": "integrated",
+        "t": "Its seeding quest is emptied; Requiem replaces the crossbows with its own, crafted with the material perks and spread through loot and merchants, using this Creation's models.",
+        "plugins": [
+          "ccffbsse002-crossbowpack.esl"
+        ]
+      },
+      {
+        "id": "cc-netch-leather-armor",
+        "name": "Netch Leather Armor",
+        "kind": "armor",
+        "status": "integrated",
+        "t": "The quest is disabled; netch leather (plain, painted, boiled, shadowed) is part of the world's armor: craftable with the matching perk, sold and in loot.",
+        "entry": "alternative-armors",
+        "plugins": [
+          "ccbgssse041-netchleather.esl"
+        ]
+      },
+      {
+        "id": "cc-nordic-jewelry",
+        "name": "Nordic Jewelry",
+        "kind": "misc",
+        "status": "integrated",
+        "t": "The Craftsman encounter and crafting quest are disabled; Nordic jewelry is forged straight away once you have the Arcane Craftsmanship smithing perk.",
+        "entry": "nordic-jewelry",
+        "plugins": [
+          "ccedhsse001-norjewel.esl"
+        ]
+      },
+      {
+        "id": "cc-redguard-elite-armaments",
+        "name": "Redguard Elite Armaments",
+        "kind": "armor",
+        "status": "integrated",
+        "t": "The quest is disabled; the armor and scimitars are craftable, sold and in loot, and Kematu's band wears them. (Voiced Narrative - Redguard Elite Armaments is installed, but its quest is off.)",
+        "entry": "alternative-armors",
+        "plugins": [
+          "ccedhsse003-redguard.esl"
+        ]
+      },
+      {
+        "id": "cc-spell-knight-armor",
+        "name": "Spell Knight Armor",
+        "kind": "armor",
+        "status": "integrated",
+        "t": "The quest is disabled; the armor is craftable, sold and in loot, and the Vigilants of Stendarr wear it.",
+        "entry": "alternative-armors",
+        "plugins": [
+          "ccedhsse002-splkntset.esl"
+        ]
+      },
+      {
+        "id": "cc-vigil-enforcer-armor-set",
+        "name": "Vigil Enforcer Armor Set",
+        "kind": "armor",
+        "status": "integrated",
+        "t": "The quest is disabled. The Vigil armors are part of the world's armor (craftable, sold, in loot); the Silver Hand wear the old Vigilant-style armor, while the Vigilants wear Spell Knight armor.",
+        "entry": "alternative-armors",
+        "plugins": [
+          "ccmtysse002-ve.esl"
+        ]
+      },
+      {
+        "id": "cc-bloodchill-manor",
+        "name": "Bloodchill Manor",
+        "kind": "home",
+        "status": "home",
+        "t": "The dinner invitation only arrives after the Dawnguard quest Bloodline (Creation Club Home Requirements); then as in AE, with new voiced lines.",
+        "home": "/guides/world/player-homes/#bloodchill-manor",
+        "plugins": [
+          "cceejsse005-cave.esm"
+        ]
+      },
+      {
+        "id": "cc-dead-man-s-dread",
+        "name": "Dead Man's Dread",
+        "kind": "home",
+        "status": "home",
+        "t": "The quest is untouched and the ship is earned as in AE; Dead Man's Dread Outfits dresses sailors and pirates in its clothes, and the Requiem patch rebalances its gear.",
+        "home": "/guides/world/player-homes/#dead-mans-dread",
+        "plugins": [
+          "ccbgssse031-advcyrus.esm"
+        ]
+      },
+      {
+        "id": "cc-farming",
+        "name": "Farming (Goldenhills Plantation)",
+        "kind": "home",
+        "status": "home",
+        "t": "Needs level 15 and a rumor from an innkeeper in Rorikstead or Whiterun; after \"The Unquiet Dead\" it is bought from the steward of Whiterun for 10,000 gold. Farmhands, planters and guards are bought upgrades, and the plantation doesn't reset.",
+        "home": "/guides/world/player-homes/#goldenhills-plantation",
+        "plugins": [
+          "ccvsvsse004-beafarmer.esl"
+        ]
+      },
+      {
+        "id": "cc-gallows-hall",
+        "name": "Gallows Hall",
+        "kind": "home",
+        "status": "home",
+        "t": "Stays locked until you've done the College's Conjuration Ritual Spell quest (Creation Club Home Requirements); then the quest plays as in AE.",
+        "home": "/guides/world/player-homes/#gallows-hall",
+        "plugins": [
+          "ccrmssse001-necrohouse.esl"
+        ]
+      },
+      {
+        "id": "cc-hendraheim",
+        "name": "Hendraheim",
+        "kind": "home",
+        "status": "home",
+        "t": "The challenge only comes after The Silver Hand (Companions' Circle); beat a stronger Eydvina, then buy it from Markarth's steward for 25,000 septims. It gains a follower dormitory and built stations.",
+        "home": "/guides/world/player-homes/#hendraheim",
+        "plugins": [
+          "cceejsse004-hall.esl"
+        ]
+      },
+      {
+        "id": "cc-myrwatch",
+        "name": "Myrwatch",
+        "kind": "home",
+        "status": "home",
+        "t": "Sealed until you buy it from Tolfdir for 20,000 septims, after Shalidor's Maze, the College questline or a very hard Persuasion check; most stations are built at a carpenter's workbench.",
+        "home": "/guides/world/player-homes/#myrwatch",
+        "plugins": [
+          "cceejsse002-tower.esl"
+        ]
+      },
+      {
+        "id": "cc-nchuanthumz-dwarven-home",
+        "name": "Nchuanthumz",
+        "kind": "home",
+        "status": "home",
+        "t": "No requirement or rework was found: it is earned as in AE (only compatibility patches, such as for The Great City of Winterhold).",
+        "home": "/guides/world/player-homes/#nchuanthumz",
+        "plugins": [
+          "ccafdsse001-dwesanctuary.esm"
+        ]
+      },
+      {
+        "id": "cc-shadowfoot-sanctum",
+        "name": "Shadowfoot Sanctum",
+        "kind": "home",
+        "status": "home",
+        "t": "No requirement or rework was found: it is reached as in AE. Riften Docks Overhaul patches it, and its baskets are spread to other holds.",
+        "home": "/guides/world/player-homes/#shadowfoot-sanctum",
+        "plugins": [
+          "cceejsse003-hollow.esl"
+        ]
+      },
+      {
+        "id": "cc-tundra-homestead",
+        "name": "Tundra Homestead",
+        "kind": "home",
+        "status": "home",
+        "t": "It is Wintersand Manor, Nazeem and Ahlam's home. It goes up for sale from the steward of Whiterun a few days after they're gone: kill them, or expose them as Thalmor informants in \"The Wintersand Deception\". Stations are built at a carpenter's workbench.",
+        "home": "/guides/world/player-homes/#tundra-homestead",
+        "plugins": [
+          "cceejsse001-hstead.esm"
+        ]
+      },
+      {
+        "id": "cc-arcane-accessories",
+        "name": "Arcane Accessories",
+        "kind": "spell",
+        "status": "changed",
+        "t": "\"The Lost Library\" still runs. The spell tomes are also added to the normal spell tome leveled lists, so they turn up as loot and with merchants.",
+        "plugins": [
+          "ccbgssse014-spellpack01.esl"
+        ]
+      },
+      {
+        "id": "cc-armored-dwarven-mudcrab",
+        "name": "Armored Dwarven Mudcrab",
+        "kind": "pet",
+        "status": "changed",
+        "t": "Still in the game and its quest can be done as normal; CC Pets - Hide Quest Logs only keeps it out of the journal.",
+        "entry": "pets",
+        "plugins": [
+          "ccbgssse010-petdwarvenarmoredmudcrab.esl"
+        ]
+      },
+      {
+        "id": "cc-backpacks",
+        "name": "Backpacks",
+        "kind": "misc",
+        "status": "changed",
+        "t": "Still craftable (LoreRim adds its own recipes and variants) and handed to NPCs through LoreRim's outfit distribution, with HDT-SMP physics.",
+        "plugins": [
+          "ccfsvsse001-backpacks.esl"
+        ]
+      },
+      {
+        "id": "cc-bittercup",
+        "name": "Bittercup",
+        "kind": "quest",
+        "status": "changed",
+        "t": "Bittercup - Tweaks and Enhancements: the Bittercup is worth 1000, the Pit's high-end loot becomes leveled, the Pit and Giant's Tooth are finished, and a patch makes it work with the list's ferry travel.",
+        "entry": "bittercup",
+        "plugins": [
+          "cckrtsse001_altar.esl"
+        ]
+      },
+      {
+        "id": "cc-bone-wolf",
+        "name": "Bone Wolf",
+        "kind": "pet",
+        "status": "changed",
+        "t": "Still obtainable and the quest works as normal, hidden from the journal; LoreRim uses the \"Sleeping Wolves Requirement\" variant of CC Pets - Hide Quest Logs (what requirement it adds isn't documented).",
+        "entry": "pets",
+        "plugins": [
+          "ccbgssse036-petbwolf.esl"
+        ]
+      },
+      {
+        "id": "cc-camping",
+        "name": "Camping",
+        "kind": "gameplay",
+        "status": "changed",
+        "t": "Extended by CC's Camping Expansion (more camp gear and survival features) and CC Camping - Comfy Sleeping.",
+        "plugins": [
+          "ccqdrsse002-firewood.esl"
+        ]
+      },
+      {
+        "id": "cc-dawnfang-and-duskfang",
+        "name": "Dawnfang & Duskfang",
+        "kind": "weapon",
+        "status": "changed",
+        "t": "The quest no longer forces itself on you (CC Dawnfang and Duskfang - No Forced Quest); otherwise it plays as in AE.",
+        "entry": "dawnfang-and-duskfang",
+        "plugins": [
+          "ccbgssse013-dawnfang.esl"
+        ]
+      },
+      {
+        "id": "cc-fearsome-fists",
+        "name": "Fearsome Fists",
+        "kind": "armor",
+        "status": "changed",
+        "t": "Still craftable (LoreRim's own recipes) and in loot; the Requiem patch rebalances them and adds smelting recipes, and Fists of Fury gives brawler NPCs such as the Windhelm champion brawler's gauntlets.",
+        "plugins": [
+          "cccbhsse001-gaunt.esl"
+        ]
+      },
+      {
+        "id": "cc-fishing",
+        "name": "Fishing",
+        "kind": "gameplay",
+        "status": "changed",
+        "t": "Angler Acquaintances waits until you've caught a fish and talked to Keerava (Delayed Quest Starts - CC Fishing). Simple Fishing Overhaul adds third-person fishing, voiced quest dialogue and an optional bait requirement; Voiced Narrative voices Viriya and Swims-In-Deep-Water; Requiem integrates the catches and moves the unique rings out of junk drops to guarded places.",
+        "entry": "fishing",
+        "plugins": [
+          "ccBGSSSE001-Fish.esm"
+        ]
+      },
+      {
+        "id": "cc-ghosts-of-the-tribunal",
+        "name": "Ghosts of the Tribunal",
+        "kind": "quest",
+        "status": "changed",
+        "t": "The quests are not disabled or rebuilt and play as in AE. Voiced Narrative gives its NPCs new voiced lines, Wintersun's Tribunal integration ties it into Wintersun's Tribunal worship, and the Requiem patch rebalances its gear.",
+        "entry": "voiced-narrative",
+        "plugins": [
+          "ccasvsse001-almsivi.esm"
+        ]
+      },
+      {
+        "id": "cc-goblins",
+        "name": "Goblins",
+        "kind": "creature",
+        "status": "changed",
+        "t": "The quest is untouched, but TDG's Goblins Around Skyrim adds goblins (and war parties) wherever forest predators spawn, and Requiem rebalances them.",
+        "plugins": [
+          "ccbgssse040-advobgobs.esl"
+        ]
+      },
+      {
+        "id": "cc-necromantic-grimoire",
+        "name": "Necromantic Grimoire",
+        "kind": "spell",
+        "status": "changed",
+        "t": "The quest still runs; its spell tomes are added to the normal spell tome lists and the College's ritual spell books, and the Requiem patch uses its undead (such as an Ancient Lich) elsewhere.",
+        "plugins": [
+          "ccvsvsse003-necroarts.esl"
+        ]
+      },
+      {
+        "id": "cc-nix-hound",
+        "name": "Nix-Hound",
+        "kind": "pet",
+        "status": "changed",
+        "t": "Still in the game and the quest works as normal, hidden from the journal (CC Pets - Hide Quest Logs); Mihail's model replaces the nix-hound.",
+        "entry": "pets",
+        "plugins": [
+          "ccbgssse035-petnhound.esl"
+        ]
+      },
+      {
+        "id": "cc-pets-of-skyrim",
+        "name": "Pets of Skyrim",
+        "kind": "pet",
+        "status": "changed",
+        "t": "All pets and the quest still work, hidden from the journal (CC Pets - Hide Quest Logs). Collars and saddlebags are forged with Craftsmanship.",
+        "entry": "pets",
+        "plugins": [
+          "ccvsvsse002-pets.esl"
+        ]
+      },
+      {
+        "id": "cc-saturalia-holiday-pack",
+        "name": "Saturalia Holiday Pack",
+        "kind": "misc",
+        "status": "changed",
+        "t": "Plays as in AE; The Gift of Saturalia (a separate voiced holiday quest) gives the Saturalia merchant a new voice and lines, and Requiem - CC Mount Integration rebalances the reindeer.",
+        "entry": "the-gift-of-saturalia",
+        "plugins": [
+          "ccvsvsse001-winter.esl"
+        ]
+      },
+      {
+        "id": "cc-shadowrend",
+        "name": "Shadowrend",
+        "kind": "weapon",
+        "status": "changed",
+        "t": "The quest still runs; the Saints & Seducers Extended Cut patch adjusts it to fit the Extended Cut, and the Requiem patch rebalances the weapon.",
+        "entry": "saints-and-seducers",
+        "plugins": [
+          "ccbgssse018-shadowrend.esl"
+        ]
+      },
+      {
+        "id": "cc-staves",
+        "name": "Staves",
+        "kind": "weapon",
+        "status": "changed",
+        "t": "Still seeded into the world by its own quest; the Requiem patch integrates and rebalances the staves (it adds, for example, a dreugh battlestaff recipe).",
+        "plugins": [
+          "ccbgssse066-staves.esl"
+        ]
+      },
+      {
+        "id": "cc-survival-mode",
+        "name": "Survival Mode",
+        "kind": "gameplay",
+        "status": "changed",
+        "t": "Run by Survival Mode Improved - SKSE, which LoreRim's settings switch on with every new game (bAutoEnableSMOnNewGame=1); its needs are rebalanced and pause in Oblivion and in jail. Survival Control Panel, Waterskin (thirst), Survival Spells and Requiem's own changes sit on top.",
+        "plugins": [
+          "ccQDRSSE001-SurvivalMode.esl"
+        ],
+        "entry": "survival-mode"
+      },
+      {
+        "id": "cc-wild-horses",
+        "name": "Wild Horses",
+        "kind": "creature",
+        "status": "changed",
+        "t": "Plays as in AE; Wild Horses - Voiced Addon voices the stablemaster options and Requiem - CC Mount Integration rebalances the mounts.",
+        "plugins": [
+          "ccbgssse034-mntuni.esl"
+        ]
+      },
+      {
+        "id": "cc-forgotten-seasons",
+        "name": "Forgotten Seasons",
+        "kind": "quest",
+        "status": "unchanged",
+        "t": "Plays as in AE; the Requiem patch rebalances it and Requiem - CC Mount Integration rebalances the Dwarven horse (which can now carry an inventory).",
+        "plugins": [
+          "cctwbsse001-puzzledungeon.esm"
+        ]
+      },
+      {
+        "id": "cc-goldbrand",
+        "name": "Goldbrand",
+        "kind": "weapon",
+        "status": "unchanged",
+        "t": "Quest and sword are where AE puts them; only the Requiem patch's rebalance, a retexture and compatibility patches touch it.",
+        "plugins": [
+          "ccbgssse005-goldbrand.esl"
+        ]
+      },
+      {
+        "id": "cc-headman-s-cleaver",
+        "name": "Headman's Cleaver",
+        "kind": "weapon",
+        "status": "unchanged",
+        "t": "The quest isn't touched by LoreRim; only the Requiem patch rebalances the axe.",
+        "plugins": [
+          "ccbgssse068-bloodfall.esl"
+        ]
+      },
+      {
+        "id": "cc-horse-armors",
+        "name": "Horse Armors",
+        "kind": "horse armor",
+        "status": "unchanged",
+        "t": "The Elven and Steel horse armors are sold as in AE (no plugin in the list changes them); Fluffworks restyles them.",
+        "plugins": [
+          "ccbgssse011-hrsarmrelvn.esl",
+          "ccbgssse012-hrsarmrstl.esl"
+        ]
+      },
+      {
+        "id": "cc-staff-of-hasedoki",
+        "name": "Staff of Hasedoki",
+        "kind": "weapon",
+        "status": "unchanged",
+        "t": "The quest isn't touched by LoreRim; only Requiem rebalancing and a lighting patch.",
+        "plugins": [
+          "ccbgssse045-hasedoki.esl"
+        ]
+      },
+      {
+        "id": "cc-the-contest",
+        "name": "The Contest",
+        "kind": "quest",
+        "status": "unchanged",
+        "t": "The quest isn't touched by LoreRim; only the Requiem patch rebalances its rewards.",
+        "plugins": [
+          "ccbgssse069-contest.esl"
+        ]
+      }
+    ]
+  },
+  "journalTitle": "The details",
+  "listTitle": "Creations",
+  "levelBar": false,
+  "spoilers": "Each entry shows how to start it, or where its item is now; walkthroughs and choices open with **Show spoilers** (or the V key).",
+  "groups": [
+    {
+      "id": "removed",
+      "title": "Removed or moved",
+      "icon": "key",
+      "blurb": "Before discussing what's been overhauled, here is what has been removed. Most of these changes come from Requiem's own Creation Club patch (`Requiem - Creation Club.esp`) and from LoreRim's own patches (`LoreRim - World Fixes.esp` empties the quest records listed below), not from a named mod.",
+      "quests": [
+        {
+          "id": "alternative-armors",
+          "name": "Alternative Armors",
+          "place": "Across Skyrim: crafted, sold, looted and worn",
+          "startTitle": "Where they are now",
+          "start": "Requiem's Creation Club patch integrates the Alternative Armors (Daedric Mail, Daedric Plate, Dragon Plate, Dragonscale, Dwarven Mail, Dwarven Plate, Ebony Plate, Elven Hunter, Iron, Leather, Orcish Plate, Orcish Scaled, Silver, Stalhrim Fur, Steel Soldier), as well as Netch Leather, Redguard Elite Armaments, Spell Knight Armor and the Vigil Enforcer set. Their integration quests are fully disabled. The armors are part of the armor found across Skyrim instead: craftable with the matching smithing perk, sold by merchants, in loot, and worn by selected NPCs."
+        },
+        {
+          "id": "ring-of-masser",
+          "name": "Ring of Masser",
+          "place": "Worn by Ma'dran, the Khajiit caravan leader",
+          "startTitle": "Where it is now",
+          "start": "This ring came from the Alternative Armors - Daedric Mail quest. With that quest gone, Ma'dran (the leader of the Khajiit caravan) now wears it."
+        },
+        {
+          "id": "stendarr-s-hammer",
+          "name": "Stendarr's Hammer",
+          "place": "Carried by Vigilant Tyranus, Markarth",
+          "startTitle": "Where it is now",
+          "start": "Quest removed. The hammer is now carried by Vigilant Tyranus (the Vigilant of Stendarr you meet in Markarth for The House of Horrors). Its weight is 32, the same as a Daedric warhammer, instead of the Creation's very heavy original."
+        },
+        {
+          "id": "chrysamere",
+          "name": "Chrysamere",
+          "place": "Carried by The Lost Paladin, Ustengrav Depths",
+          "startTitle": "Where it is now",
+          "start": "Quest removed. The sword is now carried by The Lost Paladin, a unique boss in Ustengrav Depths (added by Requiem - More Unique Enemies)."
+        },
+        {
+          "id": "nordic-jewelry",
+          "name": "Nordic Jewelry",
+          "place": "Any forge, with Arcane Craftsmanship",
+          "startTitle": "How to get it",
+          "start": "The Craftsman encounter and the crafting quest are disabled. Nordic rings, amulets and circlets can be forged straight away at a forge once you have the Arcane Craftsmanship smithing perk."
+        },
+        {
+          "id": "umbra",
+          "name": "Umbra",
+          "place": "The Creation's own dungeon",
+          "startTitle": "Where it is now",
+          "start": "The Creation's quests (\"Umbra\" and the boss quest) are emptied. The Umbra boss itself is still placed in the Creation's own dungeon (the SKYBLIVION - Umbra page calls it Champion's Rest) and drops the sword, which uses the Skyblivion model and effects. How you reach that dungeon without the quest is not confirmed."
+        },
+        {
+          "id": "the-arms-of-chaos",
+          "name": "The Arms of Chaos",
+          "place": "Removed",
+          "startTitle": "What happened",
+          "start": "The staff was shattered into pieces by the Eternal Champion at the end of Arena, so the Arms of Chaos quest has been removed. The \"Kanjs - Arms of Chaos\" mod in the list is only a retexture of the Creation's two staffs and the necklace; it adds no quest."
+        },
+        {
+          "id": "sunder-and-wraithguard",
+          "name": "Sunder and Wraithguard",
+          "place": "The Tools of Kagrenac (New Quests)",
+          "startTitle": "Where they are now",
+          "start": "Another mod adds these items from lore back in a new quest, \"The Tools of Kagrenac\". Read more about it in our New Quests guide."
+        },
+        {
+          "id": "arcane-archer-pack",
+          "name": "Arcane Archer Pack",
+          "place": "Any forge, with the right perk",
+          "startTitle": "How to get them",
+          "start": "The Arcane Archer arrows are craftable at a forge from the start once you have the right perk: Fire, Ice, Lightning, Telekinesis and Soul Stealer arrows (and soul gem arrowheads) with **Arcane Craftsmanship**, Refined Dragonbone arrows with **Draconic Blacksmithing**. LoreRim places the Bound Quiver and Telekinesis Arrows spell tomes where the Creation's letter and research notes used to lie, but those copies start disabled and nothing found turns them on, and neither tome is in a leveled list or a container: they may not be obtainable."
+        },
+        {
+          "id": "bow-of-shadows",
+          "name": "Bow of Shadows",
+          "mod": "Bow of Shadows - Reduced Cut",
+          "place": "Severin Manor, Raven Rock",
+          "hold": "Solstheim",
+          "startTitle": "Where it is now",
+          "start": "Disables the Creation's Bow of Shadows quest (\"In the Shadows\", the assassin in Dragonsreach) and places the bow as static loot: a reward chest for defeating a Morag Tong assassin, a reference to its wielder in TES Adventures: Redguard.\n\n- **Where:** the Severin Family Chest inside Severin Manor in Raven Rock (Solstheim). The safe needs Mirri Severin's key, most easily obtained during the Raven Rock quest **Served Cold**.\n- The bow counts as a Daedric weapon and has the same speed as the vanilla Daedric Bow."
+        },
+        {
+          "id": "civil-war-champions",
+          "name": "Civil War Champions",
+          "mod": "Civil War Champions - Reduced Cut",
+          "place": "From your commander, before the final siege",
+          "startTitle": "How to get it",
+          "start": "Removes the \"Battle of the Champions\" quest (the duel between champions in unique armor). Instead you receive your side's champion armor just before the final siege.\n\n- **When:** shortly after starting **Battle for Solitude** (Stormcloaks) or **Battle for Windhelm** (Imperials), you get a miscellaneous quest, \"Civil War Champion Armor\": pick up the champion armor from your commanding officer.\n- **What:** Stormcloaks get the **Storm-Bear Armor**; Imperials get the **Imperial Dragon Armor**. The armor's stats are unchanged.\n- **The other set:** the opposing champion's armor is in a chest hidden inside Castle Dour (Solitude) or the Palace of the Kings (Windhelm).\n- If the quest doesn't appear, the author's fix is the console command `setstage cwcrquest 10`."
+        },
+        {
+          "id": "the-gray-cowl-returns",
+          "name": "The Gray Cowl Returns!",
+          "mod": "LoreRim - World Fixes",
+          "place": "Replaced by The Gray Cowl of Nocturnal",
+          "startTitle": "What happened",
+          "start": "The quest is emptied (LoreRim - World Fixes) and the Creation's cowl is renamed \"DO NOT USE\". The Gray Cowl story comes from Betalille's The Gray Cowl of Nocturnal (Hammerfell Quests Bundle) instead. See [New Lands](/guides/quests/new-lands/)."
+        },
+        {
+          "id": "plague-of-the-dead",
+          "name": "Plague of the Dead",
+          "mod": "LoreRim - World Fixes, LoreRim - Global Modifiers",
+          "place": "Removed",
+          "startTitle": "What happened",
+          "start": "The start quest and the five \"Zombie Attack\" world encounters are emptied, and the zombies and spell tomes the Creation places are disabled (LoreRim - World Fixes and Global Modifiers, the Requiem patch). Its zombies survive as enemies elsewhere, such as Rielle in The Cause; the Conjure Zombie tomes are not in any leveled list found."
+        },
+        {
+          "id": "rare-curios",
+          "name": "Rare Curios",
+          "mod": "Requiem - Creation Club",
+          "place": "Off the caravans",
+          "startTitle": "What happened",
+          "start": "Requiem switches off the quest that stocks the caravans (its changelog: \"all items from Rare Curios are removed\"). Many curios still turn up through other mods: Journey to Baan Malur, Saints & Seducers Extended Cut, Wyrmstooth, and the Requiem patch's Deadlands ingredient lists."
+        }
+      ]
+    },
+    {
+      "id": "extended-cut",
+      "title": "Saints & Seducers",
+      "icon": "moon",
+      "quests": [
+        {
+          "id": "saints-and-seducers",
+          "name": "Saints & Seducers",
+          "mod": "Skyrim: Extended Cut - Saints and Seducers",
+          "place": "Solitude, then the Asylum",
+          "hold": "Haafingar",
+          "level": 20,
+          "kind": "new",
+          "sum": "Skyrim: Extended Cut - Saints and Seducers is an overhaul and expansion of the Saints & Seducers Creation. The Creation's stock quests are removed and replaced with a new, fully voiced Daedric quest that continues Sheogorath's story after The Mind of Madness. It takes you to the Asylum, a new region of the Shivering Isles \"on the fringe of the Fringe\", with a sunny Mania side and a grim Dementia side, three dungeons, two shops, new weather, flora and creatures. The author puts it at one to three hours with the side content. Once it's done you can return to the Isles at any time.\n\nThe Creation's items (the Amber, Madness, Golden Saint and Dark Seducer gear, Nerveshatter) and several Rare Curios items are folded into it. LoreRim also uses its patches that integrate **Shadowrend**, **Ruin's Edge** and the **Staff of Sheogorath** into the new content.",
+          "start": "- You must be at least **level 20** and have completed **The Mind of Madness**.\n- In LoreRim, The Mind of Madness is itself delayed (Delayed Quest Starts - Mind of Madness): you need **level 20**, then ask the innkeeper of the Winking Skeever in Solitude for rumors until you hear about \"a distressed man walking near the Blue Palace\". Go there and Dervenin starts the quest. So in practice this questline opens at level 20 or later.\n- Once both conditions are met, sleep for 6 in-game hours, or leave and re-enter Solitude. This starts \"The Route of Madness\": investigate the source of a quake, then a strange tunnel. Staada tells you about a riot in the Shivering Isles' prison and asks you to come with her to the Asylum.",
+          "steps": [
+            "**The Isle of Madness:** enter the Asylum and follow Staada. Her counterpart, Dylora, has been captured by the prisoners. Search Stopgap for signs of her. You find Dylora being tortured by Thoron, the prisoners' leader. Fight him; he escapes. Return to Staada. Dylora reveals that Thoron wants to take over the Root to force his way back into the Shivering Isles, and that he is hiding in the Root Nexus behind an amber barrier.",
+            "**The Roots of Madness:** Staada sends you to find an artifact from the Shivering Isles that can break the barrier. Nerveshatter is one option (an optional objective). Along the way there are optional objectives: talk to Dylora, burn the Grove of Insanity, burn the laboratory, steal a Soul Tomato from the Grove, steal a Void Essence from the laboratory, and frame the Priests for the Grove or the Apostles for the laboratory.",
+            "Return to Staada, destroy the barrier and enter the Nexus. Defeat Thoron; he flees deeper into the Root, into the Well of Inversion, and creates copies of Staada and Dylora to fight you. Defeat him again: he calls out to his master and is turned into a crystal.",
+            "Talk to Staada. She thanks you and tells you that you are welcome in the Asylum whenever you like."
+          ],
+          "more": [
+            {
+              "h": "Side quests",
+              "t": "- **The Merchant's Masterpiece:** Theodor Gorlash, \"a strangely familiar merchant\", will teach you to smith amber if you bring him a piece of amber shaped like Sheogorath. It's in a grove deep in a Root tunnel called the Root Canal. He gives you the Amber Smithing Manual; read it to learn amber smithing.\n- **The Lunatic's Treasure:** Sees-the-Moon, a strange Argonian in the marsh, wants a \"treasure\" from the nearby Drowned Ruin. You find a crystalline artifact under a Cast Iron Pot, and it turns out the pot is what he wanted. He gives you Sees-the-Moon's Journal, which teaches you to smith madness ore. If he is killed before you finish, the secret dies with him and the quest fails.\n- **My Pet Elytra (Mania / Dementia):** free an Elytra Nymph on either side of the Isles to get a pet.\n- There are also smithing notes for the Golden Saint / Dark Seducer and Amber / Madness gear, a Nerveshatter quest, and \"Revenge, Hired Thugs\" events (thugs sent after you, in the style of the vanilla hired-thug encounters)."
+            },
+            {
+              "h": "Rewards",
+              "t": "- Amber and madness ore smithing (from the two side quests).\n- Spell tomes: Conjure Golden Saint, Conjure Golden Saint Archer, Conjure Dark Seducer, Conjure Dark Seducer Archer, Conjure Staada, Conjure Hunger, Teleport Pet: Potema and Teleport Pet: Pelagius.\n- Nerveshatter, the Saints & Seducers gear, and \"a few new relics and items to find\" (mod page)."
+            },
+            {
+              "h": "Shadowrend: \"Through a Glass, Darkly\"",
+              "t": "An inner voice draws you to the Grove of Reflection, a geyser pool in Eastmarch. Taking the weapon there pulls a shadow doppelganger out of you; defeat your Shadow and take **Shadowrend** from its remains."
+            },
+            {
+              "h": "Tips",
+              "t": "- The mod page says it must be started on a new game; that is always the case in LoreRim.\n- Thoron is fought twice, and the second time alongside copies of Staada and Dylora. Prepare for a long fight."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overhauls",
+      "title": "Overhauls and changes",
+      "icon": "scroll",
+      "blurb": "Several CC quests have been overhauled for better balance, immersion and fun.",
+      "quests": [
+        {
+          "id": "morihaus-refuge",
+          "name": "Morihaus' Refuge",
+          "mod": "Morihaus' Refuge",
+          "place": "Ancient Imperial ruins",
+          "hold": "Skyrim",
+          "startTitle": "What changed",
+          "start": "Replaces the Lord's Mail quest. The Creation's quest with the Redguard thieves (\"Gift of Kynareth\") is removed. Instead there is a new dungeon, **Morihaus' Refuge**, in Ancient Imperial ruins, with a map marker. LoreRim uses the \"No Bruma Version\", so the dungeon is in Skyrim rather than in Beyond Skyrim's Bruma; its exact location isn't given in the sources.\n\n- **What's inside:** minotaurs, and a boss, a Minotaur lord, who wears the **Lord's Mail** and uses it against you. The armor is made functional for the boss, so beware its health-absorbing effect. The mod also adds the Alessian Battleaxe and Minotaur Battleaxe.\n- **Reward:** the Lord's Mail, taken from the boss.\n- The Redguard clothes from the Creation are added to the clothing lists, as in the original Creation."
+        },
+        {
+          "id": "knight-of-the-north",
+          "name": "Knight of the North",
+          "mod": "Knight of the North",
+          "place": "Seven relics across Skyrim",
+          "hold": "Skyrim",
+          "sum": "Overhauls the Divine Crusader Creation. In the vanilla Creation you find the Crusader's armor with some bandits in Four Skull Lookout. In Knight of the North, Sir Areldur, a Knight of the Nine who feared Thalmor persecution for the order's worship of Talos, brought the Crusader's Relics north and hid them with devoted servants of the Divines. You travel across Skyrim to reunite them.",
+          "start": "- Next to every relic in the world is a journal or note that begins the quest (\"Relics of the Crusader\"). A pointer quest also asks you to \"Learn more about the Relics of the Crusader\".\n- The mod author recommends starting near the Tower Stone in Winterhold.",
+          "more": [
+            {
+              "h": "Walkthrough",
+              "t": "Find the seven relics, in any order:\n\n- Mace of the Crusader\n- Sword of the Crusader: earn it by serving Arkay, steal it, or retrieve it.\n- Boots of the Crusader\n- Cuirass of the Crusader\n- Gauntlets of the Crusader\n- Helm of the Crusader: earn it by serving Dibella, steal it, or retrieve it.\n- Shield of the Crusader\n\nNotes you will find along the way include Sir Areldur's Journal and notes, a Thalmor Dossier on the Crusader Relics, Justiciar Orders and a Letter to the Jarl."
+            },
+            {
+              "h": "Honor",
+              "t": "Once all the relics are reunited, the quest ends with: \"I must continue to follow an honorable path if I am to remain fit to wield them.\" The Creation's Infamy system is replaced by **Honor**, a stat shown in the Magic > Active Effects window (only while you carry a relic). You start at maximum Honor after finishing the quest, whatever you did before, though how you handle parts of the quest can change that (stealing the Sword or Helm instead of earning them, for example). Crimes lower it through six ranks: Peerless, Respected, Questioned, Tarnished, Disgraced, Infamous. At Infamous, the vanilla quest **The Pilgrim's Path** starts, and you must complete a pilgrimage to be fit to wield the relics again."
+            },
+            {
+              "h": "LoreRim changes",
+              "t": "- The list's Requiem patch for the Creation Club content (Trad - AE - CC - Collection - Requiem Patch) rebalances the relics, sets the Thalmor after them too, and states that assaults and trespassing no longer make you unworthy.\n- LoreRim has its own `LoreRim - Divine Crusader.esp`, which adds a second copy of each Crusader piece. What exactly it changes isn't documented.\n- The list also includes a Divine Crusader sword fix and a patch for Ivy's Stendarr's Beacon Overhaul."
+            }
+          ]
+        },
+        {
+          "id": "the-cause",
+          "name": "The Cause",
+          "mod": "The Cause Tweaks, Land of Razors - The Deadlands Redone",
+          "place": "Hall of the Vigilant",
+          "hold": "The Pale",
+          "sum": "The Cause is the Creation where the Mythic Dawn reassemble an Oblivion Gate in Skyrim. LoreRim uses both plugins of **The Cause Tweaks** and **Land of Razors - The Deadlands Redone**.",
+          "start": "**Alternate Start:** Instead of getting a letter from a courier, you start the quest by finding a note on a body in the destroyed Hall of the Vigilant: the dead Vigilant on the table at the back. Several notes and journals are reworded so that your character needn't have been sought out directly, and needn't be the Dragonborn.",
+          "steps": [
+            "Read the Stranger's Plea. Skorvild, who says he is a reformed member of the Mythic Dawn, asks to meet at the Shrine to Stendarr.",
+            "At the shrine, Skorvild is already dead and two Mythic Dawn assassins ambush you. Search the bodies; read Skorvild's Journal and the Mythic Dawn Orders. The Mythic Dawn have repaired an Oblivion Gate but need a Great Welkynd Stone to open it.",
+            "Search the Mythic Dawn camp named in the notes. Their journal mentions a secret chamber in the Ayleid ruin of **Rielle**, reached through a back way they dug to avoid the Vigilants.",
+            "In Rielle, read Janus' Journal. Find the four **Ayleid Elemental Shards**, find their holders and place them. A passage opens to a hidden chamber.",
+            "Take the Great Welkynd Stone. Norion the Undying, an Ayleid lich, ambushes you; defeat him and search his remains.",
+            "Look for clues to the gate: a dead Vigilant of Stendarr's journal (the Vigil Enforcer's Journal) says the Vigilants interrogated a priest and found the gate's location. Wearing Mythic Dawn robes is an optional way in.",
+            "The gate is deep inside **Red Scar Cavern**, the Mythic Dawn hideout. Defeat their leader, Vonos, and read Vonos' Journal. Killing him was the last step of a ritual: the gate opens.",
+            "Use the Scroll of Liminal Breach to enter the Deadlands. Optionally, find the three missing Vigilants.",
+            "Defeat the Dremora Valkynaz and take **Scourge**, then defeat Valkyn Skoria and take **Torment**."
+          ],
+          "more": [
+            {
+              "h": "Choices and endings",
+              "t": "- **Close the gate:** take the Sigil Stone. With the Close the Gate plugin there are two sigil stones, one guarded by each of the two dremora. Both must be removed to close the gate, and by default you must kill each dremora and take its weapon first. The gate is then destroyed and you are returned to Tamriel.\n- **Seal it open:** place the Great Welkynd Stone on the altar to recharge the gate, following Mehrunes Dagon's will."
+            },
+            {
+              "h": "Rewards",
+              "t": "- Scourge and Torment.\n- Taking the second sigil stone also gives you a **Transcendent Sigil Stone**. Use it from your inventory for either a perk point or a permanent Enchanting bonus (10% stronger enchantments and twice the charges on weapons; you need Enchanting 75 already)."
+            },
+            {
+              "h": "Tips / warnings",
+              "t": "- **Closing the gate is permanent.** Once both sigil stones are taken you are sent back to Tamriel for good. Pick up everything you want from the Deadlands first.\n- If you're doing Wyrmstooth, its quest \"Stickler in the Mud\" (from Elmera) asks for 30 spiddal sticks, which \"are apparently common in the Deadlands\". The list's Wyrmstooth - The Cause patch swaps Wyrmstooth's spiddal sticks to The Cause's version, so gather them while you're here. Another plugin from the same page, \"Wyrmstooth Uses The Cause Style Oblivion Gate\", is also in the list.\n- If you'd rather sneak in and grab the sigil stones without killing the bosses, the Close the Gate author gives a console option: `set __ccBGSSSE067_VarAllowClosingAlways to 1`. Some objectives will then stay unfinished in the journal.\n- **Land of Razors** fills the Deadlands with ruins, clutter and many more Atronachs and Dremora, and overhauls the two arenas where the Valkyn are fought. Expect a much harder walk to the bosses than in the vanilla Creation, with some new loot.\n- The Trad - AE - CC - Collection - Requiem Patch adds zombies, corrupted specters and a Bone Colossus to Rielle on top of its usual monsters."
+            }
+          ]
+        },
+        {
+          "id": "fishing",
+          "name": "Fishing",
+          "mod": "Simple Fishing Overhaul, Delayed Quest Starts - CC Fishing, Voiced Narrative",
+          "place": "Riften Fishery",
+          "hold": "The Rift",
+          "sum": "The Fishing Creation's quests are run from the Riften Fishery.",
+          "start": "With Delayed Quest Starts - CC Fishing, **Angler Acquaintances** no longer starts by itself when you visit the Riften Fishery. First catch at least one fish, then talk to Keerava in the Bee and Barb in Riften. She sends you to the fishery, where you introduce yourself to Viriya and Swims-In-Deep-Water.",
+          "more": [
+            {
+              "h": "The quests",
+              "t": "- **Catch of the Day** (Swims-In-Deep-Water): catch a carp, a glassfish, a goldfish and a pogfish. These are fair-weather fish from the warmer parts of Skyrim, caught on a clear day: goldfish and glassfish only in lakes, pogfish in streams, carp in both. The docks near the Riften Fishery and the river towards Ivarstead are enough. His field guide, Fishing Mastery vol. 1, is on a shelf in the fishery's back room. Reward: gold and a key to the Riften Fishery.\n- **In a Pinch** (Viriya): read her bounty for a juvenile mudcrab; the last person who took it never came back. Fish one up in the temperate streams and lakes; a lake west of Broken Fang Cave is teeming with mudcrabs. Reward: a key to the fishery.\n- Then there are radiant fishing jobs.\n- Completing **Catch of the Day** also unlocks craftable fish tanks in several player homes (Myrwatch, Hendraheim, Tundra Homestead / Wintersand Manor, Goldenhills)."
+            },
+            {
+              "h": "Simple Fishing Overhaul",
+              "t": "Lets you fish in third person as well as first person (and move the camera while fishing in first person). It replaces most of the \"It's all in this note\" lines with around 200 new lines of spliced vanilla voice. NPCs and followers comment on your fishing rod and your fishing. It also adds an optional **bait requirement**: fishing consumes one common \"bait\" ingredient (small insects, slaughterfish or spider eggs, some animal parts, small fish), and the first time you use a fishing basket it gives you 2 to 7 bait ingredients. Bait can be turned off in the MCM; LoreRim's setting isn't confirmed."
+            },
+            {
+              "h": "Voiced Narrative - Fishing",
+              "t": "Gives Swims-In-Deep-Water and Viriya new greetings, and replaces badly used generic lines with new voiced ones (made with ElevenLabs)."
+            }
+          ]
+        },
+        {
+          "id": "survival-mode",
+          "name": "Survival Mode",
+          "mod": "Survival Mode Improved - SKSE",
+          "place": "Every new game",
+          "hold": "Skyrim",
+          "startTitle": "What changed",
+          "start": "Run by Survival Mode Improved - SKSE, which LoreRim's settings switch on with every new game (bAutoEnableSMOnNewGame=1); its needs are rebalanced and pause in Oblivion and in jail. Survival Control Panel, Waterskin (thirst), Survival Spells and Requiem's own changes sit on top."
+        },
+        {
+          "id": "the-gift-of-saturalia",
+          "name": "The Gift of Saturalia",
+          "mod": "The Gift of Saturalia",
+          "place": "Outside Dawnstar",
+          "hold": "The Pale",
+          "kind": "new",
+          "sum": "A fully voiced holiday quest by JaySerpa. It doesn't require Creation Club content but was built around the Saturalia Holiday Pack. LoreRim also loads its Creation Club patch. Help the people of Skyrim and spread the spirit of Saturalia.",
+          "start": "Find Niklas the Trader, a bearded old trader camping outside Dawnstar, south of its main entrance, and agree to help with his Saturalia celebrations. He has five tasks.",
+          "more": [
+            {
+              "h": "The five tasks",
+              "t": "- **Three Wise Men:** organise a donation for the children of Honorhall Orphanage in Riften. Get toys from Bersi Honey-Hand, food from Talen-Jei, and (optionally) convince Maramal to donate. Grelod refuses the donation at the orphanage; speak to Constance instead. Return to Niklas.\n- **The Joy of Dawnstar:** make 7 people in Dawnstar laugh, then speak to Niklas.\n- **Windhelm By The Sea:** speak to Captain Lonely-Gale in Windhelm. He decides he might adopt a child from the Riften orphanage; tell Niklas, and check on him next time you're in Windhelm.\n- **Lending a Paw:** bring Santus, Niklas's dog, to Olava the Feeble in Whiterun.\n- **A Song in the Dark:** find Diane, a blind beggar in Solitude, and convince her to apply to the Bards College. Arrange an audition with Viarmo while she buys new clothes, then lead her to him. She is accepted. Tell Niklas, and visit her some time."
+            },
+            {
+              "h": "Rewards",
+              "t": "When all five are done, Niklas gives you \"a reward in kind\". The sources don't say what it is."
+            }
+          ]
+        },
+        {
+          "id": "bittercup",
+          "name": "Bittercup",
+          "mod": "Bittercup - Tweaks and Enhancements",
+          "place": "Dead Man's Drink, Falkreath",
+          "hold": "Falkreath Hold",
+          "sum": "Not a home, but a Creation quest that LoreRim runs with **Bittercup - Tweaks and Enhancements**.",
+          "start": "You hear tales of hagravens performing rituals near Falkreath. Go to the Falkreath inn, Dead Man's Drink, and find a journal about a mysterious altar that grants one of three wishes. Go to the **Roadside Ruins**, where a cup sits in front of the altar. Fill one of the altar's three bowls with the cup's contents.",
+          "more": [
+            {
+              "h": "Choices and endings",
+              "t": "- **Power:** sleep for a night; you wake up in a dungeon (the Pit).\n- **Fortune:** sleep for a night; your wish is granted \"in the form of a job\".\n- **Nothing:** you later get a letter from a courier, from the Temple of Kynareth, asking for help finding a rare ingredient. Read the Fisherman's Journal, find a ferryman to take you to **Giant's Tooth**, an island full of mammoth bones, and find the rare **Ironwood Fruit** in a cave there. Ask an alchemist about it, cook Ironwood Soup at a cooking station, and give it to the priestess at the Temple of Kynareth. Wait a full day, then check on Rulnik: the soup saves him."
+            },
+            {
+              "h": "LoreRim changes (Bittercup - Tweaks and Enhancements)",
+              "t": "- The Bittercup is worth 1000.\n- Enchanted and Glass, Ebony and Daedric weapons and armor lying around are replaced with unenchanted levelled versions, so the Pit is no longer a free source of high-end gear.\n- The Pit gets an accessible upper section. Giant's Tooth is finished and properly navmeshed.\n- A patch makes it work with the list's ferry travel (CFTO)."
+            }
+          ]
+        },
+        {
+          "id": "pets",
+          "name": "Pets",
+          "mod": "CC Pets - Hide Quest Logs",
+          "place": "Across Skyrim",
+          "hold": "Skyrim",
+          "minor": true,
+          "startTitle": "What changed",
+          "start": "LoreRim uses the optional \"Hide Quest Logs\" file of CC Pets, with its \"Sleeping Wolves Requirement\" variant. The pets (Armored Dwarven Mudcrab, Nix-Hound, Bone Wolf, and the Pets of Skyrim collars and saddlebags) are all still in the game and their quests (\"My Pet Mudcrab\", \"My Pet Nix-Hound\", \"Let Sleeping Wolves Lie\", \"Pets of Skyrim\") can still be done as normal; they just don't fill the journal.\n\n- Pet collars and saddlebags are crafted at a forge and need the first smithing perk, **Craftsmanship**."
+        },
+        {
+          "id": "dawnfang-and-duskfang",
+          "name": "Dawnfang and Duskfang",
+          "mod": "CC Dawnfang and Duskfang - No Forced Quest",
+          "place": "Across Skyrim",
+          "hold": "Skyrim",
+          "minor": true,
+          "startTitle": "What changed",
+          "start": "As the name says, the Dawnfang and Duskfang quest no longer forces itself on you. The mod page has no description beyond that."
+        },
+        {
+          "id": "voiced-narrative",
+          "name": "Voiced Narrative",
+          "mod": "Voiced Narrative (GTheGenerous)",
+          "place": "Several Creations",
+          "hold": "Skyrim",
+          "minor": true,
+          "startTitle": "What changed",
+          "start": "\"Here, it's all in this note\": most Creation Club NPCs reuse generic lines. Fortunately there is a series by GTheGenerous called Voiced Narrative, which, as you might have guessed, gives them new voiced lines. LoreRim includes the Fishing, Farming, Bloodchill Manor, Redguard Elite Armaments and Ghosts of the Tribunal editions. (The Redguard Elite Armaments quest is disabled in LoreRim, so that edition has nothing to voice.)\n\n- **Farming:** new greetings for your overseer and farmhands at Goldenhills Plantation, and a new line replacing a misused generic line from Rin."
+        }
+      ]
+    }
+  ]
+}

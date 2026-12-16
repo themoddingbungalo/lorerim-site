@@ -67,6 +67,8 @@ function build() {
       const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
       const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
       // A journal guide (Quest Expansions): one section per quest.
+      // Its board (Creation Club): one section per Creation, linked to its journal entry if it has one.
+      for (const it of data.board?.items || []) secs.push({ heading: it.name, id: it.entry || it.id, text: plain(`${it.kind}. ${it.t}`) });
       for (const gr of data.groups || []) {
         for (const q of gr.quests) secs.push({ heading: q.name, id: q.id, text: plain([q.mod, `${q.place}, ${q.hold}`, q.sum, q.start || '', ...(q.steps || []), ...(q.more || []).map((m) => `${m.h}: ${m.t}`)].join('. ')) });
       }
@@ -79,7 +81,7 @@ function build() {
       for (const c of data.categories || []) {
         for (const item of c.items || []) {
           const rows = (item.rows || [])
-            .flatMap((r) => [r.t, ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])
+            .flatMap((r) => [r.t, ...(r.steps || []), ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])
             .filter(Boolean)
             .join(' · ');
           secs.push({ heading: item.name, id: item.id || slugify(c.title), text: plain(`${c.title}. ${rows}`) });

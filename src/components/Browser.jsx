@@ -8,10 +8,12 @@ import MapView from './MapView.jsx';
 import StartPicker from './StartPicker.jsx';
 import { slugify } from './Md.jsx';
 
-/** **bold**, *italic* and [links](/site/path/) inside a data string. */
+/** **bold**, *italic*, `code` and [links](/site/path/) inside a data string. */
 export function Inline({ children }) {
-  return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/).map((part, i) =>
-    part.startsWith('[') ? (
+  return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/).map((part, i) =>
+    part.startsWith('`') ? (
+      <code key={i}>{part.slice(1, -1)}</code>
+    ) : part.startsWith('[') ? (
       <a key={i} href={part.match(/\(([^)]+)\)$/)[1].replace(/^\/.*/, (p) => url(p))}>
         {part.slice(1, part.indexOf(']'))}
       </a>
@@ -523,6 +525,34 @@ export function Row({ row, picked }) {
           ))}
         </p>
       );
+    case 'how':
+      // A home's fold-out (Player Homes): numbered steps to get it, then notes under their own heading.
+      return (
+        <details className="bcard__how">
+          <summary>{row.t ?? 'How to get it'}</summary>
+          {row.steps && (
+            <ol>
+              {row.steps.map((s) => (
+                <li key={s}>
+                  <Inline>{s}</Inline>
+                </li>
+              ))}
+            </ol>
+          )}
+          {row.items && (
+            <>
+              {row.steps && <h4>{row.k ?? 'In LoreRim'}</h4>}
+              <ul>
+                {row.items.map((s) => (
+                  <li key={s}>
+                    <Inline>{s}</Inline>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </details>
+      );
     case 'where':
       return (
         <p className="bcard__where">
@@ -543,7 +573,7 @@ export function Row({ row, picked }) {
 }
 
 export const rowText = (item) =>
-  [item.name, item.badge, ...item.rows.flatMap((r) => [r.t, ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])]
+  [item.name, item.badge, ...item.rows.flatMap((r) => [r.t, ...(r.steps || []), ...(r.items || []).flatMap((x) => (typeof x === 'string' ? x : [x.name, x.t]))])]
     .filter(Boolean)
     .join(' ');
 
