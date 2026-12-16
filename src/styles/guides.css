@@ -3919,3 +3919,644 @@
     color: var(--muted);
   }
 }
+
+/* ==========================================================================
+   Quest journal (Quest Expansions): Norden's Quest Journal Overhaul layout.
+   The quest list on the left, the chosen quest's page on the right.
+   ========================================================================== */
+.journal__note {
+  margin-bottom: 1.4rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.journal__note p {
+  margin: 0;
+}
+
+.journal__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+
+/* ---- The list ---- */
+.jlist {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--nav-h) - 32px);
+  max-height: calc(100dvh - var(--nav-h) - 32px);
+}
+
+.jlist__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.2rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.jlist__title {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jlist__count {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.jlist__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.4rem 10px 1rem 0;
+  scrollbar-width: thin;
+}
+
+.jlist__gtitle {
+  margin: 1.4rem 0 0.7rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+.jlist ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jlist__q {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  color: var(--dim);
+  text-decoration: none;
+}
+
+.jlist__name {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(118, 133, 141, 0.1), transparent 90%);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.jlist__q:hover .jlist__name,
+.jlist__q:focus-visible .jlist__name {
+  border-color: var(--line-strong);
+  background: linear-gradient(90deg, rgba(118, 133, 141, 0.22), transparent 95%);
+  color: var(--text);
+}
+
+.jlist__q:focus-visible {
+  outline: none;
+}
+
+.jlist__q:focus-visible .jlist__name {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+
+.jlist__q.is-current .jlist__name {
+  border-color: rgba(235, 235, 235, 0.55);
+  background: linear-gradient(90deg, rgba(118, 133, 141, 0.45), rgba(118, 133, 141, 0.08) 95%);
+  color: #fff;
+}
+
+.jlist__q.is-minor .jlist__name {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+.jlist__q.is-minor.is-current .jlist__name {
+  border-color: rgba(235, 235, 235, 0.55);
+  background: linear-gradient(90deg, rgba(118, 133, 141, 0.45), rgba(118, 133, 141, 0.08) 95%);
+  color: #fff;
+}
+
+.jlist__q.is-locked .jlist__name {
+  color: var(--disabled);
+}
+
+.jlist__q.is-locked.is-current .jlist__name {
+  color: var(--muted);
+}
+
+.jlist__mark {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.jlist__q.is-locked .jlist__mark {
+  color: var(--muted);
+}
+
+/* ---- The foot of the list: level bar and hints ---- */
+.jlist__foot {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.jlevel {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.jlevel__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 6.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jlevel__n {
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.jlevel input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 10px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1px;
+  background: linear-gradient(90deg, #4f6a45 var(--fill), var(--panel) var(--fill));
+  appearance: none;
+  cursor: pointer;
+}
+
+.jlevel input::-webkit-slider-thumb {
+  width: 6px;
+  height: 18px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--text);
+  appearance: none;
+}
+
+.jlevel input::-moz-range-thumb {
+  width: 6px;
+  height: 18px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.jlevel input:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
+}
+
+.jlevel__any {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.jlevel__any:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.jlevel__help {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.jhints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.6rem;
+  margin-top: 0.9rem;
+}
+
+.jhint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.jhint:hover,
+.jhint[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.jhint:hover .key {
+  border-color: var(--text);
+}
+
+.jhint--legend {
+  cursor: default;
+}
+
+.jhint--legend:hover {
+  color: var(--muted);
+}
+
+.jhint--legend .jlist__mark {
+  width: 18px;
+}
+
+/* ---- The quest's page ---- */
+.jpage {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 40px) clamp(20px, 3.2vw, 48px) clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px 4px 18px 4px;
+  background: linear-gradient(180deg, rgba(27, 27, 30, 0.9), rgba(19, 19, 21, 0.6));
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+.jpage__back {
+  display: none;
+}
+
+.jpage__hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.jpage__mod {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.jpage__head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.jpage__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transform: rotate(45deg);
+}
+
+.jpage__icon svg {
+  transform: rotate(-45deg);
+}
+
+.jpage__title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.jpage__where {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jpage__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jpage__tags li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 0.8125rem;
+}
+
+.jpage__tags li.is-locked {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.jpage__sum {
+  margin-top: 1.3rem;
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.jpage__sum p {
+  margin: 0 0 0.8em;
+}
+
+.jpage__h {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jpage__start,
+.jpage__spoilers > section,
+.jpage__veil {
+  margin-top: 1.8rem;
+}
+
+.jpage__start > :last-child,
+.jpage__more > :last-child,
+.jpage__about > :last-child {
+  margin-bottom: 0;
+}
+
+.jpage__more.is-warning .jpage__h {
+  color: var(--gold);
+  border-bottom-color: rgba(255, 204, 153, 0.3);
+}
+
+/* Objectives: a diamond to do, a tick when done */
+.jobj__sub {
+  color: var(--disabled);
+  letter-spacing: 0.1em;
+}
+
+.jobj__sub::before {
+  content: '·';
+  margin-right: 0.5rem;
+}
+
+.jobj__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobj__step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem 0.5rem 0.3rem;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.jobj__step:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.jobj__step:focus-visible {
+  outline: 1px solid var(--text);
+}
+
+.jobj__box {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 0.45em 0 0 5px;
+  border: 1px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.jobj__step.is-done .jobj__box {
+  border-color: transparent;
+  transform: none;
+}
+
+.jobj__box svg {
+  position: absolute;
+  inset: -4px -6px -2px -4px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #6fbf58;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jobj__step.is-done .jobj__t {
+  color: var(--muted);
+}
+
+.jobj__t p {
+  margin: 0;
+}
+
+.jobj__hint {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* Spoilers, folded away */
+.jpage__veil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  width: 100%;
+  padding: 1.1rem 1.3rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  background: rgba(27, 27, 30, 0.6);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.jpage__veil:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.jpage__veil > span:nth-child(2) {
+  flex: 1 1 14rem;
+}
+
+.jpage__veil-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--text);
+}
+
+.jpage__about,
+.journal__levels {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.jpage__about summary,
+.journal__levels summary {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jpage__about summary:hover,
+.journal__levels summary:hover {
+  color: var(--text);
+}
+
+.jpage__about[open] summary,
+.journal__levels[open] summary {
+  margin-bottom: 0.8rem;
+}
+
+/* ---- Phones and narrow windows: the list and the page take turns ---- */
+@media (max-width: 900px) {
+  .journal__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jlist {
+    position: static;
+    max-height: none;
+  }
+
+  .jlist__scroll {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .journal.has-sel .jlist,
+  .journal:not(.has-sel) .jpage {
+    display: none;
+  }
+
+  .jpage {
+    padding: 18px 18px 24px;
+    border-radius: 12px 4px 12px 4px;
+  }
+
+  .jpage__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--dim);
+    font: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jpage__back-i {
+    transform: scaleX(-1);
+  }
+
+  .jpage__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .jpage__sum {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlist__name,
+  .jobj__step,
+  .jpage__veil {
+    transition: none;
+  }
+}
+
+/* The list scrolls on its own on wide screens: fade its last rows so that shows. */
+@media (min-width: 901px) {
+  .jlist__scroll {
+    mask-image: linear-gradient(180deg, #000 calc(100% - 48px), transparent);
+  }
+}
+
+.jlist__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

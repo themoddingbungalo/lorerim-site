@@ -76,6 +76,19 @@ function addJson(route, file) {
   const anchors = new Set();
   // The markdown shown above and below the cards (lead, after): its headings are anchors too.
   for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
+  // A journal guide (Quest Expansions): each group and each quest.
+  if (data.journal) {
+    for (const g of data.groups ?? []) {
+      if (anchors.has(g.id)) err(rel(file), `two groups or quests have the id "${g.id}"`);
+      anchors.add(g.id);
+      for (const q of g.quests ?? []) {
+        if (anchors.has(q.id)) err(rel(file), `two groups or quests have the id "${q.id}"`);
+        anchors.add(q.id);
+        for (const k of ['name', 'mod', 'place', 'hold', 'sum']) if (!q[k]) err(rel(file), `quest "${q.id}" has no ${k}`);
+        if (q.kind && q.kind !== 'new') err(rel(file), `quest "${q.id}": kind should be "new" or left out`);
+      }
+    }
+  }
   // A timeline guide (Main Quests): the start panel, each questline and each mod.
   if (data.timeline) {
     anchors.add(slugify(data.startsTitle ?? ''));
