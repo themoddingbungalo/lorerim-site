@@ -27,6 +27,8 @@ const DATA = byId(json);
 const PATHS = Object.fromEntries(ALL_GUIDES.map((g) => [g.id, g.path]));
 const href = (id) => url(PATHS[id]);
 const groupHref = (group) => url(groupPath(group));
+// A guide with `hub: false` has no card on the hub or its group page (Starting a new game: its button is in the panel above).
+const onHub = (g) => g.hub !== false;
 
 /**
  * The hub: how a new game starts, then a row of picture cards per group.
@@ -91,7 +93,7 @@ function Hub({ only }) {
             {!one && (
               <header>
                 <Reveal kind="fade" className="kicker">
-                  <a href={groupHref(group.id)}>{group.items.length} guides</a>
+                  <a href={groupHref(group.id)}>{group.items.filter(onHub).length} guides</a>
                 </Reveal>
                 <Rise text={group.title} className="ggroup__title" />
                 <Reveal as="p" delay={80}>
@@ -100,7 +102,7 @@ function Hub({ only }) {
               </header>
             )}
             <ul className="ggroup__grid">
-              {group.items.map((g, i) => (
+              {group.items.filter(onHub).map((g, i) => (
                 <Reveal as="li" delay={(i % 3) * 80} key={g.id}>
                   <a className={`gcard ${g.image ? '' : 'gcard--plain'}`} href={href(g.id)}>
                     <span className="gcard__media">

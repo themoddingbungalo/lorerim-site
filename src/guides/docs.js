@@ -7,6 +7,7 @@
 //   image: true    the hub card shows public/img/guides/card-<id>.webp (otherwise the icon)
 //   open: true     entries are shown open, as a list, instead of as fold-outs
 //   kind: 'cards'  the page is a card browser fed by content/guides/<id>.json instead of markdown
+//   hub: false     no card on the guides hub or its group page (reached another way: Starting a new game's button)
 //   kind: 'game'   the page is a card browser fed by the imported game data in content/game/
 //                  (src/guides/game.js decides what each of these shows; they have no file in content/guides/)
 export const GUIDES = [
@@ -15,7 +16,7 @@ export const GUIDES = [
     title: 'Character',
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
-      { id: 'starting-a-new-game', title: 'Starting a new game', desc: 'How a new character begins: the Alternate Perspective start and every start option LoreRim offers.', icon: 'play', kind: 'cards', noun: 'starts' },
+      { id: 'starting-a-new-game', title: 'Starting a new game', desc: 'How a new character begins: the Alternate Perspective start and every start option LoreRim offers.', icon: 'play', kind: 'cards', noun: 'starts', hub: false },
       { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', noun: 'races' },
       { id: 'blessings', slug: 'deity', title: 'Deities', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },
