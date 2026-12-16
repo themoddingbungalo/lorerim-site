@@ -15,6 +15,7 @@ export const GUIDES = [
     title: 'Character',
     desc: 'Who you are: race, birthsign, faith, traits and what you may yet become.',
     items: [
+      { id: 'starting-a-new-game', title: 'Starting a new game', desc: 'How a new character begins: the Alternate Perspective start and every start option LoreRim offers.', icon: 'play', kind: 'cards', noun: 'starts' },
       { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', noun: 'races' },
       { id: 'blessings', slug: 'deity', title: 'Deities', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },

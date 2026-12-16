@@ -65,7 +65,7 @@ function build() {
       // Data guides (Food, Dolls, and the game data guides): one section per card, linked to the card
       // if it has an id of its own, otherwise to its category.
       const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
-      const secs = [{ heading: '', id: '', text: plain(data.intro || '') }];
+      const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
       for (const c of data.categories || []) {
         for (const item of c.items || []) {
           const rows = (item.rows || [])

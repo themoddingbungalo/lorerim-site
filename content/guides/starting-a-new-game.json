@@ -1,0 +1,876 @@
+{
+  "intro": "How a new LoreRim character begins. Alternate Perspective replaces the vanilla cart ride: you pick where your character starts from a list, and the Helgen intro waits until you choose to start the main quest.",
+  "lead": "## How a new game begins\n\n1. **Make your character.** A new game puts you in a closed room made to look like a room in the Resting Pilgrim, Helgen's inn. Choose your race, birthsign, skills, blessing and traits here (the steps are on the [Guides](/guides/) page).\n2. **Take what you need.** The room holds items to set up your build. Most starts give you nothing extra, so take them now.\n3. **Talk to the little dragon** sitting on a lantern. He offers the list of starts below.\n4. **Step through the door** next to him into the black void. You arrive at your start.\n\n> If you ignore the dragon (or `coc` out of the room), you get the default start: the Resting Pilgrim in Helgen.\n\n## Starting the main quest later\n\nHelgen stays standing, as a working town with an inn, a shop and townsfolk, until you choose to start the main quest.\n\n1. **Go to the Resting Pilgrim in Helgen** and talk to the innkeeper.\n2. **Rent a room with \"Start Intro (10 gold)\".** Otherwise it is a normal room rental.\n3. **Sleep in the inn.** The intro begins, seen from a different angle: you are not a prisoner, Ulfric is being executed, and the dragon interrupts.\n4. **Escape through the keep** with Hadvar or Ralof, much as in the vanilla quest, still called \"Unbound\" in your journal.\n\n> **Do Helgen's jobs first**\n>\n> Helgen has new paths and residents in the houses the vanilla game leaves empty, and a few small jobs, such as delivering Skalei's package to Shahvee and collecting 20 juniper berries for Vilod. Once the main quest starts, the town and its people are gone.\n\n## The starts",
+  "after": "## Tips\n\n- Alternate Perspective has a shrine that lets you skip the execution scene and go straight to the start of Helgen Keep. It is there for when the scene breaks, or when you've seen it too many times.\n- Several starts drop you into a fight at level 1, which is dangerous under Requiem. Arm yourself from the starting room before you pick one of them.\n\n## Add-ons in LoreRim\n\n- **Alternate Perspective - Voiced Addon** (the \"Gate to Sovngarde\" edition) voices every line of the mod with spliced vanilla lines; some dialogue was reworded to fit them. It also improves the starting room's lighting, adds music, adds an ear-ringing effect when Alduin knocks you down, and stops the exit door hitting you in the face.\n- **Alternate Perspective - Alternate Start - No Markers** removes the \"Examine the Room\" objective in the starting room.\n- **Alternate Perspective - Alternate Start - Messenger** is a small script change to the skip-intro shrine. Its effect in play isn't documented.\n- **Alternate Perspective - TrueHUD Compatibility Fix** hides the HUD only during the intro's cutscenes, so you can still see your health while you run across the rooftops.\n- **Helgen and Alternate Perspective NPC replacer** changes the look of Helgen's residents and the NPCs Alternate Perspective adds.\n\n## Starts LoreRim leaves out\n\nLoreRim ships its own lists of starts (in its MCM and INI settings mod), which leave out some of the options the mods offer on their own:\n\n- **Alternate Perspective**: Shipwrecked, My own Home, Vampire and Werewolf, and the \"Vanilla Start\" and \"High Hrothgar\" Dragonborn starts.\n- **Adventurer's Start**: Orc Stronghold and Saved by Vigilants. Its Bruma starts need Beyond Skyrim - Bruma, which isn't in LoreRim.\n- **New Beginnings**: Warlock and Attacked by a Dragon.",
+  "legend": [
+    {
+      "k": "h",
+      "t": "**26 starts** on the dragon's list, from three mods"
+    },
+    {
+      "k": "w",
+      "t": "A badge marks a start that is **hard at level 1**"
+    },
+    {
+      "k": "s",
+      "t": "Most starts give you nothing extra: **take what you need from the starting room**"
+    }
+  ],
+  "categories": [
+    {
+      "id": "town",
+      "title": "Town and road",
+      "blurb": "Quiet starts among people: an inn, a ship, a guild hall, a temple or a border crossing.",
+      "items": [
+        {
+          "id": "regular-inn",
+          "name": "Regular (Inn)",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You're a regular at an inn somewhere in Skyrim or Solstheim. Pick the inn, or Random."
+            },
+            {
+              "c": "places",
+              "k": "Inns",
+              "items": [
+                "The Bannered Mare (Whiterun)",
+                "The Bee and Barb (Riften)",
+                "The Winking Skeever (Solitude)",
+                "Silver-Blood Inn (Markarth)",
+                "Candlehearth Hall (Windhelm)",
+                "Dead Man's Drink (Falkreath)",
+                "Moorside Inn (Morthal)",
+                "The Frozen Hearth (Winterhold)",
+                "Windpeak Inn (Dawnstar)",
+                "The Retching Netch (Raven Rock)",
+                "The Sleeping Giant Inn (Riverwood)",
+                "Frostfruit Inn (Rorikstead)",
+                "Vilemyr Inn (Ivarstead)",
+                "Old Hroldan Inn",
+                "Four Shields Tavern (Dragon Bridge)",
+                "Nightgate Inn",
+                "Braidwood Inn (Kynesgrove)"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "from-overseas",
+          "name": "From Overseas",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You arrive in Skyrim by ship."
+            },
+            {
+              "c": "places",
+              "k": "Harbours",
+              "items": [
+                "East Empire Trading Company (Solitude)",
+                "Windhelm Docks",
+                "Dawnstar's shore",
+                "Raven Rock Docks"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guilds",
+          "name": "Guilds",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start as a member of one of Skyrim's guilds."
+            },
+            {
+              "c": "places",
+              "k": "Guilds",
+              "items": [
+                "The College of Winterhold",
+                "The Thieves Guild",
+                "The Dark Brotherhood",
+                "The Companions"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "merchant",
+          "name": "Merchant",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You arrive at a border outpost with a horse and goods to sell."
+            },
+            {
+              "c": "places",
+              "k": "Border outposts",
+              "items": [
+                "From Cyrodiil",
+                "From Hammerfell",
+                "From High Rock",
+                "From northern Morrowind",
+                "From southern Morrowind"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "A horse and an inventory of random wares"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "The horse is unique. It levels with you, at three-quarters of your level up to level 50, and respawns at the start location some time after it dies."
+            }
+          ]
+        },
+        {
+          "id": "mercenary",
+          "name": "Mercenary",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You arrive at a border outpost looking for work."
+            },
+            {
+              "c": "places",
+              "k": "Border outposts",
+              "items": [
+                "From Cyrodiil",
+                "From Hammerfell",
+                "From High Rock",
+                "From northern Morrowind",
+                "From southern Morrowind"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "A full set of steel plate armour and provisions"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pilgrim-temple",
+          "name": "Pilgrim (Temple)",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start in a temple, dressed as a monk."
+            },
+            {
+              "c": "places",
+              "k": "Temples",
+              "items": [
+                "Temple of the Divines (Solitude)",
+                "Temple of Dibella (Markarth)",
+                "Temple of Kynareth (Whiterun)",
+                "Temple of Mara (Riften)",
+                "Temple of Talos (Windhelm)"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "A monk's outfit and some provisions"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beggar",
+          "name": "Beggar",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start with nothing in a city's poorest corner."
+            },
+            {
+              "c": "places",
+              "k": "Places",
+              "items": [
+                "Beggar's Row (Riften)",
+                "The Warrens (Markarth)"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Rags and a few coins"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "addict",
+          "name": "Addict",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You wake in a skooma den."
+            },
+            {
+              "c": "where",
+              "t": "Redwater Den, the Rift"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Some basic provisions"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fight",
+      "title": "Into danger",
+      "blurb": "These starts put you in a fight, a wound or a bounty at level 1. Under Requiem that is a real risk: take everything useful from the starting room first.",
+      "items": [
+        {
+          "id": "roadside-ambush",
+          "name": "Roadside Ambush",
+          "badge": "Fight at level 1",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "Three bandits (Forsworn in the Reach) ambush you on the road. Fight them off."
+            },
+            {
+              "c": "places",
+              "k": "Roads",
+              "items": [
+                "Eastmarch, near Fort Amol",
+                "Haafingar, north of Solitude",
+                "Hjaalmarch, between Dragon Bridge and Robber's Gorge",
+                "Falkreath, south of Lake Ilinalta near Shriekwind",
+                "The Pale, by Windward Ruins",
+                "The Reach, near the bridge to Karthspire",
+                "The Rift, near Sarethi Farm",
+                "Whiterun, north of North Brittleshin Pass"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Adventurer's Start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bounty-hunter",
+          "name": "Bounty Hunter",
+          "badge": "Fight at level 1",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You arrive at a bandit camp with a bounty on its leader. Kill the leader, then collect the bounty from the hold's steward or Jarl."
+            },
+            {
+              "c": "places",
+              "k": "Camps",
+              "items": [
+                "Stony Creek Cave (Eastmarch)",
+                "Bannermist Tower (Falkreath)",
+                "Ironback Hideout (Haafingar)",
+                "Orotheim (Hjaalmarch)",
+                "Broken Helm Hollow (the Rift)",
+                "Redoran's Retreat (Whiterun)",
+                "Snowpoint Beacon (Winterhold)"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "A few healing, stamina and magicka potions"
+                },
+                {
+                  "k": "From",
+                  "t": "Adventurer's Start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fell-in-a-spike-pit",
+          "name": "Fell in a Spike Pit",
+          "badge": "Half health",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start at half health at the bottom of a spike pit. A dead mercenary nearby has some loot."
+            },
+            {
+              "c": "where",
+              "t": "Halted Stream Camp, Whiterun Hold"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Adventurer's Start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "left-for-dead",
+          "name": "Left for Dead",
+          "badge": "Wounded",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You were attacked and barely survived. Wounded and diseased, you must find your way back to civilisation."
+            },
+            {
+              "c": "places",
+              "k": "Holds",
+              "items": [
+                "The Rift",
+                "The Reach",
+                "Winterhold"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wanted-criminal",
+          "name": "Wanted Criminal",
+          "badge": "Bounties",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You have bounties in several holds and are hiding at a camp."
+            },
+            {
+              "c": "places",
+              "k": "Hideouts",
+              "items": [
+                "Whiterun",
+                "The Rift",
+                "The Pale",
+                "Winterhold"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "Bounty",
+                  "t": "250 gold in each hold"
+                },
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forsworn",
+          "name": "Forsworn",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You're a member of the Forsworn, the Reachmen who fight the Nords for their land."
+            },
+            {
+              "c": "where",
+              "t": "Druadach Redoubt, the Reach"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "If you turn on them, the Forsworn treat you as a traitor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "captive",
+      "title": "Locked up",
+      "blurb": "Starts where getting out is the first quest.",
+      "items": [
+        {
+          "id": "jailed",
+          "name": "Jailed",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start in a jail of your choice. Serve your time or break out."
+            },
+            {
+              "c": "places",
+              "k": "Jails",
+              "items": [
+                "Whiterun",
+                "The Rift",
+                "Eastmarch",
+                "Haafingar",
+                "The Reach",
+                "Falkreath",
+                "Hjaalmarch",
+                "The Pale",
+                "Winterhold",
+                "Raven Rock"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "If you break out, your belongings are in the evidence chest."
+            }
+          ]
+        },
+        {
+          "id": "prisoner-in-a-bandit-fort",
+          "name": "Prisoner in a Bandit Fort",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start in a cell in a bandit fort. The bandits leave you alone while you stay in the cell."
+            },
+            {
+              "c": "places",
+              "k": "Forts",
+              "items": [
+                "Fort Hraggstad (Haafingar)",
+                "Fort Dunstad (the Pale)",
+                "Fort Sungard (the Reach)",
+                "Fort Greenwall (the Rift)",
+                "Fort Greymoor (Whiterun)"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Lockpicks in the cell; every lock is Apprentice"
+                },
+                {
+                  "k": "From",
+                  "t": "Adventurer's Start"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thalmor-prisoner",
+          "name": "Thalmor Prisoner",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "The Thalmor hold you prisoner. Escape."
+            },
+            {
+              "c": "where",
+              "t": "Northwatch Keep, Haafingar"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Only a few lockpicks"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dwemer-ruin",
+          "name": "Dwemer Ruin",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You touched an orb and are now somewhere deep in a Dwemer ruin. Find a way out."
+            },
+            {
+              "c": "where",
+              "t": "Kagrenzel"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Leather armour and some basic equipment"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wilds",
+      "title": "In the wilds",
+      "blurb": "Starts away from towns: a camp, a shrine or open country.",
+      "items": [
+        {
+          "id": "out-in-the-wilderness",
+          "name": "Out in the Wilderness",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start in the wild, away from towns. Made for survival-focused games."
+            },
+            {
+              "c": "places",
+              "k": "Places",
+              "items": [
+                "Eastmarch, south-east of Kynesgrove",
+                "Falkreath, north of the Twilight Sepulcher",
+                "Haafingar, south-west of Northwatch Keep",
+                "Hjaalmarch, north of Abandoned Shack",
+                "The Pale, west of Windward Ruins",
+                "The Reach, east of Dushnikh Yal",
+                "The Rift, west of Boulderfall Cave",
+                "Whiterun, south of Rannveig's Fast",
+                "Winterhold, by Bleakcoast Cave"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Adventurer's Start"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "An optional setting strips your items and dresses you in beggar's clothes: set the global `MissileAPWildernessRemoveItems` to 1."
+            }
+          ]
+        },
+        {
+          "id": "pilgrim-shrine",
+          "name": "Pilgrim (Shrine)",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start at a shrine with equipment and provisions to suit it."
+            },
+            {
+              "c": "places",
+              "k": "Shrines",
+              "items": [
+                "Shrine of Azura",
+                "Shrine of Boethiah",
+                "Shrine of Mehrunes Dagon",
+                "Eldergleam Sanctuary",
+                "Statue of Meridia",
+                "Shrine of Peryite",
+                "Stendarr's Beacon",
+                "Hall of the Vigilant"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "At Azura's shrine you are sent to the priestess for a blessing, and at Peryite's to the priest. Boethiah's and Mehrunes Dagon's shrines are abandoned when you arrive."
+            }
+          ]
+        },
+        {
+          "id": "at-angis-camp",
+          "name": "At Angi's Camp",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start at Angi's mountain camp. Talk to Angi about archery training."
+            },
+            {
+              "c": "where",
+              "t": "Angi's Camp, Falkreath Hold"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Leather armour and basic equipment"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alchemist",
+          "name": "Alchemist",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You start at a camp, gathering ingredients."
+            },
+            {
+              "c": "where",
+              "t": "A camp near Evergreen Grove"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Provisions and alchemy ingredients"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursed",
+      "title": "Vampire and werewolf",
+      "blurb": "Start with a curse already in your blood. The Supernatural guide covers what each one means in LoreRim.",
+      "items": [
+        {
+          "id": "vampire",
+          "name": "Vampire",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You died of a fever and were entombed. You wake as a vampire."
+            },
+            {
+              "c": "places",
+              "k": "Halls of the Dead and graveyards",
+              "items": [
+                "Solitude",
+                "Falkreath",
+                "Whiterun",
+                "Riften",
+                "Windhelm",
+                "Markarth"
+              ]
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "Your grave goods as equipment"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "werewolf",
+          "name": "Werewolf",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You run with Majni's pack on Solstheim."
+            },
+            {
+              "c": "where",
+              "t": "Frostmoon Crag, Solstheim"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "You get",
+                  "t": "A few provisions and enough gold to pay for passage to Skyrim"
+                },
+                {
+                  "k": "From",
+                  "t": "New Beginnings"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragonborn",
+      "title": "Dragonborn",
+      "blurb": "Start the main quest straight away. Both skip the execution scene; you are asked whether you went with Hadvar or Ralof. Not recommended: the main quest is not early-game content in LoreRim.",
+      "items": [
+        {
+          "id": "helgen-keep-start",
+          "name": "Helgen Keep (Start)",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You begin in front of Helgen Keep, at the start of the escape."
+            },
+            {
+              "c": "where",
+              "t": "Helgen, Falkreath Hold"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "helgen-keep-end",
+          "name": "Helgen Keep (End)",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "You begin having already escaped through the cave under the keep."
+            },
+            {
+              "c": "where",
+              "t": "Outside the cave under Helgen Keep"
+            },
+            {
+              "c": "kv",
+              "items": [
+                {
+                  "k": "From",
+                  "t": "Alternate Perspective"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

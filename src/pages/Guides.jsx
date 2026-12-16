@@ -8,6 +8,7 @@ import Icon, { Key } from '../components/Icons.jsx';
 import Nav from '../components/Nav.jsx';
 import Reveal, { Rise } from '../components/Reveal.jsx';
 import Doc from './Doc.jsx';
+import Md, { headings } from '../components/Md.jsx';
 
 // Every content/guides/<id>.md and <id>.json, keyed by id.
 const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
@@ -61,8 +62,8 @@ function Hub({ only }) {
               below.
             </Reveal>
             <Reveal delay={180}>
-              <a className="btn btn--small" href={href('perks')}>
-                <span>Browse the perk trees</span>
+              <a className="btn btn--small" href={href('starting-a-new-game')}>
+                <span>Read the guide</span>
                 <Icon name="arrow" size={15} />
               </a>
             </Reveal>
@@ -161,7 +162,10 @@ export default function Guides({ doc, group, game }) {
   return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
 }
 
-/** A card browser guide. With `paths` in its data, the contents bar follows the chosen path; with `maps`, the map or the cards. */
+/**
+ * A card browser guide. With `paths` in its data, the contents bar follows the chosen path; with `maps`, the map or the cards.
+ * `lead` and `after` (markdown) are shown above and below the cards, and their headings join the contents bar (Starting a new game).
+ */
 function BrowserDoc({ shared, meta, data }) {
   const [path, choose] = usePath(data);
   const mv = useMapView(data, meta.noun);
@@ -173,14 +177,18 @@ function BrowserDoc({ shared, meta, data }) {
         intro: data.intro || meta.desc,
         // A roster (Followers) has its own groups and filters, and a codex (Expanded Followers) its own
         // page strip, so neither has a contents bar.
-        toc: data.roster || data.codex ? [] : browserToc(data, path, mv),
+        toc: data.roster || data.codex ? [] : [...headings(data.lead || ''), ...browserToc(data, path, mv), ...headings(data.after || '')],
         render: (query) =>
           data.roster ? (
             <Roster data={data} />
           ) : data.codex ? (
             <Codex data={data} roster={DATA.followers} />
           ) : (
-            <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />
+            <>
+              {data.lead && <Md>{data.lead}</Md>}
+              <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />
+              {data.after && <Md>{data.after}</Md>}
+            </>
           ),
       }}
     />

@@ -74,6 +74,8 @@ function addJson(route, file) {
     return;
   }
   const anchors = new Set();
+  // The markdown shown above and below the cards (lead, after): its headings are anchors too.
+  for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
   for (const c of data.categories ?? []) {
     const id = slugify(c.title ?? '');
     if (anchors.has(id)) err(rel(file), `two categories are called "${c.title}"`);
