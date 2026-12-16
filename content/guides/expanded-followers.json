@@ -1,5 +1,6 @@
 {
  "intro": "The followers with the most to them: LoreRim's custom followers, with their own voices, stories and quests, and Serana, whose dialogue expansion gives her over 1,500 new lines, a quest and a romance. Each has a full profile here: where to find them, their stats and gear, what they comment on and a walkthrough of their quests. Every follower, these included, is listed in the Followers guide.",
+ "codex": true,
  "categories": [
   {
    "id": "followers",
@@ -80,7 +81,6 @@
        "c": "fx",
        "items": [
         "Comments on the main quest, from Bleak Falls Barrow to Sovngarde, on the Dawnguard story (on either side) and on Dragonborn: Miraak, the Black Books, Hermaeus Mora, Tel Mithryn",
-        "Has scenes with Meeko, Mjoll, J’zargo and Erandur, and with Auri and Frea",
         "Gives you a power, Teleport Serana, that brings her to you, and can mark herself on your map",
         "Her cure is reworked (SeranaCureQuestPlus): she goes to Falion in Morthal herself, and you follow her to the summoning circle in the swamp. Once cured she has human eyes",
         "Careful at her tomb: Serana’s Tomb Blood Curse can curse a mortal Dragonborn at Dimhollow Crypt’s blood-bowl puzzle, depending on your Disease Resistance. The curse stops your health regenerating and turns healing against you"
@@ -2208,7 +2208,6 @@
         "Rides her own mount, Thistlefoot",
         "Sings as you travel (you can ask her to stop)",
         "Reacts to the music you play",
-        "Has banter with Inigo, Aela, Brelyna, Jenassa and Mjoll",
         "Has extra dialogue for Wintersun (if you follow a deity) and for the VIGILANT quests"
        ]
       },
@@ -2901,8 +2900,6 @@
        "items": [
         "Comments on the main quest and the Companions as you play them",
         "Marks himself on your map, so you can always find him",
-        "Has scenes with Lydia, Kharjo, Mjoll, J’zargo, Erik, Derkeethus, Erandur and Jenassa",
-        "Has banter with Auri, Lucien, Aela, Brelyna, Illia and Jenassa",
         "Orders himself a drink at inns, prays at temple shrines, and talks to children and beggars",
         "Reacts to the music you play"
        ]
@@ -3481,8 +3478,7 @@
         "Asks to study what you find: the Dragonstone, Sky Haven Temple, an Elder Scroll",
         "Asks you to train him, and grows into the fighter you train him to be",
         "Leaves you if you tell him you'll kill Paarthurnax",
-        "Rides his own horse, Clive, once you've played Intruders",
-        "Has banter with Inigo, Auri, Aela and Brelyna"
+        "Rides his own horse, Clive, once you've played Intruders"
        ]
       },
       {
@@ -4054,8 +4050,7 @@
         "Builds her own inventions: a tension wrench that makes lockpicking easier, an Aetherium lantern, a Dwemer crossbow, and a tuning fork that shuts down automatons",
         "Cooks: Chaurus Pie at Candlehearth Hall, and Tamriel’s Tastiest Stew",
         "Marks herself on your map, so you can always find her",
-        "Can be romanced, and married with an Amulet of Mara",
-        "Has banter with Gore, Auri, Serana, Teldryn, Aela and Mjoll"
+        "Can be romanced, and married with an Amulet of Mara"
        ]
       },
       {
@@ -4859,8 +4854,7 @@
         "Has his armor remade by Taarie at Radiant Raiment in Solitude (“A New Coat”)",
         "Takes you to the Drunken Huntsman to relax and talk (“The Drunken Hunted”), to a spot near Ivarstead (“Where We Stand”) and to a waterfall, where you’re ambushed (“Nest Left Empty”)",
         "Investigates a suspicious house in Markarth for a Vigilant of Stendarr (“Fear and Loathing”)",
-        "Can be romanced: he takes you to Lake Illinalta and a shrine outside Helgen",
-        "Has banter with Auri and Remiel"
+        "Can be romanced: he takes you to Lake Illinalta and a shrine outside Helgen"
        ]
       },
       {
@@ -5577,8 +5571,7 @@
         "Rides his own horse, Naomi",
         "Comes when called with the Summon Taliesin spell",
         "Comments on the main quest, the holds’ politics, the shrines and temples, and the Thalmor wherever you meet them",
-        "Has lines for the Companions, the Dark Brotherhood and the Bards College, with armor of his own for the first two (Wolf Armor, and a black Dark Brotherhood set)",
-        "Has scenes with Lydia and Cicero"
+        "Has lines for the Companions, the Dark Brotherhood and the Bards College, with armor of his own for the first two (Wolf Armor, and a black Dark Brotherhood set)"
        ]
       }
      ],

@@ -1,0 +1,901 @@
+/* Expanded Followers, laid out like a bestiary (components/Codex.jsx): the company (who talks to
+   whom), a strip of portraits, and a codex page on dark, torn paper. */
+
+.codex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.codex__kicker {
+  margin: 0 0 0.4rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.codex__diamond {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--dim);
+  transform: rotate(45deg);
+}
+
+.codex__diamond.is-lit {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+/* --- the company ------------------------------------------------------------------------- */
+
+.company__head {
+  max-width: 46rem;
+}
+
+.company__head h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.company__how {
+  margin: 0;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.company__web {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  overflow: visible;
+  font-family: var(--font);
+}
+
+.company__edges path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--w);
+  stroke-linecap: round;
+  opacity: var(--o);
+  transition:
+    opacity 0.2s,
+    stroke 0.2s;
+}
+
+.company__edges .is-core path {
+  stroke: var(--gold);
+}
+
+.company__edges .is-dim path {
+  opacity: 0.06;
+}
+
+.company__edges .is-lit path {
+  stroke: var(--gold);
+  opacity: 1;
+}
+
+.company__counts text {
+  fill: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.company__note {
+  fill: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.company__node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+.company__ring {
+  fill: var(--panel);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke 0.2s;
+}
+
+.company__node.is-core .company__ring {
+  stroke: rgb(255 204 153 / 0.45);
+}
+
+.company__node text {
+  fill: var(--dim);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.company__node.is-core text {
+  fill: var(--text);
+  font-size: 15px;
+}
+
+.company__node.is-alone {
+  opacity: 0.5;
+}
+
+.company__node.is-dim {
+  opacity: 0.22;
+}
+
+.company__node.is-hot .company__ring,
+.company__node:focus-visible .company__ring {
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.company__node.is-hot text,
+.company__node.is-current text {
+  fill: var(--gold);
+}
+
+.company__node.is-current .company__ring {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.company__list {
+  display: none;
+}
+
+/* --- the page strip ----------------------------------------------------------------------- */
+
+.codex__book {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.codex__strip {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.25rem 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.codex__strip button {
+  position: relative;
+  display: grid;
+  flex: 1 0 5.25rem;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.25rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.codex__strip img {
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--panel);
+  object-fit: cover;
+  filter: grayscale(0.7) brightness(0.75);
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+
+.codex__strip button:hover img,
+.codex__strip button:focus-visible img {
+  filter: none;
+}
+
+.codex__strip button:hover,
+.codex__strip button:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.codex__strip button.is-on {
+  color: var(--gold);
+}
+
+.codex__strip button.is-on img {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 4px var(--gold);
+  filter: none;
+}
+
+.codex__strip button.is-on::after {
+  position: absolute;
+  bottom: 0.1rem;
+  left: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(45deg);
+  content: '';
+}
+
+/* --- the codex page ----------------------------------------------------------------------- */
+
+.codex__paper {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.5rem, 4.5vw, 3.75rem);
+}
+
+/* The paper: near-black, with a rough, torn edge (a jagged strip repeated along each side, as a
+   mask) and a faint light at its middle. The corners are left out of the mask: they look torn off. */
+.codex__paper::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgb(255 255 255 / 0.035), transparent 70%),
+    #0b0b0c;
+  content: '';
+  --edge: 12px;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 12' preserveAspectRatio='none'%3E%3Cpath d='M0,3.3 3.9,1.5 10.1,1.4 16.2,7.7 19.6,7.7 27.5,6.9 34.3,5 39.7,1.3 47.8,2 51.5,6.7 55.6,5.5 60.9,1.4 64.2,5.8 69.8,5.1 75.5,6.6 82.7,5 88.9,6.1 93.6,1.8 99.1,2.1 105,8.7 112.6,7.1 117.5,5.2 124,6.9 132.6,5.6 136,5.5 145,3 150.3,1.2 156,1.8 159.4,1.9 163.9,7.1 167.4,4.8 175.7,7 180.3,3.5 188.6,2.1 192.7,2.6 198.6,2.8 201.6,3.6 208,5.8 214.1,5.7 217.5,6.5 225.7,3.7 231.1,8.5 234.5,6.8 238.4,1.4 241.4,1.7 246.6,9.5 253.3,7 258.4,1.9 266.5,4.3 272.4,6.4 277.4,6.8 281.4,9.8 287.6,8.2 290.7,7.8 298.9,2.8 304.1,6.4 310.3,3.3 314.7,7.9 320,3.3 320,12 0,12Z'/%3E%3C/svg%3E") top / 320px var(--edge) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6.6 7.8,5.8 12.2,8.5 15.4,4.9 19.9,4.3 25.6,4.1 34.3,9.5 38.7,9.6 45.4,5.1 51.3,5.4 54.8,4.6 62.5,7.7 66.6,8.7 74.4,8.2 79.8,5.9 83.8,5.4 92.3,10 100.2,6.4 105.3,10.1 108.4,6.5 114.6,8 122.8,9.5 127.3,9.3 133.8,8.1 137.6,8.5 143.4,4.7 148.9,7.5 155.1,10.9 160.7,11 168.5,7.7 175.9,8.7 182,5.5 185.6,9.3 190.3,7.4 196.6,4.6 202.3,7.5 208.4,7.8 214.6,4.4 221.8,4.4 226.3,4.4 234.4,5.5 240,5 243.5,5.5 251.8,6 258.8,2.5 267.6,4.3 273,4.1 281,8 287.1,9.6 292,10.9 298.3,10.9 303.3,7.4 306.7,5.5 315.5,4.9 320,6.6 320,0 0,0Z'/%3E%3C/svg%3E") bottom / 320px var(--edge) repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 320' preserveAspectRatio='none'%3E%3Cpath d='M2.2,0 1.9,7.7 6.7,13.2 9.7,17.8 1.6,24.2 4,27.5 5.4,31 9.4,38.8 4.2,42.2 7.5,47.2 8.1,51.8 6.6,56.2 3.2,59.5 3,64.4 3.4,70.4 1.1,73.5 2.3,80.9 1.7,86.7 4.5,94.6 4.5,102.7 3.4,109.8 5.5,117.8 1.4,123.2 9,127 1.6,131.5 5.7,139.6 3.1,144.3 4.1,150 7.8,154.6 7.8,160.9 1,165.7 4.5,171 1,175.2 7.6,179.8 7.2,183.1 4.7,187.5 6,195 3.3,203.2 8.9,212.1 9.3,219 6.1,227.4 8.1,235.2 6.6,241.3 7.2,249.2 2.6,256.3 7.4,259.5 4.9,263.1 5.8,269.9 9.2,275.8 4.7,283.3 8.9,290.3 7.1,294.8 6.2,302.2 3.7,311 6.4,316 2.2,320 12,320 12,0Z'/%3E%3C/svg%3E") left / var(--edge) 320px repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 320' preserveAspectRatio='none'%3E%3Cpath d='M7.5,0 5.4,6.9 8.9,11.4 5.8,17.8 6.2,22.4 7.4,29.5 10.2,35.2 4.2,43.6 4.2,52.2 7.9,60.1 4.4,64.8 10,69 10.1,75.2 4.8,83.1 4.7,90.3 6,96.2 8.9,102.2 8.8,106 3,114.1 2.3,122.1 9,129.4 4,134.6 8,141.1 5.6,145.8 4.5,153.8 7.4,158.3 4.3,162.4 6.6,170.7 7.2,179.2 3.1,186.5 6.5,192.2 2.3,197 8.6,200.7 4.2,205.5 8.9,210.1 9.8,216.4 4.7,220.4 4.7,226.4 10,235.3 4.6,239.5 9.2,243 5.8,249.5 7.3,254.9 10.6,260.2 10.1,264.9 5,270.9 9.3,275.2 4.3,280.6 10.8,288.7 4.7,291.9 11,297.7 5.2,303.1 9.3,311.2 7.3,314.8 7.5,320 0,320 0,0Z'/%3E%3C/svg%3E") right / var(--edge) 320px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--edge) + 2px) calc(100% - 2 * var(--edge) + 2px) no-repeat;
+}
+
+.codex__page {
+  animation: codex-in 0.45s var(--ease);
+}
+
+@keyframes codex-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.codex__spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+/* The book's gutter. */
+.codex__spread::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, var(--line-strong) 15%, var(--line-strong) 85%, transparent);
+  content: '';
+}
+
+.codex__leaf {
+  min-width: 0;
+}
+
+.codex__leaf--right {
+  display: grid;
+  align-content: start;
+  gap: 2.25rem;
+}
+
+.codex__title h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.codex__lines {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.codex__lines b {
+  margin-right: 0.2rem;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.codex__figure {
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
+  margin: 1.25rem 0;
+  background: radial-gradient(ellipse 45% 45% at 50% 55%, rgb(255 255 255 / 0.06), transparent 75%);
+}
+
+.codex__figure img {
+  max-width: 100%;
+  max-height: 32rem;
+  object-fit: contain;
+}
+
+.codex__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.codex__marks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--dim);
+  font-size: 0.9rem;
+}
+
+.codex__marks li.is-gold {
+  color: var(--gold);
+}
+
+.codex__lore {
+  margin: 0 0 1rem;
+  color: var(--dim);
+  line-height: 1.65;
+}
+
+.codex__where {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+.codex__where svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--gold);
+}
+
+.codex__where b,
+.codex__kv dt,
+.codex__figures dt {
+  margin-right: 0.4rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* A section of the key: an uppercase heading with a hairline running off it. */
+.codex__sec h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.codex__sec h3::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  content: '';
+}
+
+.codex__sub {
+  margin: 1rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.codex__sec h3 + .codex__sub {
+  margin-top: 0;
+}
+
+.codex__none {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.codex__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0 0 1.25rem;
+}
+
+.codex__figures dd {
+  margin: 0.2rem 0 0;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.codex__kv {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.codex__kv dt {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.codex__kv dd {
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* The commentary key: icon, questline, three diamonds. */
+.codex__key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codex__key summary,
+.codex__keyrow {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.92rem;
+  list-style: none;
+}
+
+.codex__key summary {
+  cursor: pointer;
+}
+
+.codex__key summary::-webkit-details-marker {
+  display: none;
+}
+
+.codex__key summary:hover,
+.codex__key details[open] summary {
+  color: var(--gold);
+}
+
+.codex__key svg {
+  color: var(--dim);
+}
+
+.codex__key details[open] svg,
+.codex__key summary:hover svg {
+  color: var(--gold);
+}
+
+.codex__key li.is-none .codex__keyrow,
+.codex__key li.is-none svg {
+  color: var(--disabled);
+}
+
+.codex__key li.is-none .codex__diamond {
+  border-color: var(--disabled);
+}
+
+.codex__pips {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.codex__pips .codex__diamond {
+  width: 0.45rem;
+  height: 0.45rem;
+}
+
+.codex__quests {
+  margin: 0;
+  padding: 0.5rem 0 0.75rem 2.15rem;
+  color: var(--dim);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  list-style: none;
+}
+
+.codex__quests small,
+.codex__places small {
+  margin-left: 0.35rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* People: a round portrait, a name, a count. */
+.codex__people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codex__who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.codex__who:hover,
+.codex__who:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--lift);
+  outline: none;
+}
+
+.codex__who.is-own {
+  border-color: rgb(255 204 153 / 0.35);
+}
+
+.codex__who img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--lift);
+  object-fit: cover;
+}
+
+.codex__people--small .codex__who img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.codex__who span {
+  display: grid;
+  line-height: 1.2;
+}
+
+.codex__who small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.codex__places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.45rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  color: var(--dim);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.codex__places li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.codex__places small {
+  margin-left: auto;
+}
+
+/* Below the spread: notes and the journal. */
+.codex__after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.codex__notes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codex__notes li {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.codex__notes .codex__diamond {
+  margin-top: 0.55rem;
+}
+
+.codex__journal ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.codex__journal li {
+  border-bottom: 1px solid var(--line);
+}
+
+.codex__journal summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.codex__journal summary::-webkit-details-marker {
+  display: none;
+}
+
+.codex__qn {
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.codex__qt {
+  color: var(--text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.codex__journal summary:hover .codex__qt {
+  color: var(--gold);
+}
+
+.codex__journal summary svg {
+  align-self: center;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.codex__journal details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.codex__journal details p {
+  margin: 0 0 1.1rem 2.15rem;
+  color: var(--dim);
+  line-height: 1.65;
+}
+
+/* A hidden outcome: blurred until clicked. */
+.codex__spoiler {
+  display: inline;
+  padding: 0 0.15rem;
+  border: 0;
+  border-bottom: 1px dashed rgb(255 204 153 / 0.6);
+  background: rgb(255 255 255 / 0.05);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.codex__spoiltext {
+  filter: blur(5px);
+  transition: filter 0.25s;
+  user-select: none;
+}
+
+.codex__spoiler.is-open {
+  border-bottom-color: transparent;
+  background: none;
+  cursor: text;
+}
+
+.codex__spoiler.is-open .codex__spoiltext {
+  color: var(--text);
+  filter: none;
+  user-select: text;
+}
+
+/* Turning the page. */
+.codex__turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.codex__turn button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.codex__turn button:hover,
+.codex__turn button:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--lift);
+  outline: none;
+}
+
+.codex__turn button:last-child {
+  text-align: right;
+}
+
+.codex__turn span {
+  display: grid;
+}
+
+.codex__turn small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.codex__turn .is-back {
+  transform: rotate(180deg);
+}
+
+/* --- narrower windows --------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .codex__spread,
+  .codex__after {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .codex__spread::after {
+    display: none;
+  }
+
+  .codex__figure {
+    min-height: 0;
+  }
+
+  .codex__figure img {
+    max-height: 26rem;
+  }
+}
+
+/* Phones: the company as a list, as the drawing's names would be too small to read. */
+@media (max-width: 700px) {
+  .company__web {
+    display: none;
+  }
+
+  .company__list {
+    display: block;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .company__list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .company__list button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .company__list b {
+    font-weight: 500;
+  }
+
+  .company__list img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(255 204 153 / 0.45);
+    border-radius: 50%;
+  }
+
+  .company__list p {
+    margin: 0.35rem 0 0 3.2rem;
+    color: var(--dim);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .company__list small {
+    color: var(--muted);
+  }
+
+  .codex__key,
+  .codex__places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .codex__turn button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codex__page {
+    animation: none;
+  }
+
+  .codex__spoiltext,
+  .codex__strip img,
+  .company__edges path,
+  .company__node {
+    transition: none;
+  }
+}

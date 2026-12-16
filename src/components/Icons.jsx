@@ -30,6 +30,16 @@ const PATHS = {
   star: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2zM19 3v3M17.5 4.5h3',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   pin: 'M12 21s6-5.5 6-10.5a6 6 0 0 0-12 0C6 15.5 12 21 12 21zM12 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  // Questlines, for the Expanded Followers' commentary key.
+  claw: 'M5 4c2.5 5 2.5 11 0 16M11 3c2.5 6 2.5 12 0 18M17 4c2.5 5 2.5 11 0 16',
+  crossbow: 'M4 9c5-4.5 11-4.5 16 0M4 9l8 4.5L20 9M12 5v16M9.5 19l2.5 2 2.5-2',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  key: 'M8 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM11.5 12H21M18 12v3M21 12v2',
+  hand: 'M8 21v-7l-2-2.5V7.5a1 1 0 0 1 2 0V11M8 11V4.5a1 1 0 0 1 2 0V11M10 11V3.5a1 1 0 0 1 2 0V11M12 11V5a1 1 0 0 1 2 0v7l2-1.8a1.4 1.4 0 0 1 2 2L14 17v4',
+  banner: 'M6 21V3M6 4h12l-3 4 3 4H6',
+  scroll: 'M8 4h10a2 2 0 0 1 0 4H8M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9V8M10 12h5M10 16h3',
+  gem: 'M7 4h10l4 5-9 11L3 9zM3 9h18M10 4l2 16 2-16',
+  heart: 'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z',
 };
 
 // Site logos, drawn filled rather than stroked (the same marks as the Bungalo site's Icons.tsx).

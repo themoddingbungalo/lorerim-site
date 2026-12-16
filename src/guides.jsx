@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/doc.css';
 import './styles/support.css';
 import './styles/guides.css';
+import './styles/codex.css';
 import Guides from './pages/Guides.jsx';
 
 /**

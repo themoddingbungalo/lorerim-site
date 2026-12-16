@@ -2,6 +2,7 @@ import { LINKS, url } from '../config.js';
 import { ALL_GUIDES, GUIDES, STARTING, groupPath } from '../guides/docs.js';
 import Browser, { browserToc, useMapView, usePath } from '../components/Browser.jsx';
 import Roster from '../components/Roster.jsx';
+import Codex from '../components/Codex.jsx';
 import Footer from '../components/Footer.jsx';
 import Icon, { Key } from '../components/Icons.jsx';
 import Nav from '../components/Nav.jsx';
@@ -170,9 +171,17 @@ function BrowserDoc({ shared, meta, data }) {
       page={{
         title: meta.title,
         intro: data.intro || meta.desc,
-        // A roster (Followers) has its own groups and filters, so no contents bar.
-        toc: data.roster ? [] : browserToc(data, path, mv),
-        render: (query) => data.roster ? <Roster data={data} /> : <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />,
+        // A roster (Followers) has its own groups and filters, and a codex (Expanded Followers) its own
+        // page strip, so neither has a contents bar.
+        toc: data.roster || data.codex ? [] : browserToc(data, path, mv),
+        render: (query) =>
+          data.roster ? (
+            <Roster data={data} />
+          ) : data.codex ? (
+            <Codex data={data} roster={DATA.followers} />
+          ) : (
+            <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />
+          ),
       }}
     />
   );
