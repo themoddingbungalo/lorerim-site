@@ -48,6 +48,9 @@ const HEAD_SLOT = 0x1;
 /** Races a worn model may be made for: the default and Nord. */
 const HUMAN_RACES = new Set(["skyrim.esm|19", "skyrim.esm|13746"]);
 const SHIELD_SLOT = 1 << 9; // body slot 39, the shield
+// Body slots 30 (head) and 31 (hair): a helmet or hood on either hides the hair head parts in game
+// (the Saints & Seducers knight helmets the Vigilants wear cover only 30).
+const HAIR_SLOT = (1 << 0) | (1 << 1);
 
 const sub = (r, type) => r.subs.find((s) => s.type === type)?.data;
 const subsOf = (r, type) => r.subs.filter((s) => s.type === type).map((s) => s.data);
@@ -94,7 +97,7 @@ function main() {
   console.log(`Install: ${install.installDir} (profile ${install.profile}, ${install.plugins.length} plugins)`);
 
   let t = Date.now();
-  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", "NPC_", "OTFT", "RACE", "WEAP", "AMMO", "PROJ", "TXST", ...ITEM_TYPES]);
+  const records = collectRawRecords(install.plugins, ["ARMO", "ARMA", "NPC_", "OTFT", "RACE", "WEAP", "AMMO", "PROJ", "TXST", "HDPT", ...ITEM_TYPES]);
   console.log(`Read ${records.size} ARMO/ARMA/item records in ${((Date.now() - t) / 1000).toFixed(1)}s`);
   const armoByEdid = new Map();
   const itemByEdid = new Map();
@@ -136,7 +139,7 @@ function main() {
     if (set.npc) {
       const npc = stageNpc(set);
       if (npc?.creature) manifest.sets.push({ id: set.id, name: set.name, npc: true, creature: true, skeleton: npc.skeleton, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, textureSets: npc.textureSets, skinTolerance: set.skinTolerance ?? null, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
-      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, skinTint: npc.skinTint, skinTextures: npc.skinTextures, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, weaponLeft: npc.weaponLeft, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, upright: set.upright ?? null, light: set.light ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
+      else if (npc) manifest.sets.push({ id: set.id, name: set.name, npc: true, head: npc.head, hideHair: npc.hideHair, skinTint: npc.skinTint, skinTextures: npc.skinTextures, skeleton: npc.skeleton, weapon: npc.weapon, weaponNode: npc.weaponNode, weaponLeft: npc.weaponLeft, shield: npc.shield, sheathed: npc.sheathed, arrow: npc.arrow, anim: npc.anim, animSkeleton: npc.animSkeleton, animFrame: set.frame ?? null, legs: npc.legs, legsFrame: set.legsFrame ?? null, spread: set.spread ?? 0, hairTint: set.hairTint ?? null, parts: npc.parts, plant: set.plant ?? null, upright: set.upright ?? null, light: set.light ?? null, shieldOffset: set.shieldOffset ?? null, reach: set.reach ?? null, skinTolerance: set.skinTolerance ?? null, tailDroop: set.tailDroop ?? 65, view: set.view ?? null, figures: [npc.nifs], coversHead: [false] });
       continue;
     }
     if (set.item) {
@@ -263,6 +266,8 @@ function main() {
     const nifs = [];
     let shield = null;
     let slots = 0;
+    // The slots the worn models cover (their addons' BOD2): the game hides the hair under a hood by these.
+    let wornSlots = 0;
     const wear = (armo) => {
       const found = addonFor(armo);
       if (!found) {
@@ -277,6 +282,7 @@ function main() {
         // Othriel's greaves, gauntlets and pauldrons are one nif: load it once.
         if (!nifs.includes(out)) nifs.push(out);
         slots |= sub(armo, "BOD2")?.readUInt32LE(0) ?? 0;
+        wornSlots |= (sub(found.arma, "BOD2") ?? sub(found.arma, "BODT"))?.readUInt32LE(0) ?? 0;
       }
     };
     // `outfit`: another of their outfits in place of the default (Othriel starts in robes, then wears her armor).
@@ -319,6 +325,21 @@ function main() {
         if (out) nifs.push(out);
         slots |= covers;
       }
+    }
+    // Hair under a hood or helmet: a worn model on the Head or Hair slot (30, 31) hides the NPC's hair head parts
+    // (HDPT type 3) and their extra parts (HNAM, a hairline). render.py drops the FaceGen shapes of
+    // those names (Marith's hair stuck out of her hood, Brigid's out of her Vigilant helmet).
+    const hideHair = [];
+    if (wornSlots & HAIR_SLOT) {
+      const add = (part, hair) => {
+        if (!part || part.type !== "HDPT" || hideHair.includes(part.edid)) return;
+        const kind = sub(part, "PNAM")?.readUInt32LE(0);
+        if (!hair && kind !== 3) return;
+        hideHair.push(part.edid);
+        for (const d of subsOf(part, "HNAM").filter((x) => x.length === 4)) add(records.get(refIdentity(part, d.readUInt32LE(0))), true);
+      };
+      for (const d of subsOf(npc, "PNAM").filter((x) => x.length === 4)) add(records.get(refIdentity(npc, d.readUInt32LE(0))), false);
+      if (hideHair.length) console.log(`  hair hidden under the headgear: ${hideHair.join(", ")}`);
     }
     // The head as the game shows it: FaceGen geometry baked by the creation kit, under the plugin that defines the NPC.
     const [plugin, hex] = npc.identity.split("|");
@@ -394,7 +415,7 @@ function main() {
     // Legs from another animation (standing under a draw, say).
     const legs = set.legs ? stageFile(normPath(set.legs))?.out ?? null : null;
     if (set.legs) console.log(`  legs -> ${set.legs}${legs ? "" : " not found"}`);
-    return { nifs, head, skinTint, skinTextures, skeleton, weapon, weaponNode, weaponLeft, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
+    return { nifs, head, hideHair, skinTint, skinTextures, skeleton, weapon, weaponNode, weaponLeft, shield, sheathed, arrow, anim, animSkeleton, legs, parts };
   }
 
   /**

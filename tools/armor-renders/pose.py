@@ -411,6 +411,19 @@ def stand_upright(master, amount=1.0):
     bpy.context.view_layer.update()
 
 
+def reach_forward(master, degrees):
+    """Swing both upper arms forward about the shoulders (about the sideways axis, X: the figure faces
+    +Y), the forearms, hands and what they hold following: Vilkas's two-handed axe sat in his coat.
+    Both arms turn the same way, so a weapon held in both hands keeps its grip."""
+    bones = {b.name.lower().split(" [")[0]: b for b in master.pose.bones}
+    rot = Matrix.Rotation(math.radians(degrees), 3, Vector((1, 0, 0)))
+    for name in ("npc upperarm.l", "npc upperarm.r"):
+        pb = bones.get(name)
+        if pb:
+            rotate_about(master, pb, rot, world(master, pb).translation)
+            bpy.context.view_layer.update()
+
+
 def point_bone(arma, pb, child, target):
     """Rotate pb about its head so that child's head moves onto the line toward target."""
     head = world(arma, pb).translation

@@ -233,6 +233,14 @@ if head_nif and not covers_head and not static:
     bpy.context.view_layer.objects.active = None
     bpy.ops.import_scene.pynifly(filepath=head_nif, rotate_bones_pretty=True, import_collisions=False,
                                  import_tris=False, import_animations=False)
+    # Hair under a hood or helmet: the game hides the hair head parts when a worn piece covers the
+    # Hair slot (31). stage.mjs names them (`hideHair`); the FaceGen shapes are named after the parts.
+    hide_hair = {h.lower() for h in armor.get("hideHair") or []}
+    for obj in list(set(scene.objects) - before):
+        if obj.type == "MESH" and re.sub(r"\.\d{3}$", "", obj.name).lower() in hide_hair:
+            if "--debug" in argv:
+                print("HIDEHAIR", obj.name)
+            bpy.data.objects.remove(obj, do_unlink=True)
     for obj in set(scene.objects) - before:
         if obj.type == "MESH":
             if not npc:
@@ -385,7 +393,10 @@ def face_tint_path(mat):
             return path
     head = armor.get("head")
     if head and "\\facegeom\\" in head.lower():
+        # meshes\actors\character\facegendata\facegeom\<plugin>\<id>.nif ->
+        # textures\actors\character\facegendata\facetint\<plugin>\<id>.dds (Sapphire's face mod names an unshipped tint)
         std = re.sub(r"\\facegeom\\", r"\\facetint\\", head, flags=re.I)[:-4] + ".dds"
+        std = re.sub(r"\\meshes\\(actors\\character\\facegendata\\)", r"\\textures\\\1", std, flags=re.I)
         if os.path.exists(std):
             return std
     return None
@@ -435,9 +446,14 @@ def body_tint():
     tint = armor.get("skinTint")
     face = next(((o, m) for o in meshes for m in [s.material for s in o.material_slots]
                  if m in set(skin_materials("Face_Tint")) and face_tint_path(m)), None)
+    # Skin shapes with a texture to sample (Fish-Smell's tail names one the list doesn't ship).
     bodies = [(o, m) for o in meshes if not o.hide_render for m in [s.material for s in o.material_slots]
-              if m in set(skin_materials("Skin_Tint"))]
+              if m in set(skin_materials("Skin_Tint")) and m.node_tree.nodes["Diffuse_Texture"].image]
     if not face or not bodies:
+        if "--debug" in argv:
+            faces = [(o.name, m.get("BSShaderTextureSet_FacegenDetail"), face_tint_path(m), m.use_nodes and "Diffuse_Texture" in m.node_tree.nodes) for o in meshes for m in [s.material for s in o.material_slots]
+                     if m and getattr(getattr(m, "pyn_shader", None), "Shader_Type", "") == "Face_Tint"]
+            print("SKINMATCH none: face", bool(face), "bodies", len(bodies), "face-tint shapes", faces)
         return tint, None
     head, face_mat = face
     tint_img = bpy.data.images.load(face_tint_path(face_mat), check_existing=True)
@@ -459,16 +475,20 @@ def body_tint():
             body_px.append(soft(sample(image_array(mat.node_tree.nodes["Diffuse_Texture"].image), uv), np.array(tint)))
     if not body_px:
         # No bare skin at the neck (Calder's armor covers it): match all the skin that shows, his
-        # hands, or they stay the grey of the untinted texture.
-        for obj, mat in bodies:
+        # hands, or they stay the grey of the untinted texture. Not a tail: its fur shells (17 of them
+        # on a Khajiit) outweigh the skin and are darker, which washed Fish-Smell's arms out to white.
+        for obj, mat in [(o, m) for o, m in bodies if "tail" not in o.name.lower()] or bodies:
             uv = seam_uvs(obj, lambda p: True)
             if len(uv):
                 body_px.append(soft(sample(image_array(mat.node_tree.nodes["Diffuse_Texture"].image), uv), np.array(tint)))
     if not len(face_px) or not body_px:
+        if "--debug" in argv:
+            print("SKINMATCH none: face pixels", len(face_px), "body samples", len(body_px))
         return tint, None
     face_out = np.median(face_px, axis=0)
     body_out = np.median(np.concatenate(body_px), axis=0)
-    gain = [float(f / max(b, 1e-4)) for f, b in zip(face_out, body_out)]
+    # Kept within reason: a sample of the wrong thing must not wash the body out to white or black.
+    gain = [float(min(max(f / max(b, 1e-4), 0.5), 2.0)) for f, b in zip(face_out, body_out)]
     if "--debug" in argv:
         print("SKINMATCH seam", len(face_px), len(body_px[0]), "face", np.round(face_out, 3), "body", np.round(body_out, 3), "gain", np.round(gain, 3))
     return tint, gain
@@ -591,9 +611,15 @@ elif posed:
     poses.retarget(master, hk, legs, armor.get("spread") or 0, parts)
     if armor.get("upright"):
         poses.stand_upright(master, armor["upright"])
+    if armor.get("reach"):  # `reach`: degrees both arms swing forward at the shoulder
+        poses.reach_forward(master, armor["reach"])
     planted = armor.get("plant") and poses.plant_staff(master, armor["plant"])
-    if armor.get("light") and armor["light"].get("at"):
-        poses.palm_up(master, armor["light"].get("hand", "L"), armor["light"]["at"])
+    # `light`: one ball of light, or a list (J'zargo's fire in both hands).
+    lights = armor.get("light") or []
+    lights = lights if isinstance(lights, list) else [lights]
+    for light in lights:
+        if light.get("at"):
+            poses.palm_up(master, light.get("hand", "L"), light["at"])
     poses.copy_pose(master, armatures)
     poses.hang_tail(meshes, master, armor.get("tailDroop") or 65.0, debug="--debug" in argv)
     held, arrow = [], []
@@ -611,15 +637,20 @@ elif posed:
         held += poses.hang_weapon(armor["weaponLeft"], master, debug="--debug" in argv,
                                   node=poses.weapon_node(master, hk, "SHIELD"))
     if armor.get("shield"):  # a shield from the outfit, on the left forearm
-        held += poses.hang_weapon(armor["shield"], master, debug="--debug" in argv,
-                                  node=poses.weapon_node(master, hk, "SHIELD"))
+        shield = poses.hang_weapon(armor["shield"], master, debug="--debug" in argv,
+                                   node=poses.weapon_node(master, hk, "SHIELD"))
+        # `shieldOffset`: [x, y, z] world units to move it by (+Y towards the figure's front): a
+        # cuirass drawn over the shield's inner rim (Torvar's).
+        if armor.get("shieldOffset"):
+            for obj in shield:
+                obj.matrix_world.translation += Vector(armor["shieldOffset"])
+        held += shield
     for carried in armor.get("sheathed") or []:
         held += poses.hang_weapon(carried["model"], master, debug="--debug" in argv, sheathed=True,
                                   node=poses.weapon_node(master, hk, carried["node"], sheathed=True))
-    if armor.get("light") and "--no-light" not in argv:
-        held += poses.hand_light(master, armor["light"].get("hand", "L"), tuple(armor["light"].get("colour", (1.0, 0.85, 0.5))),
-                                 radius=armor["light"].get("radius", 3.0), arcs=armor["light"].get("arcs", 0),
-                                 lift=armor["light"].get("lift", 6.0))
+    for light in lights if "--no-light" not in argv else []:
+        held += poses.hand_light(master, light.get("hand", "L"), tuple(light.get("colour", (1.0, 0.85, 0.5))),
+                                 radius=light.get("radius", 3.0), arcs=light.get("arcs", 0), lift=light.get("lift", 6.0))
     meshes.extend(held + arrow)
 # Skin and hair colour, matched at the neck as drawn: posing puts a FaceGen head whose bones aren't
 # in their rest pose (Remiel's, Inigo's) on the neck, where the seam is compared.

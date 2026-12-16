@@ -6,7 +6,7 @@
    "title": "Dawnguard and Dragonborn",
    "profile": true,
    "tocItems": true,
-   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These sections list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on).",
+   "blurb": "LoreRim doesn't just add new followers: many of the game's own have more to say, through Follower Dialogue Expansion, More to Say and Chatty NPCs and Followers. These sections list the base game's and the DLCs' followers, apart from faction members (the Companions, the College and so on), who are under Factions.",
    "items": [
     {
      "id": "serana",
@@ -3074,6 +3074,1669 @@
    ]
   },
   {
+   "id": "companions",
+   "title": "The Companions",
+   "blurb": "Every member of the Companions follows you once you've finished their questline. House of Warriors and the Companions Dialogue Bundle give them new scenes and banter in Jorrvaskr, and More to Say gives them new lines.",
+   "align": 2,
+   "items": [
+    {
+     "id": "aela-the-huntress",
+     "name": "Aela the Huntress",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/aela-the-huntress.webp",
+       "alt": "Aela the Huntress, in her light dragonbone armor, bow held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Level",
+         "t": "Level 50"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 2,158 new lines",
+         "t": "A stoic huntress from a long line of Shield-Sisters, who took Hircine's blood to avenge her mother and won't let anyone take it from her. A romance arc, wake-up calls and combat lines for every boss fight, and you can tell her to turn into a werewolf in battle. She comments on the Companions, the Dark Brotherhood, the College, the main quest, the DLC stories, every Daedric quest and most side quests, and banters with Lydia, Jenassa, Borgakh, Erik, Ysolda, Elisif and Faralda, and with Auri, Inigo, Lucien and Remiel."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "athis",
+     "name": "Athis",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/athis.webp",
+       "alt": "Athis, in Remnant Hlaalu armor, a sword and a dagger drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 35"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "farkas",
+     "name": "Farkas",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/farkas.webp",
+       "alt": "Farkas, in Companions wolf armor, greatsword lowered"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 53"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "vilkas",
+     "name": "Vilkas",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vilkas.webp",
+       "alt": "Vilkas, in Companions wolf armor, battleaxe held low across him"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 52"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "njada-stonearm",
+     "name": "Njada Stonearm",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/njada-stonearm.webp",
+       "alt": "Njada Stonearm, in heavy hide armor, sword and shield raised"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 38"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "ria",
+     "name": "Ria",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ria.webp",
+       "alt": "Ria, in iron armor and a fur collar, longbow at her side"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 22"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    },
+    {
+     "id": "torvar",
+     "name": "Torvar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/torvar.webp",
+       "alt": "Torvar, in worn iron armor, axe and shield ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 25"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Glory of the Dead*, the end of the Companions questline."
+      },
+      {
+       "c": "where",
+       "t": "Whiterun: Jorrvaskr."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "college",
+   "title": "College of Winterhold",
+   "blurb": "Your fellow apprentices follow you once you've helped with their studies. Follower Dialogue Expansion makes one of the masters a follower too.",
+   "align": 2,
+   "items": [
+    {
+     "id": "brelyna-maryon",
+     "name": "Brelyna Maryon",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/brelyna-maryon.webp",
+       "alt": "Brelyna Maryon, in Dunmer apprentice robes, staff planted beside her"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Conjurer"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Brelyna's Practice*: let her try her spells on you."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 326 new lines",
+         "t": "A Telvanni heir pushed by her family to master Conjuration, who would sooner find her own happiness. New sub-storylines, and romantic lines if you marry her. She comments on the College, the main quest and the DLC stories, looks up to her relative Neloth on Solstheim, and banters with Illia, Jenassa, Talvas, Aranea and Neloth, and with Auri, Inigo and Lucien."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The College of Winterhold: the Hall of Attainment."
+      }
+     ]
+    },
+    {
+     "id": "jzargo",
+     "name": "J'zargo",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/jzargo.webp",
+       "alt": "J'zargo, in Khajiit novice robes, fire in both hands"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, 13–60"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*J'zargo's Experiment*: test his flame cloak scrolls on the undead."
+      },
+      {
+       "c": "where",
+       "t": "The College of Winterhold: the Hall of Attainment."
+      }
+     ]
+    },
+    {
+     "id": "onmund",
+     "name": "Onmund",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/onmund.webp",
+       "alt": "Onmund, in his College robes, a healing light in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, 10–35"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Onmund's Request*: get his family amulet back from Enthir."
+      },
+      {
+       "c": "where",
+       "t": "The College of Winterhold: the Hall of Attainment."
+      }
+     ]
+    },
+    {
+     "id": "faralda",
+     "name": "Faralda",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/faralda.webp",
+       "alt": "Faralda, in master destruction robes, lightning crackling in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Level",
+         "t": "Level 49"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *Containment* in the College questline, then the quest for her research notes."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 441 new lines",
+         "t": "Makes her a follower: a bookish professor from Alinor with strong views on the Thalmor and a dry sense of humour. Personal quests (*With Love, Eilonwy*, in two parts). She comments on the College, the main quest and the DLC stories, and on the cities and dungeons you visit."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "The College of Winterhold: the Hall of Countenance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dawnguard",
+   "title": "Dawnguard",
+   "blurb": "On the Dawnguard side of *Dawnguard*. The recruits at Fort Dawnguard follow you once you've finished *A New Order*, and so do Sorine, Gunmar and Florentius once you've brought them to the fort.",
+   "align": 2,
+   "items": [
+    {
+     "id": "agmaer",
+     "name": "Agmaer",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/agmaer.webp",
+       "alt": "Agmaer, in farm clothes with a hunter's backpack, war axe resting on his shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 5"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Side with the Dawnguard and finish *A New Order*."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "beleval",
+     "name": "Beleval",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/beleval.webp",
+       "alt": "Beleval, in heavy Dawnguard armor, crossbow held ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 35"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Side with the Dawnguard and finish *A New Order*."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "celann",
+     "name": "Celann",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/celann.webp",
+       "alt": "Celann, in Dawnguard armor, war axe ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 35"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Side with the Dawnguard and finish *A New Order*."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "durak",
+     "name": "Durak",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/durak.webp",
+       "alt": "Durak, in Dawnguard armor, war axe ready, crossbow on his back"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 40"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Side with the Dawnguard and finish *A New Order*."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "ingjard",
+     "name": "Ingjard",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/ingjard.webp",
+       "alt": "Ingjard, in Dawnguard armor, warhammer on her shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 35"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Side with the Dawnguard and finish *A New Order*."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "sorine-jurard",
+     "name": "Sorine Jurard",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/sorine-jurard.webp",
+       "alt": "Sorine Jurard, in leather armor, aiming her Dwemer crossbow"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Level",
+         "t": "Level 48"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*A New Order*: recruit her for Isran; she follows once she's at the fort."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "gunmar",
+     "name": "Gunmar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/gunmar.webp",
+       "alt": "Gunmar, in scaled armor, war axe on his shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 49"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*A New Order*: recruit him for Isran; he follows once he's at the fort."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    },
+    {
+     "id": "florentius-baenius",
+     "name": "Florentius Baenius",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/florentius-baenius.webp",
+       "alt": "Florentius Baenius, in Vigilant armor, mace in hand and healing light in his palm"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Healer"
+        },
+        {
+         "k": "Level",
+         "t": "Level 58"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Recruit him for Isran; he follows once he's at the fort."
+      },
+      {
+       "c": "where",
+       "t": "Fort Dawnguard, east of Riften."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volkihar",
+   "title": "Volkihar Clan",
+   "blurb": "On the vampires' side of *Dawnguard*, only Serana follows you in the base game. Follower Dialogue Expansion adds one more.",
+   "align": 2,
+   "items": [
+    {
+     "id": "fura-bloodmouth",
+     "name": "Fura Bloodmouth",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/fura-bloodmouth.webp",
+       "alt": "Fura Bloodmouth, in Volkihar vampire armor, casting Vampiric Drain, dai-katana on her back"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 40"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Join Clan Volkihar and finish *The Bloodstone Chalice*, then talk to her after Harkon's speech about the Moth Priest."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 615 new lines",
+         "t": "Makes her a follower: a brutal, self-serving vampire warrior, betrayed by her superior and left for dead until a dark pact saved her. Two personal quests (*Blood Ties* and *Bloodmouth*), a romance and marriage, and a relationship with Serana that changes as you go. She comments on every guild, the main quest, the DLC stories and side quests, and banters with Aranea, Sapphire and Serana."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Castle Volkihar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brotherhood",
+   "title": "Dark Brotherhood",
+   "blurb": "Once you've finished the Dark Brotherhood questline with *Hail Sithis!*, the Brotherhood's assassins follow the Listener.",
+   "align": 2,
+   "items": [
+    {
+     "id": "cicero",
+     "name": "Cicero",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/cicero.webp",
+       "alt": "Cicero, in his jester's motley, mid-dance"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Assassin"
+        },
+        {
+         "k": "Level",
+         "t": "Level 40"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Spare him in *Death Incarnate*, then finish *Hail Sithis!*."
+      },
+      {
+       "c": "where",
+       "t": "The Dawnstar Sanctuary."
+      }
+     ]
+    },
+    {
+     "id": "dark-brotherhood-initiates",
+     "name": "Dark Brotherhood Initiate",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/dark-brotherhood-initiates.webp",
+       "alt": "A Dark Brotherhood Initiate, masked in shrouded armor, ebony dagger in hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Assassin"
+        },
+        {
+         "k": "Level",
+         "t": "Level 35"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "After *Hail Sithis!*, up to three initiates come to the Dawnstar Sanctuary."
+      },
+      {
+       "c": "where",
+       "t": "The Dawnstar Sanctuary."
+      }
+     ]
+    },
+    {
+     "id": "alikr-desert-initiates",
+     "name": "Alik'r Desert Initiates",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/alikr-desert-initiates.webp",
+       "alt": "An Alik'r Desert Initiate, a Redguard in shrouded armor, steel dagger ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Assassin"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Four initiates of the Brotherhood's new sanctuary in Hammerfell (Betalille's Hammerfell Quests Bundle). After *Hail Sithis!*, an unknown initiate on an island north of the Dawnstar Sanctuary sends you there."
+      },
+      {
+       "c": "where",
+       "t": "The Alik'r Desert Sanctuary, in The Gray Cowl of Nocturnal's Hammerfell."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oculatus",
+   "title": "Penitus Oculatus",
+   "blurb": "The Penitus Oculatus mod lets you destroy the Dark Brotherhood by joining the Emperor's guard, rather than the other way round.",
+   "align": 2,
+   "items": [
+    {
+     "id": "dark-brotherhood-defector",
+     "name": "Dark Brotherhood Defector",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/dark-brotherhood-defector.webp",
+       "alt": "The Dark Brotherhood Defector, in shrouded armor, ebony dagger drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Assassin"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, 10–100"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Unfinished Business*: meet the informant in Morthal and escort her to the Oculatus outpost in Dragon Bridge. Afterwards she asks to join the Penitus Oculatus, and follows you."
+      },
+      {
+       "c": "where",
+       "t": "Morthal: the Moorside Inn, where you meet her."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thieves",
+   "title": "Thieves Guild",
+   "blurb": "No member of the Guild follows you in the base game. Follower Dialogue Expansion makes Sapphire a follower, and GG's Thieves Guild Headquarters adds one more in the Cistern.",
+   "align": 2,
+   "items": [
+    {
+     "id": "sapphire",
+     "name": "Sapphire",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/sapphire.webp",
+       "alt": "Sapphire, in Thieves Guild leathers, steel dagger drawn"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Thief"
+        },
+        {
+         "k": "Level",
+         "t": "Level 25"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *Loud and Clear*, the Goldenglow Estate job."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 208 new lines",
+         "t": "Makes her a follower: a seasoned thief out for herself, haunted by her past, who sees you as her best chance to find out what's wrong with the Guild. Marriage, and new romantic lines once you're wed. She comments on the Thieves Guild, the Companions, the Dark Brotherhood, the main quest and the DLC stories, and reacts to Illia."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Riften: the Ragged Flagon and the Cistern."
+      }
+     ]
+    },
+    {
+     "id": "fish-smell",
+     "name": "Fish-Smell",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/fish-smell.webp",
+       "alt": "Fish-Smell, a Khajiit in Thieves Guild leathers, steel sword in hand and hunting bow on her back"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Thief"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, from 10"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Khajiit thief and speech trainer. Ask her to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Riften: the Ragged Flagon, the Cistern."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bards",
+   "title": "Bards College",
+   "blurb": "Follower Dialogue Expansion makes one of the Bards College's students a follower.",
+   "align": 2,
+   "items": [
+    {
+     "id": "lisette",
+     "name": "Lisette",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/lisette.webp",
+       "alt": "Lisette, in her green bard's dress, hands open as if reciting"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Bard"
+        },
+        {
+         "k": "Level",
+         "t": "Level 4"
+        },
+        {
+         "k": "Marriage",
+         "t": "Can marry"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Finish *Tending the Flames*, the Bards College's entrance quest."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "Follower Dialogue Expansion: 243 new lines",
+         "t": "Makes her a follower: a young bard who wants to write your saga into the Poetic Edda. She's no fighter, so keep her safe; in return her Bardic Inspiration makes you stronger in combat. Romance and marriage. She comments on every guild, the main quest and the DLC stories."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Solitude: the Winking Skeever, and the Bards College."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blades",
+   "title": "Blades of Hammerfell",
+   "blurb": "In Skyrim, the Blades are your own followers, recruited at Sky Haven Temple. In Hammerfell, Betalille's Hammerfell Quests Bundle has you rebuild the order with Duarelm, and his Blades will follow you.",
+   "align": 2,
+   "items": [
+    {
+     "id": "hainin",
+     "name": "Hainin",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/hainin.webp",
+       "alt": "Hainin, in Akaviri armor and a Redguard hood, Blades katana raised high"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "One of Duarelm's two recruits, guarding the temple. Ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Wind Scour Temple, in the Alik'r Desert."
+      }
+     ]
+    },
+    {
+     "id": "falama",
+     "name": "Falama",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/falama.webp",
+       "alt": "Falama, in Akaviri armor, katana out and fire in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "One of Duarelm's two recruits, guarding the temple. Ask her to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Wind Scour Temple, in the Alik'r Desert."
+      }
+     ]
+    },
+    {
+     "id": "jali",
+     "name": "Jali",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/jali.webp",
+       "alt": "Jali, in Akaviri armor and a Redguard hood, Blades katana held low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Blade of the Wind Scour Towers. Ask her to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Wind Scour Towers, in the Alik'r Desert."
+      }
+     ]
+    },
+    {
+     "id": "jawalar",
+     "name": "Jawalar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/jawalar.webp",
+       "alt": "Jawalar, in Akaviri armor, fire raised in his left hand and katana in his right"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Level 30"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "A Blade of the Wind Scour Towers. Ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "Wind Scour Towers, in the Alik'r Desert."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meridia",
+   "title": "Meridia's Order",
+   "blurb": "Meridia's Order is a questline against the necromancers, which starts when Paladin Marith finds you. Its members follow you once they trust you, most of them after a quest of their own.",
+   "align": 2,
+   "items": [
+    {
+     "id": "arch-paladin-laracin",
+     "name": "Arch-Paladin Laracin",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/arch-paladin-laracin.webp",
+       "alt": "Arch-Paladin Laracin, hooded in the Order's steel, sword low and lightning in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Level 70"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Stendarr's Mercy*: make peace with the Vigilants at Fort Justice."
+      },
+      {
+       "c": "where",
+       "t": "Meridia's Sanctum."
+      }
+     ]
+    },
+    {
+     "id": "high-priestess-alara",
+     "name": "High Priestess Alara",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/high-priestess-alara.webp",
+       "alt": "High Priestess Alara, in the Order's robes, a flame in her palm"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Level",
+         "t": "Level 80"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "The head of the Order. She follows you once she trusts you, over the Order's questline."
+      },
+      {
+       "c": "where",
+       "t": "Meridia's Sanctum."
+      }
+     ]
+    },
+    {
+     "id": "initiate-garin",
+     "name": "Initiate Garin",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/initiate-garin.webp",
+       "alt": "Initiate Garin, in master destruction robes, lightning gathering in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Mage"
+        },
+        {
+         "k": "Level",
+         "t": "Level 70"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Repentance Upheld*: help him make amends."
+      },
+      {
+       "c": "where",
+       "t": "Meridia's Sanctum."
+      }
+     ]
+    },
+    {
+     "id": "paladin-asger",
+     "name": "Paladin Asger",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/paladin-asger.webp",
+       "alt": "Paladin Asger, hooded in the Order's steel, battleaxe on his shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 70"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*Champion's Choice*."
+      },
+      {
+       "c": "where",
+       "t": "Meridia's Sanctum."
+      }
+     ]
+    },
+    {
+     "id": "paladin-marith",
+     "name": "Paladin Marith",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/paladin-marith.webp",
+       "alt": "Paladin Marith, hooded in the Order's steel, mace low and frost in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Level 80"
+        },
+        {
+         "k": "Essential",
+         "t": "Essential"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "The paladin who brings you to the Order. She follows you once she trusts you, over the Order's questline."
+      },
+      {
+       "c": "where",
+       "t": "Meridia's Sanctum."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vigilants",
+   "title": "Vigilants of Stendarr",
+   "blurb": "House of Horrors - Quest Expansion lets you side with Vigilant Tyranus against Molag Bal, and he follows you afterwards. Stendarr Rising has you rebuild the Hall of the Vigilant: eight Vigilants can be recruited there at the carpenter's workbench, and two of them are followers. Like every Vigilant, they won't follow a vampire or a werewolf.",
+   "align": 2,
+   "items": [
+    {
+     "id": "vigilant-tyranus",
+     "name": "Vigilant Tyranus",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vigilant-tyranus.webp",
+       "alt": "Vigilant Tyranus, in his full helm and armor, Stendarr's Hammer on his shoulder"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Spellsword"
+        },
+        {
+         "k": "Level",
+         "t": "Level 75"
+        },
+        {
+         "k": "Dialogue",
+         "t": "Expanded dialogue"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "*The House of Horrors*: talk him out of his madness (with Speech, Intimidation or another way) instead of killing him, and destroy Molag Bal's altar with him. You lose the Mace of Molag Bal, and gain him."
+      },
+      {
+       "c": "traits",
+       "items": [
+        {
+         "name": "House of Horrors - Quest Expansion: 102 new lines",
+         "t": "A new ending to the quest, where you free the house from Molag Bal on Stendarr's side, with new scenes and a collapsing cave. Tyranus is a paladin-priest of a follower, with his own lines on top of the game's. He won't follow you if he suspects you're a vampire or a werewolf."
+        }
+       ]
+      },
+      {
+       "c": "where",
+       "t": "Markarth: the House of Horrors; once you've dismissed him, Stendarr's Beacon."
+      }
+     ]
+    },
+    {
+     "id": "vigilant-brigid",
+     "name": "Vigilant Brigid",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vigilant-brigid.webp",
+       "alt": "Vigilant Brigid, in Vigilant armor, silver sword low and healing light in her hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you, 10–50"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Recruit her at the rebuilt hall, then ask her to follow you."
+      },
+      {
+       "c": "where",
+       "t": "The Hall of the Vigilant, north of Dawnstar."
+      }
+     ]
+    },
+    {
+     "id": "vigilant-pietro",
+     "name": "Vigilant Pietro",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vigilant-pietro.webp",
+       "alt": "Vigilant Pietro, in Vigilant armor, crossbow held ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Archer"
+        },
+        {
+         "k": "Level",
+         "t": "Levels with you"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Recruit him at the rebuilt hall, then ask him to follow you."
+      },
+      {
+       "c": "where",
+       "t": "The Hall of the Vigilant, north of Dawnstar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tribunal",
+   "title": "Tribunal Temple",
+   "blurb": "*Ghosts of the Tribunal* (Creation Club) leads you to a hidden temple of Almalexia's worshippers on Solstheim. Join them, and four of Her Hands will follow you: at once if you win the Matriarch's combat trial, or after the questline if you talk her round.",
+   "align": 2,
+   "items": [
+    {
+     "id": "hand-kydren-indobar",
+     "name": "Hand Kydren Indobar",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/hand-kydren-indobar.webp",
+       "alt": "Hand Kydren Indobar, in Her Hand armor, ebony scimitar low"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 75"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Join the Temple in *Ghosts of the Tribunal*."
+      },
+      {
+       "c": "where",
+       "t": "Ashfall's Tear, on Solstheim."
+      }
+     ]
+    },
+    {
+     "id": "hand-ethra-mavandas",
+     "name": "Hand Ethra Mavandas",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/hand-ethra-mavandas.webp",
+       "alt": "Hand Ethra Mavandas, in Her Hand armor, ebony scimitar raised"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 75"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Join the Temple in *Ghosts of the Tribunal*."
+      },
+      {
+       "c": "where",
+       "t": "Ashfall's Tear, on Solstheim."
+      }
+     ]
+    },
+    {
+     "id": "watchman-sindras",
+     "name": "Watchman Sindras",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/watchman-sindras.webp",
+       "alt": "Watchman Sindras, in a Redoran watchman's hat and robes, lightning in his hand"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Battlemage"
+        },
+        {
+         "k": "Level",
+         "t": "Level 40"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Join the Temple in *Ghosts of the Tribunal*."
+      },
+      {
+       "c": "where",
+       "t": "Ashfall's Tear, on Solstheim."
+      }
+     ]
+    },
+    {
+     "id": "vesparth-the-toe",
+     "name": "Vesparth the Toe",
+     "rows": [
+      {
+       "c": "figure",
+       "src": "img/guides/followers/vesparth-the-toe.webp",
+       "alt": "Vesparth the Toe, in chitin armor, the Cleaver of St. Felms ready"
+      },
+      {
+       "c": "tags",
+       "items": [
+        {
+         "k": "Role",
+         "t": "Warrior"
+        },
+        {
+         "k": "Level",
+         "t": "Level 40"
+        }
+       ]
+      },
+      {
+       "c": "text",
+       "t": "Join the Temple in *Ghosts of the Tribunal*."
+      },
+      {
+       "c": "where",
+       "t": "Ashfall's Tear, on Solstheim."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "pets",
    "title": "Pets",
    "items": [
@@ -3779,6 +5442,26 @@
    "desc": "Custom followers with their own voices, stories and quests.",
    "categories": [
     "modded"
+   ]
+  },
+  {
+   "id": "factions",
+   "title": "Factions",
+   "icon": "sword",
+   "desc": "Members of the guilds and orders you join: the Companions, the College, the Dawnguard and more.",
+   "categories": [
+    "companions",
+    "college",
+    "dawnguard",
+    "volkihar",
+    "brotherhood",
+    "oculatus",
+    "thieves",
+    "bards",
+    "blades",
+    "meridia",
+    "vigilants",
+    "tribunal"
    ]
   },
   {
