@@ -8,7 +8,7 @@ import MapView from './MapView.jsx';
 import { slugify } from './Md.jsx';
 
 /** **bold**, *italic* and [links](/site/path/) inside a data string. */
-function Inline({ children }) {
+export function Inline({ children }) {
   return children.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/).map((part, i) =>
     part.startsWith('[') ? (
       <a key={i} href={part.match(/\(([^)]+)\)$/)[1].replace(/^\/.*/, (p) => url(p))}>
@@ -173,7 +173,7 @@ function Souls({ row }) {
 }
 
 /** One line of a card. `c` is the kind of line, as written in the data file. */
-function Row({ row, picked }) {
+export function Row({ row, picked }) {
   switch (row.c) {
     case 'stats':
       return (

@@ -2752,3 +2752,412 @@
     padding-right: 0.5rem;
   }
 }
+
+/* ---- Followers roster: the game's inventory menu, a list down the left and the chosen one beside it ---- */
+.roster {
+  margin-bottom: 3.5rem;
+}
+
+.roster__groups,
+.roster__chips,
+.roster__sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.roster__groups {
+  margin-bottom: 1rem;
+}
+
+.roster button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.roster__groups button,
+.roster__chips button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.roster__groups button small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.roster__chips button {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.roster__groups button:hover,
+.roster__chips button:hover {
+  background: var(--lift);
+  color: var(--text);
+}
+
+.roster__groups button[aria-pressed='true'],
+.roster__chips button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: rgb(255 204 153 / 0.1);
+  color: var(--gold);
+}
+
+.roster__groups button[aria-pressed='true'] small {
+  color: inherit;
+}
+
+.roster__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.roster__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 15rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.roster__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.roster__body {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.roster__side {
+  position: sticky;
+  top: calc(var(--nav-h) + 1rem);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--nav-h) - 2rem);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.roster__listhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.roster__sort button {
+  padding: 0.15rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.roster__sort button:hover {
+  color: var(--text);
+}
+
+.roster__sort button[aria-pressed='true'] {
+  color: var(--gold);
+}
+
+.roster__list {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.roster__cat {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.75rem 0.9rem 0.35rem;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roster__list ul {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.roster__list li button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 2.2rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.42rem 0.9rem 0.42rem 1.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  text-align: left;
+}
+
+/* the game's selection mark: a small diamond before the chosen line */
+.roster__list li button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0;
+}
+
+.roster__list li button:hover,
+.roster__list li button:focus-visible {
+  outline: 0;
+  background: var(--lift);
+  color: var(--text);
+}
+
+.roster__list li button.is-on {
+  background: var(--select);
+  color: var(--text);
+}
+
+.roster__list li button.is-on::before {
+  border-color: var(--gold);
+  background: var(--gold);
+  opacity: 1;
+}
+
+.roster__name {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.roster__role {
+  overflow: hidden;
+  max-width: 8.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.roster__lv {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.is-on .roster__role,
+.is-on .roster__lv {
+  color: var(--dim);
+}
+
+.roster__none {
+  padding: 1rem 0.9rem;
+  color: var(--muted);
+}
+
+.roster__panel {
+  position: sticky;
+  top: calc(var(--nav-h) + 1rem);
+  min-width: 0;
+}
+
+.roster__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: min(38rem, calc(100vh - var(--nav-h) - 2rem));
+  border: 1px solid var(--line);
+  background: var(--panel);
+  animation: roster-in 0.35s var(--ease);
+}
+
+@keyframes roster-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.roster__stage {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 55%, rgb(255 255 255 / 0.07), transparent 75%),
+    linear-gradient(transparent 82%, rgb(118 133 141 / 0.08));
+}
+
+.roster__stage img {
+  width: 100%;
+  max-height: min(34rem, calc(100vh - var(--nav-h) - 5rem));
+  object-fit: contain;
+  animation: roster-rise 0.5s var(--ease);
+}
+
+@keyframes roster-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.roster__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.75rem 1.75rem 2rem;
+}
+
+.roster__kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roster__info h3 {
+  margin: -0.5rem 0 0;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.roster__info .bcard__tags span[title='Role'] {
+  border-color: rgb(255 204 153 / 0.45);
+  color: var(--gold);
+}
+
+.roster__lead p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.roster__facts {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.roster__facts dt {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.roster__facts dd {
+  margin: 0;
+}
+
+.roster__facts .bcard__where {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster__detail,
+  .roster__stage img {
+    animation: none;
+  }
+}
+
+/* phones and narrow windows: the panel above, the list under it at its full length */
+@media (max-width: 900px) {
+  .roster__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roster__panel {
+    position: static;
+    order: -1;
+    scroll-margin-top: calc(var(--nav-h) + 0.5rem);
+  }
+
+  .roster__side {
+    position: static;
+    max-height: none;
+  }
+
+  .roster__detail {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .roster__stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .roster__stage img {
+    max-height: 340px;
+  }
+
+  .roster__info {
+    padding: 1.25rem;
+  }
+
+  .roster__search {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* the button to a follower's full profile (Expanded Followers), at the foot of the panel */
+.roster__more {
+  align-self: flex-start;
+  margin-top: auto;
+  gap: 0.6rem;
+}
