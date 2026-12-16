@@ -76,6 +76,30 @@ function addJson(route, file) {
   const anchors = new Set();
   // The markdown shown above and below the cards (lead, after): its headings are anchors too.
   for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
+  // An atlas (New Lands): the gateway map, each land, each pin; every map picture must exist.
+  if (data.atlas) {
+    anchors.add(slugify(data.gatewayTitle ?? ''));
+    for (const m of data.maps ?? []) for (const f of [m.src, m.small].filter(Boolean)) if (!existsSync(at('public', f))) err(rel(file), `map picture not found: public/${f}`);
+    const mapIds = new Set((data.maps ?? []).map((m) => m.id));
+    for (const l of data.lands ?? []) {
+      for (const id of [l.id, `to-${l.id}`, `${l.id}-getting`, `${l.id}-map`, ...(l.pins ?? []).map((p) => p.id)]) {
+        if (anchors.has(id)) err(rel(file), `two lands or pins have the id "${id}"`);
+        anchors.add(id);
+      }
+      if (!l.title || !l.sum || !l.start || !(l.body || l.journal)) err(rel(file), `land "${l.id}" needs a title, sum, start, and a journal or body`);
+      anchors.add(`${l.id}-quests`);
+      for (const g of l.journal?.groups ?? []) {
+        for (const id of [g.id, ...g.quests.map((q) => q.id)]) {
+          if (anchors.has(id)) err(rel(file), `${l.title}: two groups, quests or pins have the id "${id}"`);
+          anchors.add(id);
+        }
+        for (const q of g.quests) if (!q.name || !(q.sum || q.start || q.steps)) err(rel(file), `${l.title}: quest "${q.id}" needs a name and some text`);
+      }
+      if (l.map && !mapIds.has(l.map)) err(rel(file), `land "${l.id}": map "${l.map}" is not in maps`);
+      if (l.gateway?.map && !mapIds.has(l.gateway.map)) err(rel(file), `land "${l.id}": gateway map "${l.gateway.map}" is not in maps`);
+      if (l.image && !existsSync(at('public', l.image.replace(/^\//, '')))) err(rel(file), `picture not found for ${l.title}: public${l.image}`);
+    }
+  }
   // A journal guide (Quest Expansions): each group and each quest.
   if (data.journal) {
     if (data.board) {

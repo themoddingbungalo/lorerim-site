@@ -1,0 +1,2508 @@
+{
+  "atlas": true,
+  "intro": "LoreRim adds many new lands to explore, from islands in the Sea of Ghosts, the Alik'r Desert of Hammerfell, Coldharbour and north-west Morrowind. This page covers how each one starts in LoreRim (several start conditions are changed by the list's patches), how the main quests play out, the choices that matter and what you get.",
+  "gatewayTitle": "Where each journey begins",
+  "gatewayHint": "Choose a pin to see where the way to each land starts.",
+  "maps": [
+    {
+      "id": "skyrim",
+      "title": "Skyrim",
+      "src": "img/guides/maps/skyrim.webp",
+      "small": "img/guides/maps/skyrim-sm.webp",
+      "w": 2400,
+      "h": 1697,
+      "credit": "Map: *Skyrim Paper Map*, drawn by Caro Tuts and released by Caites, the world map LoreRim uses in game (Flat World Map Framework).",
+      "alt": "Map of Skyrim with the player homes marked"
+    },
+    {
+      "id": "coldharbour",
+      "src": "img/guides/maps/coldharbour.webp",
+      "small": "img/guides/maps/coldharbour-sm.webp",
+      "w": 2400,
+      "h": 2400,
+      "alt": "Paper map of Coldharbour",
+      "credit": "Map by **Limon** (*Vigilant Paper Map for FWMF*)"
+    },
+    {
+      "id": "hammerfell",
+      "src": "img/guides/maps/hammerfell.webp",
+      "small": "img/guides/maps/hammerfell-sm.webp",
+      "w": 2400,
+      "h": 2371,
+      "alt": "Paper map of the Alik'r Desert, Hammerfell",
+      "credit": "Map by **Duncan E. Larsen** (*Duncan's Paper Maps for FWMF*)"
+    },
+    {
+      "id": "wyrmstooth",
+      "title": "Wyrmstooth",
+      "src": "img/guides/maps/wyrmstooth.webp",
+      "small": "img/guides/maps/wyrmstooth-sm.webp",
+      "w": 2400,
+      "h": 2400,
+      "alt": "Map of Wyrmstooth with the player homes marked",
+      "credit": "Map: *Wyrmstooth Paper Map for FWMF*, drawn by Limon and released by Caites, the Wyrmstooth map LoreRim uses in game."
+    },
+    {
+      "id": "hyorker-isle",
+      "src": "img/guides/maps/hyorker-isle.webp",
+      "small": "img/guides/maps/hyorker-isle-sm.webp",
+      "w": 2400,
+      "h": 2400,
+      "alt": "Paper map of Hyorker Isle",
+      "credit": "Map from *Siege at Icemoth Paper Map for FWMF*"
+    },
+    {
+      "id": "baan-malur",
+      "src": "img/guides/maps/baan-malur.webp",
+      "small": "img/guides/maps/baan-malur-sm.webp",
+      "w": 2400,
+      "h": 1564,
+      "alt": "Paper map of Solstheim and north-west Morrowind",
+      "credit": "Map by **Limon** (*Solstheim and Baan Malur Paper Map for FWMF*)"
+    }
+  ],
+  "lands": [
+    {
+      "id": "vigilant",
+      "title": "Vigilant",
+      "mod": "VIGILANT by Vicn",
+      "tagline": "Hunt Daedra worshippers across Skyrim with the Vigilants of Stendarr, until Molag Bal drags you into Coldharbour.",
+      "reqs": [
+        "Level 25",
+        "House of Horrors",
+        "Kindred Judgment"
+      ],
+      "image": "/img/guides/new-lands-1.webp",
+      "sum": "VIGILANT by Vicn is a DLC-sized, dark quest mod: you join the Vigilants of Stendarr and hunt Daedra worshippers, vampires and witches across Skyrim until Molag Bal takes a personal interest in you, and the story moves to Coldharbour. It adds a large number of unique armour sets, weapons, jewellery and creatures. LoreRim uses the English translation with the voiced addon (over 1,200 voiced lines; a few characters added in later versions are still silent, so keep subtitles on). It was added to LoreRim in V4.",
+      "start": {
+        "reqs": [
+          "Level 25",
+          "House of Horrors",
+          "Kindred Judgment"
+        ],
+        "t": "- LoreRim uses **VIGILANT - Delayed Start**, set to: **level 25 or higher**, **House of Horrors** completed (Molag Bal's Daedric quest in Markarth) and **Kindred Judgment** completed (the last Dawnguard quest; either side counts). The main quest is not required.\n- In LoreRim, House of Horrors is itself delayed to **level 20** (Delayed Quest Starts - House of Horrors), so it doesn't hold Vigilant back beyond its own level 25.\n- Once the conditions are met, **Altano** appears in the **Windpeak Inn in Dawnstar**. Talk to him to join the Vigilants.\n- The Delayed Start patch only works on a new game, which is how LoreRim is meant to be played anyway.\n- The Delayed Start author calls Vigilant an endgame mod and suggests level 40 or so, \"especially act 4\"."
+      },
+      "body": "### Structure\n\nThe mod is split into four episodes (acts) plus an epilogue. Episodes 2 and 3 start automatically when the previous one ends, and Episode 4 begins immediately after Episode 3. Most quests send you to Altano at an inn and then follow him to the next problem: the objective \"Follow Altano or meet him in ...\" means you can travel there yourself instead of walking with him.\n\n### Other content\n\n- **Bounty board** in front of the Temple of Stendarr: radiant bounties (a Piper, a Summoner, a vampire, a witch, the Chick Trader (kill him or buy an orphan and bring them to the Temple), Meridia's relic, the Horn of Stendarr, an erotic book). Five more radiant quests start in the Temple's dungeon.\n- **Send the Vigil:** a map in the Temple lets you post Vigilants to Whiterun, Windhelm, Riften, Solitude, Markarth, Falkreath, Dawnstar, Winterhold and Morthal. They defend the citizens against attacks, but if you commit a crime there they will try to kill you.\n- The Red Stone lets you return to Coldharbour after Episode 4.\n\n### Rewards\n\nMany unique armour sets, weapons and jewellery, mostly found or dropped by bosses. Bosses also drop \"Fragment of the Stone\" and \"Core of Order\" tomes, and there are Necromancy Tomes, Forbidden Tomes, Lamae's Blood and Beacon of Meridia tomes for summoning spells. Devotion and Radiance points earned along the way can be spent on stats.\n\n### Tips and warnings\n\n- Endgame difficulty. LoreRim's MCM preset sets the boss **Difficulty Level to 50** (the mod adds 10% boss health per point, so +500%) and **Increase Attack Power to 10** (the maximum; +20% damage per point). You can lower both in the VIGILANT MCM.\n- Scenes can be skipped by holding the scene-skip key (Pause/Break by default, changeable in the MCM). Use it if a scene gets stuck.\n- Vigilant saves \"cleared\" flags to an external file shared by all characters (`ElderScroll_Global.json`), which changes some dialogue and unlocks on later playthroughs.\n- **Auri** (Song of the Green) has a Vigilant patch and comments on the questline if she is with you.\n\n### LoreRim changes\n\n- **VIGILANT - Delayed Start**: the start conditions above. It also stops Altano interrupting Erandur's scene in the Windpeak Inn.\n- **Vigilant Immersion Tweaks (All in One)**, which:\n  - removes **Orlando** and the \"Spinner's Needle\" shortcuts, so you **cannot skip episodes**;\n  - removes the **Debug Room** keys (episode-skip paintings and cheat merchants);\n  - removes the **Altar of Nocturnal** at the start of Act 4, which sold keys to skip areas;\n  - removes the **Anvil of Zenithar** and its unique-item recipes and replaces it with a normal anvil. The items can still be found in the world, they just can't be crafted;\n  - removes access to **Bandit Kanra** in Coldharbour, an NPC who reveals secrets;\n  - raises the Devotion/Radiance cost of buying stats **from 3 to 30**;\n  - removes the **shared chests** placed around Act 4.\n- **VIGILANT Revised Scripts for MCO** (scripts only) removes the bosses' scripted killmove-based special attacks, which don't work with MCO. **Vigilant Boss Moveset** adds boss animations, and TrueHUD shows boss health bars.\n- LoreRim's own Vigilant patch edits the mod's armour, weapons, spells and recipes (for Requiem). There are also NPC visual overhauls and retextures.",
+      "map": "coldharbour",
+      "gateway": {
+        "name": "Windpeak Inn, Dawnstar",
+        "t": "Altano waits here once you are level 25 and have finished House of Horrors and Kindred Judgment; the Vigilants' Temple of Stendarr (south of Dawnstar) leads on to the Bruiant Mansion and Coldharbour.",
+        "at": [
+          55.41,
+          19.82
+        ],
+        "map": "skyrim"
+      },
+      "pins": [
+        {
+          "id": "vigilant-statue-of-molag-bal",
+          "name": "Statue of Molag Bal",
+          "kind": "Shrine",
+          "at": [
+            41.52,
+            43.65
+          ]
+        },
+        {
+          "id": "vigilant-prison-tower",
+          "name": "Prison Tower",
+          "kind": "Tower",
+          "at": [
+            67.47,
+            28.34
+          ]
+        },
+        {
+          "id": "vigilant-sards-charnel",
+          "name": "Sard's Charnel",
+          "at": [
+            27.6,
+            27.11
+          ]
+        },
+        {
+          "id": "vigilant-dried-well",
+          "name": "Dried Well",
+          "kind": "Landmark",
+          "at": [
+            44.18,
+            51.26
+          ]
+        },
+        {
+          "id": "vigilant-thrassian-apothecary",
+          "name": "Thrassian Apothecary",
+          "kind": "House",
+          "at": [
+            63.05,
+            34.44
+          ]
+        },
+        {
+          "id": "vigilant-nenyonds-underground-priory",
+          "name": "Nenyond's Underground Priory",
+          "kind": "Shrine",
+          "at": [
+            66.41,
+            52.8
+          ]
+        },
+        {
+          "id": "vigilant-barrier-tower-of-aran",
+          "name": "Barrier Tower of Aran",
+          "kind": "Shrine",
+          "at": [
+            74.74,
+            69.14
+          ]
+        },
+        {
+          "id": "vigilant-barrier-tower-of-anyammis",
+          "name": "Barrier Tower of Anyammis",
+          "kind": "Shrine",
+          "at": [
+            24.35,
+            67.46
+          ]
+        },
+        {
+          "id": "vigilant-alessian-entrance-plaza",
+          "name": "Alessian Entrance Plaza",
+          "at": [
+            33.59,
+            43.69
+          ]
+        },
+        {
+          "id": "vigilant-inquisition-court-district",
+          "name": "Inquisition Court District",
+          "kind": "Fort",
+          "at": [
+            65.68,
+            57.87
+          ]
+        },
+        {
+          "id": "vigilant-mathmalatu-priory",
+          "name": "Mathmalatu Priory",
+          "kind": "Shrine",
+          "at": [
+            28.62,
+            69.97
+          ]
+        },
+        {
+          "id": "vigilant-st-dulsas-charnel",
+          "name": "St. Dulsa's Charnel",
+          "at": [
+            39.87,
+            39.6
+          ]
+        },
+        {
+          "id": "vigilant-waterfront-district",
+          "name": "Waterfront District",
+          "kind": "Town",
+          "at": [
+            36.54,
+            71.51
+          ]
+        },
+        {
+          "id": "vigilant-holy-brothers-of-marukh-priory",
+          "name": "Holy Brothers of Marukh Priory",
+          "kind": "Shrine",
+          "at": [
+            65.71,
+            72.86
+          ]
+        },
+        {
+          "id": "vigilant-ultars-charnel",
+          "name": "Ultar's Charnel",
+          "at": [
+            59.65,
+            37.93
+          ]
+        },
+        {
+          "id": "vigilant-adabal-inquisition-court",
+          "name": "Adabal Inquisition Court",
+          "at": [
+            66.29,
+            66.86
+          ]
+        },
+        {
+          "id": "vigilant-jhunals-library",
+          "name": "Jhunal's Library",
+          "at": [
+            41.22,
+            37.12
+          ]
+        },
+        {
+          "id": "vigilant-mitta-village",
+          "name": "Mitta Village",
+          "kind": "Town",
+          "at": [
+            33.6,
+            36.45
+          ]
+        },
+        {
+          "id": "vigilant-varlas-gate",
+          "name": "Varla's Gate",
+          "kind": "Landmark",
+          "at": [
+            41.58,
+            60.5
+          ]
+        },
+        {
+          "id": "vigilant-arena",
+          "name": "Arena",
+          "kind": "Landmark",
+          "at": [
+            58.36,
+            43.63
+          ]
+        },
+        {
+          "id": "vigilant-lipsand-cave",
+          "name": "Lipsand Cave",
+          "kind": "Cave",
+          "at": [
+            33.85,
+            48.93
+          ]
+        },
+        {
+          "id": "vigilant-fort-sepredia",
+          "name": "Fort Sepredia",
+          "kind": "Tower",
+          "at": [
+            64.14,
+            42.08
+          ]
+        },
+        {
+          "id": "vigilant-tele-village",
+          "name": "Tele Village",
+          "kind": "Town",
+          "at": [
+            58,
+            57.16
+          ]
+        },
+        {
+          "id": "vigilant-slums",
+          "name": "Slums",
+          "kind": "Town",
+          "at": [
+            62.2,
+            31.6
+          ]
+        },
+        {
+          "id": "vigilant-curia-morimath",
+          "name": "Curia Morimath",
+          "at": [
+            50.43,
+            51.76
+          ]
+        },
+        {
+          "id": "vigilant-fort-welkynd",
+          "name": "Fort Welkynd",
+          "kind": "Tower",
+          "at": [
+            50,
+            56.25
+          ]
+        },
+        {
+          "id": "vigilant-secret-cave-of-maras-worshippers",
+          "name": "Secret Cave of Mara's Worshippers",
+          "kind": "Cave",
+          "at": [
+            37.97,
+            55.98
+          ]
+        },
+        {
+          "id": "vigilant-barrier-tower-of-agea",
+          "name": "Barrier Tower of Agea",
+          "kind": "Shrine",
+          "at": [
+            75.15,
+            31.78
+          ]
+        },
+        {
+          "id": "vigilant-shrine-of-kyne",
+          "name": "Shrine of Kyne",
+          "kind": "Shrine",
+          "at": [
+            27.45,
+            65.5
+          ]
+        },
+        {
+          "id": "vigilant-narfins-inquisition-court",
+          "name": "Narfin's Inquisition Court",
+          "at": [
+            45.2,
+            36.41
+          ]
+        },
+        {
+          "id": "vigilant-old-temple-of-the-eight-divines",
+          "name": "Old Temple of the Eight Divines",
+          "kind": "Shrine",
+          "at": [
+            49.84,
+            25.92
+          ]
+        },
+        {
+          "id": "vigilant-wellspring-cave",
+          "name": "Wellspring Cave",
+          "kind": "Cave",
+          "at": [
+            67.02,
+            46.03
+          ]
+        },
+        {
+          "id": "vigilant-sancremor-tower",
+          "name": "Sancremor Tower",
+          "kind": "Tower",
+          "at": [
+            49,
+            43.65
+          ]
+        },
+        {
+          "id": "vigilant-emperor-gorieus-charnel",
+          "name": "Emperor Gorieus' Charnel",
+          "at": [
+            43.84,
+            49.01
+          ]
+        },
+        {
+          "id": "vigilant-battlefield-of-weye",
+          "name": "Battlefield of Weye",
+          "at": [
+            16.99,
+            43.67
+          ]
+        },
+        {
+          "id": "vigilant-inquisition-court-sewers",
+          "name": "Inquisition Court Sewers",
+          "kind": "Mine",
+          "at": [
+            64.69,
+            53.81
+          ]
+        },
+        {
+          "id": "vigilant-buro-temple",
+          "name": "Buro Temple",
+          "kind": "Shrine",
+          "at": [
+            44.83,
+            31.22
+          ]
+        },
+        {
+          "id": "vigilant-eastern-sewers",
+          "name": "Eastern Sewers",
+          "kind": "Mine",
+          "at": [
+            60.41,
+            54.48
+          ]
+        },
+        {
+          "id": "vigilant-chapel-of-arkay-cemetery",
+          "name": "Chapel of Arkay Cemetery",
+          "kind": "Cave",
+          "at": [
+            60.01,
+            26.91
+          ]
+        },
+        {
+          "id": "vigilant-malatar-mansion",
+          "name": "Malatar Mansion",
+          "kind": "Tower",
+          "at": [
+            50.39,
+            35.19
+          ]
+        },
+        {
+          "id": "vigilant-silorns-priory",
+          "name": "Silorn's Priory",
+          "kind": "Shrine",
+          "at": [
+            81.13,
+            53.57
+          ]
+        },
+        {
+          "id": "vigilant-barrier-tower-of-bala",
+          "name": "Barrier Tower of Bala",
+          "kind": "Shrine",
+          "at": [
+            41.91,
+            27.05
+          ]
+        },
+        {
+          "id": "vigilant-gardeners-house",
+          "name": "Gardener's House",
+          "kind": "House",
+          "at": [
+            58.9,
+            49.95
+          ]
+        },
+        {
+          "id": "vigilant-eight-saints-plaza",
+          "name": "Eight Saints Plaza",
+          "kind": "Shrine",
+          "at": [
+            57.72,
+            36.34
+          ]
+        }
+      ],
+      "journal": {
+        "groups": [
+          {
+            "id": "vigilant-episode-1-the-summoner",
+            "title": "Episode 1: The Summoner",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "vigilant-vigilant-of-stendarr",
+                "name": "Vigilant of Stendarr",
+                "place": "Vigilant",
+                "start": "Altano, at the **Windpeak Inn in Dawnstar**, once Vigilant's start conditions are met (see Getting there).",
+                "steps": [
+                  "Join the Vigilants, follow Altano (or meet him) at the **Temple of Stendarr**, talk to Altano, then to **Thorondir**, then to Altano again."
+                ]
+              },
+              {
+                "id": "vigilant-bloodsucker",
+                "name": "Bloodsucker",
+                "place": "Vigilant",
+                "start": "Starts after **Vigilant of Stendarr**.",
+                "steps": [
+                  "Meet Altano in **Whiterun's Hall of the Dead**, find and defeat the vampire, report to Altano."
+                ]
+              },
+              {
+                "id": "vigilant-he-who-cannot-be-touched",
+                "name": "He Who Cannot Be Touched",
+                "place": "Vigilant",
+                "start": "Starts after **Bloodsucker**.",
+                "steps": [
+                  "Talk to Altano in the **Bannered Mare**, defeat the Daedra, report back."
+                ]
+              },
+              {
+                "id": "vigilant-lazy-afternoon",
+                "name": "Lazy Afternoon",
+                "place": "Vigilant",
+                "start": "Starts after **He Who Cannot Be Touched**.",
+                "steps": [
+                  "Altano in the Bannered Mare, then follow him to **Candlehearth Hall** in Windhelm, defeat the Daedra, report."
+                ]
+              },
+              {
+                "id": "vigilant-the-eye-of-madness",
+                "name": "The Eye of Madness",
+                "place": "Vigilant",
+                "start": "Starts after **Lazy Afternoon**.",
+                "steps": [
+                  "Talk to Altano in Candlehearth Hall and investigate the rumours about the Eye of Madness.",
+                  "Optionally ask the cultist of Meridia (Anton the Brilliant) for help.",
+                  "Kill **Balor**, report to Altano."
+                ]
+              },
+              {
+                "id": "vigilant-dine-and-dash",
+                "name": "Dine and Dash",
+                "place": "Vigilant",
+                "start": "Starts after **The Eye of Madness**.",
+                "steps": [
+                  "From Candlehearth Hall, follow Altano to **Stendarr's Beacon** and then to the **Bee and Barb** in Riften.",
+                  "Defeat the Daedra, talk to Keerava, and pay her **1,000 gold** for the damage (you can borrow the gold from Altano).",
+                  "Report to **Jacob**."
+                ]
+              },
+              {
+                "id": "vigilant-thus-spoke-khajiit",
+                "name": "Thus Spoke Khajiit",
+                "place": "Vigilant",
+                "start": "Starts after **Dine and Dash**.",
+                "steps": [
+                  "Meet Altano in the **Ragged Flagon** and find **Jo'vanni**, a Khajiit possessed by something.",
+                  "You can again ask the Meridia cultist for help.",
+                  "The quest has two outcomes: Jo'vanni dies, or you take **Campaner'Ra's pelt from Mar'so** and bring it back to Jo'vanni in time to grant his last wish.",
+                  "There is a further alternative resolution involving Mar'so.",
+                  "Report to Altano."
+                ]
+              },
+              {
+                "id": "vigilant-old-regrets",
+                "name": "Old Regrets",
+                "place": "Vigilant",
+                "start": "Starts after **Thus Spoke Khajiit**.",
+                "steps": [
+                  "Talk to Jacob, defeat the Summoner's mercenary, watch over Jacob, then defeat **Bal**, the summoner of Molag Bal.",
+                  "Talk to Altano and give him the **Mace of Molag Bal**."
+                ]
+              },
+              {
+                "id": "vigilant-no-mercy-art-of-mercy",
+                "name": "No Mercy / Art of Mercy",
+                "place": "Vigilant",
+                "start": "Starts after **Old Regrets**.",
+                "steps": [
+                  "Altano sends you to hunt down the witches of Ivarstead."
+                ],
+                "more": [
+                  {
+                    "h": "Choices",
+                    "t": "- **No Mercy:** hunt the witches. You can negotiate with Altano or fight him (both optional), then defeat **the Ugly One**.\n- **Art of Mercy:** talk to **Carene** and stop her instead. You can optionally kill Carene; then leave and report to **Thorondir**.\n- Art of Mercy is the episode's \"good end\" quest (its internal name). Vigilant also keeps a hidden karma score, and some later outcomes in Coldharbour have good-karma versions."
+                  }
+                ]
+              },
+              {
+                "id": "vigilant-the-endless-fall",
+                "name": "The Endless Fall",
+                "place": "Vigilant",
+                "start": "Starts after **No Mercy / Art of Mercy**.",
+                "steps": [
+                  "Talk to Altano, defeat the Daedra, look for survivors, chase Altano and defeat Molag Bal."
+                ]
+              },
+              {
+                "id": "vigilant-the-landing",
+                "name": "The Landing",
+                "place": "Vigilant",
+                "start": "Starts after **The Endless Fall**.",
+                "steps": [
+                  "Molag Bal leaves his curse on you: \"If even a spot of further corruption touches my soul, I will be dragged into his realm.\" Talk to Altano, destroy the Mace of Molag Bal and return to the Temple of Stendarr."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vigilant-episode-2-bloody-matron",
+            "title": "Episode 2: Bloody Matron",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "vigilant-empty-cells",
+                "name": "Empty Cells",
+                "place": "Vigilant",
+                "start": "Starts after **The Landing**, which ends Episode 1. A small dungeon episode.",
+                "steps": [
+                  "A courier brings word that prisoners are disappearing from the **Windhelm dungeons**.",
+                  "Talk to the steward, investigate the dungeons, ask the steward about the Maiden Statue, find the **Windhelm Report** in the Temple of Stendarr, talk to the steward again, then eliminate the vampires under Windhelm and report."
+                ]
+              },
+              {
+                "id": "vigilant-remnants",
+                "name": "Remnants",
+                "place": "Vigilant",
+                "start": "Starts after **Empty Cells**.",
+                "steps": [
+                  "Defeat a series of vampires.",
+                  "One of them can be spoken to instead: you can give them **Stendarr's Mercy** rather than kill them."
+                ]
+              },
+              {
+                "id": "vigilant-the-blood-matron",
+                "name": "The Blood Matron",
+                "place": "Vigilant",
+                "start": "Starts after **Remnants**.",
+                "steps": [
+                  "Defeat **Lamae Bal** and free her from Molag Bal's curse."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vigilant-episode-3-child-of-oblivion",
+            "title": "Episode 3: Child of Oblivion",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "vigilant-child-of-oblivion",
+                "name": "Child of Oblivion",
+                "place": "Vigilant",
+                "sum": "Horror, hide and seek.",
+                "steps": [
+                  "Talk to **Gwyneth** and travel to the **Bruiant Mansion**. Investigate and solve what happened to its owners.",
+                  "Inside, the Stendarr guide objectives lead you through the house: break the Blood Curses of **Shivers**, **Corruption**, **Froth**, **Chains** and **Jealousy** in turn (head to Julius' room, then the basement, find the key to **Bartholo's room**), then free **Julius**.",
+                  "Defeat Julius and escape the burning mansion.",
+                  "**Major choice:** at the end you must \"die in flames as a martyr or accept Molag Bal's corruption in exchange for help\". Remember the curse from The Landing. Episode 4 begins right after, whichever you choose."
+                ]
+              },
+              {
+                "id": "vigilant-successor",
+                "name": "Successor",
+                "place": "Vigilant",
+                "start": "Side quest. : talk to Gwyneth, investigate the Keeper's whereabouts and report back."
+              }
+            ]
+          },
+          {
+            "id": "vigilant-episode-4-coldharbour",
+            "title": "Episode 4: Coldharbour",
+            "icon": "scroll",
+            "blurb": "New world, no journal guidance.\nYou are trapped in **Coldharbour** and must cross the wasteland to find a way out. This act has almost no journal text: the quests are named but most objectives are cryptic one-liners. What the plugin contains:",
+            "quests": [
+              {
+                "id": "vigilant-memory-quests",
+                "name": "Memory quests",
+                "place": "Vigilant",
+                "start": ", each with a riddle as its objective: The Grand Inquisitor (\"Unfulfilled dreams drown in silence\"), The Mad King (\"Madness sets with the moons\"), Knight of Hounds (\"Blood is thicker than water\"), Johan the Fool (\"The dead dream beneath the soil\"), Adabal (\"Dance on the dead under the moons\"), Remains of the Miracle (\"A priest laughs in the broken Tower\"), Temptation of Marukh (\"Where does the man-ape sleep?\"), The Nameless Bard (\"The rolling Stone dwells in the fire, waiting to be picked up\"), Beyond the Shores of Madness (\"Ah, fetus, alas, fetus...\"), Pelinal the Bloody, Paravania the Man-Bull, After the Storm and The Final Night."
+              },
+              {
+                "id": "vigilant-boss-fights",
+                "name": "Boss fights",
+                "place": "Vigilant",
+                "start": "Including Varla the Man-Hunter, Morihaus, Pelinal, the Gray Prince, Jyggalag, Menta-Na, Maram, Ritho, the Leech King, the Shoggoth Mother, Laza, the Deathbringer and a Knight of Mara, plus a **Colosseum** and the **Greymarch**."
+              },
+              {
+                "id": "vigilant-side-stories",
+                "name": "Side stories",
+                "place": "Vigilant",
+                "start": "Knights of Kynareth, Zenithar, Arkay and Julianos, Archer of Kyne, Kyne's Dragon, Paladin Melus, The Black Worm, Funeral (Martha can become a follower on the good-karma path), Pitier, Madness, More Skooma, The Saint's Corpse, Broken Horns and Bald Man-Ape. **Legacy of Belharza** takes you to the Minotaur village."
+              },
+              {
+                "id": "vigilant-episode-4-coldharbour-other-jobs",
+                "name": "More in Coldharbour",
+                "place": "Vigilant",
+                "start": "- \"Maggot\": take back your name from whoever holds it.\n- The main Coldharbour quests are named Coldharbour, Aetherius and Exsultate Jubilate. The mod page mentions a **True Ending**, after which the **Elder Field** can be visited."
+              }
+            ]
+          },
+          {
+            "id": "vigilant-epilogue-the-sacred-anatomancer",
+            "title": "Epilogue: The Sacred Anatomancer",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "vigilant-the-sacred-anatomancer",
+                "name": "The Sacred Anatomancer",
+                "place": "Vigilant",
+                "start": "After escaping Oblivion, the librarian tells you a rumour about the Anatomancer. Find the Anatomancer and prove yourself, then choose:",
+                "more": [
+                  {
+                    "h": "Choices",
+                    "t": "- **Evil:** help the Anatomancer: snatch a \"two-legged sheep\", put the sack into the grinder, and listen to the Song of Life.\n- **Good:** kill the Anatomancer, examine the corpse and divine the future from the guts."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vigilant-soldier-of-stendarr",
+            "title": "Soldier of Stendarr",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "vigilant-soldier-of-stendarr-2",
+                "name": "Soldier of Stendarr",
+                "place": "Vigilant",
+                "start": "Work for the Vigilants outside the questline. Turn in monster trophies to any Vigilant of Stendarr while wearing an **Amulet of Stendarr**:",
+                "more": [
+                  {
+                    "h": "Choices",
+                    "t": "- 5 vampire dust: 200 gold.\n- 2 werewolf pelts: 300 gold.\n- 1 daedra heart: 500 gold."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gray-cowl",
+      "title": "The Gray Cowl of Nocturnal",
+      "mod": "The Gray Cowl of Nocturnal, with Betalille's Hammerfell Quests Bundle",
+      "tagline": "A thief's questline that takes you to the Alik'r Desert of Hammerfell.",
+      "reqs": [
+        "Under New Management",
+        "Steal something"
+      ],
+      "image": "/img/guides/new-lands-3.webp",
+      "sum": "For a long time no one has claimed the Gray Cowl of Nocturnal; the last was the Champion of Cyrodiil at the end of the Third Era. This DLC-sized quest mod (8 to 15+ hours) takes you through Coldharbour to a hidden, isolated region of the **Alik'r Desert** in Hammerfell, with the city of **Ben Erai**, several dungeons, side quests and a player home. LoreRim uses the 10th Anniversary version, which adds new areas, a player home, shrines with blessings, the Pit (an arena where you bet or fight) and more.",
+      "start": {
+        "reqs": [
+          "Under New Management",
+          "Steal something"
+        ],
+        "t": "- In the base mod you steal or pickpocket any item at level 10 or higher.\n- LoreRim uses **Under New Management Start**: the quest now starts when you **steal or pickpocket something after completing \"Under New Management\"** (the Thieves Guild quest in which you restore the Guild). The level 10 minimum is dropped; finishing the Guild questline is the gate. Your character confirms this in dialogue: \"Yes, it happened after I restored the Thieves Guild.\"\n- The author recommends level 15 at least and level 30 to 35 as ideal, with good Sneak (most important) and Pickpocket skills. Some bosses, especially in side quests, are tough. It can be finished as a warrior, but it is built for thieves and assassins."
+      },
+      "body": "### Rewards\n\nThe Gray Cowl of Nocturnal, Boots of Springheel Jak, the Akaviri (Blades) armour set and Blades Sword, Umbra, Ocato's Dagger, the Blade of Yokuda and Yokuda armour, the Bow of the Forgotten Chaos, the Golden Scimitar, The Withdrawal, the Draukiir Mask, the Jagged Crown, and the amulets Eagle Eye, Sayara's Wisdom and Irlav's Penitence. Spells include Ancient Vision, Unlock Container, Summon Goron and Conjure Sadraaka the Forgotten Draugr, and there is a blessing called The Lucky Lantern. All are rebalanced for Requiem by LoreRim's Gray Cowl patch.\n\n### Tips and warnings\n\n- Grab Caio's Journal vol. 4 in Coldharbour before you escape.\n- The 10th Anniversary adds shortcut exits at the end of Al Shedim, Hamunaptra and the Sadraaka Tomb, and a way back to Skyrim from the early dungeons before the desert.\n- **Gray Cowl of Nocturnal - Bounty fix** (in LoreRim): wearing the Cowl gives you a base bounty of **500 for non-violent crimes in every hold**, so guards won't attack on sight. Crimes committed in the Cowl raise that bounty, and you can pay it off or go to jail while wearing it. If a guard sees you put the Cowl on or take it off, your own bounty and the Gray Fox's are merged. Guards will also attack if you take the Cowl off and then walk straight past them.\n\n### Other Gray Cowl add-ons in LoreRim\n\n- **Unmarked Locations Pack - Gray Cowl Addon:** more than 15 unmarked locations with loot and encounters in the Alik'r Desert.\n- **Missives - Gray Cowl Patch:** a Missives board in Ben Erai.\n- **SKYBLIVION - Umbra:** Skyblivion's model, textures and enchantment effect for the sword Umbra.",
+      "map": "hammerfell",
+      "gateway": {
+        "name": "Eye of Cyrodiil",
+        "t": "The place your vision shows after a theft: a door high in the Jerall Mountains into the Hall of the Initiation, through Coldharbour to the Alik'r Desert.",
+        "at": [
+          47.1,
+          89.11
+        ],
+        "map": "skyrim"
+      },
+      "pins": [
+        {
+          "id": "gray-cowl-hamunaptra",
+          "name": "Hamunaptra",
+          "kind": "Ruin",
+          "at": [
+            79.28,
+            21.05
+          ],
+          "t": "Mentioned in **Tips and warnings**."
+        },
+        {
+          "id": "gray-cowl-ben-erai-fortress",
+          "name": "Ben Erai Fortress",
+          "kind": "Tower",
+          "at": [
+            42.81,
+            66.77
+          ]
+        },
+        {
+          "id": "gray-cowl-halls-of-the-west",
+          "name": "Halls of the West",
+          "kind": "Landmark",
+          "at": [
+            13.67,
+            50.96
+          ]
+        },
+        {
+          "id": "gray-cowl-great-agyrion-breach",
+          "name": "Great Agyrion Breach",
+          "kind": "Fort",
+          "at": [
+            39.81,
+            52.33
+          ]
+        },
+        {
+          "id": "gray-cowl-ancient-alikr-temple",
+          "name": "Ancient Alik'r Temple",
+          "kind": "Shrine",
+          "at": [
+            20.47,
+            23.7
+          ]
+        },
+        {
+          "id": "gray-cowl-oasis-of-mora-sul",
+          "name": "Oasis of Mora Sul",
+          "kind": "Grove",
+          "at": [
+            81.66,
+            46.9
+          ],
+          "t": "Mentioned in [The Call of Gray Cowl of Nocturnal](#gray-cowl-the-call-of-gray-cowl-of-nocturnal)."
+        },
+        {
+          "id": "gray-cowl-ben-erai-outpost",
+          "name": "Ben Erai Outpost",
+          "kind": "Camp",
+          "at": [
+            54.67,
+            52.8
+          ],
+          "t": "Mentioned in [Other jobs](#gray-cowl-desertic-dark-brotherhood-other-jobs)."
+        },
+        {
+          "id": "gray-cowl-watchtower",
+          "name": "Watchtower",
+          "kind": "Tower",
+          "at": [
+            32.48,
+            63.25
+          ]
+        },
+        {
+          "id": "gray-cowl-lantern-of-the-north",
+          "name": "Lantern of the North",
+          "kind": "Landmark",
+          "at": [
+            48.55,
+            24.61
+          ],
+          "t": "Mentioned in [The Ash'abah](#gray-cowl-the-ashabah) and [Other jobs](#gray-cowl-desertic-dark-brotherhood-other-jobs)."
+        },
+        {
+          "id": "gray-cowl-ben-erai",
+          "name": "Ben Erai",
+          "kind": "Town",
+          "at": [
+            36.89,
+            67.15
+          ],
+          "t": "Mentioned in [The Call of Gray Cowl of Nocturnal](#gray-cowl-the-call-of-gray-cowl-of-nocturnal), [Claim Shanta Filibb](#gray-cowl-claim-shanta-filibb-player-home), [The Library Lost to the Ages](#gray-cowl-the-library-lost-to-the-ages) and [Dragonguard Archives](#gray-cowl-dragonguard-archives)."
+        },
+        {
+          "id": "gray-cowl-al-shedim",
+          "name": "Al Shedim",
+          "kind": "Ruin",
+          "at": [
+            58.22,
+            31.17
+          ],
+          "t": "Mentioned in [The Call of Gray Cowl of Nocturnal](#gray-cowl-the-call-of-gray-cowl-of-nocturnal), [The Collections jobs](#gray-cowl-the-collections-jobs) and **Tips and warnings**."
+        },
+        {
+          "id": "gray-cowl-arenars-camp",
+          "name": "Arenar's Camp",
+          "kind": "Camp",
+          "at": [
+            26.91,
+            51.62
+          ],
+          "t": "Mentioned in [Dragonguard Archives](#gray-cowl-dragonguard-archives)."
+        },
+        {
+          "id": "gray-cowl-oasis-of-the-white-wolves",
+          "name": "Oasis of the White Wolves",
+          "kind": "Shrine",
+          "at": [
+            36.93,
+            24.48
+          ]
+        },
+        {
+          "id": "gray-cowl-lantern-of-the-south",
+          "name": "Lantern of the South",
+          "kind": "Landmark",
+          "at": [
+            48.63,
+            73.36
+          ]
+        },
+        {
+          "id": "gray-cowl-khenzedum",
+          "name": "Khenzedum",
+          "kind": "Dwemer ruin",
+          "at": [
+            28.38,
+            38.27
+          ],
+          "t": "Mentioned in [Other jobs](#gray-cowl-side-quests-other-jobs), [Dragonguard Archives](#gray-cowl-dragonguard-archives) and [The Collections jobs](#gray-cowl-the-collections-jobs)."
+        },
+        {
+          "id": "gray-cowl-lair-of-the-ancestral-cheetahs",
+          "name": "Lair of the Ancestral Cheetahs",
+          "kind": "Pass",
+          "at": [
+            64.4,
+            15.91
+          ]
+        },
+        {
+          "id": "gray-cowl-dunerippers-nest",
+          "name": "Dunerippers' Nest",
+          "kind": "Pass",
+          "at": [
+            42.4,
+            35.31
+          ]
+        },
+        {
+          "id": "gray-cowl-eastern-gate",
+          "name": "Eastern Gate",
+          "kind": "Landmark",
+          "at": [
+            45.06,
+            70.5
+          ]
+        },
+        {
+          "id": "gray-cowl-house-of-the-ancient-alikr-warrior",
+          "name": "House of the Ancient Alik'r Warrior",
+          "kind": "House",
+          "at": [
+            62.88,
+            57.67
+          ]
+        },
+        {
+          "id": "gray-cowl-three-peaks-staff-and-magic",
+          "name": "Three Peaks Staff and Magic",
+          "kind": "House",
+          "at": [
+            57.49,
+            44.64
+          ]
+        },
+        {
+          "id": "gray-cowl-shanta-filibb",
+          "name": "Shanta Filibb",
+          "kind": "House",
+          "at": [
+            83.13,
+            61.9
+          ],
+          "t": "Mentioned in [Claim Shanta Filibb](#gray-cowl-claim-shanta-filibb-player-home)."
+        },
+        {
+          "id": "gray-cowl-forgotten-city",
+          "name": "Forgotten City",
+          "kind": "Settlement",
+          "at": [
+            86.1,
+            27.14
+          ],
+          "t": "Mentioned in [The Curse of Sadraaka](#gray-cowl-the-curse-of-sadraaka) and [The Library Lost to the Ages](#gray-cowl-the-library-lost-to-the-ages)."
+        },
+        {
+          "id": "gray-cowl-lucky-lantern",
+          "name": "Lucky Lantern",
+          "kind": "Shrine",
+          "at": [
+            78.49,
+            66.88
+          ],
+          "t": "Mentioned in [Other jobs](#gray-cowl-desertic-dark-brotherhood-other-jobs) and **Rewards**."
+        },
+        {
+          "id": "gray-cowl-ancient-library",
+          "name": "Ancient Library",
+          "kind": "Shrine",
+          "at": [
+            88.39,
+            30.41
+          ],
+          "t": "Mentioned in [The Library Lost to the Ages](#gray-cowl-the-library-lost-to-the-ages)."
+        },
+        {
+          "id": "gray-cowl-azzins-hideout",
+          "name": "Azzin's Hideout",
+          "kind": "Shrine",
+          "at": [
+            88.1,
+            19.14
+          ],
+          "t": "Mentioned in [Protecting What Was Lost](#gray-cowl-protecting-what-was-lost)."
+        },
+        {
+          "id": "gray-cowl-cyrodilic-collections",
+          "name": "Cyrodilic Collections",
+          "kind": "Settlement",
+          "at": [
+            31.69,
+            46.31
+          ],
+          "t": "Mentioned in [The Collections jobs](#gray-cowl-the-collections-jobs)."
+        },
+        {
+          "id": "gray-cowl-desert-altar",
+          "name": "Desert Altar",
+          "kind": "Shrine",
+          "at": [
+            41.84,
+            28.61
+          ]
+        },
+        {
+          "id": "gray-cowl-necromancer-camp",
+          "name": "Necromancer Camp",
+          "kind": "Camp",
+          "at": [
+            65.34,
+            62.62
+          ],
+          "t": "Mentioned in [Is There a Necromancer in Town?](#gray-cowl-is-there-a-necromancer-in-town)."
+        },
+        {
+          "id": "gray-cowl-salas-kazas",
+          "name": "Salas Kazas",
+          "kind": "Settlement",
+          "at": [
+            22.14,
+            29.39
+          ],
+          "t": "Mentioned in [Is There a Necromancer in Town?](#gray-cowl-is-there-a-necromancer-in-town), [Weltan the Poet](#gray-cowl-weltan-the-poet) and [Other jobs](#gray-cowl-more-to-do-in-hammerfell-other-jobs)."
+        },
+        {
+          "id": "gray-cowl-vulstad",
+          "name": "Vulstad",
+          "kind": "Settlement",
+          "at": [
+            53.63,
+            74.05
+          ],
+          "t": "Mentioned in [Dragonguard Archives](#gray-cowl-dragonguard-archives)."
+        },
+        {
+          "id": "gray-cowl-wind-scour-temple",
+          "name": "Wind Scour Temple",
+          "kind": "Landmark",
+          "at": [
+            71,
+            71.25
+          ],
+          "t": "Mentioned in [A Lost Temple in Hammerfell](#gray-cowl-a-lost-temple-in-hammerfell)."
+        },
+        {
+          "id": "gray-cowl-alikr-desert-sanctuary",
+          "name": "Alik'r Desert Sanctuary",
+          "kind": "Settlement",
+          "at": [
+            50.23,
+            59.93
+          ],
+          "t": "Mentioned in [The Dark Brotherhood in Hammerfell](#gray-cowl-the-dark-brotherhood-in-hammerfell)."
+        },
+        {
+          "id": "gray-cowl-penitus-oculatus-outpost",
+          "name": "Penitus Oculatus Outpost",
+          "kind": "House",
+          "at": [
+            36.89,
+            64.05
+          ],
+          "t": "Mentioned in [If you destroyed the Brotherhood](#gray-cowl-if-you-destroyed-the-brotherhood)."
+        },
+        {
+          "id": "gray-cowl-ashabah-hideout",
+          "name": "Ash'abah Hideout",
+          "at": [
+            34.92,
+            15.24
+          ]
+        },
+        {
+          "id": "gray-cowl-arenar-esdrecus",
+          "name": "Arenar Esdrecus",
+          "kind": "Person",
+          "at": [
+            22.98,
+            50.56
+          ]
+        },
+        {
+          "id": "gray-cowl-oziriana",
+          "name": "Oziriana",
+          "kind": "Person",
+          "at": [
+            23.56,
+            21.01
+          ],
+          "t": "Mentioned in [Spectral Lamias in the Desert](#gray-cowl-spectral-lamias-in-the-desert)."
+        },
+        {
+          "id": "gray-cowl-duarelm",
+          "name": "Duarelm",
+          "kind": "Person",
+          "at": [
+            53.72,
+            76.7
+          ],
+          "t": "Mentioned in [A Lost Temple in Hammerfell](#gray-cowl-a-lost-temple-in-hammerfell) and [Dragonguard Archives](#gray-cowl-dragonguard-archives)."
+        },
+        {
+          "id": "gray-cowl-cave-of-mora-sul",
+          "name": "Cave of Mora Sul (mausoleum way in)",
+          "kind": "Way in",
+          "at": [
+            83.1,
+            49.9
+          ]
+        }
+      ],
+      "journal": {
+        "groups": [
+          {
+            "id": "gray-cowl-walkthrough-the-call-of-gray-cowl-of-nocturnal",
+            "title": "The Call of Gray Cowl of Nocturnal",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "gray-cowl-the-call-of-gray-cowl-of-nocturnal",
+                "name": "The Call of Gray Cowl of Nocturnal",
+                "place": "The Gray Cowl of Nocturnal",
+                "steps": [
+                  "After the theft you have a vision and know where to go. Reach the place, find the **Hall of the Initiation**, reach the other side and get the **four keys**.",
+                  "**Reward of Coldharbour:** you end up in Coldharbour and must escape. Optionally escape **without killing the Guardians of Coldharbour** (\"maybe I'll do it silently\").",
+                  "In the desert, you meet **Arenar**. Follow him to his village and speak with him, then with **Lady Syloria**.",
+                  "Syloria explains: the mausoleum is in the **Oasis of Mora Sul** on the east side of the region. First get two items:\n- the **key to the Mora Sul entrance**, in **Al Shedim**, north of Ben Erai;\n- the **Alliance of Ancestral Cheetahs** amulet, in the far north of the region.",
+                  "Find a way into the **Mausoleum of the Champion of Cyrodiil**. Stand on the small rug near the bow and fire the **Arrow of the Extrication** at the bluish disc on the opposite side. A door opens along the right side of the mausoleum.",
+                  "Take the **Gray Cowl of Nocturnal** and return to **Seviana** through the magic portal.",
+                  "**Time for the Farewells:** escort Seviana and Luvien to the **docks of Solitude**."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-side-quests",
+            "title": "Side quests",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "gray-cowl-the-curse-of-sadraaka",
+                "name": "The Curse of Sadraaka",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "The Forgotten City of the desert is full of Alik'r warrior ghosts. Find out about it and kill **Sadraaka** to free it."
+              },
+              {
+                "id": "gray-cowl-memories-of-the-umbranox",
+                "name": "Memories of the Umbranox",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Collect all of **Caio's Journals** (six volumes) and deliver them to Seviana. She gives either **1,000 gold** or **a powerful spell tome**, or you can keep the journals. **Volume 4 is only found in chests inside the destroyed houses in Coldharbour.** If you leave Coldharbour without it, you fail the quest."
+              },
+              {
+                "id": "gray-cowl-claim-shanta-filibb-player-home",
+                "name": "Claim Shanta Filibb",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Unknown bandits attack you; kill them, clear the bandits at **Shanta Filibb**, check the Ben Erai notice board, meet **Crassius** for the key, then buy furniture."
+              },
+              {
+                "id": "gray-cowl-the-experiment",
+                "name": "The Experiment",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Irlav** asks you to place artifacts near **Markarth, Falkreath, Windhelm and Dawnstar**. Something goes wrong and you are nearly killed; report back to him."
+              },
+              {
+                "id": "gray-cowl-bury-valen-dreth",
+                "name": "Bury Valen Dreth",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Bury his remains at Falkreath."
+              },
+              {
+                "id": "gray-cowl-the-pit",
+                "name": "The Pit",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Fight or bet on fights."
+              },
+              {
+                "id": "gray-cowl-side-quests-other-jobs",
+                "name": "Other jobs",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "- Smaller tasks: 10 Desert Wolf Pelts for **Malpenix**; 4 Praetorian Dynamo Cores from the **Khenzedum** ruins for **Cidius**; 5 Duneripper Blood Phials for **Edda**; rescue **Metilius's** amulet; give an amulet to **Telrav**.",
+                "minor": true
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-more-to-do-in-hammerfell",
+            "title": "More to do in Hammerfell",
+            "icon": "scroll",
+            "blurb": "**Betalille's Hammerfell Quests Bundle:** Five voiced quest mods set in the Gray Cowl's Alik'r Desert: **31 quests**, a crime system with guards in Ben Erai and the new settlements **Vulstad** and **Salas Kazas**, new vendors and an inn in Salas Kazas. LoreRim also has the bundle's 10th Anniversary patch and hotfix, and a LoreRim patch that balances its new gear and spell for Requiem.\n\nTalk to the new people in Ben Erai and Salas Kazas.",
+            "quests": [
+              {
+                "id": "gray-cowl-is-there-a-necromancer-in-town",
+                "name": "Is There a Necromancer in Town?",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Thaik** in Salas Kazas: find the necromancer camp in the desert and deal with it."
+              },
+              {
+                "id": "gray-cowl-weltan-the-poet",
+                "name": "Weltan the Poet",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Sharza** in Salas Kazas wants two books by Weltan, one in a library and one in the Mausoleum."
+              },
+              {
+                "id": "gray-cowl-the-library-lost-to-the-ages",
+                "name": "The Library Lost to the Ages",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Dorian** in Ben Erai. Find the ancient library in the desert (the journal hints at the Forgotten City) and bring Dorian there. A teleport stone takes you both to a bigger library somewhere in Hammerfell."
+              },
+              {
+                "id": "gray-cowl-the-ashabah",
+                "name": "The Ash'abah",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "North-west of the Lantern of the North, talk to the people in front of an unmarked temple. Clear the ancient ruins with the Ash'abah, then talk to **Honai**."
+              },
+              {
+                "id": "gray-cowl-from-solstheim-to-hammerfell",
+                "name": "From Solstheim to Hammerfell",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "In the **Retching Netch** (Raven Rock), escort the merchant **Lloros Reynel** to Hammerfell. Only available after the Gray Cowl main quest's Solitude docks ending."
+              },
+              {
+                "id": "gray-cowl-helping-the-enemy",
+                "name": "Helping the Enemy",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Final quest. : after the Ash'abah, library and necromancer quests, Honai warns you about the necromancer **Andyn Pamarc**. Confront and defeat him, then check on Dorian."
+              },
+              {
+                "id": "gray-cowl-more-to-do-in-hammerfell-other-jobs",
+                "name": "Other jobs",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "- 3 Dwemer cogs for **Behsharah** in Salas Kazas.",
+                "minor": true
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-hammerfell-blades",
+            "title": "Hammerfell Blades",
+            "icon": "scroll",
+            "blurb": "Start: old **Duarelm** on a rooftop in **Vulstad**.",
+            "quests": [
+              {
+                "id": "gray-cowl-a-lost-temple-in-hammerfell",
+                "name": "A Lost Temple in Hammerfell",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Where it starts:** old **Duarelm** on a rooftop in **Vulstad**.\n\nSearch three locations for the secret entrance to the **Wind Scour Temple**; the third has a trap door. Go in with Duarelm and let him reclaim it."
+              },
+              {
+                "id": "gray-cowl-dragonguard-archives",
+                "name": "Dragonguard Archives",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Fetch books for Duarelm, plus six numbered \"Dragonguard Archives: Book\" quests (from Vulstad, the Ben Erai Barracks, Ben Erai, the Fortress of Ben Erai, Arenar's Camp and Khenzedum). Put each book in the chest in the temple."
+              },
+              {
+                "id": "gray-cowl-protecting-what-was-lost",
+                "name": "Protecting What Was Lost",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Azita**, in Azzin's Hideout, challenges you to take her grandfather's sealed sword. Activate the pillar, kill a **fire, frost and shock dragon**, take each one's stone, use the stones on the pillars and claim the **Boneshaver Replica**."
+              },
+              {
+                "id": "gray-cowl-in-need-of-scouts",
+                "name": "In need of Scouts",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Recruit two followers for the Blades, then talk to **Za'kir**."
+              },
+              {
+                "id": "gray-cowl-sands-of-the-past",
+                "name": "Sands of the Past",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Loremaster Za'kir** sends you after Blade ghosts in two caves, then to the Akaviri Cave for a journal. Look for **Jonathan Seven-Swords**, who turns out to be dead. Burn **Azzin's Journal** in a fire to lay his spirit to rest."
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-desertic-dark-brotherhood",
+            "title": "Desertic Dark Brotherhood",
+            "icon": "scroll",
+            "blurb": "Start: after **\"Hail Sithis!\"**, an \"Unknown Initiate\" waits on a small island north of the Dawnstar Sanctuary.",
+            "quests": [
+              {
+                "id": "gray-cowl-the-dark-brotherhood-in-hammerfell",
+                "name": "The Dark Brotherhood in Hammerfell",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Where it starts:** after **\"Hail Sithis!\"**, an \"Unknown Initiate\" waits on a small island north of the Dawnstar Sanctuary.\n\nFind the Alik'r Desert Sanctuary (it gets a map marker) and talk to **Tenerio**."
+              },
+              {
+                "id": "gray-cowl-disappearing-in-the-dark",
+                "name": "Disappearing in the Dark",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "A letter saying \"Hammerfell needs you\" leads you back to Tenerio. Look for the initiate **Lucya** and find her dead in an abandoned warehouse, her soul bound in a soul gem."
+              },
+              {
+                "id": "gray-cowl-the-crimson-eviscerator",
+                "name": "The Crimson Eviscerator",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Find Lucya's soul in the **Soul Cairn**, then use her soul gem in the Soul Cavern in the desert, defeat its protector and take the **Crimson Eviscerator**."
+              },
+              {
+                "id": "gray-cowl-crimson-scar-believers",
+                "name": "Crimson Scar Believers",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "Clear the vampire hideout."
+              },
+              {
+                "id": "gray-cowl-if-you-destroyed-the-brotherhood",
+                "name": "If you destroyed the Brotherhood",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "If you destroyed the Dark Brotherhood in Skyrim, go to the **Penitus Oculatus Outpost** in Ben Erai to destroy it in Hammerfell too."
+              },
+              {
+                "id": "gray-cowl-desertic-dark-brotherhood-other-jobs",
+                "name": "Other jobs",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "- Contracts: **Merchant Problem** (Ben Erai Outpost), **Argonian Hero** (Lantern of the North), **Wandering Monk** (Lucky Lantern), **Alik'r No More** (Ben Erai), **No Guard Is Safe** (Laurentina, in the Fortress of Ben Erai).",
+                "minor": true
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-cyrodilic-collections-in-hammerfell",
+            "title": "Cyrodilic Collections in Hammerfell",
+            "icon": "scroll",
+            "blurb": "Start: a small house with two towers and the Collections flag, north-west of Ben Erai; talk to **Jukka**.",
+            "quests": [
+              {
+                "id": "gray-cowl-the-collections-jobs",
+                "name": "The Collections jobs",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Where it starts:** a small house with two towers and the Collections flag, north-west of Ben Erai; talk to **Jukka**.\n\nOne in Khenzedum, one in the desert. , **Cyrodilic Collections are Recruiting** (place three signs in Ben Erai), **Ancient Pottery** (in Sadraaka), **A Special Smell** (a censer in Al Shedim)."
+              }
+            ]
+          },
+          {
+            "id": "gray-cowl-desert-lamias-in-hammerfell",
+            "title": "Desert Lamias in Hammerfell",
+            "icon": "scroll",
+            "blurb": "Start: north of the Ancient Alik'r Palace, near two ruined houses, talk to the lamia **Oziriana**.",
+            "quests": [
+              {
+                "id": "gray-cowl-spectral-lamias-in-the-desert",
+                "name": "Spectral Lamias in the Desert",
+                "place": "The Gray Cowl of Nocturnal",
+                "start": "**Where it starts:** north of the Ancient Alik'r Palace, near two ruined houses, talk to the lamia **Oziriana**.\n\nDefeat her sister **Feiria the Matriarch**, then put out the spectral fire. Oziriana can be recruited, and the mod adds a **Conjure Spectral Lamia** spell tome."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wyrmstooth",
+      "title": "Wyrmstooth",
+      "mod": "Wyrmstooth by Jonx0r",
+      "tagline": "An island in the Sea of Ghosts, a dragon to slay and a barrow full of draugr.",
+      "reqs": [
+        "Level 10",
+        "The Way of the Voice",
+        "Rise in the East"
+      ],
+      "image": "/img/guides/new-lands-4.webp",
+      "sum": "A fully voiced, DLC-sized quest mod by Jonx0r. You chase a dragon that is disrupting trade to the island of **Wyrmstooth**, north of Solitude across the Sea of Ghosts, and go through one of the largest dungeons in the game with a band of mercenaries. It has its own soundtrack, a fort you can buy and rebuild, new weapons, shields, spells and a shout.",
+      "start": {
+        "reqs": [
+          "Level 10",
+          "The Way of the Voice",
+          "Rise in the East"
+        ],
+        "t": "- Wyrmstooth's own default: **level 10** and the main quest **\"The Way of the Voice\"** completed. LoreRim's MCM settings keep that main-quest choice.\n- **Sensible Wyrmstooth Prerequisite** (in LoreRim) adds a requirement: you must also have completed **\"Rise in the East\"**, the East Empire Company quest in **Windhelm** about the pirate attacks. The patch's script checks this on top of whichever main-quest step and level are set in the MCM.\n- **Level:** 10. Requiem - Wyrmstooth sets the start level to 20, but Wyrmstooth's MCM settings loader applies LoreRim's MCM value (10) when a game starts. You can change the level and main-quest step in **Wyrmstooth's MCM, Starting requirements**.\n- When the conditions are met, an imperial courier, **Theodyn Bienne**, tracks you down. The mod's FAQ says he starts looking for you from the **Bannered Mare in Whiterun**."
+      },
+      "body": "### Rewards\n\nThe shout **Phantom Form**; the dragon priest mask **Suleyk**; weapons such as **Goreduster**, **Embersunder**, **Chaoswielder**, the **Blade of the Valedrynn**, **Bloodletter**, **Vulom's Staff**, the **Staff of Malentis** and **Alka's Staff**; joke items such as the **Gauntlets of Dentistry**, **Bladed Broom** and **Severed Leg**; Fort Valus; and Faelor as a follower. Spell tomes include Conjure Draugr Wight, Scourge and Deathlord.\n\n### Tips and warnings\n\n- If Lurius doesn't travel to the Red Wave at the start of Barrow of the Wyrm, sleep: the mod then tries to teleport him into the ship. If that fails, the author says to select Lurius in the console, go to the Red Wave's deck and use `moveto player`.\n- In LoreRim's MCM settings, **draugr swarms** are on, and **boss health scales to your weapon damage** (multiplier 12) if your current weapon could kill a boss in four hits or fewer. Both can be changed in Wyrmstooth's MCM.\n- Most of the adventure happens in its own worldspace; the only vanilla cell it changes is the interior of the Red Wave.\n\n### LoreRim changes\n\n- **Sensible Wyrmstooth Prerequisite:** Rise in the East is required (see How to start).\n- **Requiem - Wyrmstooth (Updated):** rebalances the dragon, the dragon priest, werewolves, armour, weapons, enchantments, ingredients and ore for Requiem. It reworks **Call of the Wild** and **Call of the Dead**, replaces many Wyrmstooth spells with Requiem equivalents, removes a few, varies the spell books found on the island and improves the player shout slightly. It also renames NPCs (e.g. \"Marauder Berserker\" becomes \"Marauder\") and adds Survival Mode support to the new alcohol.\n- **Wyrmstooth - The Cause Patch / Rare Curios Patch:** Bog Beacon and Fungus Stalk give the Rare Curios ingredients; spiddal sticks use The Cause's versions, and Elmera's quest is updated to match.\n- **Wyrmstooth Uses The Cause Style Oblivion Gate:** a plugin that, judging by its name, gives Wyrmstooth's Oblivion gate The Cause's look. Its page only repeats the text of the Cause patch.\n- **Unmarked Locations Pack - Wyrmstooth Addon:** more than 15 unmarked locations with loot and encounters on the island.\n- **Missives - Wyrmstooth Patch:** the Stonehollow Missives board (see above).\n- **Wyrmstooth - Assorted Patches:** a crates texture fix and a navmesh fix for the East Empire Company building at the Imperial Docks.\n- **Wyrmstooth - Dragons SE:** gives Vulthurkrah a Dragons SE-style model.",
+      "map": "wyrmstooth",
+      "gateway": {
+        "name": "The Red Wave, Solitude docks",
+        "t": "Lurius Liore's ship at the Solitude docks sails you to Wyrmstooth (Barrow of the Wyrm).",
+        "at": [
+          35.01,
+          20.97
+        ],
+        "map": "skyrim"
+      },
+      "pins": [
+        {
+          "id": "wyrmstooth-belonirs-borg",
+          "name": "Belonir's Borg",
+          "at": [
+            28.48,
+            31.22
+          ]
+        },
+        {
+          "id": "wyrmstooth-kazmalgur",
+          "name": "Kazmalgur",
+          "kind": "Stronghold",
+          "at": [
+            53.78,
+            36.39
+          ]
+        },
+        {
+          "id": "wyrmstooth-dunyicks-camp",
+          "name": "Dunyick's Camp",
+          "kind": "Camp",
+          "at": [
+            22.38,
+            56.24
+          ]
+        },
+        {
+          "id": "wyrmstooth-abandoned-camp",
+          "name": "Abandoned Camp",
+          "kind": "Camp",
+          "at": [
+            49.13,
+            39.11
+          ]
+        },
+        {
+          "id": "wyrmstooth-wanderers-camp",
+          "name": "Wanderer's Camp",
+          "kind": "Camp",
+          "at": [
+            26.77,
+            70.04
+          ]
+        },
+        {
+          "id": "wyrmstooth-dimfrost",
+          "name": "Dimfrost",
+          "at": [
+            53.44,
+            59.31
+          ],
+          "t": "Mentioned in [Barrow of the Wyrm](#wyrmstooth-barrow-of-the-wyrm) and [Blind Robber's Cache](#wyrmstooth-blind-robbers-cache)."
+        },
+        {
+          "id": "wyrmstooth-imperial-docks",
+          "name": "Imperial Docks",
+          "kind": "Docks",
+          "at": [
+            18.9,
+            48.78
+          ],
+          "t": "Mentioned in **LoreRim changes**."
+        },
+        {
+          "id": "wyrmstooth-coldwave-crescent",
+          "name": "Coldwave Crescent",
+          "kind": "Cave",
+          "at": [
+            53.22,
+            43.23
+          ]
+        },
+        {
+          "id": "wyrmstooth-hunters-shack",
+          "name": "Hunter's Shack",
+          "kind": "House",
+          "at": [
+            51.36,
+            63.58
+          ]
+        },
+        {
+          "id": "wyrmstooth-bloodfrost-burrow",
+          "name": "Bloodfrost Burrow",
+          "kind": "Shrine",
+          "at": [
+            65.04,
+            77.56
+          ],
+          "t": "Mentioned in [Bounties](#wyrmstooth-bounties)."
+        },
+        {
+          "id": "wyrmstooth-wyrmstooth-barrow",
+          "name": "Wyrmstooth Barrow",
+          "kind": "Ruin",
+          "at": [
+            61.46,
+            59.97
+          ],
+          "t": "Mentioned in [Barrow of the Wyrm](#wyrmstooth-barrow-of-the-wyrm)."
+        },
+        {
+          "id": "wyrmstooth-chillwater-mill",
+          "name": "Chillwater Mill",
+          "kind": "Mill",
+          "at": [
+            21.77,
+            65.37
+          ]
+        },
+        {
+          "id": "wyrmstooth-imperial-camp",
+          "name": "Imperial Camp",
+          "kind": "Camp",
+          "at": [
+            37.67,
+            75.83
+          ]
+        },
+        {
+          "id": "wyrmstooth-grimsfyr-peak",
+          "name": "Grimsfyr Peak",
+          "kind": "Landmark",
+          "at": [
+            63.58,
+            65.39
+          ]
+        },
+        {
+          "id": "wyrmstooth-boat-to-wyrmstooth",
+          "name": "Boat to Wyrmstooth",
+          "kind": "Boat",
+          "at": [
+            18.1,
+            48.47
+          ]
+        },
+        {
+          "id": "wyrmstooth-bloodstone-camp",
+          "name": "Bloodstone Camp",
+          "kind": "Giant camp",
+          "at": [
+            58.95,
+            48.44
+          ]
+        },
+        {
+          "id": "wyrmstooth-hags-perch",
+          "name": "Hag's Perch",
+          "kind": "Tower",
+          "at": [
+            16.94,
+            59.83
+          ]
+        },
+        {
+          "id": "wyrmstooth-dwemer-lift",
+          "name": "Dwemer Lift",
+          "kind": "Dwemer ruin",
+          "at": [
+            48.48,
+            65.31
+          ]
+        },
+        {
+          "id": "wyrmstooth-oblivion-gate",
+          "name": "Oblivion Gate",
+          "kind": "Landmark",
+          "at": [
+            68.15,
+            52.47
+          ],
+          "t": "Mentioned in **LoreRim changes**."
+        },
+        {
+          "id": "wyrmstooth-cragwater-camp",
+          "name": "Cragwater Camp",
+          "kind": "Camp",
+          "at": [
+            48.88,
+            73.04
+          ]
+        },
+        {
+          "id": "wyrmstooth-thalmor-camp",
+          "name": "Thalmor Camp",
+          "kind": "Camp",
+          "at": [
+            23.39,
+            13.55
+          ]
+        },
+        {
+          "id": "wyrmstooth-twinpeak-tower",
+          "name": "Twinpeak Tower",
+          "kind": "Tower",
+          "at": [
+            44.51,
+            66.82
+          ]
+        },
+        {
+          "id": "wyrmstooth-wyrmstooth-crypt",
+          "name": "Wyrmstooth Crypt",
+          "kind": "Ruin",
+          "at": [
+            66.53,
+            55.3
+          ]
+        },
+        {
+          "id": "wyrmstooth-waylayers-watch",
+          "name": "Waylayer's Watch",
+          "kind": "Tower",
+          "at": [
+            22.01,
+            58.36
+          ]
+        },
+        {
+          "id": "wyrmstooth-haetars-cave",
+          "name": "Haetar's Cave",
+          "kind": "Cave",
+          "at": [
+            72.68,
+            69.72
+          ]
+        },
+        {
+          "id": "wyrmstooth-wreck-of-the-salty-knave",
+          "name": "Wreck of the Salty Knave",
+          "kind": "Shipwreck",
+          "at": [
+            44.21,
+            50.27
+          ]
+        },
+        {
+          "id": "wyrmstooth-hermans-holdout",
+          "name": "Herman's Holdout",
+          "kind": "Ruin",
+          "at": [
+            48.79,
+            33.89
+          ]
+        },
+        {
+          "id": "wyrmstooth-wulfmeres-watch",
+          "name": "Wulfmere's Watch",
+          "kind": "Tower",
+          "at": [
+            41.6,
+            57.56
+          ]
+        },
+        {
+          "id": "wyrmstooth-wreck-of-the-winter-sparrow",
+          "name": "Wreck of the Winter Sparrow",
+          "kind": "Shipwreck",
+          "at": [
+            32.02,
+            12.89
+          ]
+        },
+        {
+          "id": "wyrmstooth-dwemer-lift-2",
+          "name": "Dwemer Lift",
+          "kind": "Dwemer ruin",
+          "at": [
+            41.74,
+            62.72
+          ]
+        },
+        {
+          "id": "wyrmstooth-dwemer-lift-3",
+          "name": "Dwemer Lift",
+          "kind": "Dwemer ruin",
+          "at": [
+            75.78,
+            67.16
+          ]
+        },
+        {
+          "id": "wyrmstooth-dark-brotherhood-sanctuary",
+          "name": "Dark Brotherhood Sanctuary",
+          "kind": "Settlement",
+          "at": [
+            74.33,
+            51.97
+          ]
+        },
+        {
+          "id": "wyrmstooth-fort-valus",
+          "name": "Fort Valus",
+          "kind": "Fort",
+          "at": [
+            30.25,
+            66.85
+          ],
+          "t": "Mentioned in [Reclaiming the Past](#wyrmstooth-reclaiming-the-past-player-home), [Bounties](#wyrmstooth-bounties) and **Rewards**."
+        },
+        {
+          "id": "wyrmstooth-stendarrs-outpost",
+          "name": "Stendarr's Outpost",
+          "kind": "Settlement",
+          "at": [
+            63.31,
+            69.58
+          ]
+        },
+        {
+          "id": "wyrmstooth-frostwolf-crag",
+          "name": "Frostwolf Crag",
+          "kind": "Landmark",
+          "at": [
+            44.57,
+            57.17
+          ]
+        },
+        {
+          "id": "wyrmstooth-chillbone-camp",
+          "name": "Chillbone Camp",
+          "kind": "Camp",
+          "at": [
+            71.24,
+            66.38
+          ]
+        },
+        {
+          "id": "wyrmstooth-ruined-homestead",
+          "name": "Ruined Homestead",
+          "kind": "House",
+          "at": [
+            57.88,
+            51.89
+          ]
+        },
+        {
+          "id": "wyrmstooth-horker-isle",
+          "name": "Horker Isle",
+          "kind": "Landmark",
+          "at": [
+            27.39,
+            40.18
+          ]
+        },
+        {
+          "id": "wyrmstooth-tomb-of-vulom",
+          "name": "Tomb of Vulom",
+          "kind": "Cave",
+          "at": [
+            14.35,
+            63.64
+          ]
+        },
+        {
+          "id": "wyrmstooth-dwemer-lift-4",
+          "name": "Dwemer Lift",
+          "kind": "Dwemer ruin",
+          "at": [
+            32.3,
+            27.34
+          ]
+        },
+        {
+          "id": "wyrmstooth-fort-moonwatch",
+          "name": "Fort Moonwatch",
+          "kind": "Fort",
+          "at": [
+            22.55,
+            50.6
+          ]
+        },
+        {
+          "id": "wyrmstooth-southroad-pass",
+          "name": "Southroad Pass",
+          "kind": "Tower",
+          "at": [
+            31.72,
+            70.72
+          ]
+        },
+        {
+          "id": "wyrmstooth-gronndal-grove",
+          "name": "Gronndal Grove",
+          "kind": "Grove",
+          "at": [
+            51.02,
+            57.76
+          ],
+          "t": "Mentioned in [A Priceless Commodity](#wyrmstooth-a-priceless-commodity)."
+        },
+        {
+          "id": "wyrmstooth-krakevisa",
+          "name": "Krakevisa",
+          "kind": "Shrine",
+          "at": [
+            44.9,
+            40.44
+          ],
+          "t": "Mentioned in [The Naked Nord](#wyrmstooth-the-naked-nord) and [Bounties](#wyrmstooth-bounties)."
+        },
+        {
+          "id": "wyrmstooth-blind-robbers-bluff",
+          "name": "Blind Robber's Bluff",
+          "kind": "Cave",
+          "at": [
+            68.9,
+            62.9
+          ]
+        },
+        {
+          "id": "wyrmstooth-stonehollow",
+          "name": "Stonehollow",
+          "kind": "Settlement",
+          "at": [
+            34.02,
+            52.3
+          ],
+          "t": "Mentioned in [Barrow of the Wyrm](#wyrmstooth-barrow-of-the-wyrm), [Rebuilding Wyrmstooth](#wyrmstooth-rebuilding-wyrmstooth) and **LoreRim changes**."
+        },
+        {
+          "id": "wyrmstooth-frostwind-folly",
+          "name": "Frostwind Folly",
+          "kind": "Dwemer ruin",
+          "at": [
+            74.3,
+            70.7
+          ]
+        },
+        {
+          "id": "wyrmstooth-dead-ship-point",
+          "name": "Dead Ship Point",
+          "kind": "Landmark",
+          "at": [
+            44.19,
+            25.84
+          ]
+        },
+        {
+          "id": "wyrmstooth-abandoned-lighthouse",
+          "name": "Abandoned Lighthouse",
+          "kind": "Tower",
+          "at": [
+            33.48,
+            72.87
+          ]
+        },
+        {
+          "id": "wyrmstooth-gravetenders-house",
+          "name": "Gravetender's House",
+          "kind": "House",
+          "at": [
+            62.26,
+            76.94
+          ]
+        },
+        {
+          "id": "wyrmstooth-red-wave-landing",
+          "name": "Red Wave landing",
+          "kind": "Arrival",
+          "at": [
+            18.39,
+            48.36
+          ]
+        }
+      ],
+      "journal": {
+        "groups": [
+          {
+            "id": "wyrmstooth-walkthrough-wyrmstooth",
+            "title": "Wyrmstooth",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "wyrmstooth-wyrmstooth",
+                "name": "Wyrmstooth",
+                "place": "Wyrmstooth",
+                "steps": [
+                  "Theodyn asks you to see **Lurius Liore** at the **Bannered Mare** in Whiterun.",
+                  "Lurius sends you to meet **Athir** and the mercenaries he has hired, **on the road to Falkreath**.",
+                  "Athir says the dragon was last seen in the mountains **south-east of Falkreath**. Travel with the mercenaries and confront it at **Ancient's Ascent**.",
+                  "The dragon, **Vulthurkrah**, flees to a place called Wyrmstooth. Speak to Athir, then return to Lurius at the Bannered Mare."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wyrmstooth-walkthrough-barrow-of-the-wyrm",
+            "title": "Barrow of the Wyrm",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "wyrmstooth-barrow-of-the-wyrm",
+                "name": "Barrow of the Wyrm",
+                "place": "Wyrmstooth",
+                "steps": [
+                  "Meet Lurius at the **docks in Solitude**; he has a ship (the Red Wave) to take you to the island.",
+                  "On Wyrmstooth, follow Lurius to the Imperial mining settlement **Stonehollow**, which the dragon has destroyed.",
+                  "Meet Lurius and the mercenaries at the **barrow at the far end of the island**. The entrance is locked: search around it for a clue.",
+                  "A bandit's journal says a sword named **Goreduster** opens and closes the barrow. Retrieve it and slot it into the pedestal to open the gate.",
+                  "Explore **Wyrmstooth Barrow**. An old mage, **Alberthor**, knows a way through. Follow him and let him cast a spell that moves your mind into a **draugr**; as the draugr, find the switch that opens the gate.",
+                  "Follow the barrow down into the dragon's den in **Dimfrost**.",
+                  "Vulthurkrah escapes. Follow him and **defend the survivors at Stonehollow**, then kill him.",
+                  "Collect your reward from Lurius."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wyrmstooth-after-the-main-quest",
+            "title": "After the main quest",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "wyrmstooth-reclaiming-the-past-player-home",
+                "name": "Reclaiming the Past",
+                "place": "Wyrmstooth",
+                "start": "You find an abandoned fort, **Fort Valus**. Ask Lurius about it, buy the deed, then speak to him again to upgrade the fort and hire a crew. It can be attacked by marauders and witches."
+              },
+              {
+                "id": "wyrmstooth-rebuilding-wyrmstooth",
+                "name": "Rebuilding Wyrmstooth",
+                "place": "Wyrmstooth",
+                "start": "Stonehollow can be rebuilt. With Missives, a board appears outside Stonehollow's inn once the main quest is done and the town is fully rebuilt."
+              }
+            ]
+          },
+          {
+            "id": "wyrmstooth-side-quests",
+            "title": "Side quests",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "wyrmstooth-unwanted-guests",
+                "name": "Unwanted Guests",
+                "place": "Wyrmstooth",
+                "start": "**Alberthor** asks you to kill the Thalmor spies on the island."
+              },
+              {
+                "id": "wyrmstooth-wrap-me-up",
+                "name": "Wrap Me Up",
+                "place": "Wyrmstooth",
+                "start": "8 wisp wrappings for Alberthor (from wisp mothers or alchemists)."
+              },
+              {
+                "id": "wyrmstooth-retrieving-embersunder",
+                "name": "Retrieving Embersunder",
+                "place": "Wyrmstooth",
+                "start": "**Athir** wants the sword Embersunder from the Forsworn camp at **Hag's End**."
+              },
+              {
+                "id": "wyrmstooth-repaying-a-debt",
+                "name": "Repaying a Debt",
+                "place": "Wyrmstooth",
+                "start": "**Shargam** wants **Ulfgar**, who is at the **Silverblood Inn in Markarth**, dead."
+              },
+              {
+                "id": "wyrmstooth-robbed-blind",
+                "name": "Robbed Blind",
+                "place": "Wyrmstooth",
+                "start": "**Daenlit** wants an enchanted necklace stolen from **Erikur** in Solitude."
+              },
+              {
+                "id": "wyrmstooth-a-debt-unpaid",
+                "name": "A Debt Unpaid",
+                "place": "Wyrmstooth",
+                "start": "**Signy** wants Erikur's debt ledger stolen so her father's debt is forgotten."
+              },
+              {
+                "id": "wyrmstooth-stickler-in-the-mud",
+                "name": "Stickler in the Mud",
+                "place": "Wyrmstooth",
+                "start": "**Elmera** wants 30 **spiddal sticks**, which grow in the Deadlands, a realm of Oblivion. In LoreRim the spiddal sticks are The Cause's (see below), so The Cause's Deadlands is where to find them."
+              },
+              {
+                "id": "wyrmstooth-a-howl-load-of-trouble",
+                "name": "A Howl Load of Trouble",
+                "place": "Wyrmstooth",
+                "start": "Read **Dunyick's** note, find his rust-coloured wolf **Faelor** in the mountains near the mining settlement and bring her back. Dunyick dies of his injuries; kill the bandits who attacked him. You can then send Faelor back to his camp or **take her as a follower**."
+              },
+              {
+                "id": "wyrmstooth-someone-with-backbone",
+                "name": "Someone with Backbone",
+                "place": "Wyrmstooth",
+                "start": "A book on Wyrmstooth's history points to an ancient necromancer's tomb. A disembodied voice, **Vulom**, asks you to collect his bones from the Nordic ruins across the island and return them. He turns out to be a lich and you have to destroy him. You can refuse at the start and change your mind later at his skull."
+              },
+              {
+                "id": "wyrmstooth-a-priceless-commodity",
+                "name": "A Priceless Commodity",
+                "place": "Wyrmstooth",
+                "start": "**Bolmar's** miners at **Gronndal Grove** have dug into a spriggan sanctuary. Either kill the **Spriggan Matriarch** and clear the grove for Bolmar, or side with the Matriarch and kill the miners who got away. You can also betray her after agreeing."
+              },
+              {
+                "id": "wyrmstooth-the-naked-nord",
+                "name": "The Naked Nord",
+                "place": "Wyrmstooth",
+                "start": "**Gjalrunn** has been paralysed and robbed of his golden pants by a witch from a coven in an old castle on an island north-west of Wyrmstooth. The witch, **Glendora**, has lost the pants to warlocks from **Krakevisa**, who are trying to transfer their enchantment in a ritual; get there in time or the pants are destroyed. Then:\n- give the pants to **Gjalrunn** or to **Glendora**, or lie and keep them;\n- Glendora trades a **paralysis antidote for a daedra heart**. Give it to Gjalrunn, or lie that there is no cure, in which case he asks you to end his misery.\n- If you anger him, he may come after you for revenge later."
+              },
+              {
+                "id": "wyrmstooth-blind-robbers-cache",
+                "name": "Blind Robber's Cache",
+                "place": "Wyrmstooth",
+                "start": "**Fjeimir's** letter says **Rolgar** stole the key and went to Dimfrost. Take the key from his body and unlock the cache."
+              },
+              {
+                "id": "wyrmstooth-bounties",
+                "name": "Bounties",
+                "place": "Wyrmstooth",
+                "start": "A bear south of Fort Valus, the Marauder Clanlord at **Cragwater Cavern**, the Master Vampire at **Bloodfrost Burrow** and the warlock at **Krakevisa**."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "icemoth",
+      "title": "Siege at Icemoth",
+      "mod": "The Siege at Icemoth",
+      "tagline": "Sail from the far north-west of Skyrim to Hyorker Isle and its besieged fortress.",
+      "reqs": [
+        "Find the dead mercenary",
+        "No level"
+      ],
+      "image": "/img/guides/new-lands-5.webp",
+      "sum": "A small, vanilla-style new-lands mod: a group of islands in the Sea of Ghosts (the Hjorkvild Isles), far north of Jehanna, with the abandoned Imperial naval outpost **Fort Icemoth**, new dungeons, a Black Book, a voiced shout and items from The Elder Scrolls: Blades. You follow in the footsteps of mercenaries hired by **Marus Antonius** to take the **Band of the Wraith** from the necromancer **Silas Marceau**, who moved into the fort for his \"research\". It is fully navmeshed and follower-friendly.",
+      "start": {
+        "reqs": [
+          "Find the dead mercenary",
+          "No level"
+        ],
+        "t": "- Go to the **Old Wooden Jetty** on the most north-western beach of Skyrim. From **Northwatch Keep**, head west until you reach it.\n- Find the **dead mercenary** by a beached sailboat and read the **Waterlogged Journal** he carries. This starts **Siege at Icemoth** and makes the boat usable.\n- The book **\"The Caches of Skorjan Iron-Beard\"** also points you to the jetty, and to a hidden cache near it."
+      },
+      "body": "### Rewards\n\nThe rings **Band of the Wraith**, **Cascadia** and **Crimson Kiss**, the dragon priest mask **Tovinaan**, the **Watcher's Helm** and **Watcher's Blade**, the **Steel Soldier Shield**, an **Iron Quarterstaff** and the shout **Plague Breath**.\n\n### Tips\n\n- The author's hint for **Crimson Kiss**: it is in a chest beside the rear end of **Eyndis' Folly**, in a small rock opening in the sea floor.\n- The new skeleton variants come from TES: Blades.\n\n### LoreRim changes\n\nThe fishing integration patch (CC Fishing), a Metallurgy patch, ferry travel (Ferries - Siege at Icemoth Addon) and a paper map for the flat world map.",
+      "map": "hyorker-isle",
+      "gateway": {
+        "name": "Old Wooden Jetty",
+        "t": "On Skyrim's north-western beach west of Northwatch Keep: read the dead mercenary's Waterlogged Journal and take the sailboat to Fort Icemoth.",
+        "at": [
+          10.43,
+          19.22
+        ],
+        "map": "skyrim"
+      },
+      "pins": [
+        {
+          "id": "icemoth-abandoned-fishing-hut",
+          "name": "Abandoned Fishing Hut",
+          "kind": "House",
+          "at": [
+            67.88,
+            61.59
+          ]
+        },
+        {
+          "id": "icemoth-eyndis-folly",
+          "name": "Eyndis' Folly",
+          "kind": "Shipwreck",
+          "at": [
+            60.68,
+            19.49
+          ],
+          "t": "Mentioned in **Tips**."
+        },
+        {
+          "id": "icemoth-freezewater-plunge",
+          "name": "Freezewater Plunge",
+          "kind": "Cave",
+          "at": [
+            55.05,
+            70.52
+          ]
+        },
+        {
+          "id": "icemoth-winter-shroud-sanctum",
+          "name": "Winter Shroud Sanctum",
+          "kind": "Ruin",
+          "at": [
+            28.11,
+            46.34
+          ],
+          "t": "Mentioned in [Siege at Icemoth](#icemoth-siege-at-icemoth)."
+        },
+        {
+          "id": "icemoth-fort-icemoth",
+          "name": "Fort Icemoth",
+          "kind": "Fort",
+          "at": [
+            53.15,
+            47.42
+          ],
+          "t": "Mentioned in [Siege at Icemoth](#icemoth-siege-at-icemoth)."
+        },
+        {
+          "id": "icemoth-wreck-of-the-northern-grace",
+          "name": "Wreck of The Northern Grace",
+          "kind": "Shipwreck",
+          "at": [
+            59.47,
+            77.19
+          ]
+        },
+        {
+          "id": "icemoth-hjaalskars-point",
+          "name": "Hjaalskar's Point",
+          "kind": "Landmark",
+          "at": [
+            30.36,
+            50.64
+          ]
+        },
+        {
+          "id": "icemoth-rimewind-grotto",
+          "name": "Rimewind Grotto",
+          "kind": "Cave",
+          "at": [
+            70.47,
+            50.52
+          ]
+        },
+        {
+          "id": "icemoth-ghoruun-hall",
+          "name": "Ghoruun Hall",
+          "kind": "Ruin",
+          "at": [
+            57,
+            72.81
+          ]
+        },
+        {
+          "id": "icemoth-fjolgen",
+          "name": "Fjolgen",
+          "kind": "Settlement",
+          "at": [
+            37.49,
+            47.22
+          ]
+        },
+        {
+          "id": "icemoth-saervilds-trench",
+          "name": "Saervild's Trench",
+          "kind": "Cave",
+          "at": [
+            39.93,
+            31.64
+          ]
+        },
+        {
+          "id": "icemoth-frostcaller-cave",
+          "name": "Frostcaller Cave",
+          "kind": "Cave",
+          "at": [
+            41.6,
+            20.94
+          ]
+        },
+        {
+          "id": "icemoth-boat-landing-from-skyrim",
+          "name": "Boat landing from Skyrim",
+          "kind": "Arrival",
+          "at": [
+            52.03,
+            41.92
+          ]
+        }
+      ],
+      "journal": {
+        "groups": [
+          {
+            "id": "icemoth-walkthrough",
+            "title": "Walkthrough",
+            "icon": "scroll",
+            "quests": [
+              {
+                "id": "icemoth-siege-at-icemoth",
+                "name": "Siege at Icemoth",
+                "place": "Siege at Icemoth",
+                "steps": [
+                  "**Siege at Icemoth:** sail to Fort Icemoth and deal with the source of the undead. Kill **Silas Marceau** and his undead army.",
+                  "**The Topaz Claw:** Silas's journal mentions an ancient Nord dragon claw. Search his things for the **Topaz Dragon Claw** (silver and topaz). It opens a portcullis in an ancient Nord barrow on the main island, **Winter Shroud Sanctum**. At its end, defeat the dragon priest **Tovinaan**.",
+                  "**Black Book: The Font of Memory:** reading it takes you to Apocrypha; uncover its hidden knowledge (read it again to leave).",
+                  "**Caches of Skorjan Iron-Beard:** find the hidden cache near the Old Wooden Jetty."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "baan-malur",
+      "title": "Journey to Baan Malur",
+      "mod": "Journey to Baan Malur",
+      "tagline": "North-west Morrowind, reached across the sea from Solstheim.",
+      "reqs": [],
+      "image": "/img/guides/new-lands-6.webp",
+      "sum": "Explore north-west Morrowind in the **Julan-Shar** region, roughly the size of a Skyrim hold. It has two parts: the **Cormar Valley**, with the colonial border town of **Cormaris**, and **Baan Malur**, the provincial capital further east on the edge of the **Craglands**. The city is larger than any in Skyrim, with over 100 NPCs who each have a daily schedule. Expect Daedric ruins, a kwama mine, Dwemer ruins, and creatures such as alits, kagoutis, guars, nix-hounds, scamps, daedroths and clannfears. NPCs are voiced, mostly with repurposed vanilla lines.",
+      "start": {
+        "reqs": [
+          "No requirement"
+        ],
+        "t": "- Take the **ferry from Raven Rock** (Solstheim), or\n- head **east of Windhelm** and cross the Velothi Mountains through the Dwemer ruin of **Kalbthurz**.\n- The Morrowind ferry system links **Cormaris**, **Baan Malur** and **Raven Rock**: pick a destination from the captain and pay."
+      },
+      "body": "### Things to know\n\n- Quests are written in the style of Morrowind: **no quest markers**. Follow the journal directions and look around.\n- **Scarabs** are the local currency, found around Morrowind and given as rewards. Older places such as Imperial forts and ancestral tombs still hold septims. The **Baan Malur bank** converts between the two.\n\n### Tips\n\n- The mod page warns that the map can show odd positions and refuse fast travel this far south (the map camera is pulled away), and offers an optional \"Morrowind Map Fix\" file. Whether LoreRim includes it isn't confirmed.\n\n### LoreRim changes\n\nLoreRim includes **Baan Malur - A Landscape Overhaul**, LOD for the region, a patched plugin, Raven Rock patches and a paper map of Solstheim and Baan Malur for the flat world map.",
+      "map": "baan-malur",
+      "gateway": {
+        "name": "Western Kalbthurz",
+        "t": "Dwemer ruin east of Windhelm whose tunnel crosses the Velothi Mountains into the Cormar Valley.",
+        "at": [
+          86.87,
+          38.24
+        ],
+        "map": "skyrim"
+      },
+      "pins": [
+        {
+          "id": "baan-malur-fort-dulan",
+          "name": "Fort Dulan",
+          "kind": "Fort",
+          "at": [
+            22.54,
+            75.67
+          ]
+        },
+        {
+          "id": "baan-malur-redeyn-ancestral-tomb",
+          "name": "Redeyn Ancestral Tomb",
+          "kind": "Shrine",
+          "at": [
+            30.96,
+            62.89
+          ]
+        },
+        {
+          "id": "baan-malur-fort-blacklight",
+          "name": "Fort Blacklight",
+          "kind": "Fort",
+          "at": [
+            52.05,
+            71.08
+          ],
+          "t": "Mentioned in [The Struggle for Justice](#baan-malur-the-struggle-for-justice)."
+        },
+        {
+          "id": "baan-malur-eastern-kalbthurz",
+          "name": "Eastern Kalbthurz",
+          "kind": "Dwemer ruin",
+          "at": [
+            6.17,
+            23.99
+          ]
+        },
+        {
+          "id": "baan-malur-saxhleel-camp",
+          "name": "Saxhleel Camp",
+          "kind": "Camp",
+          "at": [
+            44.19,
+            85.49
+          ],
+          "t": "Mentioned in [The Struggle for Justice](#baan-malur-the-struggle-for-justice)."
+        },
+        {
+          "id": "baan-malur-dunmeth-pass",
+          "name": "Dunmeth Pass",
+          "kind": "Pass",
+          "at": [
+            5.52,
+            33.7
+          ]
+        },
+        {
+          "id": "baan-malur-cormar-crossing",
+          "name": "Cormar Crossing",
+          "kind": "Farm",
+          "at": [
+            24.31,
+            42.16
+          ]
+        },
+        {
+          "id": "baan-malur-llerush-kwama-mine",
+          "name": "Llerush Kwama Mine",
+          "kind": "Mine",
+          "at": [
+            16.6,
+            43.51
+          ]
+        },
+        {
+          "id": "baan-malur-maldbthamz",
+          "name": "Maldbthamz",
+          "kind": "Dwemer ruin",
+          "at": [
+            29.11,
+            76.7
+          ]
+        },
+        {
+          "id": "baan-malur-dunnashammipuri",
+          "name": "Dunnashammipuri",
+          "at": [
+            21.34,
+            35.61
+          ],
+          "t": "Mentioned in [Daedra and Deceit](#baan-malur-daedra-and-deceit)."
+        },
+        {
+          "id": "baan-malur-fort-tulis",
+          "name": "Fort Tulis",
+          "kind": "Fort",
+          "at": [
+            28.97,
+            51.74
+          ],
+          "t": "Mentioned in [The Bruska Pogrom](#baan-malur-the-bruska-pogrom)."
+        },
+        {
+          "id": "baan-malur-ink-lagoon",
+          "name": "Ink Lagoon",
+          "kind": "Shipwreck",
+          "at": [
+            40.61,
+            62.1
+          ]
+        },
+        {
+          "id": "baan-malur-the-rootspire",
+          "name": "The Rootspire",
+          "at": [
+            51.33,
+            65.85
+          ],
+          "t": "Mentioned in [Bounties](#baan-malur-bounties)."
+        },
+        {
+          "id": "baan-malur-ashimmidarum",
+          "name": "Ashimmidarum",
+          "at": [
+            37.81,
+            85.2
+          ],
+          "t": "Mentioned in [Daedra and Deceit](#baan-malur-daedra-and-deceit)."
+        },
+        {
+          "id": "baan-malur-the-reavers-respite",
+          "name": "The Reaver's Respite",
+          "kind": "Shipwreck",
+          "at": [
+            33.28,
+            46.83
+          ]
+        },
+        {
+          "id": "baan-malur-masvos",
+          "name": "Masvos",
+          "kind": "Shrine",
+          "at": [
+            49.54,
+            88.46
+          ]
+        },
+        {
+          "id": "baan-malur-dres-slavers-camp",
+          "name": "Dres Slaver's Camp",
+          "kind": "Cave",
+          "at": [
+            35.31,
+            82.1
+          ],
+          "t": "Mentioned in [The Struggle for Justice](#baan-malur-the-struggle-for-justice)."
+        },
+        {
+          "id": "baan-malur-gardmthar",
+          "name": "Gardmthar",
+          "kind": "Dwemer ruin",
+          "at": [
+            27.27,
+            65.8
+          ]
+        },
+        {
+          "id": "baan-malur-baan-malur",
+          "name": "Baan Malur",
+          "kind": "City",
+          "at": [
+            49.49,
+            69.66
+          ],
+          "t": "Mentioned in **Getting there**, [The Struggle for Justice](#baan-malur-the-struggle-for-justice), [Daedra and Deceit](#baan-malur-daedra-and-deceit) and [Hlervan's Ashes](#baan-malur-hlervans-ashes)."
+        },
+        {
+          "id": "baan-malur-cormaris",
+          "name": "Cormaris",
+          "kind": "Town",
+          "at": [
+            15.87,
+            34.81
+          ],
+          "t": "Mentioned in **Getting there** and [The New Temple](#baan-malur-the-new-temple)."
+        },
+        {
+          "id": "baan-malur-monger-mill",
+          "name": "Monger Mill",
+          "kind": "Mill",
+          "at": [
+            34.32,
+            60.56
+          ]
+        },
+        {
+          "id": "baan-malur-raven-rock-ferry",
+          "name": "Raven Rock ferry (Morrowind ferries)",
+          "kind": "Ferry",
+          "at": [
+            56.96,
+            39.72
+          ]
+        },
+        {
+          "id": "baan-malur-raven-rock",
+          "name": "Raven Rock",
+          "kind": "Town",
+          "at": [
+            57.81,
+            39.32
+          ],
+          "t": "Mentioned in **Getting there** and **LoreRim changes**."
+        },
+        {
+          "id": "baan-malur-kalbthurz",
+          "name": "Kalbthurz (east exit)",
+          "kind": "Way in",
+          "at": [
+            5.87,
+            23.14
+          ],
+          "t": "Mentioned in **Getting there**."
+        }
+      ],
+      "journal": {
+        "groups": [
+          {
+            "id": "baan-malur-quest-list",
+            "title": "Baan Malur",
+            "icon": "scroll",
+            "blurb": "The Amulet of Old, The New Temple and The Bruska Pogrom have journal text in the plugin but the mod page doesn't list them among its quests, so they may be unfinished.",
+            "quests": [
+              {
+                "id": "baan-malur-the-struggle-for-justice",
+                "name": "The Struggle for Justice",
+                "place": "Journey to Baan Malur",
+                "start": "Start: the **Saxhleel Camp** in the Craglands south of Baan Malur. Their leader, **Kar-Jei**, asks you to free Argonians held at a **Dres slaver's camp** west of the nearby Daedric ruin. You can kill the Dres captain and free the slaves, or kill him and leave them. Kar-Jei then sends you to steal military documents from **Fort Blacklight** in Baan Malur without being seen.\n- **Choice:** help the Saxhleel, or sell them out to the **Redoran captain at Fort Blacklight** or to the **Dres captain** at the slaver camp.\n- If you help them, you return to find the camp burning and under Redoran attack. If Kar-Jei survives, he gives you his **Naming-Knife**; he can also be killed in the raid."
+              },
+              {
+                "id": "baan-malur-daedra-and-deceit",
+                "name": "Daedra and Deceit",
+                "place": "Journey to Baan Malur",
+                "start": "Start: the **Seemingly Empty Hut** next to the **East Gate** of Baan Malur. Clear the Daedra from the basement of the Dunmer scholar **Llynelis**, who gives you a list of places to search for **three Daedric keys** (in **Ashimmidarum**, in **Dunnashammipuri** and on **Folivyn Dromas**). Bring them to her; she studies each and gives you a report. She then tells you how to find a final ruin under the city, said to hold a great treasure. Inside, you discover she worships **Molag Bal**.\n- **Choice:** confront her, then **kill** her or **spare** her."
+              },
+              {
+                "id": "baan-malur-hlervans-ashes",
+                "name": "Hlervan's Ashes",
+                "place": "Journey to Baan Malur",
+                "start": "Start: the **ruined farmstead** on the road to Baan Malur. Deliver the ashes to the **Temple in Baan Malur**."
+              },
+              {
+                "id": "baan-malur-something-in-the-rafters",
+                "name": "Something in the Rafters",
+                "place": "Journey to Baan Malur",
+                "start": "Start: the **Scrambling Scrib cornerclub** in Baan Malur. Investigate the noises upstairs and report to **Toldrys**."
+              },
+              {
+                "id": "baan-malur-bounties",
+                "name": "Bounties",
+                "place": "Journey to Baan Malur",
+                "start": "Two from **Goyes Velen** in the **Drol Taverna**, next to the Rootspire: kill **Koemia** and **Maighan** and bring back proof."
+              },
+              {
+                "id": "baan-malur-the-bruska-pogrom",
+                "name": "The Bruska Pogrom",
+                "place": "Journey to Baan Malur",
+                "start": "Fort Tulis. : a guard reports goblins in the depths of the fort. Clear them, then track down and kill the **Bruska clan's shaman**. The guard pays you if he is still alive."
+              },
+              {
+                "id": "baan-malur-the-amulet-of-old",
+                "name": "The Amulet of Old",
+                "place": "Journey to Baan Malur",
+                "start": "The Ashlander **Adimmisaru** has lost a family amulet and suspects the trader **Varanie**. Possible outcomes:\n- Varanie gives you a fake to calm him (it may or may not work, and she pays a bonus if it does);\n- find the real amulet in **the Krettin** and return it to Adimmisaru;\n- refuse to hand it over, or sell it to Varanie so she can blackmail him;\n- kill one of the two to settle it."
+              },
+              {
+                "id": "baan-malur-the-new-temple",
+                "name": "The New Temple",
+                "place": "Journey to Baan Malur",
+                "start": "**Sadren**, an acolyte of the House of Reclamations, wants to build a temple in Cormaris. Get **Feldrin's** axe back from the nearby kwama mine so the wood can be delivered, then find **Helvf Blackthorn** at the Baan Malur docks for the stone."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -2,6 +2,61 @@
 
 LoreRim has many new modded quests for you to undertake from huge dungeons, new factions and new gameplay mechanics all waiting to be discovered.
 
+## The Forgotten City
+
+![The Forgotten City](/img/guides/new-quests-forgotten-city.webp)
+
+The Forgotten City is the first mod to win a national Writers' Guild award for its script. It is a 6 to 8 hour murder-mystery investigation in an ancient underground Dwarven city, with time travel. The story is non-linear, has several endings and moral dilemmas, and is fully voiced (over 1,200 lines from 18 actors) with an original orchestral score. It is designed to be played solo; the author says you'll understand why once you play it.
+
+**How to start (LoreRim)**
+
+- The base mod sends a courier with a letter ("Cassia's Plea") once you are level 5 and enter a city. **In LoreRim the courier is effectively switched off**: LoreRim's World Fixes patch raises that requirement to level 200.
+- So start it yourself: travel to the **Forgotten Ruins** in the **Reach** (the south-west of Skyrim). Discovering the ruins on your own starts the quest.
+- The old guide said LoreRim uses a delayed-start mod that raises the level to 25. That is not the case: there is no level gate on the ruins. The author says the story responds to your character's history, so a higher level is recommended.
+
+**Walkthrough: The Forgotten City**
+
+1. At the ruins, meet **Cassia**. She asks you to find her younger brother, who went down into the hidden Dwarven ruins.
+2. Take a leap of faith into the city, then explore it and look for a way out.
+3. You find an old man who hanged himself, but he is too old to be Cassia's brother. Optionally read his suicide note.
+4. The key to the **Lakehouse** is guarded by a ghost (Altrius's ghost) on the **Citadel balcony**. Get it, unlock the Lakehouse and pass through the strange door inside.
+
+**Walkthrough: Forget-me-not**
+
+1. You arrive **20 years in the past** (1 Last Seed, 4E 180), in the living city. Follow your guide to **Jarl Metellus** on the top floor of the Citadel.
+2. Metellus asks you to work out, discreetly, who is going to trigger the destruction of the city. The city is bound by the **Dwarves' Law**: if anyone sins, everyone is punished. Talk to every resident and look around; when you have a suspect, tell him.
+3. Optional threads, many of which give clues or alternative solutions:
+   - **Ulrin's missing wife, Maisi**: ask Ulrin, search his home, find the locked room in the Citadel and free Maisi (you can also confront Metellus about her). Human remains in the underground tunnels can be identified with a necklace you show to Ulrin.
+   - Find "**Quintus**" and see whether he is a threat.
+   - **Brol the Scholar**: learn about the city, find a way into the abandoned **Palace**, and show Brol the book proving the Dwarves' Law is real.
+   - **Immaculate Dwarven Armour**: get it from **Rykas**, show it to **Gaia**, ask an expert about it, and find a way to protect yourself from the quarry's radiation. Also retrieve the Immaculate Helmet from the tunnels.
+   - **Vernon's threatening notes**: find out it is **Rykas**. You can intimidate him, persuade him (three persuasion checks) or expose him, then tell Vernon.
+   - **Habiq's ring** went under a door into the tunnels beneath the city.
+   - **Dooley's letter** and his hidden fortune (Guul's treasure).
+   - **Skooma** for **Dwemora** and **Asanshi** (giving or refusing it is a choice). Dwemora also asks you to break into her father's locked room.
+   - **Deglund's Elixir of Acrobatics** is defective; you can confront him about it.
+   - Brandas, Luki, Domitus, Safira, Hjormund, Vitus and others each have their own threads.
+4. Name a suspect (Domitus, Gulvar, Vernon, Ulrin, Marius, Rykas, Deglund, Metellus himself, or yourself). Metellus may ask you to lure the suspect into the underground tunnels and kill them; you can refuse, in which case you have to return to your own time without his help.
+
+**Endings** (from the journal)
+
+- **Metellus' portal:** Metellus goes to the Lakehouse and sacrifices himself to open a portal back in time. Follow him to go through it again, which starts another loop.
+- **Paradox:** if Metellus dies before he creates the portal, you couldn't have passed through it, and you are thrown back to your own time.
+- **Altrius escapes:** return to the present to find **Altrius** alive. Smash the cracked wall in the Citadel bathroom, escort him out and conclude your business with Cassia. The ending changes if Cassia is missing or dead (she can be knocked down the shaft).
+- **The Arbiter (best ending):** convince **the Arbiter** to wind back the Dwarves' Law, which prevents the events that sent you back in time. Back in your own time, jog up with Altrius to Cassia, who rewards you and enters the city.
+- Breaking the bathroom wall also lets the city's inhabitants escape (the "exodus").
+- An optional objective asks you to travel back in time and show the Arbiter's helmet to him as proof of your deeds.
+
+**Tips**
+
+- Go alone: the mod is designed for solo play.
+- Talk to everyone and read the notes. Lateral thinking, not brute force, gets the best outcome.
+
+**LoreRim changes**
+
+- **Tools of Kagrenac - Forgotten Cities Patch**: merges the courier-delivery dialogue of The Forgotten City and The Tools of Kagrenac so both mods' letters can be delivered.
+- NPC visual patches (Modpocalypse NPCs), a Dwemer metal texture patch, lighting, water and road patches, and a music fix that removes "Cassia's Plea" from the music rotation.
+
 ## Sirenroot
 
 ![Sirenroot](/img/guides/new-quests-1.webp)

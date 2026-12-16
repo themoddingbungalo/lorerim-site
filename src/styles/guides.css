@@ -4842,3 +4842,180 @@ html:has(.tocbar) {
 .bcard__how li::marker {
   color: var(--muted);
 }
+
+/* ==========================================================================
+   Atlas (New Lands): the gateway map, the lands as cards, the chosen land.
+   ========================================================================== */
+.atlas__h,
+.atlas__head h2 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.atlas__gates .mapview {
+  margin-bottom: 2.5rem;
+}
+
+.atlas__kicker {
+  margin: 0 0 0.3rem;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.atlas__gw,
+.atlas__pin {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.atlas__gw h3,
+.atlas__pin h4 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.atlas__gw p,
+.atlas__pin p {
+  font-size: 0.9375rem;
+}
+
+.atlas__gw > :last-child,
+.atlas__pin > :last-child {
+  margin-bottom: 0;
+}
+
+.atlas__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.atlas__open:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.atlas__land {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.atlas__head h2 {
+  margin-bottom: 0.3rem;
+  scroll-margin-top: calc(var(--nav-h) + var(--toc-off, 0px) + 16px);
+}
+
+.atlas__mod {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+
+.atlas__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+.atlas__sum {
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
+.atlas__shot {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.atlas__ph {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.atlas__getting {
+  margin: 2rem 0;
+  padding: 1.3rem 1.4rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  background: var(--panel);
+}
+
+.atlas__getting .qstart__reqs {
+  margin-bottom: 0.9rem;
+}
+
+.atlas__getting > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.atlas__gwline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.8rem;
+  color: var(--text);
+}
+
+.atlas__map {
+  margin: 2rem 0;
+}
+
+.atlas__map .mapview {
+  margin-bottom: 0;
+}
+
+.atlas__body {
+  max-width: 78ch;
+}
+
+@media (max-width: 900px) {
+  .atlas__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.atlas__tagline {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.atlas__quests {
+  margin: 2.5rem 0;
+}
+
+.atlas__quests .journal__frame {
+  margin-top: 1rem;
+}

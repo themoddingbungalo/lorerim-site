@@ -66,6 +66,13 @@ function build() {
       // if it has an id of its own, otherwise to its category.
       const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
       const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
+      // An atlas (New Lands): one section per land, its walkthrough's headings, and its pins.
+      for (const l of data.lands || []) {
+        secs.push({ heading: l.title, id: l.id, text: plain([l.sum, l.start.reqs.join('. '), l.start.t, l.gateway?.name || ''].join('. ')) });
+        for (const x of sections(l.body)) if (x.heading) secs.push({ ...x, heading: `${l.title}: ${x.heading}`, id: l.id });
+        for (const g of l.journal?.groups || []) for (const q of g.quests) secs.push({ heading: `${q.name} (${l.title})`, id: q.id, text: plain([g.title, q.sum, q.start, ...(q.steps || []), ...(q.more || []).map((m) => m.t)].filter(Boolean).join('. ')) });
+        for (const p of l.pins || []) secs.push({ heading: `${p.name} (${l.title})`, id: p.id, text: plain(`${p.kind || ''}. ${p.t || ''}`) });
+      }
       // A journal guide (Quest Expansions): one section per quest.
       // Its board (Creation Club): one section per Creation, linked to its journal entry if it has one.
       for (const it of data.board?.items || []) secs.push({ heading: it.name, id: it.entry || it.id, text: plain(`${it.kind}. ${it.t}`) });

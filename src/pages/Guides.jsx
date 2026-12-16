@@ -11,6 +11,7 @@ import Doc from './Doc.jsx';
 import Md, { headings, slugify } from '../components/Md.jsx';
 import Timeline, { timelineToc, useTimeline } from '../components/Timeline.jsx';
 import Journal from '../components/Journal.jsx';
+import Atlas, { atlasToc, useAtlas } from '../components/Atlas.jsx';
 
 // A journal with a board above it (Creation Club) gets a contents bar: the board, then the journal.
 const journalToc = (data) =>
@@ -162,12 +163,19 @@ export default function Guides({ doc, group, game }) {
     hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
   };
 
+  if (meta.kind === 'cards' && DATA[doc]?.atlas) return <AtlasDoc shared={shared} meta={meta} data={DATA[doc]} />;
   if (meta.kind === 'cards' && DATA[doc]?.journal) return <JournalDoc shared={shared} meta={meta} data={DATA[doc]} />;
   if (meta.kind === 'cards' && DATA[doc]?.timeline) return <TimelineDoc shared={shared} meta={meta} data={DATA[doc]} />;
   if (meta.kind === 'cards' || meta.kind === 'game') {
     return <BrowserDoc shared={shared} meta={meta} data={meta.kind === 'game' ? game : DATA[doc]} />;
   }
   return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
+}
+
+/** A guide drawn as an atlas (New Lands): the gateway map, the lands as cards, and the chosen land. */
+function AtlasDoc({ shared, meta, data }) {
+  const [land, choose] = useAtlas(data);
+  return <Doc {...shared} page={{ title: meta.title, intro: data.intro || meta.desc, toc: atlasToc(data, land), render: () => <Atlas data={data} land={land} choose={choose} /> }} />;
 }
 
 /** A guide drawn as a quest journal (Quest Expansions): the list of quests beside the chosen quest's page. */

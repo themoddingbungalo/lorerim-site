@@ -260,9 +260,11 @@ export default function Journal({ data }) {
             </ul>
           )}
 
-          <div className="jpage__sum">
-            <Md>{quest.sum}</Md>
-          </div>
+          {quest.sum && (
+            <div className="jpage__sum">
+              <Md>{quest.sum}</Md>
+            </div>
+          )}
 
           {quest.start && (
             <section className="jpage__start">
@@ -354,7 +356,7 @@ function Board({ board, pick }) {
   const count = (id) => board.items.filter((it) => it.status === id).length;
   const words = find.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = board.items.filter(
-    (it) => (status === 'all' || it.status === status) && words.every((w) => `${it.name} ${it.kind} ${it.t}`.toLowerCase().includes(w))
+    (it) => (status === 'all' || it.status === status) && words.every((w) => `${it.name} ${it.kind} ${it.t}`.toLowerCase().includes(w)),
   );
   const about = board.statuses.find((s) => s.id === status);
   return (
