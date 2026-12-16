@@ -86,7 +86,7 @@ npm run render:armor -- --install "C:\modding\modlists\LoreRim"   # needs Blende
 
 **Player Homes** is a card browser too, from `content/guides/player-homes.json`. Each home has a `photos` row (its pictures: the first is shown large, and all open full screen; each needs its `-sm.webp` thumbnail, from `webp.py --gallery`), a `tags` row (`Get`: Buy, Build, Quest or Free, in gold; `From`: Vanilla, Hearthfire, Creation Club, New, or Modded for a base-game place a mod turned into a home), a `where` row, a `text` row (how to get it) and, if something is needed first, a `gate` row. The sections are the holds, from Whiterun to Solstheim and Wyrmstooth; to move a home, move its card to another section.
 
-Followers are split over two guides. **Followers** (`content/guides/followers.json`) lists every follower as a small card. **Expanded Followers** (`content/guides/expanded-followers.json`) holds full profiles of the followers with the most to them: the modded followers, and the vanilla followers whose dialogue expansions are as big as a custom follower's (Serana, Aela and Jenassa). A follower with a profile also has a small card in Followers, whose `text` ends with a link to it, `[Full profile](/guides/world/expanded-followers/#<id>)` (links work in any card text).
+Followers are split over two guides. **Followers** (`content/guides/followers.json`) lists every follower as a small card. **Expanded Followers** (`content/guides/expanded-followers.json`) holds full profiles of the followers with the most to them: the modded followers, and vanilla followers whose expansions give them quests of their own, as a custom follower has (so far only Serana). A follower with a profile also has a small card in Followers, whose `text` ends with a link to it, `[Full profile](/guides/world/expanded-followers/#<id>)` (links work in any card text).
 
 The Expanded Followers sections have `"profile": true`: one card per row, the follower's picture down the left and everything else beside it (on phones, the picture on top), and `"tocItems": true`, which puts each follower's name in the bar under the title. A profile has, in this order:
 
@@ -98,7 +98,7 @@ The Expanded Followers sections have `"profile": true`: one card per row, the fo
 - an `fx` row: what they do for you, one line each;
 - a `traits` row: their quests, each a fold-out (`name` and `t`), in the order you play them.
 
-Leave out any row that has nothing in it. A section's `blurb` holds what is true of all its followers (Dawnguard and Dragonborn). What Katana's three share is a **Katana's Company.** text row on Katana's profile. Aela's and Jenassa's profiles have no stats rows yet: their expansion's description is a text row.
+Leave out any row that has nothing in it. A section's `blurb` holds what is true of all its followers (Dawnguard and Dragonborn). What Katana's three share is a **Katana's Company.** text row on Katana's profile.
 
 The **Pets** section has no `"profile"`: it is an ordinary grid of small cards (`"align": 2` lines up their pictures and tags). A pet's card has just a `figure` row (its render: see "Creatures / pets" in the render-follower skill), a `tags` row (`From`: Creation Club or the mod), a `text` row and a `where` row (where to find it, and its price if you buy it).
 

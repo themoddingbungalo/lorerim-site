@@ -1,5 +1,5 @@
 {
- "intro": "The followers with the most to them: LoreRim's custom followers, with their own voices, stories and quests, and the base game's followers whose dialogue expansions give them more than a thousand new lines. Each has a full profile here: where to find them, their stats and gear, what they comment on and a walkthrough of their quests. Every follower, these included, is listed in the Followers guide.",
+ "intro": "The followers with the most to them: LoreRim's custom followers, with their own voices, stories and quests, and Serana, whose dialogue expansion gives her over 1,500 new lines, a quest and a romance. Each has a full profile here: where to find them, their stats and gear, what they comment on and a walkthrough of their quests. Every follower, these included, is listed in the Followers guide.",
  "categories": [
   {
    "id": "modded",
@@ -1050,10 +1050,10 @@
   },
   {
    "id": "vanilla",
-   "title": "Expanded Vanilla Followers",
+   "title": "Serana",
    "profile": true,
    "tocItems": true,
-   "blurb": "Followers from the base game and its DLCs whose dialogue expansions are as big as a custom follower: Serana with the Serana Dialogue Expansion, and Aela and Jenassa with Follower Dialogue Expansion.",
+   "blurb": "The base game follower with an expansion as big as a custom follower’s: the Serana Dialogue Expansion, with her own quest and a romance.",
    "items": [
     {
      "id": "serana",
@@ -1161,94 +1161,6 @@
          "t": "Confess your feelings: Fralia Gray-Mane makes a ring, which you give Serana in the castle courtyard. **She accepts, though she isn’t ready for more yet.** The add-on goes on to marriage."
         }
        ]
-      }
-     ]
-    },
-    {
-     "id": "aela-the-huntress",
-     "name": "Aela the Huntress",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/aela-the-huntress.webp",
-       "alt": "Aela the Huntress, in her light dragonbone armor, bow held low"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        },
-        {
-         "k": "Level",
-         "t": "Level 50"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        },
-        {
-         "k": "Dialogue",
-         "t": "Expanded dialogue"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "After *Glory of the Dead*, the end of the Companions questline."
-      },
-      {
-       "c": "text",
-       "t": "**Follower Dialogue Expansion: 2,158 new lines.** A stoic huntress from a long line of Shield-Sisters, who took Hircine's blood to avenge her mother and won't let anyone take it from her. A romance arc, wake-up calls and combat lines for every boss fight, and you can tell her to turn into a werewolf in battle. She comments on the Companions, the Dark Brotherhood, the College, the main quest, the DLC stories, every Daedric quest and most side quests, and banters with Lydia, Jenassa, Borgakh, Erik, Ysolda, Elisif and Faralda, and with Auri, Inigo, Lucien and Remiel."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: Jorrvaskr."
-      }
-     ]
-    },
-    {
-     "id": "jenassa",
-     "name": "Jenassa",
-     "rows": [
-      {
-       "c": "figure",
-       "src": "img/guides/followers/jenassa.webp",
-       "alt": "Jenassa, in Camonna Tong armor, elven sword drawn"
-      },
-      {
-       "c": "tags",
-       "items": [
-        {
-         "k": "Role",
-         "t": "Archer"
-        },
-        {
-         "k": "Level",
-         "t": "Level 35"
-        },
-        {
-         "k": "Marriage",
-         "t": "Can marry"
-        },
-        {
-         "k": "Dialogue",
-         "t": "Expanded dialogue"
-        }
-       ]
-      },
-      {
-       "c": "text",
-       "t": "A Dunmer with an elven sword and dagger."
-      },
-      {
-       "c": "text",
-       "t": "**Follower Dialogue Expansion: 2,071 new lines.** A cold, cynical mercenary shaped by loss: driven from her village by the An-Xileel, she lost the artist she loved to Windhelm's prejudice, and was freed from prison only to kill for Imperial oligarchs. Her story opens up as her approval rises, and she has a romance quest. She comments on every guild, the main quest, the DLC stories, the Daedric quests and many side quests, banters with Inigo, Auri and Lydia, and talks with your children."
-      },
-      {
-       "c": "where",
-       "t": "Whiterun: the Drunken Huntsman."
       }
      ]
     }

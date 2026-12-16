@@ -35,7 +35,7 @@ export const GUIDES = [
       { id: 'standing-stones', title: 'Standing Stones', desc: 'The thirteen standing stones in the world, the blessing each grants and the hold it stands in.', image: true, kind: 'cards', noun: 'stones' },
       { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', image: true, icon: 'doll', kind: 'cards', noun: 'dolls' },
       { id: 'followers', title: 'Followers', desc: 'Every follower in the list and where to find them: vanilla, modded, faction members and pets.', image: true, kind: 'cards', noun: 'followers' },
-      { id: 'expanded-followers', title: 'Expanded Followers', desc: 'Full profiles of the modded followers, Serana and the other followers with big expansions: stats, gear and quest walkthroughs.', image: true, kind: 'cards', noun: 'followers' },
+      { id: 'expanded-followers', title: 'Expanded Followers', desc: 'Full profiles of the modded followers and Serana: stats, gear and quest walkthroughs.', image: true, kind: 'cards', noun: 'followers' },
     ],
   },
   {
