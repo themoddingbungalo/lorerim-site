@@ -18,14 +18,14 @@ export const GUIDES = [
     items: [
       { id: 'starting-a-new-game', title: 'Starting a new game', desc: 'How a new character begins: the Alternate Perspective start and every start option LoreRim offers.', icon: 'play', kind: 'cards', noun: 'starts', hub: false },
       { id: 'races', slug: 'race', title: 'Races', desc: 'Starting stats, regeneration, abilities and skills for every playable race.', image: true, kind: 'game', noun: 'races' },
-      { id: 'blessings', slug: 'deity', title: 'Deities', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'birthsigns', slug: 'birthsign', title: 'Birthsigns', desc: 'The thirteen birthsigns and what each grants.', image: true, kind: 'game', noun: 'birthsigns' },
       { id: 'traits', title: 'Traits', desc: 'Character-defining traits, each a trade of strength for weakness.', image: true, kind: 'game', noun: 'traits' },
+      { id: 'skills-and-levelling', title: 'Skills & Levelling', desc: 'How you earn XP and level up, what skill points buy, and who trains every skill.', image: true, kind: 'cards', noun: 'skills' },
       { id: 'perks', title: 'Perks', desc: 'Every skill tree: what each perk does and what it takes to unlock.', image: true, kind: 'game', noun: 'perks' },
       { id: 'destiny', title: 'Destiny', desc: 'The Destiny tree: perks bought with destiny points, and what each one grants.', image: true, kind: 'game', noun: 'perks' },
+      { id: 'blessings', slug: 'deity', title: 'Deities', desc: 'Every deity you can follow, their tenets, powers and shrine locations.', image: true, kind: 'game', noun: 'deities' },
       { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', noun: 'entries' },
       { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', image: true, kind: 'cards', noun: 'armors' },
-      { id: 'skills-and-levelling', title: 'Skills & Levelling', desc: 'How you earn XP and level up, what skill points buy, and who trains every skill.', icon: 'gauge', kind: 'cards', noun: 'skills' },
     ],
   },
   {
