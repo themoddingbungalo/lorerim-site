@@ -11,6 +11,7 @@ import { relative, resolve } from 'node:path';
 import { slugify } from '../src/lib/slug.js';
 import { SUPPORT } from '../src/support/docs.js';
 import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
+import { PAGES, ogPath } from './pages.mjs';
 import { DEITY_GROUPS, TRAIT_GROUPS, buildGame, deityKey, gameFiles } from '../src/guides/game.js';
 
 const root = resolve(import.meta.dirname, '..');
@@ -421,6 +422,12 @@ for (const [, page] of pages) {
     for (const m of line.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)) checkTarget(m[1], page, `${rel(page.file)}:${n}`, true);
   }
 }
+
+// ---- Link preview pictures ---------------------------------------------------------------
+
+for (const p of PAGES)
+  if (!existsSync(resolve(root, 'public', ogPath(p.dir))))
+    warn(p.dir || 'home', `no link preview picture (public/${ogPath(p.dir)}): run npm run gen:og`);
 
 // ---- Report -----------------------------------------------------------------------------
 

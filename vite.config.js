@@ -7,6 +7,9 @@ import react from '@vitejs/plugin-react';
 // GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH.
 // With a custom domain (lorerim.com) the base is simply '/'.
 const base = process.env.BASE_PATH || '/';
+// The site's full address, base path included. Link previews (Discord, Reddit, ...) need absolute
+// URLs; the deploy workflow sets SITE_URL to the address GitHub Pages serves the site at.
+const site = (process.env.SITE_URL || 'https://lorerim.com/').replace(/\/?$/, '/');
 
 // Multi-page static site: every page is its own HTML entry.
 // To add a page: add it to scripts/gen-pages.mjs (which writes its index.html), create src/<name>.jsx and register it below.
@@ -39,6 +42,22 @@ const preloadFont = {
     const font = Object.keys(bundle ?? {}).find((name) => /jost-latin-wght-normal[^/]*\.woff2$/.test(name));
     if (!font) return html;
     return [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${font}`, crossorigin: true }, injectTo: 'head' }];
+  },
+};
+
+// Link previews: the page's address, its canonical link and its preview picture (written by
+// gen-pages.mjs as '/path') become full https:// addresses, which is what Discord, Reddit, X and
+// Facebook require. Runs first, so Vite leaves the now-external URLs alone. Build only.
+const shareUrls = {
+  name: 'share-urls',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) =>
+      html.replace(
+        /(<(?:meta (?:property="og:(?:url|image)"|name="twitter:image") content|link rel="canonical" href)=")\/([^"]*)"/g,
+        (_, head, path) => `${head}${site}${path}"`
+      ),
   },
 };
 
@@ -77,7 +96,7 @@ const contentSecurityPolicy = {
 
 export default defineConfig({
   base,
-  plugins: [react(), renderBlocking, preloadFont, contentSecurityPolicy],
+  plugins: [react(), shareUrls, renderBlocking, preloadFont, contentSecurityPolicy],
   build: {
     // three.js (the hero's 3D mark) is one large chunk, loaded lazily after first paint
     chunkSizeWarningLimit: 700,

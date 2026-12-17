@@ -13,7 +13,8 @@
     "gen:favicon": "node scripts/gen-favicon.mjs",
     "import:lorerim": "node tools/import/import-lorerim.mjs",
     "test:import": "node tools/import/run-lib-tests.mjs",
-    "render:armor": "node tools/armor-renders/render.mjs"
+    "render:armor": "node tools/armor-renders/render.mjs",
+    "gen:og": "node scripts/gen-og.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.2.0",

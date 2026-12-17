@@ -35,7 +35,7 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
    - a gallery (two or more pictures on one markdown line, nothing else on it): `webp.py <src> <out>.webp --gallery` for each, which writes the 1400px picture and its 640px `-sm.webp` thumbnail.
 
    Only use pictures the user supplied or that are already in the repo. If there is no card picture, use an `icon` instead of `image: true`.
-4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<group>/<slug>/index.html`, which Vite picks up automatically, and removes generated pages that no longer match an entry. Commit the result along with the rest.
+4. **Generate the HTML**: `npm run gen:pages`. This writes `guides/<group>/<slug>/index.html`, which Vite picks up automatically, and removes generated pages that no longer match an entry. Then `npm run gen:og -- --only guides-<group>-<slug>` to draw its link preview picture (`public/img/og/`; the guide's hub card picture, `card-<id>.webp`, is its background, so make that first). Look at the picture, and commit both along with the rest.
 5. **Check**: `npm run check:content`, then the check-site skill limited to the new page and its hub at both widths, with `--shots`, for example `-- --pages /guides/,/guides/<group>/,/guides/<group>/<slug>/ --shots`. Look at the screenshots.
 
    The nav search picks up new pages without any changes. Confirm it by searching for a word from the new page in the dev server, or by checking that `src/lib/searchData.js` still globs that content folder.
@@ -43,5 +43,5 @@ A **guide** lives in `content/guides/<id>.md` and is registered in `src/guides/d
 ## Renaming or removing
 
 - Renaming: rename the content file (and `card-<id>.webp`) and the `id`, but set `slug` to the old address so links keep working.
-- Removing or moving between groups: change or delete the `docs.js` entry and the content file, then run `npm run gen:pages`. It deletes the stale generated page. Tell the user that the old address will stop working.
+- Removing or moving between groups: change or delete the `docs.js` entry and the content file, then run `npm run gen:pages` and `npm run gen:og` (which removes stale preview pictures; a rename needs a new one). It deletes the stale generated page. Tell the user that the old address will stop working.
 - Search `content/` for links to the old URL, or just run `npm run check:content`, which reports them.

@@ -1,10 +1,10 @@
-// Writes every page's HTML entry file from the one template below: the home page, the ReadMe, the
-// support and guides hubs, and every page listed in src/support/docs.js and src/guides/docs.js.
+// Writes every page's HTML entry file from the one template below: every page listed in
+// scripts/pages.mjs (the home page, the ReadMe, the support and guides hubs, and every page in
+// src/support/docs.js and src/guides/docs.js).
 // Run it (npm run gen:pages) after adding or renaming a page, or after changing the template.
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
-import { SUPPORT } from '../src/support/docs.js';
+import { PAGES, ogPath } from './pages.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -17,7 +17,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
  *            purpose: they download with the page, so it renders in one go and loads no other guide.
  *   image    the picture behind the page's header, fetched early (it is set from the script otherwise)
  */
-const page = ({ title, desc, doc, group, entry = 'support', imports, image }) => `<!doctype html>
+const page = ({ dir, title, share, desc, doc, group, entry = 'support', imports, image }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -48,10 +48,23 @@ const page = ({ title, desc, doc, group, entry = 'support', imports, image }) =>
     </script>
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}" />
+    <!-- Link previews. The paths are made absolute (https://...) by the share-urls plugin in vite.config.js. -->
+    <link rel="canonical" href="/${dir ? `${dir}/` : ''}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:site_name" content="LoreRim" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="/${dir ? `${dir}/` : ''}" />
+    <meta property="og:title" content="${esc(share)}" />
     <meta property="og:description" content="${esc(desc)}" />
+    <meta property="og:image" content="/${ogPath(dir)}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(dir ? `LoreRim: ${share}` : share)}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(share)}" />
+    <meta name="twitter:description" content="${esc(desc)}" />
+    <meta name="twitter:image" content="/${ogPath(dir)}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />${image ? `
     <link rel="preload" as="image" href="/${image}" fetchpriority="high" />` : ''}
     ${imports ? guideScript(imports) : `<script type="module" blocking="render" src="/src/${entry}.jsx"></script>`}
@@ -69,75 +82,17 @@ const guideScript = (imports) => `<script type="module" blocking="render">
       mount({ ${Object.keys(imports).join(', ')} });
     </script>`.replace('mount({  })', 'mount()');
 
-/** What a guide's page imports: its own file, and the other guides' files it names in docs.js (`uses`). */
-const guideImports = (d) =>
-  d.kind === 'cards'
-    ? { data: `content/guides/${d.id}.json`, ...Object.fromEntries(Object.entries(d.uses ?? {}).map(([name, id]) => [name, `content/guides/${id}.json`])) }
-    : { source: `content/guides/${d.id}.md?raw` };
-
 function write(dir, html) {
   mkdirSync(resolve(root, dir), { recursive: true });
   writeFileSync(resolve(root, dir, 'index.html'), html);
   console.log(dir ? `${dir}/index.html` : 'index.html');
 }
 
-write(
-  '',
-  page({
-    title: 'LoreRim — Skyrim, overhauled',
-    desc: 'LoreRim is a complete overhaul of Skyrim Anniversary Edition: Requiem roleplaying, modern combat and a rebuilt world, installed automatically through Wabbajack.',
-    entry: 'main',
-    image: 'img/hero.webp',
-  })
-);
-write(
-  'read-me',
-  page({
-    title: 'ReadMe — LoreRim',
-    desc: 'System requirements, installation, post-installation and updating instructions for the LoreRim Wabbajack modlist.',
-    entry: 'readme',
-    image: 'img/readme.webp',
-  })
-);
-
-write(
-  'support',
-  page({
-    title: 'Support — LoreRim',
-    desc: 'FAQs, known issues, performance tips and other help for the LoreRim modlist.',
-    image: 'img/support.webp',
-  })
-);
-SUPPORT.forEach((d) => write(`support/${d.id}`, page({ title: `${d.title} — LoreRim Support`, desc: d.desc, doc: d.id, image: 'img/support.webp' })));
-
-write(
-  'guides',
-  page({
-    title: 'Guides — LoreRim',
-    desc: 'Guides to character building, the world and the quests of the LoreRim modlist.',
-    imports: {},
-  })
-);
-GUIDES.forEach((g) =>
-  write(groupPath(g.id).slice(0, -1), page({ title: `${g.title} — LoreRim Guides`, desc: g.desc, group: g.id, imports: {} }))
-);
-ALL_GUIDES.forEach((d) =>
-  // A guide fed by the imported game data has its own entry script, which imports the data it shows.
-  write(
-    d.path.slice(0, -1),
-    page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, ...(d.kind === 'game' ? { entry: `game/${d.id}` } : { imports: guideImports(d) }) })
-  )
-);
+PAGES.forEach((p) => write(p.dir, page(p)));
 
 // Remove generated pages that no longer match an entry (a guide renamed, moved or deleted), so the
 // build does not keep publishing them. Only folders holding nothing but an index.html are removed.
-const keep = new Set([
-  'support',
-  ...SUPPORT.map((d) => `support/${d.id}`),
-  'guides',
-  ...GUIDES.map((g) => groupPath(g.id).slice(0, -1)),
-  ...ALL_GUIDES.map((d) => d.path.slice(0, -1)),
-]);
+const keep = new Set(PAGES.map((p) => p.dir));
 function prune(dir) {
   for (const d of readdirSync(resolve(root, dir), { withFileTypes: true })) {
     if (!d.isDirectory()) continue;

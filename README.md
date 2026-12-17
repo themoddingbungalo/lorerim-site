@@ -62,7 +62,7 @@ One Markdown file per page, with everything above plus one extra:
 
   Each entry can be linked to directly, e.g. `/support/faqs/#how-do-i-make-potions`.
 
-To **add a support page**: create `content/support/<id>.md`, add it to the list in `src/support/docs.js` (title, description, icon, and `search: true` if it should have a search box over its fold-outs), then run `npm run gen:pages` and commit the new `support/<id>/index.html` with it.
+To **add a support page**: create `content/support/<id>.md`, add it to the list in `src/support/docs.js` (title, description, icon, and `search: true` if it should have a search box over its fold-outs), then run `npm run gen:pages` and `npm run gen:og`, and commit the new `support/<id>/index.html` and `public/img/og/support-<id>.jpg` with it.
 
 ### Guides (`content/guides/`)
 
@@ -71,7 +71,7 @@ Guides work like support pages: one Markdown file each, with `#### ` headings as
 - `open: true` to show the entries open as a grid of cards instead of fold-outs (Traits, Birthsigns),
 - `image: true` if it has a hub card picture at `public/img/guides/card-<id>.webp` (otherwise give it an `icon`).
 
-To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and commit the new `guides/<group>/<id>/index.html` with it.
+To **add a guide**: create `content/guides/<id>.md`, add it to a group in `src/guides/docs.js`, run `npm run gen:pages` and `npm run gen:og`, and commit the new `guides/<group>/<id>/index.html` and its picture in `public/img/og/` with it.
 
 A guide's address is `/guides/<group>/<id>/`, the same scheme as the old Google Sites page, e.g. `/guides/character/race/`. Where the old address used a different name than the file, the entry sets `slug` (Races is `slug: 'race'`, Deities is `slug: 'deity'`, its id is still `blessings`). Avoid changing a slug once it is live: links to the old address would stop working, unless a redirect page is left there, as `public/guides/character/divine/` does for the Deities guide's old address (and `public/home/` for the old home page). Each group also has its own page, `/guides/character/` etc.
 
@@ -162,6 +162,7 @@ npm run dev      # dev server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the built dist/
 npm run gen:pages  # rewrite every page's HTML file (home, ReadMe, support, guides) from the template in scripts/gen-pages.mjs
+npm run gen:og     # redraw every page's link preview picture (public/img/og/); needs Chrome
 npm run check:content  # find broken links, duplicate headings and missing images in content/
 npm run check:site     # open every page in Chrome at phone and desktop size and report errors (run build first)
 npm run import:lorerim -- --install "<path>"  # refresh content/game/ from a LoreRim install (see above)
@@ -203,7 +204,11 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 
 The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 
-The generated HTML files all come from one template in `scripts/gen-pages.mjs`. Each guide's HTML file names that guide's own content file, so a guide page downloads only its own content: this is why `npm run gen:pages` must be run after adding or renaming a guide. In the same script, the home page's and the ReadMe's title and description (what search engines and link previews show) are set there too. To add a page, add a `write(...)` call for it there and run `npm run gen:pages`, create `src/<name>.jsx` (three lines: see `src/readme.jsx`), then register the HTML file in `vite.config.js`.
+The generated HTML files all come from one template in `scripts/gen-pages.mjs`. Each guide's HTML file names that guide's own content file, so a guide page downloads only its own content: this is why `npm run gen:pages` must be run after adding or renaming a guide. The list of pages, with each one's title and description (what search engines and link previews show), is in `scripts/pages.mjs`: the home page, ReadMe and hubs are written out there, and the support and guide pages come from their `docs.js` lists.
+
+**Link previews.** A link to any page pasted into Discord, Reddit, X or Facebook shows a large picture: the page's background picture with the LoreRim wordmark, the page's name and its description. These pictures are files in `public/img/og/`, one per page, drawn by `npm run gen:og` (it needs Chrome installed) from the same list. Run it after adding a page or changing a page's title, description or picture, and commit the pictures; `npm run check:content` warns about a page that has none. The preview title is `share` in `scripts/pages.mjs` (just the page's name; the site name "LoreRim" is shown above it), the small gold line is `kicker`, and the picture is `bg` (for a guide, its hub card picture). Chat apps keep a link's preview for a while, so a changed picture may take a day or so to show up there.
+
+To add a page, add it to `scripts/pages.mjs` and run `npm run gen:pages` and `npm run gen:og`, create `src/<name>.jsx` (three lines: see `src/readme.jsx`), then register the HTML file in `vite.config.js`.
 
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
 - **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages), `support.css` and `guides.css` the pages.
