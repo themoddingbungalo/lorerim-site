@@ -4566,6 +4566,7 @@
    ========================================================================== */
 .ccstat--overhauled { --stat: var(--gold); }
 .ccstat--removed { --stat: var(--red); }
+.ccstat--moved { --stat: #a99bd1; }
 .ccstat--integrated { --stat: #8fb3c4; }
 .ccstat--home { --stat: #7fbf6a; }
 .ccstat--changed { --stat: var(--dim); }

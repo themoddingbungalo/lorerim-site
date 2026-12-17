@@ -14,7 +14,12 @@
       {
         "id": "removed",
         "label": "Removed",
-        "t": "Its quest is gone. Where it had an item, the item is somewhere else now."
+        "t": "Gone from the game, or replaced by another mod: its quest is off and its content is not used."
+      },
+      {
+        "id": "moved",
+        "label": "Moved",
+        "t": "Its quest is gone, but its item is still in the game: carried by an NPC, placed as loot or given out another way."
       },
       {
         "id": "integrated",
@@ -119,7 +124,7 @@
         "id": "cc-bow-of-shadows",
         "name": "Bow of Shadows",
         "kind": "weapon",
-        "status": "removed",
+        "status": "moved",
         "t": "The quest is disabled; the bow is static loot in the Severin family safe in Severin Manor, Raven Rock (Mirri Severin's key, from \"Served Cold\").",
         "entry": "bow-of-shadows",
         "plugins": [
@@ -130,7 +135,7 @@
         "id": "cc-chrysamere",
         "name": "Chrysamere",
         "kind": "weapon",
-        "status": "removed",
+        "status": "moved",
         "t": "The quest is emptied. The sword is carried by The Lost Paladin, a unique draugr boss in Ustengrav Depths (Requiem - More Unique Enemies).",
         "entry": "chrysamere",
         "plugins": [
@@ -141,7 +146,7 @@
         "id": "cc-civil-war-champions",
         "name": "Civil War Champions",
         "kind": "armor",
-        "status": "removed",
+        "status": "moved",
         "t": "The duel quest is removed; shortly after Battle for Solitude or Battle for Windhelm you collect your side's champion armor from your commanding officer. The other set is in a chest in Castle Dour or the Palace of the Kings.",
         "entry": "civil-war-champions",
         "plugins": [
@@ -174,7 +179,7 @@
         "id": "cc-stendarr-s-hammer",
         "name": "Stendarr's Hammer",
         "kind": "weapon",
-        "status": "removed",
+        "status": "moved",
         "t": "The quest is emptied and the hammer's placed copy disabled. Vigilant Tyranus (met in Markarth for The House of Horrors) carries it, at weight 32.",
         "entry": "stendarr-s-hammer",
         "plugins": [
@@ -185,7 +190,7 @@
         "id": "cc-sunder-and-wraithguard",
         "name": "Sunder & Wraithguard",
         "kind": "weapon",
-        "status": "removed",
+        "status": "moved",
         "t": "The quest and its tracking quest are emptied and its notes changed (LoreRim - World Fixes). The tools come back in a new quest, \"The Tools of Kagrenac\", from a separate mod.",
         "entry": "sunder-and-wraithguard",
         "plugins": [
@@ -207,7 +212,7 @@
         "id": "cc-umbra",
         "name": "Umbra",
         "kind": "weapon",
-        "status": "removed",
+        "status": "moved",
         "t": "Both quests are emptied (LoreRim - World Fixes). The Umbra boss is still placed in the Creation's dungeon (Champion's Rest) and drops the sword, which uses SKYBLIVION - Umbra's model; how you're led there without the quest isn't confirmed.",
         "entry": "umbra",
         "plugins": [
