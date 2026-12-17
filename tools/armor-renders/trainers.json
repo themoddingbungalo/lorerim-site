@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "chief-burguk",
+    "name": "Chief Burguk",
+    "npc": "Burguk",
+    "weapon": "ChiefTanMace",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Maces/1hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "gashnag",
+    "name": "Gashnag",
+    "npc": "WTGashnag",
+    "weapon": "REQ_Weapon_Orcish_Mace",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - 1hm/1hm Non-Combat idle Loop2/1hm_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "vigilant-ford",
+    "name": "Vigilant Ford",
+    "npc": "XJKVigilantFord",
+    "weapon": "REQ_Weapon_Steel_Mace",
+    "anim": "meshes/actors/character/animations/1hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      -0.5,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "amren",
+    "name": "Amren",
+    "npc": "Amren",
+    "weapon": "REQ_Weapon_Steel_Sword",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - 1hm Shield/1hm Shield Non-Combat idle Loop/1hm_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "wulf-wild-blood",
+    "name": "Wulf Wild-Blood",
+    "npc": "DLC2SVWulfWildblood",
+    "weapon": "REQ_Weapon_Steel_Greatsword",
+    "sheathed": [
+      "REQ_Weapon_Steel_Bow_Light"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - 2hm/2hm Non-Combat idle loop/2hm_idle.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "torbjorn-shatter-shield",
+    "name": "Torbjorn Shatter-Shield",
+    "npc": "Torbjorn",
+    "weapon": "REQ_Weapon_Steel_Warhammer",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Warhammers/2hw_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ],
+    "add": [
+      "REQ_Cloth_Merchant_Body_1",
+      "REQ_Cloth_Merchant_Feet"
+    ]
+  },
+  {
+    "id": "niruin",
+    "name": "Niruin",
+    "npc": "Niruin",
+    "weapon": "REQ_Weapon_Elven_Bow_Light",
+    "sheathed": [
+      "REQ_Weapon_Steel_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Bow Animation/Idle/bow_idleheld.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "chief-larak",
+    "name": "Chief Larak",
+    "npc": "Larak",
+    "weapon": "ChiefTanMace",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - Mace Shield/Mace Shield Combat idle Loop/1hm_idle.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "isran",
+    "name": "Isran",
+    "npc": "DLC1Isran",
+    "weapon": "RPC_Artifact_HammerOfLight",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - 2hw Hammer/2hw Non-Combat idle loop/2hw_idle.hkx",
+    "frame": 0.5,
+    "view": [
+      0.8,
+      0.7,
+      0.08
+    ]
+  },
+  {
+    "id": "gharol",
+    "name": "Gharol",
+    "npc": "Gharol",
+    "weapon": "REQ_Weapon_Orcish_WarAxe",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/War Axes/1hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "nazir",
+    "name": "Nazir",
+    "npc": "Nazir",
+    "weapon": "REQ_Weapon_Redguard_Sword",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/042 ERDWmoveset_Curvedsword/Base/1hm_idle.HKX",
+    "frame": 0.5,
+    "view": [
+      -0.45,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "grelka",
+    "name": "Grelka",
+    "npc": "Grelka",
+    "weapon": "REQ_Weapon_Steel_Dagger",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Daggers/1hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "scouts-many-marshes",
+    "name": "Scouts-Many-Marshes",
+    "npc": "ScoutsManyMarshes",
+    "weapon": "REQ_Weapon_Iron_Dagger",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - Dagger/Dagger Non-Combat idle Loop/1hm_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ],
+    "add": [
+      "CCA_Clothing_LeatherClothes01",
+      "REQ_Cloth_Farm_Feet_3"
+    ]
+  },
+  {
+    "id": "erdith-the-bear",
+    "name": "Erdith The Bear",
+    "npc": "FOFWindhelmChampion",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/PugilistStance/Main/h2h_idle.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "tolfdir",
+    "name": "Tolfdir",
+    "npc": "Tolfdir",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 1/mlh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.7,
+        0.85,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "dravynea-the-stoneweaver",
+    "name": "Dravynea the Stoneweaver",
+    "npc": "Dravynea",
+    "sheathed": [
+      "REQ_Weapon_Glass_Tanto"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mrh_idle.hkx",
+    "frame": 1,
+    "light": {
+      "hand": "R",
+      "colour": [
+        0.7,
+        0.85,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ],
+    "add": [
+      "BonepriestCuirass"
+    ]
+  },
+  {
+    "id": "falion",
+    "name": "Falion",
+    "npc": "Falion",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 3/dualmagic_idle.hkx",
+    "frame": 0.5,
+    "light": [
+      {
+        "hand": "L",
+        "colour": [
+          0.62,
+          0.4,
+          1
+        ],
+        "radius": 3,
+        "lift": 8
+      },
+      {
+        "hand": "R",
+        "colour": [
+          0.62,
+          0.4,
+          1
+        ],
+        "radius": 3,
+        "lift": 8
+      }
+    ],
+    "view": [
+      -0.2,
+      1,
+      0.08
+    ],
+    "hairTint": 0.3,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1
+  },
+  {
+    "id": "phinis-gestor",
+    "name": "Phinis Gestor",
+    "npc": "PhinisGestor",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 2/mlh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.62,
+        0.4,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      -0.4,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "runil",
+    "name": "Runil",
+    "npc": "Runil",
+    "sheathed": [
+      "RPC_NULL_Arkay_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 4/mlh_idle.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 4/mlh_idle.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      }
+    ],
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.62,
+        0.4,
+        1
+      ],
+      "radius": 3,
+      "lift": 7
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "garan-marethi",
+    "name": "Garan Marethi",
+    "npc": "DLC1GaranMarethi",
+    "anim": "meshes/actors/character/animations/mlh_aimedconcentration.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 0.6,
+    "light": {
+      "hand": "L",
+      "colour": [
+        1,
+        0.32,
+        0.04
+      ],
+      "radius": 3,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "sybille-stentor",
+    "name": "Sybille Stentor",
+    "npc": "SybilleStentor",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 3/mlh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.4,
+        0.72,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "wuunferth-the-unliving",
+    "name": "Wuunferth the Unliving",
+    "npc": "Wuunferth",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 1/dualmagic_idle.hkx",
+    "frame": 0.5,
+    "light": [
+      {
+        "hand": "L",
+        "colour": [
+          0.45,
+          0.7,
+          1
+        ],
+        "radius": 2.6,
+        "lift": 9,
+        "arcs": 8
+      },
+      {
+        "hand": "R",
+        "colour": [
+          0.45,
+          0.7,
+          1
+        ],
+        "radius": 2.6,
+        "lift": 9,
+        "arcs": 8
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "drevis-neloren",
+    "name": "Drevis Neloren",
+    "npc": "DrevisNeloren",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 2/mrh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 1,
+    "light": {
+      "hand": "R",
+      "colour": [
+        0.8,
+        0.45,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.5,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "atub",
+    "name": "Atub",
+    "npc": "Atub",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 4/mlh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.8,
+        0.45,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "danica-pure-spring",
+    "name": "Danica Pure-Spring",
+    "npc": "DanicaPureSpring",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 2/dualmagic_idle.hkx",
+    "frame": 0.5,
+    "light": [
+      {
+        "hand": "L",
+        "colour": [
+          1,
+          0.68,
+          0.22
+        ],
+        "radius": 3,
+        "lift": 8
+      },
+      {
+        "hand": "R",
+        "colour": [
+          1,
+          0.68,
+          0.22
+        ],
+        "radius": 3,
+        "lift": 8
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ],
+    "legs": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1
+  },
+  {
+    "id": "colette-marence",
+    "name": "Colette Marence",
+    "npc": "ColetteMarence",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mlh_idle.hkx",
+    "frame": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        1,
+        0.68,
+        0.22
+      ],
+      "radius": 3,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "vigilant-claren",
+    "name": "Vigilant Claren",
+    "npc": "XJKVigilantClaren",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Spellsword Moveset/loop Idle/mlh_Idle.hkx",
+    "frame": 0.5,
+    "light": {
+      "hand": "L",
+      "colour": [
+        1,
+        0.68,
+        0.22
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      -0.4,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "aphia-velothi",
+    "name": "Aphia Velothi",
+    "npc": "DLC2RRAphiaVelothi",
+    "sheathed": [
+      "REQ_Weapon_Steel_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 4/mrh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1,
+    "light": {
+      "hand": "R",
+      "colour": [
+        1,
+        0.68,
+        0.22
+      ],
+      "radius": 2.6,
+      "lift": 9
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "delvin-mallory",
+    "name": "Delvin Mallory",
+    "npc": "DelvinMallory",
+    "weapon": "REQ_Weapon_Elven_Dagger",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Smooth Moveset - Dagger/Dagger Non-Combat idle Loop/1hm_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 0.6,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "garvey",
+    "name": "Garvey",
+    "npc": "Garvey",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/346warmarmsO/_variants_offsetarmscrossed/wound2.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/346warmarmsO/_variants_offsetarmscrossed/wound2.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/346warmarmsO/_variants_offsetarmscrossed/wound2.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      -0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "khayla",
+    "name": "Khayla",
+    "npc": "Khayla",
+    "weapon": "KhajiitiWarhammer",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Warhammers/2hw_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "vipir-the-fleet",
+    "name": "Vipir the Fleet",
+    "npc": "VipirtheFleet",
+    "sheathed": [
+      "REQ_Weapon_Steel_Sword",
+      "REQ_Weapon_Steel_Bow_Light"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/01honhipsO/_variants_offsetarmscrossed/Mhhips.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/01honhipsO/_variants_offsetarmscrossed/Mhhips.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/01honhipsO/_variants_offsetarmscrossed/Mhhips.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "silda-the-unseen",
+    "name": "Silda the Unseen",
+    "npc": "Silda",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "vex",
+    "name": "Vex",
+    "npc": "Vex",
+    "sheathed": [
+      "REQ_Weapon_Glass_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/09sultryO/_variants_offsetarmscrossed/sultryO.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/09sultryO/_variants_offsetarmscrossed/sultryO.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/09sultryO/_variants_offsetarmscrossed/sultryO.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "gian-the-fist",
+    "name": "Gian the Fist",
+    "npc": "FOFRiftenArenaGianTheFist",
+    "anim": "meshes/actors/character/animations/h2h_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "ma-jhad",
+    "name": "Ma'jhad",
+    "npc": "Majhad",
+    "weapon": "KhajiitiGreatsword",
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/Skyrim.esm/0001A694/2hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "ra-zhinda",
+    "name": "Ra'zhinda",
+    "npc": "Razhinda",
+    "weapon": "LunarGuard_Battleaxe",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Battleaxes/2hw_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.9,
+      0.5,
+      0.08
+    ]
+  },
+  {
+    "id": "giraud-gemane",
+    "name": "Giraud Gemane",
+    "npc": "GiraudGemane",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/172poetic/_variants_offsetarmscrossed/noct2.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/172poetic/_variants_offsetarmscrossed/noct2.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/172poetic/_variants_offsetarmscrossed/noct2.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "ogmund",
+    "name": "Ogmund",
+    "npc": "Ogmund",
+    "sheathed": [
+      "REQ_Weapon_Iron_Sword"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/95ofopenG/_variants_offsetarmscrossed/rf_open_talk01.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/95ofopenG/_variants_offsetarmscrossed/rf_open_talk01.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/95ofopenG/_variants_offsetarmscrossed/rf_open_talk01.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      -0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "ronthil",
+    "name": "Ronthil",
+    "npc": "DLC1Ronthil",
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/144priestO/_variants_offsetarmscrossed/longformalM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/144priestO/_variants_offsetarmscrossed/longformalM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/144priestO/_variants_offsetarmscrossed/longformalM.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "dro-marash",
+    "name": "Dro'marash",
+    "npc": "Dromarash",
+    "sheathed": [
+      "KhajiitiSword"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/48Ffriendly4rG/_variants_offsetarmscrossed/Mwelc.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/48Ffriendly4rG/_variants_offsetarmscrossed/Mwelc.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/48Ffriendly4rG/_variants_offsetarmscrossed/Mwelc.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "revyn-sadri",
+    "name": "Revyn Sadri",
+    "npc": "RevynSadri",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/02oneoverO/_variants_offsetarmscrossed/longoneoverM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/02oneoverO/_variants_offsetarmscrossed/longoneoverM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/02oneoverO/_variants_offsetarmscrossed/longoneoverM.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      -0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "eorlund-gray-mane",
+    "name": "Eorlund Gray-Mane",
+    "npc": "EorlundGrayMane",
+    "sheathed": [
+      "REQ_Weapon_SkyforgeSteel_Sword"
+    ],
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/03crossedO/_variants_offsetarmscrossed/longtfoldedM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/03crossedO/_variants_offsetarmscrossed/longtfoldedM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/03crossedO/_variants_offsetarmscrossed/longtfoldedM.hkx",
+        "frame": 0.5,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "balimund",
+    "name": "Balimund",
+    "npc": "Balimund",
+    "anim": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/143hhipsO/_variants_offsetarmscrossed/longhonhipsM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/143hhipsO/_variants_offsetarmscrossed/longhonhipsM.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      }
+    ],
+    "view": [
+      -0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "gunnar-stone-eye",
+    "name": "Gunnar Stone-Eye",
+    "npc": "GunnarStoneEye",
+    "weapon": "REQ_Weapon_Iron_Sword",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/ERmoveset/Swords/1hm_idle.hkx",
+    "frame": 1,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "ghorza-gra-bagol",
+    "name": "Ghorza gra-Bagol",
+    "npc": "GhorzaGraBagol",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/143hhipsO/_variants_offsetarmscrossed/longhonhipsF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/143hhipsO/_variants_offsetarmscrossed/longhonhipsF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "babette",
+    "name": "Babette",
+    "npc": "Babette",
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/144priestO/_variants_offsetarmscrossed/longformalF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/144priestO/_variants_offsetarmscrossed/longformalF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "arcadia",
+    "name": "Arcadia",
+    "npc": "Arcadia",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/NPCAR/442idexam/female/mt_idlelookingd.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "milore-ienth",
+    "name": "Milore Ienth",
+    "npc": "DLC2RRMiloreIenth",
+    "sheathed": [
+      "REQ_Weapon_Steel_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/90studyO/_variants_offsetarmscrossed/Mstudy.hkx",
+        "frame": 0.35,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/90studyO/_variants_offsetarmscrossed/Mstudy.hkx",
+        "frame": 0.35,
+        "root": "NPC Clavicle.R"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/90studyO/_variants_offsetarmscrossed/Mstudy.hkx",
+        "frame": 0.35,
+        "root": "NPC Neck"
+      }
+    ],
+    "view": [
+      -0.45,
+      1,
+      0.08
+    ],
+    "drop": [
+      "DLC2DarkElfOutfitBlue"
+    ],
+    "add": [
+      "DLC2DarkElfOutfitBlueNoHood"
+    ]
+  },
+  {
+    "id": "jonquil",
+    "name": "Jonquil",
+    "npc": "ccVSVSSE004_Jonquil_PreQuest",
+    "add": [
+      "CCA_Clothing_CommonClothes03",
+      "REQ_Cloth_Farm_Feet_3"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/NPCAR/203hhthinker/female/mt_idlehhleftidle.hkx",
+    "frame": 0.5,
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "lami",
+    "name": "Lami",
+    "npc": "Lami",
+    "sheathed": [
+      "REQ_Weapon_Iron_Dagger"
+    ],
+    "anim": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "frame": 1,
+    "parts": [
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/02oneoverO/_variants_offsetarmscrossed/longoneoverF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.L"
+      },
+      {
+        "anim": "meshes/actors/character/animations/OpenAnimationReplacer/AMA/02oneoverO/_variants_offsetarmscrossed/longoneoverF.hkx",
+        "frame": 0.5,
+        "root": "NPC Clavicle.R"
+      }
+    ],
+    "view": [
+      0.5,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "hamal",
+    "name": "Hamal",
+    "npc": "Hamal",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mlh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/female/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 4,
+    "upright": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.55,
+        0.45,
+        1
+      ],
+      "radius": 2.8,
+      "lift": 8
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "neloth",
+    "name": "Neloth",
+    "npc": "DLC2Neloth",
+    "add": [
+      "RhinoBeetleCuirass"
+    ],
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Random Idle 1/dualmagic_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 1,
+    "light": [
+      {
+        "hand": "L",
+        "colour": [
+          0.55,
+          0.45,
+          1
+        ],
+        "radius": 2.6,
+        "lift": 8
+      },
+      {
+        "hand": "R",
+        "colour": [
+          0.55,
+          0.45,
+          1
+        ],
+        "radius": 2.6,
+        "lift": 8
+      }
+    ],
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "privious",
+    "name": "Privious",
+    "npc": "GraniteHillPrivious",
+    "weapon": "REQ_Weapon_Iron_Dagger",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Base Spell Left/1hm_idle.hkx",
+    "frame": 1,
+    "light": {
+      "hand": "L",
+      "colour": [
+        0.55,
+        0.45,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 8
+    },
+    "view": [
+      0.3,
+      1,
+      0.08
+    ]
+  },
+  {
+    "id": "sergius-turrianus",
+    "name": "Sergius Turrianus",
+    "npc": "SergiusTurrianus",
+    "anim": "meshes/actors/character/animations/OpenAnimationReplacer/Dynamic Random Spell Idle/Base/mrh_idle.hkx",
+    "frame": 0.5,
+    "legs": "meshes/actors/character/animations/DynamicAnimationReplacer/_CustomConditions/777311/mt_idle.hkx",
+    "legsFrame": 1,
+    "spread": 6,
+    "upright": 1,
+    "light": {
+      "hand": "R",
+      "colour": [
+        0.55,
+        0.45,
+        1
+      ],
+      "radius": 2.6,
+      "lift": 8
+    },
+    "view": [
+      -0.3,
+      1,
+      0.08
+    ]
+  }
+]

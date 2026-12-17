@@ -5582,3 +5582,681 @@ html:has(.tocbar) {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Skills & Levelling: the level-up header, the skill-point planner, trainers' rank seals
+   ========================================================================== */
+
+/* The level-up screen: the XP bar fills, then the three attributes to choose from. */
+.lvlup {
+  --hp: #d9938c;
+  --mp: #9fc3d6;
+  --sp: #a9c9a4;
+  position: relative;
+  margin: 0 0 3.5rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem) clamp(1rem, 4vw, 2.6rem) clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 204 153 / 0.07), transparent 70%),
+    var(--panel);
+  text-align: center;
+}
+
+.lvlup__xp {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 34rem;
+  margin: 0 auto 1.6rem;
+}
+
+.lvlup__xp-label {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lvlup__bar {
+  position: relative;
+  flex: 1;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  background: rgb(0 0 0 / 0.35);
+}
+
+/* filled from the middle out, like the game's HUD bars */
+.lvlup__bar i {
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(var(--gold), color-mix(in srgb, var(--gold) 65%, black));
+  animation: lvlup-fill 1.6s var(--ease) 0.3s both;
+}
+
+@keyframes lvlup-fill {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0 0); }
+}
+
+.lvlup__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  animation: lvlup-rise 0.8s var(--ease) 1.5s both;
+}
+
+.lvlup__title span {
+  color: var(--gold);
+  font-size: 0.4em;
+}
+
+.lvlup__choose {
+  margin: 0.4rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: lvlup-rise 0.8s var(--ease) 1.7s both;
+}
+
+@keyframes lvlup-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lvlup__attrs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.2rem);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.lvlup__attr {
+  --c: var(--accent);
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1rem 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  background: rgb(0 0 0 / 0.2);
+  transition: border-color 0.25s, background 0.25s;
+  animation: lvlup-rise 0.8s var(--ease) both;
+}
+
+.lvlup__attr:nth-child(1) { animation-delay: 1.85s; }
+.lvlup__attr:nth-child(2) { animation-delay: 1.95s; }
+.lvlup__attr:nth-child(3) { animation-delay: 2.05s; }
+
+.lvlup__attr--hp { --c: var(--hp); }
+.lvlup__attr--mp { --c: var(--mp); }
+.lvlup__attr--sp { --c: var(--sp); }
+
+.lvlup__attr:hover {
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+}
+
+.lvlup__name {
+  color: var(--dim);
+  font-size: clamp(0.625rem, 2.4vw, 0.75rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lvlup__attr b {
+  color: var(--c);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lvlup__meter {
+  width: 70%;
+  height: 4px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, transparent 15%, var(--c) 15%, var(--c) 85%, transparent 85%) padding-box;
+  opacity: 0.75;
+}
+
+.lvlup__also {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 2.2rem;
+  margin: 1.6rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  animation: lvlup-rise 0.8s var(--ease) 2.2s both;
+}
+
+.lvlup__also li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.lvlup__also b {
+  color: var(--gold);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lvlup__bar i,
+  .lvlup__title,
+  .lvlup__choose,
+  .lvlup__attr,
+  .lvlup__also {
+    animation: none;
+  }
+}
+
+/* The planner: one level's skill points, spent at the real prices */
+.planner {
+  margin: 2.2rem 0 2.6rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+
+.planner__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.planner__head h3 {
+  margin: 0 0 0.3rem;
+}
+
+.planner__head p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.planner__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8rem 1.2rem;
+}
+
+.planner__field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.planner__field > span:first-child {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.planner select,
+.planner input,
+.planner__step button,
+.planner__reset {
+  height: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.planner select {
+  padding: 0 0.5rem;
+}
+
+.planner input {
+  width: 3.2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.planner input::-webkit-inner-spin-button,
+.planner input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.planner__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.planner__step button {
+  width: 2rem;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.planner__step button:hover:not(:disabled),
+.planner__reset:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--lift);
+}
+
+.planner button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.planner__reset {
+  padding: 0 0.8rem;
+  color: var(--dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.planner__pool {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.3rem 0 1.4rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.planner__pool p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.5rem;
+  margin: 0;
+  color: var(--dim);
+}
+
+.planner__pool b {
+  color: var(--gold);
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__pool p span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+.planner__pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.planner__pips i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.planner__pips i.is-left {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.planner__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.6rem 2.4rem;
+}
+
+.planner__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2rem 6.7rem;
+  column-gap: 0.7rem;
+  margin: 0 0 0.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.planner__cols span:not(:first-child) {
+  color: var(--muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.planner__cols span:first-child {
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.planner__group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planner__group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2rem 6.7rem;
+  grid-template-areas: 'skill now step' 'next now step';
+  align-items: center;
+  column-gap: 0.7rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.planner__skill {
+  grid-area: skill;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.planner__next {
+  grid-area: next;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+
+.planner__now {
+  grid-area: now;
+}
+
+.planner__group li .planner__step {
+  grid-area: step;
+}
+
+.planner__step output {
+  min-width: 2.2rem;
+  color: var(--dim);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner__group li.is-raised .planner__skill,
+.planner__group li.is-raised output {
+  color: var(--gold);
+}
+
+/* Trainers, each behind a seal of their rank */
+.trainers {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainer {
+  --seal: #c08a5b; /* Journeyman: bronze */
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.trainer__fig {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* with a render: the figure stands in a taller column, the seal at its feet */
+.trainer--pic {
+  grid-template-columns: 5.8rem minmax(0, 1fr);
+  align-items: center;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.trainer--pic:last-child {
+  border-bottom: 0;
+}
+
+.trainer__pic {
+  display: block;
+  width: 5.8rem;
+  height: 8.4rem;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(ellipse 50% 10% at 50% 94%, color-mix(in srgb, var(--seal) 22%, transparent), transparent 70%);
+  cursor: zoom-in;
+}
+
+.trainer__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
+  transition: transform 0.3s var(--ease);
+}
+
+.trainer__pic:hover img {
+  transform: translateY(-2px);
+}
+
+.trainer--pic .seal {
+  position: absolute;
+  bottom: -0.35rem;
+  left: -0.35rem;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.trainer--pic .seal b {
+  font-size: 0.625rem;
+}
+
+.trainer--pic > div {
+  padding-top: 0.6rem;
+}
+
+.trainer--pic .trainer__name small {
+  display: block;
+  margin: 0 0 0.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer__pic img {
+    transition: none;
+  }
+}
+
+.trainer--expert {
+  --seal: #c9d1d6; /* silver */
+}
+
+.trainer--master {
+  --seal: var(--gold);
+}
+
+.trainer p {
+  margin: 0;
+}
+
+.seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.seal svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.seal path:first-child {
+  fill: color-mix(in srgb, var(--seal) 10%, rgb(0 0 0 / 0.35));
+  stroke: var(--seal);
+  stroke-width: 1.2;
+}
+
+.seal path:last-child {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+
+.seal b {
+  position: relative;
+  color: var(--seal);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.trainer__name {
+  color: var(--text);
+}
+
+.trainer__name small {
+  margin-left: 0.55rem;
+  color: var(--seal);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.trainer__where {
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.trainer__join {
+  justify-self: start;
+  width: fit-content;
+  margin-top: 0.25rem !important;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  color: var(--accent);
+  filter: brightness(1.25);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Kill XP tiers: each tier's XP beside the creatures worth it (pictures from the list's bestiary) */
+.bestiary {
+  margin: 1.4rem 0 1.6rem;
+}
+
+.bestiary ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr));
+  column-gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bestiary__tier {
+  display: grid;
+  grid-template-columns: clamp(3.6rem, 10vw, 5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.4rem);
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.bestiary__xp {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.bestiary__xp b {
+  color: var(--gold);
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  font-weight: 300;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bestiary__xp span {
+  color: var(--muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+}
+
+.bestiary__tier ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem clamp(0.4rem, 2vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bestiary__tier li {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: clamp(4.6rem, 18vw, 6.4rem);
+}
+
+.bestiary__tier img {
+  width: 100%;
+  height: clamp(4.2rem, 16vw, 6.6rem);
+  object-fit: contain;
+  /* a pool of light under each creature, like the bestiary's own pages */
+  background: radial-gradient(ellipse 50% 14% at 50% 92%, rgb(255 204 153 / 0.12), transparent 70%);
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
+  transition: transform 0.3s var(--ease);
+}
+
+.bestiary__tier li:hover img {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.bestiary__tier li span {
+  color: var(--dim);
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.bestiary figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bestiary__tier img {
+    transition: none;
+  }
+}

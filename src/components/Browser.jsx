@@ -27,8 +27,14 @@ export function Inline({ children }) {
   );
 }
 
+const TRAINER_RANKS = [
+  [90, 'Master'],
+  [75, 'Expert'],
+  [0, 'Journeyman'],
+];
+
 /** A small picture beside a card's title that opens full size in the site's lightbox (Gallery.jsx). */
-function Thumb({ src, alt }) {
+function Thumb({ src, alt, className = 'bcard__thumb', size = { width: 800, height: 550 } }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef(null);
   useEffect(() => {
@@ -37,8 +43,8 @@ function Thumb({ src, alt }) {
   }, [open]);
   return (
     <>
-      <button type="button" className="bcard__thumb" onClick={() => setOpen(true)} aria-label={`View ${alt} larger`}>
-        <img src={url(src)} alt={alt} loading="lazy" decoding="async" width="800" height="550" />
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-label={`View ${alt} larger`}>
+        <img src={url(src)} alt={alt} loading="lazy" decoding="async" {...size} />
       </button>
       {open && (
         <dialog
@@ -492,6 +498,40 @@ export function Row({ row, picked }) {
       return <img className="bcard__img" src={url(row.src)} alt={row.alt} loading="lazy" />;
     case 'figure':
       return <img className="bcard__figure" src={url(row.src)} alt={row.alt} loading="lazy" decoding="async" />;
+    case 'trainers':
+      // Skills & Levelling: each trainer behind a seal of their rank (bronze 50, silver 75, gold 90), and their render if `img`.
+      return (
+        <ul className="trainers">
+          {row.items.map((x) => {
+            const rank = TRAINER_RANKS.find(([min]) => x.max >= min)?.[1] ?? 'Journeyman';
+            return (
+              <li key={x.name} className={`trainer trainer--${rank.toLowerCase()}${x.img ? ' trainer--pic' : ''}`}>
+                {/* with a render (`img`), the seal sits at its feet; the picture opens full size */}
+                <span className="trainer__fig">
+                  {x.img && <Thumb src={x.img} alt={x.name} className="trainer__pic" size={{}} />}
+                  <span className="seal" title={`${rank}: trains to ${x.max}`}>
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <path d="M20 2 38 20 20 38 2 20Z" />
+                      <path d="M20 7 33 20 20 33 7 20Z" />
+                    </svg>
+                    <b>{x.max}</b>
+                  </span>
+                </span>
+                <div>
+                  <p className="trainer__name">
+                    {x.name}
+                    <small>{rank}</small>
+                  </p>
+                  <p className="trainer__where">
+                    <Inline>{x.t}</Inline>
+                  </p>
+                  {x.join && <p className="trainer__join">{x.join} only</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      );
     case 'kv':
       return (
         <dl className="bcard__kv">

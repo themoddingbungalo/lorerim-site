@@ -25,6 +25,7 @@ export const GUIDES = [
       { id: 'destiny', title: 'Destiny', desc: 'The Destiny tree: perks bought with destiny points, and what each one grants.', image: true, kind: 'game', noun: 'perks' },
       { id: 'supernatural', title: 'Supernatural', desc: 'Vampirism, lycanthropy and lichdom: boons, detriments, racial bonuses and perk trees.', image: true, kind: 'game', noun: 'entries' },
       { id: 'armor', title: 'Armor', desc: 'The traits built into each armor set.', image: true, kind: 'cards', noun: 'armors' },
+      { id: 'skills-and-levelling', title: 'Skills & Levelling', desc: 'How you earn XP and level up, what skill points buy, and who trains every skill.', icon: 'gauge', kind: 'cards', noun: 'skills' },
     ],
   },
   {

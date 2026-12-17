@@ -1,0 +1,1158 @@
+{
+  "intro": "How a LoreRim character grows. You earn experience from quests, exploring and fighting, not from using skills; each level brings skill points to share out, a perk point and +5 Health, Magicka or Stamina. Below that, every skill and who trains it.",
+  "levelup": {
+    "xpLabel": "Experience",
+    "title": "Level up",
+    "choose": "Choose one to increase",
+    "attributes": [
+      {
+        "id": "health",
+        "name": "Health",
+        "gain": 5
+      },
+      {
+        "id": "magicka",
+        "name": "Magicka",
+        "gain": 5
+      },
+      {
+        "id": "stamina",
+        "name": "Stamina",
+        "gain": 5
+      }
+    ],
+    "also": [
+      {
+        "k": "+30",
+        "t": "skill points to spend"
+      },
+      {
+        "k": "+1",
+        "t": "perk point"
+      },
+      {
+        "k": "+1",
+        "t": "to every skill cap"
+      }
+    ]
+  },
+  "lead": "## How levelling works\n\nLoreRim uses two mods for this: **Experience**, which gives you XP for what you do, and **Static Skill Leveling Rewritten**, which turns each level into points you spend on skills. Using a skill raises nothing: swinging a sword all day won't improve One-Handed or bring you closer to a level.\n\n1. **Earn experience.** Quests, discovering and clearing places, kills, crafting, picking locks and pickpocketing, and passing speech checks all give XP. The amounts are in the tables below.\n2. **Level up.** When the bar fills, level up from the skills menu and choose Health, Magicka or Stamina: that one goes up by **5**. Carry weight doesn't change.\n3. **Spend your skill points.** Every level gives **30 skill points** to share between your skills. Raising a skill costs more the higher it is, and no skill can rise more than **5 levels per character level**.\n4. **Spend your perk point.** You get one perk point per level, for any tree where you meet the perk's skill requirement. A few perks also need a character level. See [Perks](/guides/character/perks/).\n\n> **Plan ahead.** Spent points can't be taken back, and the cost of a skill climbs quickly past 50. Thirty points raise six skills by 5 each while they're under 25, but only one skill by 5 once it is past 75.\n\n### What a skill point buys\n\n| Skill level | Points for each +1 |\n| --- | --- |\n| Under 25 | 1 |\n| 25 to 49 | 2 |\n| 50 to 74 | 3 |\n| 75 to 99 | 6 |\n\nSkill points can't raise a skill past 100.\n\n### Skill caps\n\nEach skill is capped at **50 plus your character level**: 51 at level 1, 60 at level 10, and 100 from level 50. Skill points and trainers can't take a skill past its cap; level up and the cap rises with you. Your race doesn't change the cap.\n\n### XP for each level\n\nThe XP for the next level is **275, plus 25 for each level you already have**. The level cap is **101**.\n\n| Level | XP for the next level |\n| --- | --- |\n| 1 | 300 |\n| 5 | 400 |\n| 10 | 525 |\n| 20 | 775 |\n| 30 | 1,025 |\n| 50 | 1,525 |\n\n## Where XP comes from\n\n### Quests\n\n| Quest | XP |\n| --- | --- |\n| Main quest, Daedric quests, Dawnguard, Dragonborn | 200 |\n| Civil War | 150 |\n| Side quests, College, Thieves Guild, Dark Brotherhood, Companions | 100 |\n| Miscellaneous tasks, single objectives | 0 |\n\n### Exploring\n\n- **Discovering a place:** 10 XP, whatever it is.\n- **Clearing a place:** 100 XP. Forts, Nordic ruins, Dwemer ruins and dragon lairs give **200**.\n\n### Kills\n\nEach kind of creature is worth a set amount, scaled by its level against yours: a foe above your level is worth more (at most three times as much), one below it less. You need to have dealt at least a fifth of the damage, and followers don't reduce your share.\n\n{{bestiary}}\n\nKills give little next to quests and clearing dungeons: a dungeon's worth of draugr adds up to about what clearing it gives.\n\n### Crafting and gathering\n\n| Activity | XP |\n| --- | --- |\n| Mining an ore vein | 10 |\n| Brewing a potion or poison | 5 |\n| Enchanting an item | 5 |\n| Disenchanting an item | 5 |\n| Smithing, tempering, cooking, tanning, smelting, harvesting | 0 |\n\n### Thieving and talking\n\n- **Picking a lock:** 2 (Novice), 4 (Apprentice), 8 (Adept), 16 (Expert) or 32 (Master).\n- **Pickpocketing:** 5% of the item's value, up to 10 XP.\n- **Passing a speech check:** 5 XP. A successful persuasion also shortens your shout cooldowns by 5% for ten minutes, and intimidation makes your shouts 5% stronger.\n- **Reading books gives no XP.**\n\n## Starting skills\n\nWhen you make your character, you choose **3 Major skills**, raised by **10** (each also gives you gear to match), and **6 Minor skills**, raised by **5**. The steps are on the [Guides](/guides/) page.",
+  "after": "## Other ways to raise a skill\n\n- **Skill books.** Reading a skill book for the first time raises its skill. Each card above says how many there are.\n- **The Oghma Infinium.** Reading it lets you choose **6 skills** to raise by **5** each (to 100 at most), in the same menu as your starting skills, instead of the base game's three fixed paths.\n- **Daedric lessons.** After joining the Bards College, ask Viarmo to teach you the Daedric alphabet (Typography Training). Each of the four lessons raises Speech.\n- **History exams.** Giraud Gemane, the Bards College's history teacher, sells history books and sets exams on them (Tome Trials). A pass gives **50, 100 or 200 XP**, by the book's tier.\n- **Smithing books.** Requiem's smithing books, such as *The Art of Dwarven Blacksmithing*, teach their smithing perk when you read them, if you meet its requirements.\n- **Little Lessons.** Sixteen ordinary books, such as *Troll Slaying*, give a small, permanent bonus against the creature they describe, instead of a skill.\n\n## Training\n\n- Each trainer teaches one skill, for gold, up to their level: **50** (Journeyman), **75** (Expert) or **90** (Master).\n- You can train **5 times per character level**. Sessions you don't use carry over to the next level (Simply Smart Training).\n- Training can't take a skill past its cap.\n- Some trainers only teach members of their faction: the Dark Brotherhood, the Thieves Guild, the Dawnguard or the Volkihar vampires. The cards say which.\n- The cards list the trainers that are confirmed to teach. A few characters added by mods are set up as trainers but couldn't be confirmed to offer training, so they are left out.\n\n## Difficulty options\n\nLoreRim's profile in Mod Organizer 2 has two options that change levelling:\n\n- **[Easy] Faster Leveling and Double Level Cap** (off by default) raises the level cap to 201, doubles the XP from kills, raises the XP from quests, exploring and clearing places, and gives XP for reading books.\n- **[Hard] Dynamic Stat Scaler** (on by default) scales enemies toward your level: those below it hit harder, and those above it are less of a wall.",
+  "legend": [
+    {
+      "k": "h",
+      "t": "**30 skill points** and **1 perk point** each level"
+    },
+    {
+      "k": "w",
+      "t": "Skills are capped at **50 + your level**"
+    },
+    {
+      "k": "s",
+      "t": "**Using a skill gives no XP**: quests, places and kills do"
+    }
+  ],
+  "categories": [
+    {
+      "id": "combat",
+      "title": "Combat skills",
+      "blurb": "Weapons, shields and armor.",
+      "items": [
+        {
+          "id": "one-handed",
+          "name": "One-Handed",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "10 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Chief Burguk",
+                  "max": 90,
+                  "t": "Dushnikh Yal, the Reach",
+                  "img": "img/guides/trainers/chief-burguk.webp"
+                },
+                {
+                  "name": "Gashnag",
+                  "max": 90,
+                  "t": "Kazmalgur, the Reach",
+                  "img": "img/guides/trainers/gashnag.webp"
+                },
+                {
+                  "name": "Athis",
+                  "max": 75,
+                  "t": "Jorrvaskr, Whiterun",
+                  "img": "img/guides/followers/athis.webp"
+                },
+                {
+                  "name": "Vigilant Ford",
+                  "max": 75,
+                  "t": "Hall of the Vigilant, the Pale",
+                  "img": "img/guides/trainers/vigilant-ford.webp"
+                },
+                {
+                  "name": "Amren",
+                  "max": 50,
+                  "t": "Amren's House, Whiterun",
+                  "img": "img/guides/trainers/amren.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[One-Handed perk tree](/guides/character/perks/#one-handed)"
+            }
+          ]
+        },
+        {
+          "id": "two-handed",
+          "name": "Two-Handed",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "4 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "8 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Fura Bloodmouth",
+                  "max": 90,
+                  "t": "Castle Volkihar",
+                  "join": "Volkihar vampires",
+                  "img": "img/guides/followers/fura-bloodmouth.webp"
+                },
+                {
+                  "name": "Vilkas",
+                  "max": 90,
+                  "t": "Jorrvaskr, Whiterun",
+                  "img": "img/guides/followers/vilkas.webp"
+                },
+                {
+                  "name": "Wulf Wild-Blood",
+                  "max": 90,
+                  "t": "Skaal Village (Solstheim)",
+                  "img": "img/guides/trainers/wulf-wild-blood.webp"
+                },
+                {
+                  "name": "Torbjorn Shatter-Shield",
+                  "max": 75,
+                  "t": "Windhelm",
+                  "img": "img/guides/trainers/torbjorn-shatter-shield.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Two-Handed perk tree](/guides/character/perks/#two-handed)"
+            }
+          ]
+        },
+        {
+          "id": "marksman",
+          "name": "Marksman",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "Archery in the base game."
+            },
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "4 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Niruin",
+                  "max": 90,
+                  "t": "The Ragged Flagon, Riften",
+                  "join": "Thieves Guild",
+                  "img": "img/guides/trainers/niruin.webp"
+                },
+                {
+                  "name": "Sorine Jurard",
+                  "max": 90,
+                  "t": "Fort Dawnguard",
+                  "join": "Dawnguard",
+                  "img": "img/guides/followers/sorine-jurard.webp"
+                },
+                {
+                  "name": "Aela the Huntress",
+                  "max": 75,
+                  "t": "Jorrvaskr, Whiterun",
+                  "img": "img/guides/followers/aela-the-huntress.webp"
+                },
+                {
+                  "name": "Faendal",
+                  "max": 50,
+                  "t": "Riverwood",
+                  "img": "img/guides/followers/faendal.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Marksman perk tree](/guides/character/perks/#marksman)"
+            }
+          ]
+        },
+        {
+          "id": "block",
+          "name": "Block",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "2 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Chief Larak",
+                  "max": 90,
+                  "t": "Mor Khazgur, the Reach",
+                  "img": "img/guides/trainers/chief-larak.webp"
+                },
+                {
+                  "name": "Njada Stonearm",
+                  "max": 75,
+                  "t": "Jorrvaskr, Whiterun",
+                  "img": "img/guides/followers/njada-stonearm.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Block perk tree](/guides/character/perks/#block)"
+            }
+          ]
+        },
+        {
+          "id": "heavy-armor",
+          "name": "Heavy Armor",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "3 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "8 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Farkas",
+                  "max": 90,
+                  "t": "Jorrvaskr, Whiterun",
+                  "img": "img/guides/followers/farkas.webp"
+                },
+                {
+                  "name": "Isran",
+                  "max": 90,
+                  "t": "Fort Dawnguard",
+                  "join": "Dawnguard",
+                  "img": "img/guides/trainers/isran.webp"
+                },
+                {
+                  "name": "Gharol",
+                  "max": 75,
+                  "t": "Dushnikh Yal, the Reach",
+                  "img": "img/guides/trainers/gharol.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Heavy Armor perk tree](/guides/character/perks/#heavy-armor)"
+            }
+          ]
+        },
+        {
+          "id": "evasion",
+          "name": "Evasion",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "Light Armor in the base game."
+            },
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "3 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "8 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Nazir",
+                  "max": 90,
+                  "t": "Dark Brotherhood Sanctuary, Falkreath Hold",
+                  "join": "Dark Brotherhood",
+                  "img": "img/guides/trainers/nazir.webp"
+                },
+                {
+                  "name": "Grelka",
+                  "max": 75,
+                  "t": "Riften market",
+                  "img": "img/guides/trainers/grelka.webp"
+                },
+                {
+                  "name": "Scouts-Many-Marshes",
+                  "max": 50,
+                  "t": "Argonian Assemblage, Windhelm docks",
+                  "img": "img/guides/trainers/scouts-many-marshes.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Evasion perk tree](/guides/character/perks/#evasion)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magic",
+      "title": "Magic skills",
+      "blurb": "The five schools of magic.",
+      "items": [
+        {
+          "id": "alteration",
+          "name": "Alteration",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "2 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "11 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Tolfdir",
+                  "max": 90,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/trainers/tolfdir.webp"
+                },
+                {
+                  "name": "Dravynea the Stoneweaver",
+                  "max": 75,
+                  "t": "Braidwood Inn, Kynesgrove",
+                  "img": "img/guides/trainers/dravynea-the-stoneweaver.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Alteration perk tree](/guides/character/perks/#alteration)"
+            }
+          ]
+        },
+        {
+          "id": "conjuration",
+          "name": "Conjuration",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "4 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "10 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Falion",
+                  "max": 90,
+                  "t": "Falion's House, Morthal",
+                  "img": "img/guides/trainers/falion.webp"
+                },
+                {
+                  "name": "Talvas Fathryon",
+                  "max": 90,
+                  "t": "Tel Mithryn (Solstheim)",
+                  "img": "img/guides/followers/talvas-fathryon.webp"
+                },
+                {
+                  "name": "Phinis Gestor",
+                  "max": 75,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/trainers/phinis-gestor.webp"
+                },
+                {
+                  "name": "Runil",
+                  "max": 50,
+                  "t": "Hall of the Dead, Falkreath",
+                  "img": "img/guides/trainers/runil.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Conjuration perk tree](/guides/character/perks/#conjuration)"
+            }
+          ]
+        },
+        {
+          "id": "destruction",
+          "name": "Destruction",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "4 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Faralda",
+                  "max": 90,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/followers/faralda.webp"
+                },
+                {
+                  "name": "Garan Marethi",
+                  "max": 75,
+                  "t": "Castle Volkihar",
+                  "join": "Volkihar vampires",
+                  "img": "img/guides/trainers/garan-marethi.webp"
+                },
+                {
+                  "name": "Sybille Stentor",
+                  "max": 75,
+                  "t": "Blue Palace, Solitude",
+                  "img": "img/guides/trainers/sybille-stentor.webp"
+                },
+                {
+                  "name": "Wuunferth the Unliving",
+                  "max": 50,
+                  "t": "Palace of the Kings, Windhelm",
+                  "img": "img/guides/trainers/wuunferth-the-unliving.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Destruction perk tree](/guides/character/perks/#destruction)"
+            }
+          ]
+        },
+        {
+          "id": "illusion",
+          "name": "Illusion",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "2 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Drevis Neloren",
+                  "max": 90,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/trainers/drevis-neloren.webp"
+                },
+                {
+                  "name": "Atub",
+                  "max": 75,
+                  "t": "Largashbur, the Rift",
+                  "img": "img/guides/trainers/atub.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Illusion perk tree](/guides/character/perks/#illusion)"
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "8 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Danica Pure-Spring",
+                  "max": 90,
+                  "t": "Temple of Kynareth, Whiterun",
+                  "img": "img/guides/trainers/danica-pure-spring.webp"
+                },
+                {
+                  "name": "Florentius Baenius",
+                  "max": 90,
+                  "t": "Fort Dawnguard",
+                  "join": "Dawnguard",
+                  "img": "img/guides/followers/florentius-baenius.webp"
+                },
+                {
+                  "name": "Colette Marence",
+                  "max": 75,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/trainers/colette-marence.webp"
+                },
+                {
+                  "name": "Vigilant Claren",
+                  "max": 75,
+                  "t": "Hall of the Vigilant, the Pale",
+                  "img": "img/guides/trainers/vigilant-claren.webp"
+                },
+                {
+                  "name": "Aphia Velothi",
+                  "max": 50,
+                  "t": "Raven Rock (Solstheim)",
+                  "img": "img/guides/trainers/aphia-velothi.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Restoration perk tree](/guides/character/perks/#restoration)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stealth",
+      "title": "Stealth and speech",
+      "blurb": "Sneaking, thieving, locks and talk.",
+      "items": [
+        {
+          "id": "sneak",
+          "name": "Sneak",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "3 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "10 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Delvin Mallory",
+                  "max": 90,
+                  "t": "The Ragged Flagon, Riften",
+                  "join": "Thieves Guild",
+                  "img": "img/guides/trainers/delvin-mallory.webp"
+                },
+                {
+                  "name": "Garvey",
+                  "max": 75,
+                  "t": "The Warrens, Markarth",
+                  "img": "img/guides/trainers/garvey.webp"
+                },
+                {
+                  "name": "Khayla",
+                  "max": 50,
+                  "t": "Khajiit caravans (Ri'saad's, Ma'dran's or Ahkari's)",
+                  "img": "img/guides/trainers/khayla.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Sneak perk tree](/guides/character/perks/#sneak)"
+            }
+          ]
+        },
+        {
+          "id": "finesse",
+          "name": "Finesse",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "Pickpocket in the base game."
+            },
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "2 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "7 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Vipir the Fleet",
+                  "max": 90,
+                  "t": "The Ragged Flagon, Riften",
+                  "join": "Thieves Guild",
+                  "img": "img/guides/trainers/vipir-the-fleet.webp"
+                },
+                {
+                  "name": "Silda the Unseen",
+                  "max": 75,
+                  "t": "Windhelm (sleeps in Candlehearth Hall)",
+                  "img": "img/guides/trainers/silda-the-unseen.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Finesse perk tree](/guides/character/perks/#finesse)"
+            }
+          ]
+        },
+        {
+          "id": "wayfarer",
+          "name": "Wayfarer",
+          "rows": [
+            {
+              "c": "desc",
+              "t": "Lockpicking in the base game."
+            },
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "7 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Vex",
+                  "max": 90,
+                  "t": "The Ragged Flagon, Riften",
+                  "join": "Thieves Guild",
+                  "img": "img/guides/trainers/vex.webp"
+                },
+                {
+                  "name": "Erdith The Bear",
+                  "max": 75,
+                  "t": "a camp outside Windhelm",
+                  "img": "img/guides/trainers/erdith-the-bear.webp"
+                },
+                {
+                  "name": "Gian the Fist",
+                  "max": 75,
+                  "t": "The Ratway Arena, Riften",
+                  "img": "img/guides/trainers/gian-the-fist.webp"
+                },
+                {
+                  "name": "Ma'jhad",
+                  "max": 75,
+                  "t": "Khajiit caravans (Ri'saad's, Ma'dran's or Ahkari's)",
+                  "img": "img/guides/trainers/ma-jhad.webp"
+                },
+                {
+                  "name": "Ra'zhinda",
+                  "max": 75,
+                  "t": "Khajiit caravans (Ri'saad's, Ma'dran's or Ahkari's)",
+                  "img": "img/guides/trainers/ra-zhinda.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Wayfarer perk tree](/guides/character/perks/#wayfarer)"
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "name": "Speech",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "15 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Giraud Gemane",
+                  "max": 90,
+                  "t": "Bards College, Solitude",
+                  "img": "img/guides/trainers/giraud-gemane.webp"
+                },
+                {
+                  "name": "Ogmund",
+                  "max": 75,
+                  "t": "Ogmund's House, Markarth",
+                  "img": "img/guides/trainers/ogmund.webp"
+                },
+                {
+                  "name": "Ronthil",
+                  "max": 75,
+                  "t": "Castle Volkihar",
+                  "join": "Volkihar vampires",
+                  "img": "img/guides/trainers/ronthil.webp"
+                },
+                {
+                  "name": "Dro'marash",
+                  "max": 50,
+                  "t": "Khajiit caravans (Ri'saad's, Ma'dran's or Ahkari's)",
+                  "img": "img/guides/trainers/dro-marash.webp"
+                },
+                {
+                  "name": "Revyn Sadri",
+                  "max": 50,
+                  "t": "Sadri's Used Wares, Windhelm",
+                  "img": "img/guides/trainers/revyn-sadri.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Speech perk tree](/guides/character/perks/#speech)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting skills",
+      "blurb": "The forge, the alchemy lab and the arcane enchanter.",
+      "items": [
+        {
+          "id": "smithing",
+          "name": "Smithing",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Eorlund Gray-Mane",
+                  "max": 90,
+                  "t": "Skyforge, Whiterun",
+                  "img": "img/guides/trainers/eorlund-gray-mane.webp"
+                },
+                {
+                  "name": "Gunmar",
+                  "max": 90,
+                  "t": "Fort Dawnguard",
+                  "join": "Dawnguard",
+                  "img": "img/guides/followers/gunmar.webp"
+                },
+                {
+                  "name": "Balimund",
+                  "max": 75,
+                  "t": "The Scorched Hammer, Riften",
+                  "img": "img/guides/trainers/balimund.webp"
+                },
+                {
+                  "name": "Gunnar Stone-Eye",
+                  "max": 75,
+                  "t": "Helgen",
+                  "img": "img/guides/trainers/gunnar-stone-eye.webp"
+                },
+                {
+                  "name": "Ghorza gra-Bagol",
+                  "max": 50,
+                  "t": "Understone Keep, Markarth",
+                  "img": "img/guides/trainers/ghorza-gra-bagol.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Smithing perk tree](/guides/character/perks/#smithing)"
+            }
+          ]
+        },
+        {
+          "id": "alchemy",
+          "name": "Alchemy",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "5 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "8 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Babette",
+                  "max": 90,
+                  "t": "Dark Brotherhood Sanctuary, Falkreath Hold",
+                  "join": "Dark Brotherhood",
+                  "img": "img/guides/trainers/babette.webp"
+                },
+                {
+                  "name": "Arcadia",
+                  "max": 75,
+                  "t": "Arcadia's Cauldron, Whiterun",
+                  "img": "img/guides/trainers/arcadia.webp"
+                },
+                {
+                  "name": "Milore Ienth",
+                  "max": 75,
+                  "t": "Ienth Farm, near Raven Rock (Solstheim)",
+                  "img": "img/guides/trainers/milore-ienth.webp"
+                },
+                {
+                  "name": "Jonquil",
+                  "max": 50,
+                  "t": "Goldenhills Plantation, Whiterun Hold",
+                  "img": "img/guides/trainers/jonquil.webp"
+                },
+                {
+                  "name": "Lami",
+                  "max": 50,
+                  "t": "Jorgen and Lami's House, Morthal",
+                  "img": "img/guides/trainers/lami.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Alchemy perk tree](/guides/character/perks/#alchemy)"
+            }
+          ]
+        },
+        {
+          "id": "enchanting",
+          "name": "Enchanting",
+          "rows": [
+            {
+              "c": "tags",
+              "items": [
+                {
+                  "k": "Trainers",
+                  "t": "4 trainers"
+                },
+                {
+                  "k": "Skill books",
+                  "t": "9 skill books"
+                }
+              ]
+            },
+            {
+              "c": "trainers",
+              "items": [
+                {
+                  "name": "Hamal",
+                  "max": 90,
+                  "t": "Temple of Dibella, Markarth",
+                  "img": "img/guides/trainers/hamal.webp"
+                },
+                {
+                  "name": "Neloth",
+                  "max": 90,
+                  "t": "Tel Mithryn (Solstheim)",
+                  "img": "img/guides/trainers/neloth.webp"
+                },
+                {
+                  "name": "Privious",
+                  "max": 75,
+                  "t": "Oddities & Curiosities, Granite Hill (Falkreath Hold)",
+                  "img": "img/guides/trainers/privious.webp"
+                },
+                {
+                  "name": "Sergius Turrianus",
+                  "max": 75,
+                  "t": "College of Winterhold",
+                  "img": "img/guides/trainers/sergius-turrianus.webp"
+                }
+              ]
+            },
+            {
+              "c": "note",
+              "t": "[Enchanting perk tree](/guides/character/perks/#enchanting)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bestiary": {
+    "note": "Pictures from The Dragonborn's Bestiary, with LoreRim's patch.",
+    "tiers": [
+      {
+        "xp": "2",
+        "foes": [
+          {
+            "name": "Wolf",
+            "img": "img/guides/bestiary/wolf.webp"
+          },
+          {
+            "name": "Skeever",
+            "img": "img/guides/bestiary/skeever.webp"
+          },
+          {
+            "name": "Mudcrab",
+            "img": "img/guides/bestiary/mudcrab.webp"
+          }
+        ]
+      },
+      {
+        "xp": "5–6",
+        "foes": [
+          {
+            "name": "Draugr",
+            "img": "img/guides/bestiary/draugr.webp"
+          },
+          {
+            "name": "Falmer",
+            "img": "img/guides/bestiary/falmer.webp"
+          },
+          {
+            "name": "Sabre cat",
+            "img": "img/guides/bestiary/sabre-cat.webp"
+          },
+          {
+            "name": "Ice wraith",
+            "img": "img/guides/bestiary/ice-wraith.webp"
+          }
+        ]
+      },
+      {
+        "xp": "8",
+        "foes": [
+          {
+            "name": "Any person",
+            "img": "img/guides/bestiary/nord.webp"
+          },
+          {
+            "name": "Troll",
+            "img": "img/guides/bestiary/troll.webp"
+          },
+          {
+            "name": "Cave bear",
+            "img": "img/guides/bestiary/cave-bear.webp"
+          }
+        ]
+      },
+      {
+        "xp": "10",
+        "foes": [
+          {
+            "name": "Werewolf",
+            "img": "img/guides/bestiary/werewolf.webp"
+          },
+          {
+            "name": "Dwarven sphere",
+            "img": "img/guides/bestiary/dwarven-sphere.webp"
+          },
+          {
+            "name": "Storm atronach",
+            "img": "img/guides/bestiary/storm-atronach.webp"
+          }
+        ]
+      },
+      {
+        "xp": "15",
+        "foes": [
+          {
+            "name": "Giant",
+            "img": "img/guides/bestiary/giant.webp"
+          },
+          {
+            "name": "Hagraven",
+            "img": "img/guides/bestiary/hagraven.webp"
+          },
+          {
+            "name": "Dremora",
+            "img": "img/guides/bestiary/dremora.webp"
+          }
+        ]
+      },
+      {
+        "xp": "25",
+        "foes": [
+          {
+            "name": "Mammoth",
+            "img": "img/guides/bestiary/mammoth.webp"
+          },
+          {
+            "name": "Wispmother",
+            "img": "img/guides/bestiary/wispmother.webp"
+          }
+        ]
+      },
+      {
+        "xp": "75",
+        "foes": [
+          {
+            "name": "Dragon",
+            "img": "img/guides/bestiary/dragon.webp"
+          }
+        ]
+      },
+      {
+        "xp": "100",
+        "foes": [
+          {
+            "name": "Dragon priest",
+            "img": "img/guides/bestiary/dragon-priest.webp"
+          }
+        ]
+      },
+      {
+        "xp": "500",
+        "foes": [
+          {
+            "name": "Alduin",
+            "img": "img/guides/bestiary/alduin.webp"
+          },
+          {
+            "name": "Miraak",
+            "img": "img/guides/bestiary/miraak.webp"
+          }
+        ]
+      }
+    ]
+  }
+}

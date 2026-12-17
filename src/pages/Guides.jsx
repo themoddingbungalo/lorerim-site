@@ -12,6 +12,7 @@ import Md, { headings, slugify } from '../components/Md.jsx';
 import Timeline, { timelineToc, useTimeline } from '../components/Timeline.jsx';
 import Journal from '../components/Journal.jsx';
 import Atlas, { atlasToc, useAtlas } from '../components/Atlas.jsx';
+import { Bestiary, LevelUp, Planner } from '../components/Levelling.jsx';
 
 // A journal with a board above it (Creation Club) gets a contents bar: the board, then the journal.
 const journalToc = (data) =>
@@ -201,9 +202,13 @@ function TimelineDoc({ shared, meta, data }) {
   );
 }
 
+const LEAD_BLOCKS = { planner: Planner, bestiary: Bestiary };
+
 /**
  * A card browser guide. With `paths` in its data, the contents bar follows the chosen path; with `maps`, the map or the cards.
  * `lead` and `after` (markdown) are shown above and below the cards, and their headings join the contents bar (Starting a new game).
+ * `levelup` puts the level-up screen above the lead, and `planner` the skill-point planner and `bestiary` the kill XP
+ * tiers, each where the lead has a `{{planner}}` or `{{bestiary}}` line (Skills & Levelling).
  */
 function BrowserDoc({ shared, meta, data }) {
   const [path, choose] = usePath(data);
@@ -224,7 +229,14 @@ function BrowserDoc({ shared, meta, data }) {
             <Codex data={data} roster={DATA.followers} />
           ) : (
             <>
-              {data.lead && <Md>{data.lead}</Md>}
+              {data.levelup && <LevelUp data={data.levelup} />}
+              {data.lead &&
+                // A line `{{planner}}` or `{{bestiary}}` in the lead places that block there.
+                data.lead.split(/^\{\{(\w+)\}\}$/m).map((part, i) => {
+                  if (i % 2 === 0) return <Md key={i}>{part}</Md>;
+                  const Block = LEAD_BLOCKS[part];
+                  return Block && data[part] ? <Block key={i} data={data[part]} /> : null;
+                })}
               <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />
               {data.after && <Md>{data.after}</Md>}
             </>

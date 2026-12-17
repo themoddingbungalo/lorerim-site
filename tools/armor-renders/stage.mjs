@@ -245,8 +245,12 @@ function main() {
         break;
       }
     }
-    // A creature (a dog, a mudcrab): a skeleton of its own, outside actors\character.
-    const creature = Boolean(skeletonModel && !skeletonModel.startsWith("meshes\\actors\\character\\"));
+    // A creature (a dog, a mudcrab): a skeleton of its own, outside actors\character. A humanoid
+    // skeleton kept elsewhere (Khajiit Diversity's races: meshes\khajiitdiversity\...\skeletonbeast_female.nif)
+    // is still a person, with a head and weapons. Creatures' skeletons are named skeleton.nif too, but
+    // live under meshes\actors\<creature>\.
+    const humanoid = /\\skeleton(beast)?(_female)?\.nif$/.test(skeletonModel ?? "") && !skeletonModel.startsWith("meshes\\actors\\");
+    const creature = Boolean(skeletonModel && !skeletonModel.startsWith("meshes\\actors\\character\\") && !humanoid);
     if (creature) return stageCreature(set, npc, race, female, skeletonModel);
     console.log(`  ${npc.edid} [${npc.plugin}]: ${female ? "female" : "male"} ${race?.edid}`);
     // The worn model for this race (or one it may borrow: the default race) and sex.
