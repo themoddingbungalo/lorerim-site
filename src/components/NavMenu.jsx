@@ -1,20 +1,25 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { url } from '../config.js';
 import { GUIDES, groupPath } from '../guides/docs.js';
 import Icon from './Icons.jsx';
 
+const entry = (g, item) => ({ label: item.title, href: url(`${groupPath(g.id)}${item.slug ?? item.id}/`) });
+
+// Guides with no hub card (Starting a new game) are listed on their own, at the top.
+const LEAD = GUIDES.flatMap((g) => g.items.filter((item) => item.hub === false).map((item) => entry(g, item)));
+
 const GROUPS = GUIDES.map((g) => ({
   title: g.title,
   href: url(groupPath(g.id)),
-  items: g.items.map((item) => ({ label: item.title, href: url(`${groupPath(g.id)}${item.slug ?? item.id}/`) })),
+  items: g.items.filter((item) => item.hub !== false).map((item) => entry(g, item)),
 }));
 
 /** Pointer devices on the desktop nav open the menu on hover; touch and the mobile menu use taps. */
 const hoverable = () => matchMedia('(hover: hover) and (min-width: 821px)').matches;
 
 /**
- * The nav's Guides entry: a button that opens a panel of every guide, by group, with the guides hub
- * at the top. On small screens it unfolds inside the mobile menu instead, and each group is a row
+ * The nav's Guides entry: a link to the guides hub, with an arrow (or a hover, on the desktop) that
+ * opens a panel of every guide, by group. On small screens it unfolds inside the mobile menu instead, and each group is a row
  * that folds out its guides (one at a time; the group of the page being read starts open).
  */
 export default function NavMenu({ label, href, current }) {
@@ -69,24 +74,35 @@ export default function NavMenu({ label, href, current }) {
         if (!root.current.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <button
-        ref={button}
-        className={`nav__menu-btn ${current ? 'is-current' : ''}`}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
-      >
-        {label}
-        <Icon name="down" size={14} />
-      </button>
+      {/* the label goes to the guides hub; the arrow opens the menu (hover does too, on the desktop) */}
+      <div className="nav__menu-row">
+        <a href={href} className={`nav__menu-btn ${current ? 'is-current' : ''}`} aria-current={href === here ? 'page' : undefined}>
+          {label}
+        </a>
+        <button
+          ref={button}
+          type="button"
+          className="nav__menu-caret"
+          aria-label={`${label} menu`}
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <Icon name="down" size={14} />
+        </button>
+      </div>
 
       <div className="gmenu" id={id} hidden={!open}>
-        {link(href, (
-          <>
-            <span>All guides</span>
-            <Icon name="arrow" size={16} />
-          </>
-        ), 'gmenu__all')}
+        {LEAD.map((item) => (
+          <Fragment key={item.href}>
+            {link(item.href, (
+              <>
+                <span>{item.label}</span>
+                <Icon name="arrow" size={16} />
+              </>
+            ), 'gmenu__all')}
+          </Fragment>
+        ))}
         {GROUPS.map((g) => {
           const on = group === g.title;
           return (

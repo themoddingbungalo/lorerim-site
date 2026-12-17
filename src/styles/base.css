@@ -403,21 +403,37 @@ ul {
   position: relative;
 }
 
-.nav__menu-btn {
+.nav__menu-row {
   display: flex;
   align-items: center;
-  gap: 0.45em;
-  border: 0;
-  background: none;
-  font-family: inherit;
-  cursor: pointer;
+  gap: 0.2em;
 }
 
-.nav__menu-btn .icon {
+.nav__menu-btn {
+  display: block;
+}
+
+/* the arrow that opens the menu (the label itself goes to the guides hub) */
+.nav__menu-caret {
+  display: flex;
+  padding: 0.4em 0.25em;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav__menu-caret:hover,
+.nav__menu.is-open .nav__menu-caret {
+  color: var(--text);
+}
+
+.nav__menu-caret .icon {
   transition: transform 0.3s var(--ease);
 }
 
-.nav__menu.is-open .nav__menu-btn .icon {
+.nav__menu.is-open .nav__menu-caret .icon {
   transform: rotate(180deg);
 }
 
