@@ -6,10 +6,7 @@ import { STROKES, outline } from './emblemShape.js';
 const SNOW = 1100;
 const BOX = { x: 14, y: 8, z: 12 }; // half extents of the snow volume
 
-const smooth = (a, b, x) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
+const smooth = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
 
 function buildEmblem() {
   const group = new THREE.Group();

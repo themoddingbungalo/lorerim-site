@@ -1,5 +1,6 @@
-// Writes the HTML entry file for the support and guides hubs and for every page listed in
-// src/support/docs.js and src/guides/docs.js. Run it (npm run gen:pages) after adding or renaming one.
+// Writes every page's HTML entry file from the one template below: the home page, the ReadMe, the
+// support and guides hubs, and every page listed in src/support/docs.js and src/guides/docs.js.
+// Run it (npm run gen:pages) after adding or renaming a page, or after changing the template.
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ALL_GUIDES, GUIDES, groupPath } from '../src/guides/docs.js';
@@ -55,8 +56,25 @@ const page = ({ title, desc, doc, group, game, entry = 'support' }) => `<!doctyp
 function write(dir, html) {
   mkdirSync(resolve(root, dir), { recursive: true });
   writeFileSync(resolve(root, dir, 'index.html'), html);
-  console.log(`${dir}/index.html`);
+  console.log(dir ? `${dir}/index.html` : 'index.html');
 }
+
+write(
+  '',
+  page({
+    title: 'LoreRim — Skyrim, overhauled',
+    desc: 'LoreRim is a complete overhaul of Skyrim Anniversary Edition: Requiem roleplaying, modern combat and a rebuilt world, installed automatically through Wabbajack.',
+    entry: 'main',
+  })
+);
+write(
+  'read-me',
+  page({
+    title: 'ReadMe — LoreRim',
+    desc: 'System requirements, installation, post-installation and updating instructions for the LoreRim Wabbajack modlist.',
+    entry: 'readme',
+  })
+);
 
 write(
   'support',

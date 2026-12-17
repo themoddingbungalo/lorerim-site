@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icons.jsx';
+import { hashId, onHash, scrollBehavior } from '../lib/scroll.js';
 
 const UNIT = 21; // px per grid cell, less for the widest trees so they fit the column
 const FIT = 780;
@@ -36,7 +37,7 @@ export default function PerkTree({ tree, title, detail }) {
   useEffect(() => {
     const ids = new Set(nodes.map((n) => n.id));
     const follow = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
+      const id = hashId();
       if (!ids.has(id)) return;
       setPicked(id);
       const node = document.getElementById(id);
@@ -46,11 +47,10 @@ export default function PerkTree({ tree, title, detail }) {
       const n = node.getBoundingClientRect();
       const b = box.getBoundingClientRect();
       box.scrollLeft += n.left + n.width / 2 - (b.left + b.width / 2);
-      node.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      node.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
     };
     follow();
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   }, [nodes]);
 
   const { at, width, height, rowY } = useMemo(() => {

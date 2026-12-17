@@ -1,4 +1,5 @@
 import { LINKS, url } from '../config.js';
+import { byId } from '../lib/files.js';
 import { ALL_GUIDES, GUIDES, STARTING, groupPath } from '../guides/docs.js';
 import Browser, { browserToc, useMapView, usePath } from '../components/Browser.jsx';
 import Roster from '../components/Roster.jsx';
@@ -21,7 +22,6 @@ const journalToc = (data) =>
 // Every content/guides/<id>.md and <id>.json, keyed by id.
 const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
 const json = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
-const byId = (files) => Object.fromEntries(Object.entries(files).map(([path, v]) => [path.match(/([^/]+)\.\w+$/)[1], v]));
 const SOURCE = byId(md);
 const DATA = byId(json);
 

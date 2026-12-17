@@ -161,7 +161,7 @@ npm install
 npm run dev      # dev server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the built dist/
-npm run gen:pages  # rewrite the support and guide pages' HTML files from their docs.js lists
+npm run gen:pages  # rewrite every page's HTML file (home, ReadMe, support, guides) from the template in scripts/gen-pages.mjs
 npm run check:content  # find broken links, duplicate headings and missing images in content/
 npm run check:site     # open every page in Chrome at phone and desktop size and report errors (run build first)
 npm run import:lorerim -- --install "<path>"  # refresh content/game/ from a LoreRim install (see above)
@@ -191,8 +191,8 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 
 | URL        | HTML                | Entry script     | Page component         |
 | ---------- | ------------------- | ---------------- | ---------------------- |
-| `/`        | `index.html`        | `src/main.jsx`   | `src/pages/Home.jsx`   |
-| `/read-me/` | `read-me/index.html` | `src/readme.jsx` | `src/pages/Readme.jsx` |
+| `/`        | `index.html` (generated)        | `src/main.jsx`   | `src/pages/Home.jsx`   |
+| `/read-me/` | `read-me/index.html` (generated) | `src/readme.jsx` | `src/pages/Readme.jsx` |
 | `/support/` | `support/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (the hub) |
 | `/support/<id>/` | `support/<id>/index.html` (generated) | `src/support.jsx` | `src/pages/Support.jsx` (one page) |
 
@@ -203,7 +203,7 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 
 The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 
-To add a page, create `<name>/index.html` and `src/<name>.jsx`, then register the HTML file in `vite.config.js`.
+The generated HTML files all come from one template in `scripts/gen-pages.mjs`; the home page's and the ReadMe's title and description (what search engines and link previews show) are set there too. To add a page, add a `write(...)` call for it there and run `npm run gen:pages`, create `src/<name>.jsx` (three lines: see `src/readme.jsx`), then register the HTML file in `vite.config.js`.
 
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
 - **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages), `support.css` and `guides.css` the pages.

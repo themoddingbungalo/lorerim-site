@@ -23,7 +23,7 @@ Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `them
 
 ## Architecture
 
-**Multi-page static site with no router.** Every URL is its own HTML entry, registered in `vite.config.js`. `support/` and `guides/` are picked up automatically: the hub `index.html` plus every subfolder that has an `index.html`. Those HTML files are **generated** by `scripts/gen-pages.mjs` from `src/support/docs.js` and `src/guides/docs.js`; don't hand-edit them. Each one carries `data-doc="<id>"` on `#root`, and the shared entry (`src/support.jsx` / `src/guides.jsx`) passes that id to the page component, which picks the hub or a single page.
+**Multi-page static site with no router.** Every URL is its own HTML entry, registered in `vite.config.js`. `support/` and `guides/` are picked up automatically: the hub `index.html` plus every subfolder that has an `index.html`. Every page's HTML file, the home page and the ReadMe included, is **generated** by `scripts/gen-pages.mjs` from one template (the support and guide pages from `src/support/docs.js` and `src/guides/docs.js`); don't hand-edit them. Each one carries `data-doc="<id>"` on `#root`, and the shared entry (`src/support.jsx` / `src/guides.jsx`) passes that id to the page component, which picks the hub or a single page.
 
 **Content is data, not code.**
 - Markdown lives in `content/` and is pulled in at build time with `import.meta.glob(..., { query: '?raw', eager: true })`.
@@ -55,11 +55,11 @@ Heading ids come from `src/lib/slug.js`. Anchors and search links depend on it, 
 **Page transitions.**
 - Each HTML file has an inline `<style>` that paints the dark background and sets up the cross-document view transition: the nav keeps `view-transition-name: nav` and only the content fades.
 - `src/lib/transition.js` is the fallback for browsers without that.
-- Entries render with `flushSync` behind `blocking="render"` (a Vite plugin in `vite.config.js` re-adds the attribute), so a page never paints without its nav.
-- If you change the inline head, change it in `index.html`, `read-me/index.html`, `public/home/index.html` (a redirect for the old `/home` link) **and** the template in `gen-pages.mjs`, then rerun `gen:pages`.
+- Entries render through `render()` in `src/lib/render.jsx` (which also loads the font, `transition.js` and `base.css`): `flushSync` behind `blocking="render"` (a Vite plugin in `vite.config.js` re-adds the attribute), so a page never paints without its nav.
+- The inline head lives in the template in `gen-pages.mjs`: change it there and rerun `gen:pages`. The two redirect pages in `public/` (`home/`, `guides/character/divine/`) have a short head of their own.
 
 **Motion.**
-- `src/lib/scroll.js` is the single shared scroll listener (`onScroll(fn(y, vh))`, `clamp01`, `reducedMotion`). Use it instead of adding new listeners.
+- `src/lib/scroll.js` is the single shared scroll listener (`onScroll(fn(y, vh))`, `clamp01`, `reducedMotion`). Use it instead of adding new listeners. It also holds the small browser helpers the components share: `scrollBehavior()` (for scripted scrolls), `narrow()` (the 900px breakpoint), `hashId()` (the `#id` in the address) and `onHash(fn)` (follow it; `useEffect(() => onHash(follow), [...])`). Use these rather than new `matchMedia` or `hashchange` code.
 - `components/Reveal.jsx` holds the scroll reveals.
 - All motion must respect `prefers-reduced-motion`.
 

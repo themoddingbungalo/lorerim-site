@@ -3,7 +3,9 @@ import { flushSync } from 'react-dom';
 import Icon from './Icons.jsx';
 import Md, { headings, slugify } from './Md.jsx';
 import { Inline } from './Browser.jsx';
+import { onListKey } from './Journal.jsx';
 import { url } from '../config.js';
+import { hashId, narrow, onHash, scrollBehavior } from '../lib/scroll.js';
 
 /**
  * Questline timelines (Main Quests, Factions). `data` is
@@ -33,8 +35,6 @@ export const TAGS = {
   unlock: 'Unlocks',
 };
 
-const hashId = () => decodeURIComponent(location.hash.slice(1));
-const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const mods = (line) => line.steps.flatMap((s) => s.mods ?? []);
 
 /** The line an id points at: the line itself, or the line holding that mod. */
@@ -53,13 +53,12 @@ export function useTimeline(data) {
       flushSync(() => setLine(l));
       const el = document.getElementById(id);
       if (el?.tagName === 'DETAILS') el.open = true;
-      el?.scrollIntoView({ block: 'start', behavior: motion() });
+      el?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
     };
     // Arriving on a mod's address: open it once it is drawn.
     const first = document.getElementById(hashId());
     if (first?.tagName === 'DETAILS') first.open = true;
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   }, [data]);
   const choose = (id) => {
     history.pushState(null, '', `#${id}`);
@@ -192,7 +191,6 @@ function Track({ data, shown }) {
   );
 }
 
-const narrow = () => matchMedia('(max-width: 900px)').matches;
 
 /**
  * Main Quests' picker: the Quest Journal's frame (components/Journal.jsx, its styles). The questlines are listed on
@@ -206,12 +204,7 @@ function LineJournal({ data, shown, choose }) {
   const [open, setOpen] = useState(() => Boolean(lineOf(data, hashId())));
   useEffect(() => {
     const follow = () => setOpen(Boolean(lineOf(data, hashId())));
-    addEventListener('hashchange', follow);
-    addEventListener('popstate', follow);
-    return () => {
-      removeEventListener('hashchange', follow);
-      removeEventListener('popstate', follow);
-    };
+    return onHash(follow, { history: true });
   }, [data]);
 
   const pick = (id) => {
@@ -219,7 +212,7 @@ function LineJournal({ data, shown, choose }) {
     flushSync(() => setOpen(true));
     // Bring the page's top into view when it is off screen (or, on a phone, has just replaced the list).
     const top = frame.current?.getBoundingClientRect().top ?? 0;
-    if (narrow() || top < 0) frame.current?.scrollIntoView({ block: 'start', behavior: narrow() ? 'auto' : motion() });
+    if (narrow() || top < 0) frame.current?.scrollIntoView({ block: 'start', behavior: narrow() ? 'auto' : scrollBehavior() });
   };
 
   const back = () => {
@@ -229,16 +222,6 @@ function LineJournal({ data, shown, choose }) {
     const row = listRef.current?.querySelector(`[data-line="${id}"]`);
     row?.scrollIntoView({ block: 'center', behavior: 'auto' });
     row?.focus({ preventScroll: true });
-  };
-
-  // Arrow keys move through the list, as in the journal.
-  const onListKey = (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const rows = [...listRef.current.querySelectorAll('.jlist__q')];
-    const i = rows.indexOf(document.activeElement);
-    if (i < 0) return;
-    e.preventDefault();
-    rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
   };
 
   const quests = (l) => l.steps.filter((s) => !s.side).length;

@@ -7,6 +7,7 @@ import Gallery from './Gallery.jsx';
 import MapView from './MapView.jsx';
 import StartPicker from './StartPicker.jsx';
 import { headings, slugify } from './Md.jsx';
+import { hashId, narrow, onHash, scrollBehavior } from '../lib/scroll.js';
 
 /** **bold**, *italic*, `code` and [links](/site/path/) inside a data string. */
 export function Inline({ children }) {
@@ -658,8 +659,6 @@ function pathOf(data, id) {
   const inMd = (p) => headings(`${p.lead ?? ''}\n${p.after ?? ''}`).some((h) => h.id === id);
   return data.paths.find((p) => p.id === id || inMd(p) || data.categories.some((c) => p.categories.includes(c.id) && holds(c)))?.id ?? null;
 }
-const hashId = () => decodeURIComponent(location.hash.slice(1));
-const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /**
  * The chosen path of a browser with `paths`, kept in step with the address: #<path id>, or the #id of
@@ -676,17 +675,16 @@ export function usePath(data) {
       // Rendered now, so the card the address points at exists to scroll to (a perk tree finds its own).
       flushSync(() => setPath(p));
       // A card or perk inside the path, or (with tabs) the newly shown section's heading.
-      if (p && (id !== p || data.tabs)) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+      if (p && (id !== p || data.tabs)) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
     };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   }, [data]);
   const choose = (id) => {
     history.pushState(null, '', `#${id}`);
     flushSync(() => setPath(id));
     // Phones stack the cards: bring the sections up if they start below the screen.
     const first = document.querySelector('.browser__part, .browser__cat');
-    if (first && first.getBoundingClientRect().top > innerHeight * 0.75) first.scrollIntoView({ block: 'start', behavior: motion() });
+    if (first && first.getBoundingClientRect().top > innerHeight * 0.75) first.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
   };
   return [path, choose];
 }
@@ -828,7 +826,7 @@ export function useMapView(data, noun) {
     // Arriving on a section heading's address: the cards, which have it.
     if (data.categories.some((c) => slugify(c.title) === hashId())) return 'cards';
     // Unless the reader chose before: the map on desktop, the cards on phones (where the map is small).
-    const fallback = matchMedia('(max-width: 900px)').matches ? 'cards' : 'map';
+    const fallback = narrow() ? 'cards' : 'map';
     try {
       const v = localStorage.getItem(key);
       return v === 'cards' || v === 'map' ? v : fallback;
@@ -857,17 +855,16 @@ export function useMapView(data, noun) {
           setMapId(m);
         });
         const el = document.querySelector('.mapview');
-        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: motion() });
+        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
         return;
       }
       if (m && view === 'map') return setMapId(m);
       if (view === 'map' && data.categories.some((c) => slugify(c.title) === id)) {
         flushSync(() => setView('cards'));
-        document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+        document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
       }
     };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   });
   return { view, setView, mapId, setMapId };
 }

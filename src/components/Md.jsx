@@ -5,6 +5,7 @@ import { url } from '../config.js';
 import Gallery from './Gallery.jsx';
 import Icon from './Icons.jsx';
 import { slugify } from '../lib/slug.js';
+import { hashId, onHash } from '../lib/scroll.js';
 
 export { slugify };
 
@@ -170,14 +171,13 @@ function Fold({ title, text, hit }) {
   // A link straight to this entry (#its-id) opens it.
   useEffect(() => {
     const open = () => {
-      if (decodeURIComponent(window.location.hash.slice(1)) === id && ref.current) {
+      if (hashId() === id && ref.current) {
         ref.current.open = true;
         ref.current.scrollIntoView({ block: 'start' });
       }
     };
     open();
-    window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
+    return onHash(open);
   }, [id]);
   return (
     <details className="fold" id={id} ref={ref} hidden={!hit}>

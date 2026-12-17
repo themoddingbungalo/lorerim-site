@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { url } from '../config.js';
-import { reducedMotion } from '../lib/scroll.js';
+import { hashId, onHash, scrollBehavior } from '../lib/scroll.js';
 import Icon from './Icons.jsx';
 import { Inline } from './Browser.jsx';
 
@@ -54,7 +54,7 @@ export default function Codex({ data, roster }) {
   const who = useMemo(() => people(roster), [roster]);
   const byName = useMemo(() => new Map(items.map((it) => [it.name, it])), [items]);
   const fromHash = () => {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = hashId();
     return items.some((it) => it.id === h) ? h : null;
   };
   const [id, setId] = useState(() => fromHash() ?? items[0]?.id);
@@ -63,14 +63,13 @@ export default function Codex({ data, roster }) {
 
   useEffect(() => {
     const on = () => fromHash() && setId(fromHash());
-    addEventListener('hashchange', on);
-    return () => removeEventListener('hashchange', on);
+    return onHash(on);
   });
 
   const pick = (next, { scroll = false } = {}) => {
     setId(next);
     history.replaceState(null, '', `#${next}`);
-    if (scroll) book.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    if (scroll) book.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     strip.current?.querySelector(`[data-id="${next}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 

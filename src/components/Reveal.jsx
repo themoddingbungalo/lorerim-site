@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { reducedMotion } from '../lib/scroll.js';
 
 /** True once the element has scrolled into view (stays true). */
 export function useInView(options = {}) {
@@ -61,7 +62,7 @@ export function Count({ to, prefix = '', suffix = '', duration = 1400 }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!seen) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotion()) {
       setN(to);
       return undefined;
     }

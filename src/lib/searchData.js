@@ -1,6 +1,7 @@
 // The site-wide search index, built in the browser from the same markdown and JSON the pages render.
 // Loaded on demand (the first time someone uses the search box), so it costs nothing on page load.
 import { url } from '../config.js';
+import { byId } from './files.js';
 import { slugify } from './slug.js';
 import { SUPPORT } from '../support/docs.js';
 import { ALL_GUIDES } from '../guides/docs.js';
@@ -12,7 +13,6 @@ const guideMd = import.meta.glob('../../content/guides/*.md', { query: '?raw', i
 const guideJson = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
 const gameJson = import.meta.glob('../../content/game/**/*.json', { import: 'default', eager: true });
 const game = (name) => gameJson[`../../content/game/${name}.json`];
-const byId = (files) => Object.fromEntries(Object.entries(files).map(([p, v]) => [p.match(/([^/]+)\.\w+$/)[1], v]));
 
 /** Markdown -> plain text. */
 const plain = (md) =>

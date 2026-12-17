@@ -1,9 +1,9 @@
 // Page-to-page fade for browsers without cross-page view transitions (the inline <style> in each
 // HTML file handles the rest, and marks those browsers with html.no-vt). Only the page content
 // fades; the nav stays.
-const OUT_MS = 260;
+import { reducedMotion } from './scroll.js';
 
-const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OUT_MS = 260;
 
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -13,7 +13,7 @@ document.addEventListener('click', (e) => {
   if (to.origin !== window.location.origin) return;
   // Same page (a #section link): let the browser scroll.
   if (to.pathname === window.location.pathname && to.search === window.location.search) return;
-  if (still() || !document.documentElement.classList.contains('no-vt')) return;
+  if (reducedMotion() || !document.documentElement.classList.contains('no-vt')) return;
   e.preventDefault();
   document.documentElement.classList.add('is-leaving');
   setTimeout(() => {

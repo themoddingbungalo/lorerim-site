@@ -123,19 +123,6 @@ export async function executeDomainImports({ domains, context, progress, options
   return { ok: true, summary, diff, domainResults };
 }
 
-export async function runStandaloneDomainImport({ domain, argv = process.argv.slice(2) }) {
-  const prepared = await prepareImportContext(argv);
-  if (prepared.help) return prepared;
-
-  return executeDomainImports({
-    domains: [domain],
-    context: prepared.context,
-    progress: prepared.progress,
-    options: prepared.options,
-    scanMeta: prepared.scanMeta,
-  });
-}
-
 export function isImportMain(moduleUrl, argv = process.argv) {
   return argv[1] && moduleUrl === pathToFileURL(argv[1]).href;
 }

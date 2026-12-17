@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { url } from '../config.js';
 import Icon from './Icons.jsx';
 import { Row, rowText } from './Browser.jsx';
+import { hashId, narrow, onHash } from '../lib/scroll.js';
 
 /**
  * A card guide laid out like the game's inventory menu: a list of names down the left, grouped by
@@ -177,7 +178,6 @@ function flatten(data, cfg, groups) {
   );
 }
 
-const hashId = () => decodeURIComponent(location.hash.slice(1));
 
 export default function Roster({ data }) {
   const cfg = ROSTERS[data.roster];
@@ -210,8 +210,7 @@ export default function Roster({ data }) {
       if (groupList.some((g) => g.id === id)) return setGroup(id);
       if (all.some((f) => f.item.id === id)) setSel(id);
     };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   }, [all, groupList]);
 
   const inGroup = all.filter((f) => group === 'all' || f.group === group);
@@ -256,7 +255,7 @@ export default function Roster({ data }) {
     setSel(id);
     history.replaceState(null, '', `#${id}`);
     // On phones the panel sits above the list: bring it up to see what was chosen.
-    if (scroll && matchMedia('(max-width: 900px)').matches) panel.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (scroll && narrow()) panel.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
 
   // Up and down move through the list, like the game's menus.

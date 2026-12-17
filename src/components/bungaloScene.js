@@ -13,10 +13,7 @@ const RELIEF = {
 };
 const STEP = 0.0012;
 
-const smooth = (a, b, t) => {
-  const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
-  return x * x * (3 - 2 * x);
-};
+const smooth = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
 
 function buildLogo(svgText) {
   const { paths } = new SVGLoader().parse(svgText);

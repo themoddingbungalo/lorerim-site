@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Multi-page static site: every page is its own HTML entry.
-// To add a page: create <name>/index.html + src/<name>.jsx and register it below.
+// To add a page: add it to scripts/gen-pages.mjs (which writes its index.html), create src/<name>.jsx and register it below.
 // support/ and guides/: every index.html in the folder tree, e.g. guides/character/race/ (written by `npm run gen:pages`).
 const section = (name) => {
   const entries = {};

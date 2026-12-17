@@ -5,6 +5,7 @@ import Md from './Md.jsx';
 import MapView from './MapView.jsx';
 import { Inline } from './Browser.jsx';
 import { url } from '../config.js';
+import { hashId, narrow, onHash, scrollBehavior } from '../lib/scroll.js';
 
 /**
  * A quest journal, laid out like Norden UI's Quest Journal Overhaul patch (Quest Expansions). `data` is
@@ -29,13 +30,20 @@ import { url } from '../config.js';
  * `extra` for activities with many places, shown only when their switch is on, labelled `extraLabel`), each opening its quest.
  */
 
-const hashId = () => decodeURIComponent(location.hash.slice(1));
-const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-const narrow = () => matchMedia('(max-width: 900px)').matches;
 const MAX_LEVEL = 50;
 
 /** Search-index and checker helper: every quest with its group. */
 export const journalQuests = (data) => data.groups.flatMap((g) => g.quests.map((q) => ({ ...q, group: g })));
+
+/** Arrow keys move through a journal list (`.jlist`), like the game's menu. Its onKeyDown. */
+export function onListKey(e) {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const rows = [...e.currentTarget.querySelectorAll('.jlist__q')];
+  const i = rows.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+}
 
 export default function Journal({ data }) {
   const all = journalQuests(data);
@@ -69,14 +77,9 @@ export default function Journal({ data }) {
     const follow = () => {
       const q = find(hashId());
       flushSync(() => setSel(q?.id ?? null));
-      if (q) frame.current?.scrollIntoView({ block: 'start', behavior: motion() });
+      if (q) frame.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
     };
-    addEventListener('hashchange', follow);
-    addEventListener('popstate', follow);
-    return () => {
-      removeEventListener('hashchange', follow);
-      removeEventListener('popstate', follow);
-    };
+    return onHash(follow, { history: true });
   });
 
   // V shows or hides spoilers, H hides minor tweaks: the keycaps in the hints are real keys.
@@ -98,7 +101,7 @@ export default function Journal({ data }) {
     if (scroll)
       frame.current?.scrollIntoView({
         block: 'start',
-        behavior: narrow() ? 'auto' : motion(),
+        behavior: narrow() ? 'auto' : scrollBehavior(),
       });
   };
 
@@ -109,16 +112,6 @@ export default function Journal({ data }) {
     const row = listRef.current?.querySelector(`[data-id="${id}"]`);
     row?.scrollIntoView({ block: 'center', behavior: 'auto' });
     row?.focus({ preventScroll: true });
-  };
-
-  // Arrow keys move through the list, like the game's menu.
-  const onListKey = (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const rows = [...listRef.current.querySelectorAll('.jlist__q')];
-    const i = rows.indexOf(document.activeElement);
-    if (i < 0) return;
-    e.preventDefault();
-    rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
   };
 
   const tick = (key) =>
@@ -517,7 +510,7 @@ function StartMap({ map, quests }) {
     })),
   ]);
   const open = (id) => {
-    if (decodeURIComponent(location.hash.slice(1)) === id) document.querySelector('.journal__frame')?.scrollIntoView({ block: 'start', behavior: motion() });
+    if (hashId() === id) document.querySelector('.journal__frame')?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
     else location.hash = id;
   };
   return (

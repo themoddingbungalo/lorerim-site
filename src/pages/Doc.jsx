@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINKS, url } from '../config.js';
-import { clamp01, onScroll } from '../lib/scroll.js';
+import { clamp01, onScroll, scrollBehavior } from '../lib/scroll.js';
 import Footer from '../components/Footer.jsx';
 import Icon, { Key } from '../components/Icons.jsx';
 import Md, { headings } from '../components/Md.jsx';
@@ -57,7 +57,7 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
     const li = ul?.querySelector('.is-section');
     if (!li || ul.scrollWidth <= ul.clientWidth) return;
     const left = li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2;
-    ul.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ul.scrollTo({ left, behavior: scrollBehavior() });
   }, [section]);
 
   useEffect(

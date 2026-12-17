@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { CREATOR_LINKS, LINKS, url } from '../config.js';
 import { COMMUNITY, CREATOR, INTRO, THANKS } from '../content/home.js';
-import { clamp01, onScroll } from '../lib/scroll.js';
+import { clamp01, onScroll, reducedMotion } from '../lib/scroll.js';
 import BungaloLogo from '../components/BungaloLogo.jsx';
 import Chapters from '../components/Chapters.jsx';
 import Emblem from '../components/Emblem.jsx';
@@ -88,7 +88,7 @@ function usePortraitMotion() {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!el || reducedMotion()) return undefined;
     const off = onScroll((y, vh) => {
       const top = el.getBoundingClientRect().top + y;
       const p = clamp01((y + vh - top) / (el.offsetHeight + vh));
@@ -204,7 +204,7 @@ function useGate() {
   const glow = useRef(null);
   useEffect(() => {
     if (window.CSS?.supports?.('animation-timeline: view()')) return undefined;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reducedMotion();
     return onScroll((y, vh) => {
       const el = section.current;
       if (!el) return;

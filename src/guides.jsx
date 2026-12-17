@@ -1,9 +1,4 @@
-import { StrictMode } from 'react';
-import { flushSync } from 'react-dom';
-import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/jost';
-import './lib/transition.js';
-import './styles/base.css';
+import { render, root } from './lib/render.jsx';
 import './styles/doc.css';
 import './styles/support.css';
 import './styles/guides.css';
@@ -15,16 +10,8 @@ import Guides from './pages/Guides.jsx';
  * `game` is the page data of a guide fed by the imported game data; its entry in src/game/ passes it.
  */
 export function mount(game) {
-  const root = document.getElementById('root');
-  // Rendered synchronously: this script blocks first paint, so a new page never shows without its nav.
-  flushSync(() =>
-    createRoot(root).render(
-      <StrictMode>
-        <Guides doc={root.dataset.doc} group={root.dataset.group} game={game} />
-      </StrictMode>
-    )
-  );
+  render(<Guides doc={root.dataset.doc} group={root.dataset.group} game={game} />);
 }
 
 // The entry of every guide page except the game data guides, which call mount() themselves.
-if (!('game' in document.getElementById('root').dataset)) mount();
+if (!('game' in root.dataset)) mount();

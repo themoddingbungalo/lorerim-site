@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { url } from '../config.js';
-import { reducedMotion } from '../lib/scroll.js';
+import { hashId, onHash, scrollBehavior } from '../lib/scroll.js';
 
 /** **bold** and *italic* in the credit line. */
 const inline = (t) =>
@@ -61,7 +61,6 @@ function placeLabels(canvas, pins, key, current) {
   return out;
 }
 
-const hashId = () => decodeURIComponent(location.hash.slice(1));
 
 /**
  * The cards of a browser placed on maps (Standing Stones, Player Homes). `maps` is the data file's
@@ -90,8 +89,7 @@ export default function MapView({ maps, mapId, setMapId, hint, categories, match
         setPin(hit[1]);
       }
     };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   });
 
   const map = all.find((m) => m.id === mapId) ?? all[0];
@@ -117,7 +115,7 @@ export default function MapView({ maps, mapId, setMapId, hint, categories, match
     flushSync(() => setPin(p));
     // Phones put the card under the map: bring it up if it starts below the screen.
     const top = detail.current?.getBoundingClientRect().top;
-    if (p && top > innerHeight * 0.8) detail.current.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (p && top > innerHeight * 0.8) detail.current.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
   };
 
   return (

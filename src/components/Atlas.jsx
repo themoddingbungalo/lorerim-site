@@ -6,6 +6,7 @@ import MapView from './MapView.jsx';
 import Journal from './Journal.jsx';
 import { url } from '../config.js';
 import { Inline } from './Browser.jsx';
+import { hashId, onHash, scrollBehavior } from '../lib/scroll.js';
 
 /**
  * An atlas of lands (New Lands). `data` is
@@ -22,8 +23,6 @@ import { Inline } from './Browser.jsx';
  * as a changelog of what LoreRim does to the land: op "+" added, "-" removed, "~" changed.
  */
 
-const hashId = () => decodeURIComponent(location.hash.slice(1));
-const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /** The land an id points at: the land, one of its pins, or its gateway pin. */
 const landOf = (data, id) =>
@@ -44,13 +43,12 @@ export function useAtlas(data) {
       const l = landOf(data, hashId());
       if (l) flushSync(() => setLand(l));
     };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
+    return onHash(follow);
   }, [data]);
   const choose = (id, scroll) => {
     history.pushState(null, '', `#${id}`);
     flushSync(() => setLand(id));
-    if (scroll) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: motion() });
+    if (scroll) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
   };
   return [land, choose];
 }
