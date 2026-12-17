@@ -13,6 +13,8 @@ World space here is the game's: the character faces +Y, +X is their right, +Z is
 import math
 import re
 
+import os
+import sys
 import bpy
 from mathutils import Matrix, Vector
 
@@ -32,6 +34,27 @@ def import_skeleton(path):
     for o in new:
         o.hide_render = True
     return master
+
+
+def apply_node_scales(master, path, debug=False):
+    """Scale the posed skeleton's bones as its nif scales its nodes, each with everything under it, as
+    the game does. LoreRim's skeletons by race (Racial Body Morphs) shrink the female hands to 0.85 and
+    nudge the shoulders and spine a few percent; PyNifly's import drops node scale, so without this a
+    woman's hands are drawn a sixth too big for her wrists (Ysolda, Camilla). Call it once the pose is
+    final, before copy_pose: the worn pieces then take the scale with the move."""
+    import io_scene_nifly
+    addon = os.path.dirname(io_scene_nifly.__file__)
+    if addon not in sys.path:
+        sys.path.insert(0, addon)
+    from pyn.pynifly import NifFile
+    for node in NifFile(path).nodes.values():
+        scale = node.transform.scale
+        bone = master.pose.bones.get(node.blender_name)
+        if bone and abs(scale - 1) > 0.005:
+            bone.scale = bone.scale * scale
+            if debug:
+                print("NODESCALE", bone.name, round(scale, 3))
+    bpy.context.view_layer.update()
 
 
 # Game units: a piece's bone this far from the skeleton's is drawn on the skeleton's, as the game does

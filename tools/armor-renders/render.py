@@ -620,6 +620,26 @@ elif posed:
     for light in lights:
         if light.get("at"):
             poses.palm_up(master, light.get("hand", "L"), light["at"])
+    poses.apply_node_scales(master, armor["skeleton"], debug="--debug" in argv)
+    # Skin's normal maps are model-space (_msn): they hold each point's normal as it is in the rest
+    # pose, and Blender doesn't turn them with the bones. A raised or turned arm was then lit as if it
+    # still hung at the side, which showed as arms and hands greyer or darker than the face (Camilla's
+    # folded arms). On a posed figure the body and hands are lit from their own surface instead; the
+    # head keeps its map (it stays close to upright, and the map carries the face's detail).
+    for obj in meshes:
+        for slot in obj.material_slots:
+            mat = slot.material
+            group = mat and mat.use_nodes and mat.node_tree.nodes.get("SkyrimShader:Default")
+            if not group or "MSN" not in group.inputs or not group.inputs["MSN"].default_value:
+                continue
+            if getattr(getattr(mat, "pyn_shader", None), "Shader_Type", "") == "Face_Tint":
+                continue
+            for link in [l for l in mat.node_tree.links if l.to_node == group and l.to_socket.name == "Normal"]:
+                mat.node_tree.links.remove(link)
+            group.inputs["MSN"].default_value = False
+            group.inputs["Normal"].default_value = (0.5, 0.5, 1.0, 1.0)
+            if "--debug" in argv:
+                print("FLATNORMAL", obj.name, mat.name)
     poses.copy_pose(master, armatures)
     poses.hang_tail(meshes, master, armor.get("tailDroop") or 65.0, debug="--debug" in argv)
     held, arrow = [], []

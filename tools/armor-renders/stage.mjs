@@ -261,11 +261,20 @@ function main() {
         ...subsOf(a, "MODL").filter((d) => d.length === 4).map((d) => refIdentity(a, d.readUInt32LE(0))),
       ];
       const model = (a) => sub(a, female ? "MOD3" : "MOD2") ?? sub(a, "MOD2");
-      return (addons.find((a) => races(a).includes(race?.identity) && model(a)) ??
-        addons.find((a) => races(a).some((x) => HUMAN_RACES.has(x)) && model(a))) && {
-        arma: addons.find((a) => races(a).includes(race?.identity) && model(a)) ?? addons.find((a) => races(a).some((x) => HUMAN_RACES.has(x)) && model(a)),
-        model,
-      };
+      // Every addon for this race is drawn, as in game: the one found first, then any other whose body
+      // slots it doesn't already cover (Elisif's gown has a second addon for its hands; with only the
+      // first she had none, the gown's record having claimed the hands slot from the skin).
+      const slotsOf = (a) => (sub(a, "BOD2") ?? sub(a, "BODT"))?.readUInt32LE(0) ?? 0;
+      const fits = (a) => model(a) && (races(a).includes(race?.identity) || races(a).some((x) => HUMAN_RACES.has(x)));
+      const first = addons.find((a) => races(a).includes(race?.identity) && model(a)) ?? addons.find(fits);
+      const found = first ? [first] : [];
+      let covered = first ? slotsOf(first) : 0;
+      for (const a of addons) {
+        if (found.includes(a) || !fits(a) || !slotsOf(a) || slotsOf(a) & covered) continue;
+        found.push(a);
+        covered |= slotsOf(a);
+      }
+      return found.map((arma) => ({ arma, model }));
     };
     const nifs = [];
     let shield = null;
@@ -274,10 +283,10 @@ function main() {
     let wornSlots = 0;
     const wear = (armo) => {
       const found = addonFor(armo);
-      if (!found) {
-        console.log(`  ${armo.edid}: no worn model for this race`);
-        return;
-      }
+      if (!found.length) console.log(`  ${armo.edid}: no worn model for this race`);
+      found.forEach((f) => wearAddon(armo, f));
+    };
+    const wearAddon = (armo, found) => {
       const path = weighted(normPath(`meshes\\${zstring(found.model(found.arma))}`));
       const out = stageModel(`${armo.edid} [${armo.plugin}]`, path, alternateTextures(found.arma, female));
       if (out) {
