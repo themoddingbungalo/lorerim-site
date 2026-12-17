@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -25,11 +26,44 @@ const renderBlocking = {
     html.replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin'),
 };
 
+// A Content-Security-Policy on every built page (GitHub Pages cannot send it as a header, so it is
+// a <meta>). Scripts run only from this site, plus the inline ones written in the page itself, which
+// are allowed by their hash. If a page starts loading something from another site (a new video host,
+// an outside image), add that host here; `npm run check:site` reports anything the policy blocks.
+// Build only: the dev server injects its own inline scripts.
+const contentSecurityPolicy = {
+  name: 'content-security-policy',
+  apply: 'build',
+  enforce: 'post',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html) {
+      const hashes = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(
+        (m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`
+      );
+      const policy = [
+        "default-src 'self'",
+        `script-src 'self' ${hashes.join(' ')}`.trim(),
+        // React sets inline style attributes
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: https://i.ytimg.com",
+        "font-src 'self'",
+        "connect-src 'self'",
+        'frame-src https://www.youtube-nocookie.com',
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; ');
+      return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+    },
+  },
+};
+
 export default defineConfig({
   // GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH.
   // With a custom domain (lorerim.com) the base is simply '/'.
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), renderBlocking],
+  plugins: [react(), renderBlocking, contentSecurityPolicy],
   build: {
     // three.js (the hero's 3D mark) is one large chunk, loaded lazily after first paint
     chunkSizeWarningLimit: 700,

@@ -5,10 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Each job gets only what it needs: the build (which runs the npm packages) can read the repo and
+# nothing else; only the deploy job may publish.
+permissions: {}
 
 concurrency:
   group: pages
@@ -17,13 +16,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # configure-pages looks up the site's address
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # --ignore-scripts: packages may not run their own code at install time
+      - run: npm ci --ignore-scripts
       - run: npm run check:content
       - id: pages
         uses: actions/configure-pages@v5
@@ -37,6 +42,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

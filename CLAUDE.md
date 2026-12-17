@@ -50,6 +50,8 @@ Heading ids come from `src/lib/slug.js`. Anchors and search links depend on it, 
 
 **Base path.** The site may be served under `/<repo>/`. Every internal link and asset path must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`). Never hard-code `/path`.
 
+**Content-Security-Policy.** The `content-security-policy` plugin in `vite.config.js` adds a CSP `<meta>` to every built page (build only, not the dev server): scripts, fonts and requests from the site itself, inline scripts by hash, pictures from the site and `i.ytimg.com`, frames from `youtube-nocookie.com`. Anything loaded from a new outside host must be added there; `check:site` shows what the policy blocks as console errors. The two redirect pages in `public/` are not built, so they carry no policy.
+
 **Page transitions.**
 - Each HTML file has an inline `<style>` that paints the dark background and sets up the cross-document view transition: the nav keeps `view-transition-name: nav` and only the content fades.
 - `src/lib/transition.js` is the fallback for browsers without that.

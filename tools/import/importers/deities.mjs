@@ -177,7 +177,9 @@ export function transformDeityRecords(
 }
 
 export async function importDeities(context) {
+  const existing = JSON.parse(readFileSync(context.paths.deitiesPath, "utf8"));
   const deityEligibility = await buildDeityEligibilityIndex({
+    priorDeities: existing.deities ?? existing.blessings ?? [],
     wintersunPlugins: context.plugins.filter((plugin) => /Wintersun/i.test(plugin.pluginName)),
     mesgRecords: context.scan.wintersunMesgRecords,
     questRecords: context.scan.questRecords,

@@ -2,7 +2,6 @@ import * as tesData from "@fcrick/tes-data";
 import { open } from "node:fs/promises";
 import { cleanDescription, slugify } from "./transform-utils.mjs";
 
-const GUIDE_URL = "https://www.lorerim.com/guides/character/divine";
 
 const RACE_MAP_KEY_TO_DISPLAY = {
   Argonian: "Argonian",
@@ -493,250 +492,6 @@ function isIncompleteCanFollow(race, failMessages, guideEntry) {
   return !hasQuestPhrase && !hasRaces;
 }
 
-function decodeGuideEntities(text) {
-  return String(text ?? "")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/\u00a0/g, " ");
-}
-
-function parseHtmlTag(rawTag) {
-  const normalized = String(rawTag ?? "")
-    .trim()
-    .replace(/\/$/, "")
-    .trim()
-    .toLowerCase();
-  if (!normalized) return { name: "", closing: false };
-  if (normalized.startsWith("/")) {
-    const tagName = normalized.slice(1).split(/\s+/, 1)[0];
-    return { name: tagName, closing: true };
-  }
-  return { name: normalized.split(/\s+/, 1)[0], closing: false };
-}
-
-function stripInlineHtml(text) {
-  const source = String(text ?? "");
-  let output = "";
-  for (let index = 0; index < source.length; index++) {
-    if (source[index] !== "<") {
-      output += source[index];
-      continue;
-    }
-
-    const closeIndex = source.indexOf(">", index + 1);
-    if (closeIndex === -1) break;
-
-    const { name, closing } = parseHtmlTag(source.slice(index + 1, closeIndex));
-    if (!closing && (name === "br" || name === "p")) {
-      output += " ";
-    }
-    index = closeIndex;
-  }
-
-  return decodeGuideEntities(output).replace(/\s+/g, " ").trim();
-}
-
-export function normalizeGuideText(content) {
-  const text = String(content ?? "");
-  if (!/<html|<body|<p[\s>]/i.test(text)) return text;
-
-  let normalized = "";
-  for (let index = 0; index < text.length; index++) {
-    if (text[index] !== "<") {
-      normalized += text[index];
-      continue;
-    }
-
-    const closeIndex = text.indexOf(">", index + 1);
-    if (closeIndex === -1) break;
-
-    const { name, closing } = parseHtmlTag(text.slice(index + 1, closeIndex));
-    if (!closing && name === "h1") {
-      normalized += "\n# ";
-    } else if (closing && name === "h1") {
-      normalized += "\n";
-    } else if (!closing && name === "h2") {
-      normalized += "\n## ";
-    } else if (closing && name === "h2") {
-      normalized += "\n";
-    } else if (!closing && (name === "br" || name === "p")) {
-      normalized += "\n";
-    } else if (closing && name === "p") {
-      normalized += "\n";
-    }
-    index = closeIndex;
-  }
-
-  normalized = decodeGuideEntities(normalized).replace(/\r/g, "");
-
-  return normalized.replace(/\n{3,}/g, "\n\n");
-}
-
-function sectionEndIndex(lines, startIndex) {
-  for (let index = startIndex + 1; index < lines.length; index++) {
-    const line = lines[index];
-    if (/^Can follow /i.test(line)) return index;
-    if (/^##\s+/.test(line)) return index;
-    if (/^#\s+/.test(line) && !/^##\s+/.test(line)) return index;
-    if (/^Page updated$/i.test(line)) return index;
-    if (/Google Sites/i.test(line)) return index;
-  }
-  return lines.length;
-}
-
-const SHRINE_LOCATION_FOOTER = /Google Sites|Report abuse|DOCS_timing|WEBSITE BY|Page updated|Page details/i;
-const SHRINE_LOCATION_SECTION_BREAK =
-  /^(Can follow |#{1,6}\s|Temptation:|Tenets:|Follower:|Devotee:|Shrine Blessing:|Racial starting deity for:|Shrine locations:)/i;
-
-function isShrineLocationLine(line) {
-  const trimmed = String(line ?? "").trim();
-  if (!trimmed) return false;
-  if (SHRINE_LOCATION_SECTION_BREAK.test(trimmed)) return false;
-  if (SHRINE_LOCATION_FOOTER.test(trimmed)) return false;
-  if (/^-\s*/.test(trimmed)) {
-    const content = trimmed.replace(/^-\s*/, "").trim();
-    if (SHRINE_LOCATION_SECTION_BREAK.test(content)) return false;
-    if (SHRINE_LOCATION_FOOTER.test(content)) return false;
-    return content.length > 0;
-  }
-  if (/^Location:/i.test(trimmed)) return true;
-  if (!/\s/.test(trimmed) && trimmed.length < 24) return false;
-  return trimmed.length > 3;
-}
-
-export function parseShrineLocations(lines, startIndex, endIndex) {
-  const locations = [];
-
-  for (let index = startIndex; index < endIndex; index++) {
-    if (!/^Shrine locations:/i.test(lines[index])) continue;
-
-    for (let lookAhead = index + 1; lookAhead < endIndex; lookAhead++) {
-      const line = lines[lookAhead];
-      if (!line) continue;
-
-      const trimmed = line.trim();
-      if (!trimmed) continue;
-      if (/^#{1,6}\s/.test(trimmed)) break;
-      if (/^##\s+/.test(trimmed)) break;
-      if (SHRINE_LOCATION_FOOTER.test(trimmed)) break;
-      if (SHRINE_LOCATION_SECTION_BREAK.test(trimmed)) break;
-      if (!isShrineLocationLine(trimmed)) break;
-
-      locations.push(trimmed.replace(/^-\s*/, "").trim());
-    }
-    break;
-  }
-
-  return locations;
-}
-
-export function parseGuideDeityEligibility(content) {
-  const byId = new Map();
-  const normalized = normalizeGuideText(content);
-  const lines = normalized.split("\n").map((line) => line.trim());
-
-  for (let index = 0; index < lines.length; index++) {
-    const canFollowMatch = lines[index].match(/Can follow (.+):\s*(.+)/i);
-    if (!canFollowMatch) continue;
-
-    const endIndex = sectionEndIndex(lines, index);
-
-    let starting = "";
-    for (let lookAhead = index + 1; lookAhead < Math.min(index + 6, endIndex); lookAhead++) {
-      if (/^Can follow /i.test(lines[lookAhead])) break;
-      const startingMatch = lines[lookAhead].match(/Racial starting deity for:\s*(.+)/i);
-      if (startingMatch) {
-        starting = startingMatch[1];
-        break;
-      }
-    }
-
-    const shrineLocations = parseShrineLocations(lines, index, endIndex);
-    storeGuideEntry(byId, canFollowMatch[1], canFollowMatch[2], starting, shrineLocations);
-  }
-
-  for (const [id, entry] of parseTribunalGuideSections(lines).entries()) {
-    if (!byId.has(id)) byId.set(id, entry);
-  }
-
-  return byId;
-}
-
-const TRIBUNAL_CAN_FOLLOW =
-  'Dunmer / Anyone who has completed "Ghosts of the Tribunal"';
-
-function storeGuideEntry(
-  byId,
-  deityName,
-  canFollowRaw,
-  startingRaw,
-  shrineLocations = [],
-  extra = {},
-) {
-  const cleanedName = cleanDescription(deityName);
-  if (!cleanedName) return;
-
-  const canFollow =
-    !canFollowRaw || /^everyone$/i.test(canFollowRaw.trim()) || /^everone$/i.test(canFollowRaw.trim())
-      ? "All"
-      : cleanDescription(canFollowRaw).replace(/\s*\/\s*/g, " / ");
-
-  const startingRawClean = cleanDescription(startingRaw);
-  const starting =
-    !startingRawClean || /^none$/i.test(startingRawClean)
-      ? ""
-      : startingRawClean.replace(/\s*\/\s*/g, " / ");
-
-  byId.set(deityIdFromName(cleanedName), {
-    canFollow,
-    starting,
-    shrineLocations,
-    ...extra,
-  });
-}
-
-function parseTribunalGuideSections(lines) {
-  const byId = new Map();
-  let inTribunal = false;
-
-  for (let index = 0; index < lines.length; index++) {
-    const line = lines[index];
-    if (/^#\s*The Tribunal\b/i.test(line)) {
-      inTribunal = true;
-      continue;
-    }
-    if (!inTribunal) continue;
-    if (/^#\s+/.test(line) && !/^##\s+/.test(line)) break;
-
-    const deityHeading = line.match(/^##\s+(.+)$/);
-    if (!deityHeading) continue;
-
-    const deityName = cleanDescription(deityHeading[1]);
-    let endIndex = lines.length;
-    for (let lookAhead = index + 1; lookAhead < lines.length; lookAhead++) {
-      if (/^##\s+/.test(lines[lookAhead]) || /^#\s+/.test(lines[lookAhead])) {
-        endIndex = lookAhead;
-        break;
-      }
-    }
-
-    const shrineLocations = parseShrineLocations(lines, index, endIndex);
-    storeGuideEntry(byId, deityName, TRIBUNAL_CAN_FOLLOW, "", shrineLocations);
-  }
-
-  return byId;
-}
-
-export async function fetchGuideDeityEligibility() {
-  const response = await fetch(GUIDE_URL);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch deity guide (${response.status})`);
-  }
-  const markdown = await response.text();
-  return parseGuideDeityEligibility(markdown);
-}
-
 function mergeEligibility(installEntry, guideEntry) {
   const starting = installEntry.starting || guideEntry?.starting || "";
   let race = installEntry.race || "All";
@@ -766,7 +521,7 @@ export async function buildDeityEligibilityIndex({
   mesgRecords,
   questRecords,
   spellRecords = [],
-  useGuideFallback = true,
+  priorDeities = [],
 }) {
   const wintersunPluginPath = wintersunPlugins.find((plugin) =>
     /Wintersun - Faiths of Skyrim\.esp$/i.test(plugin.path),
@@ -803,16 +558,15 @@ export async function buildDeityEligibilityIndex({
   const failByAltar = collectFailMessagesByAltarKey(mesgRecords);
   const altarKeyToDeityId = collectAltarKeyToDeityId(spellRecords);
 
-  let guideById = new Map();
-  if (useGuideFallback) {
-    try {
-      guideById = await fetchGuideDeityEligibility();
-    } catch (error) {
-      console.warn(
-        `Warning: could not fetch deity guide fallback (${error instanceof Error ? error.message : error})`,
-      );
-    }
-  }
+  // What the plugins do not say (shrine locations, and who may follow a deity where the game's
+  // messages leave it out) is carried over from the existing deities.json, where it is hand-kept.
+  const guideById = new Map(
+    priorDeities.flatMap((deity) => {
+      const kept = { canFollow: deity.race ?? "", starting: deity.starting ?? "", shrineLocations: deity.shrineLocations ?? [] };
+      // ids here drop a leading "the" ("riddle-thar"); the file's may keep it ("the-riddle-thar")
+      return [[deity.id, kept], [deityIdFromName(deity.name ?? ""), kept]];
+    }),
+  );
 
   const byDeityId = new Map();
 

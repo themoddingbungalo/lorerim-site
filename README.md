@@ -40,6 +40,7 @@ This is ordinary Markdown. Edit it on GitHub or in any editor, commit, and the s
 
 - Tables, **bold**, `code` and links work as usual.
 - A link or image path that starts with `/` points inside this site, e.g. `[FAQs](/support/faqs/)` or `![Steam menu](/img/support/steam-manage.webp)` (a file in `public/img/support/`).
+- Pictures must be files in this site, not addresses on another site: the published pages only load pictures, scripts and fonts from the site itself (plus YouTube for videos), so an outside picture would not show. Links to other sites work as usual.
 - A picture with the title `"figure"`, e.g. `![Auri](/img/guides/followers/auri.webp "figure")`, is a render on a transparent background (from `tools/armor-renders/`): it is shown whole and without a frame, instead of cropped to fill the width.
 - Two or more pictures on one line, with nothing else on it, become a **gallery**: a row of thumbnails that open full screen when clicked. Each picture needs a small thumbnail next to it, `name-sm.webp`; `webp.py --gallery` makes both (see the add-guide skill), and `check:content` reports a missing one.
 

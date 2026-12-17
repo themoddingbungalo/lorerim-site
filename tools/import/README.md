@@ -65,7 +65,7 @@ Most of each file is rebuilt from the plugins on every run. A few things are car
 - Each perk's place in its tree diagram (`position`, `grid`) and its id. New perks get a place from the prerequisite graph.
 - Which perks cost no perk point (`costsPerkPoint: false`).
 - Hand-written wording in `supernatural.json`: werewolf and lich form descriptions, `bonusDetails`, and the names of racial bonuses. (Vampire stages are rebuilt from Sacrilege, when it runs them.)
-- Deity shrine locations, which come from [`lib/deity-faith-blessing-reference.csv`](lib/deity-faith-blessing-reference.csv) and not from the game.
+- Deity shrine locations (`shrineLocations` in `deities.json`), which are not in the game data: edit them there by hand. Who may follow a deity (`race`) and whose starting deity it is (`starting`) are also kept from the file where the game's messages do not say.
 - `skills.json` and `manifest.json` apart from `version` are never rewritten.
 - `food.json` keeps nothing: it is rebuilt from the plugins every time.
 
