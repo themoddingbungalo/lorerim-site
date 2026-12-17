@@ -142,7 +142,7 @@ function addJson(route, file) {
   }
   // A timeline guide (Main Quests): the start panel, each questline and each mod.
   if (data.timeline) {
-    anchors.add(slugify(data.startsTitle ?? ''));
+    if (data.picker !== 'journal') anchors.add(slugify(data.startsTitle ?? ''));
     for (const l of data.lines ?? []) {
       anchors.add(l.id);
       for (const f of l.ranks?.figures ?? []) if (!existsSync(at('public', f.src ?? ''))) err(rel(file), `picture not found for ${l.title}'s gear: public/${f.src}`);

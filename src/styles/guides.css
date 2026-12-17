@@ -4545,9 +4545,11 @@
   }
 }
 
-/* The list scrolls on its own on wide screens: fade its last rows so that shows. */
+/* The list scrolls on its own on wide screens: fade its foot so that shows. The padding below the last row is as
+   tall as the fade, so scrolled to the end (or not scrolling at all) the last row is as bright as the rest. */
 @media (min-width: 901px) {
   .jlist__scroll {
+    padding-bottom: 48px;
     mask-image: linear-gradient(180deg, #000 calc(100% - 48px), transparent);
   }
 }
@@ -4559,6 +4561,83 @@
   margin-left: auto;
   color: var(--muted);
   font-size: 0.8125rem;
+}
+
+/* ---- Main Quests in the journal's frame: the questlines on the left, the chosen line's timeline on the right ---- */
+/* Three lines never scroll: no fade at the foot. */
+.jlist .qjournal__lines {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  mask-image: none;
+}
+
+.qjournal__line {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.qjournal__line .jlist__name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.qjournal__line small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+}
+
+.qjournal__line.is-current small {
+  color: var(--dim);
+}
+
+.qjournal__start .qstart__t {
+  margin: 0.8rem 0 0;
+}
+
+.qjournal__page .qtrack {
+  margin-top: 2.2rem;
+}
+
+.qjournal__page .qtrack__head h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+
+.qjournal__page .qtrack__steps {
+  margin-bottom: 0;
+}
+
+.qjournal__page .qstep:last-child {
+  padding-bottom: 0;
+}
+
+/* The page is narrower than the full column: stack each change's summary until there is room. */
+@media (max-width: 1280px) {
+  .qjournal__page .qmod summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .qjournal__page .qmod__name {
+    grid-column: 1 / -2;
+    grid-row: 2;
+  }
+
+  .qjournal__page .qmod__sum {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .qjournal__page .qmod summary .icon {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
 }
 
 /* ==========================================================================
@@ -5299,14 +5378,14 @@ html:has(.tocbar) {
   color: var(--muted);
 }
 
+/* the whole screenshot, at its own shape */
 .jpage__shot {
   display: block;
   width: 100%;
-  max-height: 260px;
+  height: auto;
   margin-top: 1.3rem;
   border: 1px solid var(--line);
   border-radius: 2px;
-  object-fit: cover;
 }
 
 .jmap__bar {

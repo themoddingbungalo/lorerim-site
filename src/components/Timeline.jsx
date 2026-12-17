@@ -18,6 +18,9 @@ import { url } from '../config.js';
  * and #<mod id> (a search result, a link inside a body) shows that mod's line with the mod open. With `"picker": "banners"`
  * (Factions) the start cards are banners instead (`banner` on each line; `bannerCredit`), and `ranksAbout` (markdown)
  * explains the ranks at the top of each guild's ranks section.
+ * With `"picker": "journal"` (Main Quests) the start cards are a Quest Journal frame
+ * (LineJournal, below): the lines on the left, the line on show on the right; `listTitle` and `startTitle` rename the
+ * list and the start panel.
  */
 export const TAGS = {
   choice: 'Choice',
@@ -67,15 +70,20 @@ export function useTimeline(data) {
 
 /**
  * Contents bar entries: the lead's headings and the start panel, then the lines (the one on show marked
- * current). With `"toc": "lines"` in the data, just the lines (Factions).
+ * current). With `"toc": "lines"` in the data, just the lines (Factions); with `"picker": "journal"`, none
+ * (Main Quests: the journal's list is the contents).
  */
-export const timelineToc = (data, line) => [
-  ...(data.toc === 'lines' ? [] : [...headings(data.lead || ''), { level: 2, text: data.startsTitle, id: slugify(data.startsTitle) }]),
-  ...data.lines.map((l) => ({ level: 2, text: l.title, id: l.id, current: l.id === line })),
-];
+export const timelineToc = (data, line) =>
+  data.picker === 'journal'
+    ? []
+    : [
+        ...(data.toc === 'lines' ? [] : [...headings(data.lead || ''), { level: 2, text: data.startsTitle, id: slugify(data.startsTitle) }]),
+        ...data.lines.map((l) => ({ level: 2, text: l.title, id: l.id, current: l.id === line })),
+      ];
 
 export default function Timeline({ data, line, choose }) {
   const shown = data.lines.find((l) => l.id === line) ?? data.lines[0];
+  if (data.picker === 'journal') return <LineJournal data={data} shown={shown} choose={choose} />;
   return (
     <div className="qline">
       {data.lead && <Md>{data.lead}</Md>}
@@ -114,66 +122,181 @@ export default function Timeline({ data, line, choose }) {
           </ul>
         </section>
       )}
+      <Track data={data} shown={shown} />
+    </div>
+  );
+}
 
-      <section className="qtrack" aria-labelledby={shown.id}>
-        <header className="qtrack__head">
-          <h2 id={shown.id}>{shown.title}</h2>
-          <span className="browser__count">
-            {shown.steps.filter((s) => !s.side).length > 0 && <>{shown.steps.filter((s) => !s.side).length} quests · </>}
-            {mods(shown).length} changes
-          </span>
-        </header>
-        {shown.blurb && (
-          <p className="qtrack__blurb">
-            <Inline>{shown.blurb}</Inline>
-          </p>
-        )}
-        {shown.gates && <Gates gates={shown.gates} />}
-        <ol className="qtrack__steps">
-          {shown.steps.map((s) => (
-            <li key={s.quest} className={['qstep', s.mods ? 'has-mods' : '', s.skipped ? 'is-skipped' : '', s.side ? 'is-side' : ''].join(' ').trim()}>
-              <i className="qstep__dot" aria-hidden="true" />
-              <p className="qstep__quest">
-                {s.side ? <small>Alongside</small> : null}
-                <span>{s.quest}</span>
-                {s.skipped && <small className="qstep__skipped">{s.skipped}</small>}
-                {s.rank && shown.ranks && (
-                  <small className="qstep__rank">
-                    Rank {s.rank}: {shown.ranks.items[s.rank - 1]?.name}
-                  </small>
-                )}
+/** The questline on show: its quests down a line, each with what LoreRim changes in it. */
+function Track({ data, shown }) {
+  return (
+    <section className="qtrack" aria-labelledby={shown.id}>
+      <header className="qtrack__head">
+        <h2 id={shown.id}>{shown.title}</h2>
+        <span className="browser__count">
+          {shown.steps.filter((s) => !s.side).length > 0 && <>{shown.steps.filter((s) => !s.side).length} quests · </>}
+          {mods(shown).length} changes
+        </span>
+      </header>
+      {shown.blurb && (
+        <p className="qtrack__blurb">
+          <Inline>{shown.blurb}</Inline>
+        </p>
+      )}
+      {shown.gates && <Gates gates={shown.gates} />}
+      <ol className="qtrack__steps">
+        {shown.steps.map((s) => (
+          <li key={s.quest} className={['qstep', s.mods ? 'has-mods' : '', s.skipped ? 'is-skipped' : '', s.side ? 'is-side' : ''].join(' ').trim()}>
+            <i className="qstep__dot" aria-hidden="true" />
+            <p className="qstep__quest">
+              {s.side ? <small>Alongside</small> : null}
+              <span>{s.quest}</span>
+              {s.skipped && <small className="qstep__skipped">{s.skipped}</small>}
+              {s.rank && shown.ranks && (
+                <small className="qstep__rank">
+                  Rank {s.rank}: {shown.ranks.items[s.rank - 1]?.name}
+                </small>
+              )}
+            </p>
+            {s.note && (
+              <p className="qstep__note">
+                <Inline>{s.note}</Inline>
               </p>
-              {s.note && (
-                <p className="qstep__note">
-                  <Inline>{s.note}</Inline>
-                </p>
-              )}
-              {s.mods && (
-                <ul className="qstep__mods">
-                  {s.mods.map((m) => (
-                    <li key={m.id}>
-                      <details className={`qmod qmod--${m.tag}`} id={m.id}>
-                        <summary>
-                          <span className="qmod__tag">{TAGS[m.tag] ?? m.tag}</span>
-                          <span className="qmod__name">{m.name}</span>
-                          <span className="qmod__sum">
-                            <Inline>{m.sum}</Inline>
-                          </span>
-                          <Icon name="down" size={15} />
-                        </summary>
-                        <div className="qmod__body">
-                          <Md>{m.body}</Md>
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
-        {shown.ranks && <Ranks title={shown.title} ranks={shown.ranks} about={data.ranksAbout} />}
-      </section>
+            )}
+            {s.mods && (
+              <ul className="qstep__mods">
+                {s.mods.map((m) => (
+                  <li key={m.id}>
+                    <details className={`qmod qmod--${m.tag}`} id={m.id}>
+                      <summary>
+                        <span className="qmod__tag">{TAGS[m.tag] ?? m.tag}</span>
+                        <span className="qmod__name">{m.name}</span>
+                        <span className="qmod__sum">
+                          <Inline>{m.sum}</Inline>
+                        </span>
+                        <Icon name="down" size={15} />
+                      </summary>
+                      <div className="qmod__body">
+                        <Md>{m.body}</Md>
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+      {shown.ranks && <Ranks title={shown.title} ranks={shown.ranks} about={data.ranksAbout} />}
+    </section>
+  );
+}
+
+const narrow = () => matchMedia('(max-width: 900px)').matches;
+
+/**
+ * Main Quests' picker: the Quest Journal's frame (components/Journal.jsx, its styles). The questlines are listed on
+ * the left; the chosen line's start and timeline are the page on the right. On phones the list and the page take
+ * turns, as in the journal.
+ */
+function LineJournal({ data, shown, choose }) {
+  const frame = useRef(null);
+  const listRef = useRef(null);
+  // On phones: whether a line is open (the page) or not (the list).
+  const [open, setOpen] = useState(() => Boolean(lineOf(data, hashId())));
+  useEffect(() => {
+    const follow = () => setOpen(Boolean(lineOf(data, hashId())));
+    addEventListener('hashchange', follow);
+    addEventListener('popstate', follow);
+    return () => {
+      removeEventListener('hashchange', follow);
+      removeEventListener('popstate', follow);
+    };
+  }, [data]);
+
+  const pick = (id) => {
+    if (id !== shown.id || !hashId()) choose(id);
+    flushSync(() => setOpen(true));
+    // Bring the page's top into view when it is off screen (or, on a phone, has just replaced the list).
+    const top = frame.current?.getBoundingClientRect().top ?? 0;
+    if (narrow() || top < 0) frame.current?.scrollIntoView({ block: 'start', behavior: narrow() ? 'auto' : motion() });
+  };
+
+  const back = () => {
+    const id = shown.id;
+    history.pushState(null, '', location.pathname + location.search);
+    flushSync(() => setOpen(false));
+    const row = listRef.current?.querySelector(`[data-line="${id}"]`);
+    row?.scrollIntoView({ block: 'center', behavior: 'auto' });
+    row?.focus({ preventScroll: true });
+  };
+
+  // Arrow keys move through the list, as in the journal.
+  const onListKey = (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...listRef.current.querySelectorAll('.jlist__q')];
+    const i = rows.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    rows[Math.min(rows.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+  };
+
+  const quests = (l) => l.steps.filter((s) => !s.side).length;
+  return (
+    <div className={`journal qjournal${open ? ' has-sel' : ''}`}>
+      {data.lead && <Md>{data.lead}</Md>}
+      <div className="journal__frame" ref={frame}>
+        <nav className="jlist" aria-label={data.listTitle ?? 'Questlines'} ref={listRef} onKeyDown={onListKey}>
+          <div className="jlist__head">
+            <span className="jlist__title">{data.listTitle ?? 'Questlines'}</span>
+            <span className="jlist__count">{data.lines.length}</span>
+          </div>
+          <ul className="jlist__scroll qjournal__lines">
+            {data.lines.map((l) => {
+              const on = l.id === shown.id;
+              return (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    data-line={l.id}
+                    className={`jlist__q qjournal__line${on ? ' is-current' : ''}`}
+                    aria-current={on ? 'true' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      pick(l.id);
+                    }}
+                  >
+                    <span className="jlist__name">
+                      {l.title}
+                      <small>
+                        {quests(l)} quests · {mods(l).length} changes
+                      </small>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <article className="jpage qjournal__page" aria-label={shown.title}>
+          <button type="button" className="jpage__back" onClick={back}>
+            <Icon name="arrow" size={14} className="jpage__back-i" /> All {(data.listTitle ?? 'Questlines').toLowerCase()}
+          </button>
+          <section className="jpage__start qjournal__start">
+            <h3 className="jpage__h">{data.startTitle ?? 'How it starts'}</h3>
+            <ul className="qstart__reqs">
+              {shown.start.reqs.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <p className="qstart__t">
+              <Inline>{shown.start.t}</Inline>
+            </p>
+          </section>
+          <Track data={data} shown={shown} />
+        </article>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 {
   "intro": "The main quest, Dawnguard and Dragonborn, each as a timeline of its quests in order, with what LoreRim's mods change at each step. None of the three is early-game content for a Requiem character, so LoreRim delays their starts.",
   "timeline": true,
+  "picker": "journal",
   "startsTitle": "How each questline starts",
   "lines": [
     {
