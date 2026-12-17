@@ -20,6 +20,27 @@
     linear-gradient(to bottom, #0f0f11, var(--bg));
 }
 
+/* A screenshot behind the header (ReadMe, Support): darkest behind the text on the left, fading
+   into the page at the bottom. */
+.doc-head--bg {
+  background:
+    linear-gradient(to bottom, transparent 45%, var(--bg)),
+    linear-gradient(90deg, rgba(19, 19, 21, 0.9) 0%, rgba(19, 19, 21, 0.65) 55%, rgba(19, 19, 21, 0.4) 100%),
+    var(--doc-bg) center 45% / cover no-repeat,
+    var(--bg);
+}
+
+/* Narrow screens: the text spans the width, so the whole picture is dimmed evenly */
+@media (max-width: 900px) {
+  .doc-head--bg {
+    background:
+      linear-gradient(to bottom, transparent 45%, var(--bg)),
+      linear-gradient(rgba(19, 19, 21, 0.78), rgba(19, 19, 21, 0.78)),
+      var(--doc-bg) center 45% / cover no-repeat,
+      var(--bg);
+  }
+}
+
 .doc-head h1 {
   font-size: clamp(2.6rem, 7vw, 5rem);
   margin-bottom: 0.4em;

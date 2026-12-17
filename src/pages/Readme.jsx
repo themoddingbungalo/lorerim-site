@@ -8,6 +8,7 @@ export default function Readme() {
       source={source}
       nav="ReadMe"
       kicker="Installation guide"
+      bg="img/readme.webp"
       hints={[{ key: 'F', label: 'FAQs', href: LINKS.faq }]}
     />
   );

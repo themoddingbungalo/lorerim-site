@@ -12,12 +12,15 @@ const SOURCE = Object.fromEntries(Object.entries(files).map(([path, text]) => [p
 
 const href = (id) => url(`support/${id}/`);
 
+// The picture behind the header of the hub and of every support page.
+const BG = 'img/support.webp';
+
 /** The hub: one card per support page. */
 function Hub() {
   return (
     <>
       <Nav current="Support" />
-      <header className="doc-head">
+      <header className="doc-head doc-head--bg" style={{ '--doc-bg': `url(${url(BG)})` }}>
         <div className="wrap">
           <p className="kicker">Help</p>
           <h1>Support</h1>
@@ -86,6 +89,7 @@ export default function Support({ doc }) {
       source={SOURCE[doc]}
       nav="Support"
       kicker={meta.title}
+      bg={BG}
       crumb={{ label: 'Support', href: LINKS.support }}
       group={{
         title: 'Support',

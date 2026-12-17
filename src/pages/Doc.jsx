@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LINKS } from '../config.js';
+import { LINKS, url } from '../config.js';
 import { clamp01, onScroll } from '../lib/scroll.js';
 import Footer from '../components/Footer.jsx';
 import Icon, { Key } from '../components/Icons.jsx';
@@ -20,11 +20,12 @@ import Nav from '../components/Nav.jsx';
  *   search   show a filter box over the entries
  *   page     instead of markdown: { title, intro, toc: [{ level, text, id }], render(query) }
  *   hints    [{ key, label, href }] key hints under the body
+ *   bg       a picture (path under public/) behind the header, dimmed so the title reads
  *   topBar   no sidebar: the body takes the full width and "On this page" is a bar pinned under the
  *            nav at every screen size (the guides). Without it, the sidebar becomes that bar only on
  *            small screens.
  */
-export default function Doc({ source = '', page, nav, kicker, crumb, group, pager, folds = false, open = false, search = false, hints = [], topBar = false }) {
+export default function Doc({ source = '', page, nav, kicker, crumb, group, pager, folds = false, open = false, search = false, hints = [], topBar = false, bg }) {
   const { title, intro, body } = useMemo(() => {
     if (page) return { title: page.title, intro: page.intro, body: '' };
     const m = source.match(/^#\s+(.+)\r?\n+([\s\S]*?)(?=^##\s)/m);
@@ -80,7 +81,7 @@ export default function Doc({ source = '', page, nav, kicker, crumb, group, page
     <>
       <Nav current={nav} />
       <div className="progress" ref={bar} />
-      <header className="doc-head">
+      <header className={`doc-head ${bg ? 'doc-head--bg' : ''}`} style={bg ? { '--doc-bg': `url(${url(bg)})` } : undefined}>
         <div className="wrap">
           <p className="kicker">
             {crumb && (
