@@ -6,12 +6,12 @@ import './styles/codex.css';
 import Guides from './pages/Guides.jsx';
 
 /**
- * Renders the guides hub, a group page or one guide into #root.
- * `game` is the page data of a guide fed by the imported game data; its entry in src/game/ passes it.
+ * Renders the guides hub, a group page or one guide into #root. Called by each page's own script,
+ * which imports what that page shows and passes it here:
+ *   data    a card guide's content/guides/<id>.json, or a game guide's page data (src/game/mount.js)
+ *   source  a Markdown guide's text
+ *   roster  the Followers guide's data, for a guide that draws on it (docs.js `uses`)
  */
-export function mount(game) {
-  render(<Guides doc={root.dataset.doc} group={root.dataset.group} game={game} />);
+export function mount(content = {}) {
+  render(<Guides doc={root.dataset.doc} group={root.dataset.group} {...content} />);
 }
-
-// The entry of every guide page except the game data guides, which call mount() themselves.
-if (!('game' in root.dataset)) mount();

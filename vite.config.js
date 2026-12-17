@@ -4,6 +4,10 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH.
+// With a custom domain (lorerim.com) the base is simply '/'.
+const base = process.env.BASE_PATH || '/';
+
 // Multi-page static site: every page is its own HTML entry.
 // To add a page: add it to scripts/gen-pages.mjs (which writes its index.html), create src/<name>.jsx and register it below.
 // support/ and guides/: every index.html in the folder tree, e.g. guides/character/race/ (written by `npm run gen:pages`).
@@ -24,6 +28,18 @@ const renderBlocking = {
   enforce: 'post',
   transformIndexHtml: (html) =>
     html.replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin'),
+};
+
+// Fetch the text font (Jost, the Latin file) alongside the stylesheet instead of after it, so the
+// page's first paint is already in the right font. The other alphabets' files load only if used.
+const preloadFont = {
+  name: 'preload-font',
+  apply: 'build',
+  transformIndexHtml(html, { bundle }) {
+    const font = Object.keys(bundle ?? {}).find((name) => /jost-latin-wght-normal[^/]*\.woff2$/.test(name));
+    if (!font) return html;
+    return [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${font}`, crossorigin: true }, injectTo: 'head' }];
+  },
 };
 
 // A Content-Security-Policy on every built page (GitHub Pages cannot send it as a header, so it is
@@ -60,10 +76,8 @@ const contentSecurityPolicy = {
 };
 
 export default defineConfig({
-  // GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH.
-  // With a custom domain (lorerim.com) the base is simply '/'.
-  base: process.env.BASE_PATH || '/',
-  plugins: [react(), renderBlocking, contentSecurityPolicy],
+  base,
+  plugins: [react(), renderBlocking, preloadFont, contentSecurityPolicy],
   build: {
     // three.js (the hero's 3D mark) is one large chunk, loaded lazily after first paint
     chunkSizeWarningLimit: 700,

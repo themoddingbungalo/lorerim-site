@@ -203,7 +203,7 @@ React 19 + Vite, plain CSS, no router. Each page is its own HTML entry:
 
 The ReadMe and every support and guide page share one layout, `src/pages/Doc.jsx`, and one Markdown renderer, `src/components/Md.jsx`.
 
-The generated HTML files all come from one template in `scripts/gen-pages.mjs`; the home page's and the ReadMe's title and description (what search engines and link previews show) are set there too. To add a page, add a `write(...)` call for it there and run `npm run gen:pages`, create `src/<name>.jsx` (three lines: see `src/readme.jsx`), then register the HTML file in `vite.config.js`.
+The generated HTML files all come from one template in `scripts/gen-pages.mjs`. Each guide's HTML file names that guide's own content file, so a guide page downloads only its own content: this is why `npm run gen:pages` must be run after adding or renaming a guide. In the same script, the home page's and the ReadMe's title and description (what search engines and link previews show) are set there too. To add a page, add a `write(...)` call for it there and run `npm run gen:pages`, create `src/<name>.jsx` (three lines: see `src/readme.jsx`), then register the HTML file in `vite.config.js`.
 
 - **Links and asset paths** must go through `url()` from `src/config.js` (or `import.meta.env.BASE_URL`), never a hard-coded `/path`, so they survive the GitHub Pages base path.
 - **Styles** are in `src/styles/`: `base.css` holds the design tokens and shared pieces, `home.css`, `doc.css` (Markdown pages), `support.css` and `guides.css` the pages.

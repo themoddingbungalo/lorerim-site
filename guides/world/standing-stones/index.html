@@ -34,7 +34,11 @@
     <meta property="og:description" content="The thirteen standing stones in the world, the blessing each grants and the hold it stands in." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" blocking="render" src="/src/guides.jsx"></script>
+    <script type="module" blocking="render">
+      import { mount } from '/src/guides.jsx';
+      import data from '/content/guides/standing-stones.json';
+      mount({ data });
+    </script>
   </head>
   <body>
     <div id="root" data-doc="standing-stones"></div>

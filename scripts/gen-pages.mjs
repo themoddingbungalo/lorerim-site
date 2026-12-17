@@ -9,7 +9,15 @@ import { SUPPORT } from '../src/support/docs.js';
 const root = resolve(import.meta.dirname, '..');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const page = ({ title, desc, doc, group, game, entry = 'support' }) => `<!doctype html>
+/**
+ * One page's HTML.
+ *   entry    its script, a file under src/ ('support' is src/support.jsx)
+ *   imports  instead of entry, for a guide: what the page shows, as { name: file }; the page's script
+ *            imports just those files and hands them to mount() in src/guides.jsx. Static imports on
+ *            purpose: they download with the page, so it renders in one go and loads no other guide.
+ *   image    the picture behind the page's header, fetched early (it is set from the script otherwise)
+ */
+const page = ({ title, desc, doc, group, entry = 'support', imports, image }) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -44,14 +52,28 @@ const page = ({ title, desc, doc, group, game, entry = 'support' }) => `<!doctyp
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" blocking="render" src="/src/${entry}.jsx"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />${image ? `
+    <link rel="preload" as="image" href="/${image}" fetchpriority="high" />` : ''}
+    ${imports ? guideScript(imports) : `<script type="module" blocking="render" src="/src/${entry}.jsx"></script>`}
   </head>
   <body>
-    <div id="root"${doc ? ` data-doc="${doc}"` : ''}${group ? ` data-group="${group}"` : ''}${game ? ' data-game' : ''}></div>
+    <div id="root"${doc ? ` data-doc="${doc}"` : ''}${group ? ` data-group="${group}"` : ''}></div>
   </body>
 </html>
 `;
+
+const guideScript = (imports) => `<script type="module" blocking="render">
+      import { mount } from '/src/guides.jsx';${Object.entries(imports)
+        .map(([name, file]) => `\n      import ${name} from '/${file}';`)
+        .join('')}
+      mount({ ${Object.keys(imports).join(', ')} });
+    </script>`.replace('mount({  })', 'mount()');
+
+/** What a guide's page imports: its own file, and the other guides' files it names in docs.js (`uses`). */
+const guideImports = (d) =>
+  d.kind === 'cards'
+    ? { data: `content/guides/${d.id}.json`, ...Object.fromEntries(Object.entries(d.uses ?? {}).map(([name, id]) => [name, `content/guides/${id}.json`])) }
+    : { source: `content/guides/${d.id}.md?raw` };
 
 function write(dir, html) {
   mkdirSync(resolve(root, dir), { recursive: true });
@@ -65,6 +87,7 @@ write(
     title: 'LoreRim — Skyrim, overhauled',
     desc: 'LoreRim is a complete overhaul of Skyrim Anniversary Edition: Requiem roleplaying, modern combat and a rebuilt world, installed automatically through Wabbajack.',
     entry: 'main',
+    image: 'img/hero.webp',
   })
 );
 write(
@@ -73,6 +96,7 @@ write(
     title: 'ReadMe — LoreRim',
     desc: 'System requirements, installation, post-installation and updating instructions for the LoreRim Wabbajack modlist.',
     entry: 'readme',
+    image: 'img/readme.webp',
   })
 );
 
@@ -81,26 +105,27 @@ write(
   page({
     title: 'Support — LoreRim',
     desc: 'FAQs, known issues, performance tips and other help for the LoreRim modlist.',
+    image: 'img/support.webp',
   })
 );
-SUPPORT.forEach((d) => write(`support/${d.id}`, page({ title: `${d.title} — LoreRim Support`, desc: d.desc, doc: d.id })));
+SUPPORT.forEach((d) => write(`support/${d.id}`, page({ title: `${d.title} — LoreRim Support`, desc: d.desc, doc: d.id, image: 'img/support.webp' })));
 
 write(
   'guides',
   page({
     title: 'Guides — LoreRim',
     desc: 'Guides to character building, the world and the quests of the LoreRim modlist.',
-    entry: 'guides',
+    imports: {},
   })
 );
 GUIDES.forEach((g) =>
-  write(groupPath(g.id).slice(0, -1), page({ title: `${g.title} — LoreRim Guides`, desc: g.desc, group: g.id, entry: 'guides' }))
+  write(groupPath(g.id).slice(0, -1), page({ title: `${g.title} — LoreRim Guides`, desc: g.desc, group: g.id, imports: {} }))
 );
 ALL_GUIDES.forEach((d) =>
   // A guide fed by the imported game data has its own entry script, which imports the data it shows.
   write(
     d.path.slice(0, -1),
-    page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, game: d.kind === 'game', entry: d.kind === 'game' ? `game/${d.id}` : 'guides' })
+    page({ title: `${d.title} — LoreRim Guides`, desc: d.desc, doc: d.id, ...(d.kind === 'game' ? { entry: `game/${d.id}` } : { imports: guideImports(d) }) })
   )
 );
 

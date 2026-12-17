@@ -7,5 +7,5 @@ import { buildGame } from '../guides/game.js';
 /** `files` is an eager import.meta.glob over content/game/, default imports. */
 export function mountGame(id, files) {
   const get = (name) => files[`../../content/game/${name}.json`];
-  mount(buildGame(id, get));
+  mount({ data: buildGame(id, get) });
 }

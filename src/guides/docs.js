@@ -8,6 +8,7 @@
 //   open: true     entries are shown open, as a list, instead of as fold-outs
 //   kind: 'cards'  the page is a card browser fed by content/guides/<id>.json instead of markdown
 //   hub: false     no card on the guides hub or its group page (reached another way: Starting a new game's button)
+//   uses: { roster: 'followers' }  with kind: 'cards': another guide's file this page also reads, and the name it gets
 //   kind: 'game'   the page is a card browser fed by the imported game data in content/game/
 //                  (src/guides/game.js decides what each of these shows; they have no file in content/guides/)
 export const GUIDES = [
@@ -38,7 +39,7 @@ export const GUIDES = [
       { id: 'standing-stones', title: 'Standing Stones', desc: 'The thirteen standing stones in the world, the blessing each grants and the hold it stands in.', image: true, kind: 'cards', noun: 'stones' },
       { id: 'dolls', title: 'Dolls', desc: 'Collectible dolls that grant passive bonuses, and where they hide.', image: true, icon: 'doll', kind: 'cards', noun: 'dolls' },
       { id: 'followers', title: 'Followers', desc: 'Every follower in the list and where to find them: vanilla, modded, faction members and pets.', image: true, kind: 'cards', noun: 'followers' },
-      { id: 'expanded-followers', title: 'Expanded Followers', desc: 'Full profiles of the modded followers and Serana: stats, gear and quest walkthroughs.', image: true, kind: 'cards', noun: 'followers' },
+      { id: 'expanded-followers', title: 'Expanded Followers', desc: 'Full profiles of the modded followers and Serana: stats, gear and quest walkthroughs.', image: true, kind: 'cards', noun: 'followers', uses: { roster: 'followers' } },
     ],
   },
   {

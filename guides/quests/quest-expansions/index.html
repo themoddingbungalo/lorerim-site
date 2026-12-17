@@ -34,7 +34,11 @@
     <meta property="og:description" content="Vanilla quests that now give you a choice." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" blocking="render" src="/src/guides.jsx"></script>
+    <script type="module" blocking="render">
+      import { mount } from '/src/guides.jsx';
+      import data from '/content/guides/quest-expansions.json';
+      mount({ data });
+    </script>
   </head>
   <body>
     <div id="root" data-doc="quest-expansions"></div>

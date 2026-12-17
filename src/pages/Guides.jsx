@@ -1,5 +1,4 @@
 import { LINKS, url } from '../config.js';
-import { byId } from '../lib/files.js';
 import { ALL_GUIDES, GUIDES, STARTING, groupPath } from '../guides/docs.js';
 import Browser, { browserToc, useMapView, usePath } from '../components/Browser.jsx';
 import Roster from '../components/Roster.jsx';
@@ -18,12 +17,6 @@ import { Bestiary, LevelUp, Planner } from '../components/Levelling.jsx';
 // A journal with a board above it (Creation Club) gets a contents bar: the board, then the journal.
 const journalToc = (data) =>
   data.board ? [{ level: 2, text: data.board.title, id: data.board.id }, { level: 2, text: data.journalTitle ?? 'Journal', id: 'journal' }] : [];
-
-// Every content/guides/<id>.md and <id>.json, keyed by id.
-const md = import.meta.glob('../../content/guides/*.md', { query: '?raw', import: 'default', eager: true });
-const json = import.meta.glob('../../content/guides/*.json', { import: 'default', eager: true });
-const SOURCE = byId(md);
-const DATA = byId(json);
 
 const PATHS = Object.fromEntries(ALL_GUIDES.map((g) => [g.id, g.path]));
 const href = (id) => url(PATHS[id]);
@@ -148,9 +141,10 @@ function Hub({ only }) {
 
 /**
  * `doc` is the guide id from the HTML file's data-doc attribute, `group` a group id from data-group;
- * with neither this is the hub. `game` is the page data of a kind: 'game' guide, loaded by guides.jsx.
+ * with neither this is the hub. The guide's own content comes from its page's script (see mount() in
+ * guides.jsx): `data` for a card or game guide, `source` for a Markdown one, `roster` when it uses the Followers data.
  */
-export default function Guides({ doc, group, game }) {
+export default function Guides({ doc, group, data, source, roster }) {
   const i = ALL_GUIDES.findIndex((g) => g.id === doc);
   if (i < 0) return <Hub only={group} />;
   const meta = ALL_GUIDES[i];
@@ -166,13 +160,11 @@ export default function Guides({ doc, group, game }) {
     hints: [{ key: 'S', label: 'Support', href: LINKS.support }],
   };
 
-  if (meta.kind === 'cards' && DATA[doc]?.atlas) return <AtlasDoc shared={shared} meta={meta} data={DATA[doc]} />;
-  if (meta.kind === 'cards' && DATA[doc]?.journal) return <JournalDoc shared={shared} meta={meta} data={DATA[doc]} />;
-  if (meta.kind === 'cards' && DATA[doc]?.timeline) return <TimelineDoc shared={shared} meta={meta} data={DATA[doc]} />;
-  if (meta.kind === 'cards' || meta.kind === 'game') {
-    return <BrowserDoc shared={shared} meta={meta} data={meta.kind === 'game' ? game : DATA[doc]} />;
-  }
-  return <Doc {...shared} source={SOURCE[doc]} folds open={meta.open} />;
+  if (meta.kind === 'cards' && data.atlas) return <AtlasDoc shared={shared} meta={meta} data={data} />;
+  if (meta.kind === 'cards' && data.journal) return <JournalDoc shared={shared} meta={meta} data={data} />;
+  if (meta.kind === 'cards' && data.timeline) return <TimelineDoc shared={shared} meta={meta} data={data} />;
+  if (meta.kind === 'cards' || meta.kind === 'game') return <BrowserDoc shared={shared} meta={meta} data={data} roster={roster} />;
+  return <Doc {...shared} source={source} folds open={meta.open} />;
 }
 
 /** A guide drawn as an atlas (New Lands): the gateway map, the lands as cards, and the chosen land. */
@@ -219,7 +211,7 @@ const withBlocks = (text, data) =>
  * tiers, each where markdown has a `{{planner}}` or `{{bestiary}}` line. A path may carry markdown of its own
  * (`lead`, `after`), shown around its sections while it's chosen (Skills & Levelling).
  */
-function BrowserDoc({ shared, meta, data }) {
+function BrowserDoc({ shared, meta, data, roster }) {
   const [path, choose] = usePath(data);
   const mv = useMapView(data, meta.noun);
   // A path with markdown of its own (Skills & Levelling): its headings join the contents bar while it's chosen.
@@ -246,7 +238,7 @@ function BrowserDoc({ shared, meta, data }) {
           data.roster ? (
             <Roster data={data} />
           ) : data.codex ? (
-            <Codex data={data} roster={DATA.followers} />
+            <Codex data={data} roster={roster} />
           ) : (
             <>
               {data.levelup && <LevelUp data={data.levelup} />}

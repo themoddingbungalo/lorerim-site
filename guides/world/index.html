@@ -34,7 +34,10 @@
     <meta property="og:description" content="A delevelled world with new locations, expanded cities and far-off lands." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="module" blocking="render" src="/src/guides.jsx"></script>
+    <script type="module" blocking="render">
+      import { mount } from '/src/guides.jsx';
+      mount();
+    </script>
   </head>
   <body>
     <div id="root" data-group="world"></div>
