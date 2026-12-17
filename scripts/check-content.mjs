@@ -75,7 +75,9 @@ function addJson(route, file) {
   }
   const anchors = new Set();
   // The markdown shown above and below the cards (lead, after): its headings are anchors too.
-  for (const m of `${data.lead ?? ''}\n${data.after ?? ''}`.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
+  // So is the markdown of each path (`lead`, `after`: Skills & Levelling's parts).
+  const md = [data.lead, data.after, ...(data.paths ?? []).flatMap((p) => [p.lead, p.after])].filter(Boolean).join('\n');
+  for (const m of md.matchAll(/^#{2,3}\s+(.+?)\s*$/gm)) anchors.add(slugify(m[1]));
   // An atlas (New Lands): the gateway map, each land, each pin; every map picture must exist.
   if (data.atlas) {
     anchors.add(slugify(data.gatewayTitle ?? ''));
@@ -191,6 +193,8 @@ function addJson(route, file) {
       }
     }
   }
+  // #<path id> chooses that path (added last: a path may share its id with its section's heading).
+  for (const p of data.tabs ? [] : data.paths ?? []) anchors.add(p.id);
   pages.set(route, { file, md: JSON.stringify(data), anchors, json: true });
 }
 

@@ -6260,3 +6260,229 @@ html:has(.tocbar) {
     transition: none;
   }
 }
+
+/* Paths as the skills menu's night sky (Skills & Levelling): constellations to choose from */
+.sky {
+  position: relative;
+  margin: 2.6rem 0 3rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 45% 70% at calc(16.67% + var(--focus) * 33.33%) 40%, rgb(118 133 141 / 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(255 204 153 / 0.05), transparent 70%),
+    linear-gradient(#0d0d10, #141418);
+  transition: background-position 0.8s var(--ease);
+}
+
+.sky__dust {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s var(--ease);
+}
+
+.sky__dust i {
+  position: absolute;
+  border-radius: 50%;
+  background: #c9d1d6;
+}
+
+/* the camera pushes in a little when a constellation is chosen */
+.sky.has-choice .sky__dust {
+  transform: scale(1.12);
+}
+
+.sky__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.4rem, 2vw, 1.5rem) clamp(1.2rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.sky__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.4rem;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.6s, transform 0.9s var(--ease);
+}
+
+.sky__item:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sky.has-choice .sky__item:not(.is-current) {
+  opacity: 0.4;
+  transform: scale(0.94);
+}
+
+.sky.has-choice .sky__item:not(.is-current):hover,
+.sky.has-choice .sky__item:not(.is-current):focus-visible {
+  opacity: 0.75;
+}
+
+.sky__item.is-current {
+  transform: scale(1.06);
+}
+
+.sky__shape {
+  width: min(100%, 15rem);
+  overflow: visible;
+}
+
+.sky__shape line {
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  opacity: 0.55;
+  transition: stroke 0.5s, opacity 0.5s;
+}
+
+.sky__star {
+  fill: #0f0f12;
+  stroke: #c9d1d6;
+  stroke-width: 0.9;
+  transition: fill 0.5s, stroke 0.5s;
+}
+
+.sky__halo {
+  fill: rgb(255 204 153 / 0.35);
+  opacity: 0;
+  filter: blur(3px);
+  transition: opacity 0.6s;
+}
+
+.sky__item:hover .sky__shape line,
+.sky__item:focus-visible .sky__shape line {
+  stroke: var(--dim);
+  opacity: 0.9;
+}
+
+.sky__item:hover .sky__star,
+.sky__item:focus-visible .sky__star {
+  stroke: var(--text);
+}
+
+.sky__item.is-current .sky__shape line {
+  stroke: var(--gold);
+  opacity: 0.85;
+}
+
+.sky__item.is-current .sky__star {
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+
+/* the stars light one after another, and twinkle */
+.sky__item.is-current .sky__halo {
+  opacity: 1;
+  animation: sky-twinkle 3.2s ease-in-out calc(var(--i) * 0.12s) infinite alternate;
+}
+
+@keyframes sky-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+.sky__text {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  max-width: 17rem;
+}
+
+.sky__text b {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.sky__item.is-current .sky__text b {
+  color: var(--gold);
+}
+
+/* the skills menu's progress bar under each skill name */
+.sky__bar {
+  position: relative;
+  width: 7rem;
+  height: 5px;
+  border: 1px solid var(--line-strong);
+  background: rgb(0 0 0 / 0.4);
+}
+
+.sky__bar i {
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(var(--dim), color-mix(in srgb, var(--dim) 60%, black));
+  clip-path: inset(0 65% 0 0);
+  transition: clip-path 0.9s var(--ease);
+}
+
+.sky__item.is-current .sky__bar i {
+  background: linear-gradient(var(--gold), color-mix(in srgb, var(--gold) 65%, black));
+  clip-path: inset(0 0 0 0);
+}
+
+.sky__desc {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* phones: three small constellations in a row; the descriptions give way to the names */
+@media (max-width: 640px) {
+  .sky__list {
+    padding-inline: 0.2rem;
+  }
+
+  .sky__item {
+    padding: 0.2rem;
+  }
+
+  /* names of one or two lines: the bars under them line up */
+  .sky__text b {
+    display: grid;
+    align-content: end;
+    min-height: 2.6em;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .sky__bar {
+    width: 3.6rem;
+  }
+
+  .sky__desc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .sky__dust,
+  .sky__item,
+  .sky__bar i,
+  .sky__star,
+  .sky__halo,
+  .sky__shape line {
+    transition: none;
+  }
+
+  .sky.has-choice .sky__dust,
+  .sky.has-choice .sky__item:not(.is-current),
+  .sky__item.is-current {
+    transform: none;
+  }
+
+  .sky__item.is-current .sky__halo {
+    animation: none;
+  }
+}

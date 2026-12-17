@@ -204,15 +204,26 @@ function TimelineDoc({ shared, meta, data }) {
 
 const LEAD_BLOCKS = { planner: Planner, bestiary: Bestiary };
 
+/** Markdown in which a line `{{planner}}` or `{{bestiary}}` places that block (its data is the guide's key of that name). */
+const withBlocks = (text, data) =>
+  text.split(/^\{\{(\w+)\}\}$/m).map((part, i) => {
+    if (i % 2 === 0) return <Md key={i}>{part}</Md>;
+    const Block = LEAD_BLOCKS[part];
+    return Block && data[part] ? <Block key={i} data={data[part]} /> : null;
+  });
+
 /**
  * A card browser guide. With `paths` in its data, the contents bar follows the chosen path; with `maps`, the map or the cards.
  * `lead` and `after` (markdown) are shown above and below the cards, and their headings join the contents bar (Starting a new game).
  * `levelup` puts the level-up screen above the lead, and `planner` the skill-point planner and `bestiary` the kill XP
- * tiers, each where the lead has a `{{planner}}` or `{{bestiary}}` line (Skills & Levelling).
+ * tiers, each where markdown has a `{{planner}}` or `{{bestiary}}` line. A path may carry markdown of its own
+ * (`lead`, `after`), shown around its sections while it's chosen (Skills & Levelling).
  */
 function BrowserDoc({ shared, meta, data }) {
   const [path, choose] = usePath(data);
   const mv = useMapView(data, meta.noun);
+  // A path with markdown of its own (Skills & Levelling): its headings join the contents bar while it's chosen.
+  const current = data.paths?.find((p) => p.id === path);
   return (
     <Doc
       {...shared}
@@ -221,7 +232,16 @@ function BrowserDoc({ shared, meta, data }) {
         intro: data.intro || meta.desc,
         // A roster (Followers) has its own groups and filters, and a codex (Expanded Followers) its own
         // page strip, so neither has a contents bar.
-        toc: data.roster || data.codex ? [] : [...headings(data.lead || ''), ...(data.quiz ? [{ level: 2, text: data.quiz.title, id: slugify(data.quiz.title) }] : []), ...browserToc(data, path, mv), ...headings(data.after || '')],
+        toc: data.roster || data.codex
+          ? []
+          : [
+              ...headings(data.lead || ''),
+              ...(data.quiz ? [{ level: 2, text: data.quiz.title, id: slugify(data.quiz.title) }] : []),
+              ...headings(current?.lead || ''),
+              ...browserToc(data, path, mv),
+              ...headings(current?.after || ''),
+              ...headings(data.after || ''),
+            ],
         render: (query) =>
           data.roster ? (
             <Roster data={data} />
@@ -230,14 +250,8 @@ function BrowserDoc({ shared, meta, data }) {
           ) : (
             <>
               {data.levelup && <LevelUp data={data.levelup} />}
-              {data.lead &&
-                // A line `{{planner}}` or `{{bestiary}}` in the lead places that block there.
-                data.lead.split(/^\{\{(\w+)\}\}$/m).map((part, i) => {
-                  if (i % 2 === 0) return <Md key={i}>{part}</Md>;
-                  const Block = LEAD_BLOCKS[part];
-                  return Block && data[part] ? <Block key={i} data={data[part]} /> : null;
-                })}
-              <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} />
+              {data.lead && withBlocks(data.lead, data)}
+              <Browser data={data} query={query} noun={meta.noun} path={path} choose={choose} mv={mv} renderMd={(text) => withBlocks(text, data)} />
               {data.after && <Md>{data.after}</Md>}
             </>
           ),

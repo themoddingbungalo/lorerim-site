@@ -65,7 +65,7 @@ function build() {
       // Data guides (Food, Dolls, and the game data guides): one section per card, linked to the card
       // if it has an id of its own, otherwise to its category.
       const data = g.kind === 'game' ? buildGame(g.id, game) : gjson[g.id];
-      const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
+      const secs = [{ heading: '', id: '', text: plain(data.intro || '') }, ...sections(data.lead || ''), ...(data.paths || []).flatMap((p) => [...sections(p.lead || ''), ...sections(p.after || '')]), ...sections(data.after || '')].filter((x, i) => i === 0 || x.heading);
       // An atlas (New Lands): one section per land, its walkthrough's headings, and its pins.
       for (const l of data.lands || []) {
         secs.push({ heading: l.title, id: l.id, text: plain([l.sum, l.start.reqs.join('. '), l.start.t, l.gateway?.name || ''].join('. ')) });

@@ -6,7 +6,7 @@ import PerkTree from './PerkTree.jsx';
 import Gallery from './Gallery.jsx';
 import MapView from './MapView.jsx';
 import StartPicker from './StartPicker.jsx';
-import { slugify } from './Md.jsx';
+import { headings, slugify } from './Md.jsx';
 
 /** **bold**, *italic*, `code` and [links](/site/path/) inside a data string. */
 export function Inline({ children }) {
@@ -654,7 +654,9 @@ export const browserToc = (data, path, mv) => {
 function pathOf(data, id) {
   if (!id || !data.paths) return null;
   const holds = (c) => c.id === id || slugify(c.title) === id || c.items.some((it) => it.id === id);
-  return data.paths.find((p) => p.id === id || data.categories.some((c) => p.categories.includes(c.id) && holds(c)))?.id ?? null;
+  // A path's own markdown (`lead`, `after`): its headings are in that path too.
+  const inMd = (p) => headings(`${p.lead ?? ''}\n${p.after ?? ''}`).some((h) => h.id === id);
+  return data.paths.find((p) => p.id === id || inMd(p) || data.categories.some((c) => p.categories.includes(c.id) && holds(c)))?.id ?? null;
 }
 const hashId = () => decodeURIComponent(location.hash.slice(1));
 const motion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -683,7 +685,7 @@ export function usePath(data) {
     history.pushState(null, '', `#${id}`);
     flushSync(() => setPath(id));
     // Phones stack the cards: bring the sections up if they start below the screen.
-    const first = document.querySelector('.browser__cat');
+    const first = document.querySelector('.browser__part, .browser__cat');
     if (first && first.getBoundingClientRect().top > innerHeight * 0.75) first.scrollIntoView({ block: 'start', behavior: motion() });
   };
   return [path, choose];
@@ -942,7 +944,7 @@ function Card({ item, align, picked, profile, noId }) {
  * useMapView(), which holds the map / cards choice so the contents bar can follow it. `quiz` (see
  * StartPicker.jsx) asks a few questions over the cards and shows the ones that fit (Starting a new game).
  */
-export default function Browser({ data, query = '', noun = 'entries', path = null, choose, mv }) {
+export default function Browser({ data, query = '', noun = 'entries', path = null, choose, mv, renderMd }) {
   const [picked, pick] = usePicked(data.picker);
   const { view, setView, mapId, setMapId } = mv ?? { view: 'cards' };
   const q = query.trim().toLowerCase();
@@ -971,7 +973,10 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
 
       {data.picker && <Picker data={data} picker={data.picker} picked={picked} pick={pick} noun={noun} />}
 
-      {data.paths && !data.tabs && <Paths paths={data.paths} path={path} choose={choose} />}
+      {data.paths && !data.tabs && (data.pathStyle === 'sky' ? <Sky paths={data.paths} path={path} choose={choose} /> : <Paths paths={data.paths} path={path} choose={choose} />)}
+
+      {/* A path's own markdown before its sections (Skills & Levelling); `renderMd` places its blocks. */}
+      {!q && pathMd(data, path, 'lead', renderMd)}
 
       {data.maps && (
         <div className="viewswitch" role="group" aria-label="Show as">
@@ -1046,7 +1051,74 @@ export default function Browser({ data, query = '', noun = 'entries', path = nul
         </section>
       ))}
 
+      {!q && pathMd(data, path, 'after', renderMd)}
+
       {view === 'cards' && q && cats.length === 0 && <p className="md__empty">Nothing matches “{query.trim()}”.</p>}
+    </div>
+  );
+}
+
+/** The chosen path's `lead` or `after` markdown, through the page's renderer (which places blocks such as the bestiary). */
+function pathMd(data, path, key, renderMd) {
+  const text = data.paths?.find((p) => p.id === path)?.[key];
+  return text && renderMd ? <div className="browser__part">{renderMd(text)}</div> : null;
+}
+
+/** Faint background stars for the sky, the same on every visit (a small seeded random). */
+const SKY_DUST = (() => {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  return Array.from({ length: 90 }, () => ({ x: rnd() * 100, y: rnd() * 100, r: 1 + Math.round(rnd() * 1.2), o: 0.15 + rnd() * 0.45 }));
+})();
+
+/**
+ * Paths as the skills menu's night sky (Skills & Levelling): each path a constellation (`stars`: [x, y] in a
+ * 160 x 120 box, `links`: pairs of star indexes), named under it with a skill bar. Choosing one lights it and
+ * the view pushes in on it, as the game does when you pick a skill; the others fade.
+ */
+function Sky({ paths, path, choose }) {
+  const at = paths.findIndex((p) => p.id === path);
+  return (
+    <div className={`sky${path ? ' has-choice' : ''}`} style={{ '--focus': at < 0 ? 1 : at }}>
+      <span className="sky__dust" aria-hidden="true">
+        {SKY_DUST.map((d, i) => (
+          <i key={i} style={{ left: `${d.x}%`, top: `${d.y}%`, width: `${d.r}px`, height: `${d.r}px`, opacity: d.o }} />
+        ))}
+      </span>
+      <ul className="sky__list" aria-label="Choose one">
+        {paths.map((p) => (
+          <li key={p.id}>
+            <a
+              className={`sky__item${p.id === path ? ' is-current' : ''}`}
+              href={`#${p.id}`}
+              aria-current={p.id === path ? 'true' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                choose(p.id);
+              }}
+            >
+              <svg className="sky__shape" viewBox="0 0 160 120" aria-hidden="true">
+                {p.links.map(([a, b]) => (
+                  <line key={`${a}-${b}`} x1={p.stars[a][0]} y1={p.stars[a][1]} x2={p.stars[b][0]} y2={p.stars[b][1]} />
+                ))}
+                {p.stars.map(([x, y], i) => (
+                  <g key={i} transform={`translate(${x} ${y})`} style={{ '--i': i }}>
+                    <circle className="sky__halo" r={i ? 7 : 10} />
+                    <path className="sky__star" d={i ? 'M0 -3.6L3.6 0 0 3.6 -3.6 0z' : 'M0 -5L5 0 0 5 -5 0z'} />
+                  </g>
+                ))}
+              </svg>
+              <span className="sky__text">
+                <b>{p.title}</b>
+                <span className="sky__bar" aria-hidden="true">
+                  <i />
+                </span>
+                <span className="sky__desc">{p.desc}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
