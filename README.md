@@ -1,6 +1,6 @@
 # LoreRim website
 
-The website for [LoreRim](https://www.lorerim.com), a Wabbajack modlist for Skyrim Anniversary Edition. A static React site, styled after the Norden UI used in the list, and deployed to GitHub Pages.
+The website for [LoreRim](https://lorerim.com), a Wabbajack modlist for Skyrim Anniversary Edition. A static React site, styled after the Norden UI used in the list, and deployed to GitHub Pages.
 
 ## Editing content
 
@@ -174,17 +174,19 @@ npm run render:armor -- --install "<path>"   # re-render the Armor guide's pictu
 
 ## Deploying
 
-The site lives in [themoddingbungalo/lorerim-site](https://github.com/themoddingbungalo/lorerim-site) and is served at https://themoddingbungalo.github.io/lorerim-site/. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main` (Pages is set to **Source: GitHub Actions**).
+The site lives in [themoddingbungalo/lorerim-site](https://github.com/themoddingbungalo/lorerim-site) and is served at https://lorerim.com/. `www.lorerim.com` and the old `themoddingbungalo.github.io/lorerim-site/` address redirect there; the old Google Site is still up at https://v4.lorerim.com/. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main` (Pages is set to **Source: GitHub Actions**).
 
-The workflow passes the Pages base path to the build, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. `public/CNAME` holds `lorerim.com`. Because the site is deployed by a GitHub Actions workflow, GitHub reads the custom domain from **Settings → Pages → Custom domain**, not from this file, so the domain has to be set there too. Do that only once the domain's DNS points at GitHub. Until then, setting it would send the github.io address to lorerim.com, which still shows the old site. The DNS records:
+The workflow passes the Pages base path to the build, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. `public/CNAME` holds `lorerim.com`. Because the site is deployed by a GitHub Actions workflow, GitHub reads the custom domain from **Settings → Pages → Custom domain**, not from this file, and it is set there. The DNS is at Cloudflare, every record **DNS only** (grey cloud): with Cloudflare's proxy on, GitHub can't check the domain or renew its HTTPS certificate. The records:
 
 | Host  | Type  | Value |
 | ----- | ----- | ----- |
 | `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
 | `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 | `www` | CNAME | `themoddingbungalo.github.io` |
+| `v4`  | CNAME | `ghs.googlehosted.com` (the old Google Site; it needs the `google-site-verification` TXT record too) |
+| `_github-pages-challenge-themoddingbungalo` | TXT | the domain verification value from the organization's Pages settings |
 
-With both set, GitHub redirects `www.lorerim.com` to `lorerim.com`. Once the DNS check passes, tick **Enforce HTTPS**.
+GitHub redirects `www.lorerim.com` to `lorerim.com`, and **Enforce HTTPS** is on. Don't add a Cloudflare redirect between `lorerim.com` and `www`: it would fight GitHub's and loop.
 
 ## How it is put together
 

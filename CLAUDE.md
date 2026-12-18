@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-The website for LoreRim, a Skyrim AE Wabbajack modlist. It replaces the old Google Sites page at lorerim.com. `README.md` is written for the modlist author, who is not a developer: it covers editing content, adding pages, deploying, the page/entry table and the brand tokens. Read it first, and keep it accurate when you change how content is authored.
+The website for LoreRim, a Skyrim AE Wabbajack modlist. It replaced the old Google Sites page at lorerim.com (still up at v4.lorerim.com). `README.md` is written for the modlist author, who is not a developer: it covers editing content, adding pages, deploying, the page/entry table and the brand tokens. Read it first, and keep it accurate when you change how content is authored.
 
 ## Commands
 
@@ -20,7 +20,7 @@ npm run test:import    # the importer's tests (node --test over tools/import)
 
 The site has no unit test suite (only the importer does, `test:import`). Verify changes with the **check-site** skill (`.claude/skills/check-site/`). It runs the three checks above in order. `check:site` takes `-- --pages /,/read-me/`, `-- --only mobile|desktop`, `-- --shots` (screenshots to `.check/`) and `-- --url <server>` (dev server or the live site). It reports errors, failed requests, horizontal overflow and the hero logo flight. Look at screenshots for visual changes. To add, rename or remove a guide or support page, use the **add-guide** skill. To render or fix armor pictures, use the **render-armor** skill; to render a follower posed with their weapon (from the game's own animations), the **render-follower** skill (and the **render-reviewer** agent in `.claude/agents/` to check a batch of either). To find out what the installed list contains (records by name or keyword, unique armor, which mod a file comes from, what the Expanded Followers say), use the **query-lorerim** skill and `tools/query/`; the install is at `C:\modding\modlists\LoreRim`.
 
-Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `themoddingbungalo/lorerim-site`, live at https://themoddingbungalo.github.io/lorerim-site/). It runs `check:content`, then builds with `BASE_PATH` set to the Pages base path and `SITE_URL` to its full address (for the link preview tags).
+Deploys: `.github/workflows/deploy.yml` runs on every push to `main` (repo `themoddingbungalo/lorerim-site`, live at https://lorerim.com/; www and the github.io address redirect there, and the old Google Site stays at v4.lorerim.com). It runs `check:content`, then builds with `BASE_PATH` set to the Pages base path and `SITE_URL` to its full address (for the link preview tags).
 
 ## Architecture
 

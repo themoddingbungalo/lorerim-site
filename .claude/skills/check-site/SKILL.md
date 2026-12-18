@@ -19,7 +19,7 @@ Run these from the repo root, in order. Stop at the first step that fails and fi
      - `-- --pages /,/read-me/` checks only those pages, which is much faster while iterating.
      - `-- --only mobile` or `-- --only desktop` checks one width.
      - `-- --url http://localhost:5173` checks an already-running dev server instead (no build needed).
-     - `-- --url https://themoddingbungalo.github.io/lorerim-site` checks the live site.
+     - `-- --url https://lorerim.com` checks the live site.
      - `-- --shots` saves a screenshot per screen-height to `.check/` (gitignored) as `<width>-<page>-NN.png`.
    - In Git Bash, prefix the command with `MSYS_NO_PATHCONV=1` when you pass `--pages /`. Otherwise `/` is rewritten to a Windows path.
 
