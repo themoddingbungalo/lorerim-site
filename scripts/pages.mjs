@@ -92,6 +92,6 @@ export const PAGES = [
     desc: d.desc,
     doc: d.id,
     ...(d.kind === 'game' ? { entry: `game/${d.id}` } : { imports: guideImports(d) }),
-    bg: d.image ? `img/guides/card-${d.id}.webp` : GROUP_BG[d.group] ?? 'img/hero.webp',
+    bg: d.og ?? (d.image ? `img/guides/card-${d.id}.webp` : GROUP_BG[d.group] ?? 'img/hero.webp'),
   })),
 ];
